@@ -1,6 +1,6 @@
 # 📊 Estado de la cuenta — BikerPro
 
-> **Última lectura: 2026-11-29 21:27 Bogotá.** Se actualiza **cada hora**. Para un dato urgente usá el botón manual del Action.
+> **Última lectura: 2026-11-29 22:27 Bogotá.** Se actualiza **cada hora**. Para un dato urgente usá el botón manual del Action.
 > Generado por `analisis/estado-cuenta.py`. **Solo lectura** — regla 4-B.
 
 ---
@@ -9,14 +9,14 @@
 
 | | |
 |---|---|
-| **saldo ahora** | **$76,510** |
-| gastado hoy (hasta las 21h) | $522,876 |
+| **saldo ahora** | **$41,751** |
+| gastado hoy (hasta las 22h) | $557,409 |
 | presupuesto activo | $470,000/día |
-| cierre proyectado del día | $544,958 |
-| saldo proyectado a medianoche | $54,428 |
+| cierre proyectado del día | $563,914 |
+| saldo proyectado a medianoche | $35,246 |
 | objetivo (cubrir un día de 143% + colchón) | $692,100 |
 
-### 🟠 Recargar $92,714 para cubrir un día malo
+### 🟠 Recargar $92,940 para cubrir un día malo
 
 Hoy aguanta, pero no cubre un día de sobre-entrega alta.
 
@@ -24,31 +24,31 @@ Hoy aguanta, pero no cubre un día de sobre-entrega alta.
 
 ---
 
-## 📈 Hoy contra los días anteriores — mismo tramo 00:00–21:59
+## 📈 Hoy contra los días anteriores — mismo tramo 00:00–22:59
 
 *(Comparar medio día contra un día completo es el error #10. Acá va el mismo tramo.)*
 
 | día | gasto | conv | $/conv | CPM | conv/mil |
 |---|---|---|---|---|---|
-| 2026-11-25 | $310,488 | 386 | **$804** | $3,919 | 4.87 |
-| 2026-11-26 | $472,938 | 549 | **$861** | $4,049 | 4.70 |
-| 2026-11-27 | $447,631 | 545 | **$821** | $3,823 | 4.65 |
-| 2026-11-28 | $448,441 | 518 | **$866** | $3,691 | 4.26 |
-| 2026-11-29 **HOY** | $522,876 | 638 | **$820** | $3,615 | 4.41 |
+| 2026-11-25 | $325,724 | 410 | **$794** | $3,888 | 4.89 |
+| 2026-11-26 | $488,803 | 576 | **$849** | $4,032 | 4.75 |
+| 2026-11-27 | $469,891 | 566 | **$830** | $3,805 | 4.58 |
+| 2026-11-28 | $457,336 | 537 | **$852** | $3,660 | 4.30 |
+| 2026-11-29 **HOY** | $558,265 | 692 | **$807** | $3,597 | 4.46 |
 
-🟢 **Hoy va mejor que ayer a la misma hora** ($820 vs $866).
+🟢 **Hoy va mejor que ayer a la misma hora** ($807 vs $852).
 
 ### La descomposición — dónde está el problema
 
 ```
 $/conv  =  CPM  ÷  conv-por-mil
-$   820  =  $ 3,615  ÷  4.41
+$   807  =  $ 3,597  ÷  4.46
 ```
 
 | | valor | referencia sana | |
 |---|---|---|---|
-| **CPM** (el precio de la subasta) | $3,615 | ~$3.615 | 🟢 normal |
-| **conv/mil** (la calidad de la audiencia) | 4.41 | 5,33 | 🟠 |
+| **CPM** (el precio de la subasta) | $3,597 | ~$3.615 | 🟢 normal |
+| **conv/mil** (la calidad de la audiencia) | 4.46 | 5,33 | 🟠 |
 
 
 ---
@@ -57,23 +57,23 @@ $   820  =  $ 3,615  ÷  4.41
 
 | conjunto | presup | gastado | uso | conv | $/conv | conv/mil |
 |---|---|---|---|---|---|---|
-| RADIO - Seguridad / Negocios | $58,000 | $65,103 | 112% | 39 | $1,669 | 2.11 |
-| [EXP] Llanos y Boyacá · Radios Baofeng | $48,000 | $53,218 | 111% | 22 | $2,419 | 1.37 |
-| Domiciliarios - Expancion - INTER | $36,000 | $43,139 | 120% | 64 | $674 | 3.75 |
-| Domiciliarios VIDEO Q58 - | $37,000 | $40,420 | 109% | 46 | $879 | 3.76 |
-| Motorizados - INTER | $36,000 | $40,212 | 112% | 44 | $914 | 6.35 |
-| Domiciliarios - Expancion - Q58 | $30,000 | $34,733 | 116% | 78 | $445 | 6.91 |
-| Domiciliarios INTER - API | $31,000 | $34,087 | 110% | 81 | $421 | 7.58 |
-| RADIO - Fincas | $25,000 | $28,734 | 115% | 27 | $1,064 | 4.22 |
-| Motorizados - Q58 | $29,000 | $28,677 | 99% | 26 | $1,103 | 2.42 |
-| [EXP] Costa Caribe · V10 Intercomunicadores | $25,000 | $27,919 | 112% | 52 | $537 | 5.85 |
-| Domiciliarios VIDEO - API | $24,000 | $24,991 | 104% | 30 | $833 | 5.70 |
-| Domiciliarios - API | $22,000 | $24,314 | 111% | 30 | $810 | 7.15 |
-| Motorizados - API | $20,000 | $21,920 | 110% | 24 | $913 | 6.36 |
-| Domiciliarios Q58 - | $15,000 | $16,934 | 113% | 24 | $706 | 4.56 |
-| RADIO - Moteros | $12,000 | $13,941 | 116% | 10 | $1,394 | 5.19 |
-| [EXP] Sur Lluvioso · Impermeable Tradicional | $12,000 | $13,358 | 111% | 21 | $636 | 6.76 |
-| TEST Creativos - API | $10,000 | $11,176 | 112% | 20 | $559 | 8.68 |
+| RADIO - Seguridad / Negocios | $58,000 | $69,236 | 119% | 45 | $1,539 | 2.30 |
+| [EXP] Llanos y Boyacá · Radios Baofeng | $48,000 | $56,492 | 118% | 24 | $2,354 | 1.41 |
+| Domiciliarios - Expancion - INTER | $36,000 | $45,731 | 127% | 68 | $673 | 3.75 |
+| Domiciliarios VIDEO Q58 - | $37,000 | $42,775 | 116% | 47 | $910 | 3.58 |
+| Motorizados - INTER | $36,000 | $42,384 | 118% | 48 | $883 | 6.52 |
+| Domiciliarios INTER - API | $31,000 | $36,818 | 119% | 89 | $414 | 7.71 |
+| Domiciliarios - Expancion - Q58 | $30,000 | $36,180 | 121% | 81 | $447 | 6.85 |
+| Motorizados - Q58 | $29,000 | $31,575 | 109% | 28 | $1,128 | 2.34 |
+| RADIO - Fincas | $25,000 | $30,465 | 122% | 29 | $1,051 | 4.28 |
+| [EXP] Costa Caribe · V10 Intercomunicadores | $25,000 | $29,576 | 118% | 58 | $510 | 6.13 |
+| Domiciliarios VIDEO - API | $24,000 | $27,383 | 114% | 35 | $782 | 5.98 |
+| Domiciliarios - API | $22,000 | $25,964 | 118% | 33 | $787 | 7.21 |
+| Motorizados - API | $20,000 | $23,828 | 119% | 28 | $851 | 6.76 |
+| Domiciliarios Q58 - | $15,000 | $17,904 | 119% | 25 | $716 | 4.40 |
+| [EXP] Sur Lluvioso · Impermeable Tradicional | $12,000 | $14,865 | 124% | 22 | $676 | 6.46 |
+| RADIO - Moteros | $12,000 | $14,624 | 122% | 11 | $1,329 | 5.34 |
+| TEST Creativos - API | $10,000 | $12,516 | 125% | 21 | $596 | 8.10 |
 
 ### Cada producto contra SU propio equilibrio
 
@@ -81,12 +81,12 @@ $   820  =  $ 3,615  ÷  4.41
 
 | producto | gasto | conv | $/conv | su equilibrio | |
 |---|---|---|---|---|---|
-| **TRADICIONAL** | $522,876 | 638 | **$820** | $2,402 | **34%** 🟢 |
+| **TRADICIONAL** | $558,316 | 692 | **$807** | $2,402 | **34%** 🟢 |
 
 | | |
 |---|---|
-| CPA implícito (cierre 5.4%) | **$15,065**/pedido |
-| utilidad estimada de lo que va del día | **$501,276** |
+| CPA implícito (cierre 5.4%) | **$14,831**/pedido |
+| utilidad estimada de lo que va del día | **$552,520** |
 
 ---
 
@@ -98,45 +98,45 @@ $   820  =  $ 3,615  ÷  4.41
 
 | conjunto | 11-24 | 11-25 | 11-26 | 11-27 | 11-28 | 11-29 | |
 |---|---|---|---|---|---|---|---|
-| RADIO - Seguridad / Negocios | $2,019 | $1,037 | $1,484 | $1,550 | $1,370 | $1,669 | 🔴 |
-| [EXP] Llanos y Boyacá · Radios Baofeng | $2,602 | $1,390 | $1,948 | $1,698 | $1,566 | $2,419 | 🔴 |
+| RADIO - Seguridad / Negocios | $2,019 | $1,037 | $1,484 | $1,550 | $1,370 | $1,539 | 🟡 |
+| [EXP] Llanos y Boyacá · Radios Baofeng | $2,602 | $1,390 | $1,948 | $1,698 | $1,566 | $2,357 | 🔴 |
 | Domiciliarios - Expancion - INTER | $1,413 | $764 | $692 | $1,013 | $655 | $674 | 🟡 |
-| Domiciliarios VIDEO Q58 - | $937 | $1,004 | $968 | $1,195 | $1,262 | $879 | 🟢 |
-| Motorizados - INTER | $544 | $542 | $768 | $660 | $550 | $914 | 🔴 |
-| Domiciliarios - Expancion - Q58 | $476 | $313 | $346 | $322 | $360 | $445 | 🔴 |
-| Domiciliarios INTER - API | $392 | $467 | $372 | $465 | $531 | $421 | 🟢 |
-| RADIO - Fincas | $1,475 | $772 | $1,487 | $1,748 | $1,009 | $1,064 | 🟡 |
-| Motorizados - Q58 | $972 | $758 | $799 | $833 | $830 | $1,103 | 🔴 |
-| [EXP] Costa Caribe · V10 Intercomunicadores | $427 | $539 | $465 | $411 | $417 | $537 | 🔴 |
-| Domiciliarios VIDEO - API | $773 | $719 | $858 | $623 | $890 | $833 | 🟢 |
-| Domiciliarios - API | $829 | $747 | $1,031 | $749 | $1,050 | $810 | 🟢 |
-| Motorizados - API | $946 | $717 | $987 | $740 | $1,097 | $913 | 🟢 |
-| Domiciliarios Q58 - | $1,240 | $1,361 | $1,607 | $1,279 | $1,775 | $706 | 🟢 |
-| RADIO - Moteros | $1,886 | $3,239 | $1,787 | $2,398 | $2,070 | $1,394 | 🟢 |
-| [EXP] Sur Lluvioso · Impermeable Tradicional | $1,667 | $1,246 | $1,332 | $867 | $828 | $636 | 🟢 |
-| TEST Creativos - API | $1,383 | $1,008 | $768 | $780 | $1,443 | $559 | 🟢 |
+| Domiciliarios VIDEO Q58 - | $937 | $1,004 | $968 | $1,195 | $1,262 | $910 | 🟢 |
+| Motorizados - INTER | $544 | $542 | $768 | $660 | $550 | $883 | 🔴 |
+| Domiciliarios INTER - API | $392 | $467 | $372 | $465 | $531 | $414 | 🟢 |
+| Domiciliarios - Expancion - Q58 | $476 | $313 | $346 | $322 | $360 | $447 | 🔴 |
+| Motorizados - Q58 | $972 | $758 | $799 | $833 | $830 | $1,128 | 🔴 |
+| RADIO - Fincas | $1,475 | $772 | $1,487 | $1,748 | $1,009 | $1,051 | 🟡 |
+| [EXP] Costa Caribe · V10 Intercomunicadores | $427 | $539 | $465 | $411 | $417 | $511 | 🔴 |
+| Domiciliarios VIDEO - API | $773 | $719 | $858 | $623 | $890 | $782 | 🟢 |
+| Domiciliarios - API | $829 | $747 | $1,031 | $749 | $1,050 | $787 | 🟢 |
+| Motorizados - API | $946 | $717 | $987 | $740 | $1,097 | $851 | 🟢 |
+| Domiciliarios Q58 - | $1,240 | $1,361 | $1,607 | $1,279 | $1,775 | $716 | 🟢 |
+| [EXP] Sur Lluvioso · Impermeable Tradicional | $1,667 | $1,246 | $1,332 | $867 | $828 | $676 | 🟢 |
+| RADIO - Moteros | $1,886 | $3,239 | $1,787 | $2,398 | $2,070 | $1,329 | 🟢 |
+| TEST Creativos - API | $1,383 | $1,008 | $768 | $780 | $1,443 | $596 | 🟢 |
 
 ### conv/mil por día *(la calidad de la audiencia de cada uno)*
 
 | conjunto | 11-24 | 11-25 | 11-26 | 11-27 | 11-28 | 11-29 | |
 |---|---|---|---|---|---|---|---|
-| RADIO - Seguridad / Negocios | 2.15 | 3.68 | 2.73 | 2.59 | 2.44 | 2.11 | 🟡 |
-| [EXP] Llanos y Boyacá · Radios Baofeng | 1.33 | 2.12 | 1.78 | 1.88 | 1.91 | 1.37 | 🔴 |
-| Domiciliarios - Expancion - INTER | 1.84 | 3.67 | 4.11 | 2.55 | 3.64 | 3.75 | 🟡 |
-| Domiciliarios VIDEO Q58 - | 4.19 | 3.81 | 3.72 | 2.53 | 2.38 | 3.76 | 🟢 |
-| Motorizados - INTER | 11.03 | 11.62 | 8.03 | 9.36 | 10.17 | 6.35 | 🔴 |
-| Domiciliarios - Expancion - Q58 | 6.93 | 10.84 | 10.04 | 9.84 | 10.46 | 6.91 | 🔴 |
-| Domiciliarios INTER - API | 9.07 | 7.59 | 9.15 | 7.33 | 6.32 | 7.58 | 🟢 |
-| RADIO - Fincas | 3.21 | 5.07 | 2.70 | 2.36 | 4.19 | 4.22 | 🟡 |
-| Motorizados - Q58 | 3.16 | 3.83 | 3.74 | 3.15 | 3.31 | 2.42 | 🔴 |
-| [EXP] Costa Caribe · V10 Intercomunicadores | 8.56 | 6.05 | 6.93 | 8.32 | 7.74 | 5.85 | 🔴 |
-| Domiciliarios VIDEO - API | 6.78 | 7.36 | 5.94 | 7.52 | 5.15 | 5.70 | 🟢 |
-| Domiciliarios - API | 7.01 | 7.73 | 5.40 | 7.77 | 5.16 | 7.15 | 🟢 |
-| Motorizados - API | 5.30 | 6.82 | 5.34 | 7.34 | 4.76 | 6.36 | 🟢 |
-| Domiciliarios Q58 - | 3.27 | 2.23 | 2.31 | 2.76 | 1.83 | 4.56 | 🟢 |
-| RADIO - Moteros | 3.03 | 1.98 | 4.24 | 3.21 | 3.33 | 5.19 | 🟢 |
-| [EXP] Sur Lluvioso · Impermeable Tradicional | 2.66 | 3.53 | 3.33 | 4.65 | 4.97 | 6.76 | 🟢 |
-| TEST Creativos - API | 4.72 | 5.19 | 7.78 | 6.46 | 3.36 | 8.68 | 🟢 |
+| RADIO - Seguridad / Negocios | 2.15 | 3.68 | 2.73 | 2.59 | 2.44 | 2.30 | 🟡 |
+| [EXP] Llanos y Boyacá · Radios Baofeng | 1.33 | 2.12 | 1.78 | 1.88 | 1.91 | 1.41 | 🔴 |
+| Domiciliarios - Expancion - INTER | 1.84 | 3.67 | 4.11 | 2.55 | 3.64 | 3.74 | 🟡 |
+| Domiciliarios VIDEO Q58 - | 4.19 | 3.81 | 3.72 | 2.53 | 2.38 | 3.58 | 🟢 |
+| Motorizados - INTER | 11.03 | 11.62 | 8.03 | 9.36 | 10.17 | 6.52 | 🔴 |
+| Domiciliarios INTER - API | 9.07 | 7.59 | 9.15 | 7.33 | 6.32 | 7.71 | 🟢 |
+| Domiciliarios - Expancion - Q58 | 6.93 | 10.84 | 10.04 | 9.84 | 10.46 | 6.85 | 🔴 |
+| Motorizados - Q58 | 3.16 | 3.83 | 3.74 | 3.15 | 3.31 | 2.34 | 🔴 |
+| RADIO - Fincas | 3.21 | 5.07 | 2.70 | 2.36 | 4.19 | 4.28 | 🟡 |
+| [EXP] Costa Caribe · V10 Intercomunicadores | 8.56 | 6.05 | 6.93 | 8.32 | 7.73 | 6.11 | 🔴 |
+| Domiciliarios VIDEO - API | 6.78 | 7.36 | 5.94 | 7.52 | 5.15 | 5.98 | 🟢 |
+| Domiciliarios - API | 7.01 | 7.73 | 5.40 | 7.77 | 5.16 | 7.21 | 🟢 |
+| Motorizados - API | 5.30 | 6.82 | 5.34 | 7.34 | 4.76 | 6.76 | 🟢 |
+| Domiciliarios Q58 - | 3.27 | 2.23 | 2.31 | 2.76 | 1.83 | 4.40 | 🟢 |
+| [EXP] Sur Lluvioso · Impermeable Tradicional | 2.66 | 3.53 | 3.33 | 4.65 | 4.97 | 6.46 | 🟢 |
+| RADIO - Moteros | 3.03 | 1.98 | 4.24 | 3.21 | 3.33 | 5.34 | 🟢 |
+| TEST Creativos - API | 4.72 | 5.19 | 7.78 | 6.46 | 3.36 | 8.10 | 🟢 |
 
 🔑 **Un conjunto con conv/mil alto y uso de presupuesto bajo está perdiendo la subasta contra sus propios hermanos** (0-AB: *Meta no reparte entre anuncios, elige*). Eso es canibalización, y se arregla diferenciando la segmentación.
 
