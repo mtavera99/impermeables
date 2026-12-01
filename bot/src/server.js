@@ -1938,16 +1938,52 @@ app.get("/meta-capi/estado", (req, res) => {
   const despachados = pedidos.filter((p) => p && p.guia && !p.anulado);
   const conClid = despachados.filter((p) => p.ctwa_clid || convs[p.telefono_chat]?.anuncio?.ctwa_clid);
   const enviados = despachados.filter((p) => p.capiEnviado);
+  const conError = despachados.filter((p) => !p.capiEnviado && p.capiError);
   res.json({
     ok: true,
     activo: metaCapi.estaActivo(),
     datasetId: cfg.datasetId || null,
+    pageId: cfg.pageId || null,
     modoPrueba: Boolean(cfg.testEventCode),
     version: cfg.version,
     despachados: despachados.length,
     conCtwaClid: conClid.length,
     capiEnviados: enviados.length,
+    conError: conError.length,
+    ultimoError: conError.length ? conError[conError.length - 1].capiError : null,
   });
+});
+
+app.post("/meta-capi/reenviar", async (req, res) => {
+  if (req.body?.token !== PANEL_TOKEN && req.query.token !== PANEL_TOKEN) return res.sendStatus(403);
+  if (!metaCapi.estaActivo()) return res.status(400).json({ ok: false, error: "Meta CAPI no está activo." });
+  const dias = Math.min(7, Math.max(1, Number(req.body?.dias || req.query.dias || 7)));
+  const corte = Date.now() - dias * 86400 * 1000;
+  const pedidos = store.todosLosPedidos();
+  const convs = store.todasLasConversaciones();
+  const elegibles = pedidos.filter((p) => {
+    if (!p || !p.guia || p.anulado || p.capiEnviado) return false;
+    const t = Date.parse(p.despachadoEl || p.fecha || "") || 0;
+    if (t < corte) return false;
+    const clid = p.ctwa_clid || convs[p.telefono_chat]?.anuncio?.ctwa_clid;
+    return Boolean(clid);
+  });
+  let enviados = 0;
+  let fallidos = 0;
+  const errores = [];
+  for (const p of elegibles) {
+    const clid = p.ctwa_clid || convs[p.telefono_chat]?.anuncio?.ctwa_clid;
+    const r = await metaCapi.enviarPurchase(p, {
+      ctwaClid: clid,
+      onResult: (resCapi) => store.marcarCapiEnviado(p.id || p.fecha, resCapi),
+    });
+    if (r && r.ok && !r.skipped) enviados++;
+    else if (!r?.skipped) {
+      fallidos++;
+      if (errores.length < 10) errores.push({ nombre: p.nombre, error: r?.error || "error" });
+    }
+  }
+  res.json({ ok: true, dias, elegibles: elegibles.length, enviados, fallidos, errores });
 });
 
 app.post("/conciliar-guias", (req, res) => {

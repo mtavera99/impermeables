@@ -13,7 +13,7 @@ function getConfig() {
     accessToken: String(process.env.META_CAPI_ACCESS_TOKEN || "").trim(),
     testEventCode: String(process.env.META_CAPI_TEST_EVENT_CODE || "").trim(),
     version: String(process.env.META_CAPI_VERSION || "v21.0").trim(),
-    pageId: String(process.env.META_CAPI_PAGE_ID || "").trim(),
+    pageId: String(process.env.META_CAPI_PAGE_ID || "1271431409378281").trim(),
   };
 }
 
