@@ -786,6 +786,18 @@ const TRANSPORTADORAS = {
     rastreo: "https://coordinadora.com/rastreo/rastreo-de-guia/",
     comoRastrear: null,
   },
+  envia: {
+    nombre: "Envía",
+    patron: /\bCOLVANES\b|ENVIA\.CO|\bENVIA\b/,
+    rastreo: "https://envia.co/",
+    comoRastrear: 'pegá el número en "Rastrea tu envío"',
+  },
+  tcc: {
+    nombre: "TCC",
+    patron: /\bTCC\b|TRANSPORTADORA\s+COMERCIAL\s+COLOMBIA/,
+    rastreo: "https://tcc.com.co/rastreo/",
+    comoRastrear: null,
+  },
 };
 
 /** Qué transportadora es, leído de la etiqueta. */

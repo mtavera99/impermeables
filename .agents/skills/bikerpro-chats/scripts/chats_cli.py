@@ -154,27 +154,31 @@ def apply_plan(plan_path: str):
             r2 = post_json("/atendido", {"tel": entry["to"]})
             if r2.get("ok"):
                 closed += 1
-            else:
-                errors.append({"atendido": entry["to"], "res": r2})
         else:
-            errors.append({"responder": entry["to"], "res": r1})
+            errors.append({"reply": entry["to"], "res": r1})
 
     for tel in plan.get("close_only", []):
-        r = post_json("/atendido", {"tel": tel})
-        if r.get("ok"):
+        r2 = post_json("/atendido", {"tel": tel})
+        if r2.get("ok"):
             closed += 1
         else:
-            errors.append({"atendido": tel, "res": r})
+            errors.append({"close": tel, "res": r2})
 
-    print(json.dumps({"recovered": recovered, "replied": replied, "closed": closed, "errors": errors}, indent=2, ensure_ascii=False))
+    print(json.dumps({
+        "ok": True,
+        "recovered_orders": recovered,
+        "replied": replied,
+        "closed": closed,
+        "errors": errors,
+    }, indent=2, ensure_ascii=False))
 
 
 def main():
     parser = argparse.ArgumentParser(description="BikerPro Chats CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("fetch", help="Descarga y pre-clasifica chats pendientes")
-    ap = sub.add_parser("apply", help="Aplica recuperaciones, respuestas y cierres desde un JSON")
-    ap.add_argument("--plan", required=True, help="Ruta al JSON con recover_orders, reply_and_close y close_only")
+    sub.add_parser("fetch", help="Extrae y clasifica chats pendientes")
+    ap = sub.add_parser("apply", help="Aplica un plan de recuperación, respuestas y cierres")
+    ap.add_argument("--plan", required=True)
     args = parser.parse_args()
 
     if args.cmd == "fetch":

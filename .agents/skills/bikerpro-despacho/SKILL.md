@@ -15,10 +15,14 @@ description: >-
    - `🔴 PRECIO NO CUADRA` / `🔴 SIN CONFIRMAR`: leer el chat para validar producto, unidades y confirmación real.
    - `📦 GUÍA YA ENVIADA`: verificar si es pedido repetido o una compra nueva.
    - `💸 COMPROBANTE SIN VERIFICAR`: abrir la imagen `/media?token=...&id=...` con `view_file` para confirmar si es pago real, foto del producto o cédula (si es foto/cédula, va `COD`).
-2. **Transportadora y Seguro Antidevolución por territorio:**
-   - **Coordinadora + Seguro Básico:** Domicilios en ciudades principales y área metropolitana (`BOGOTA D.C./COLOMBIA`, `MEDELLIN/ANTIOQUIA`, `ITAGUI/ANTIOQUIA`, `BELLO/ANTIOQUIA`, `ZIPAQUIRA/CUNDINAMARCA`, `IBAGUE/TOLIMA`, `CALI/VALLE DEL CAUCA`, `BUCARAMANGA/SANTANDER`, `PEREIRA/RISARALDA`, etc.). *Excepción:* hoteles o direcciones complejas → **Seguro Plus**.
-   - **Interrapidísimo + Seguro Plus:** Costa Atlántica (`CARTAGENA/BOLIVAR`, `SANTA MARTA/MAGDALENA`, `VALLEDUPAR/CESAR`, `MONTERIA/CORDOBA`, `BARRANQUILLA/ATLANTICO`), `PASTO/NARIÑO`, todas las entregas en **OFICINA**, veredas y municipios intermedios/rurales.
-   - Si Interrapidísimo no tiene COD en un municipio (ej. `NUEVA GRANADA/MAGDALENA`) o falla al emitir guía, usar **Coordinadora + Seguro Plus** (a Punto Droop / Oficina o Domicilio).
+2. **Transportadora y Seguro Antidevolución por territorio (mapa principal — siempre validar disponibilidad COD y métricas vigentes en 99 Envíos antes de emitir):**
+   - **Costa Atlántica / Zona Caribe → Envía** (`ATLÁNTICO`, `BOLÍVAR`, `MAGDALENA`, `CÓRDOBA`, `SUCRE`, `CESAR`, `LA GUAJIRA`, `SAN ANDRÉS`). *Excepción:* si el cliente pide explícitamente **Oficina Interrapidísimo**, va por Interrapidísimo; si Envía no tiene cobertura COD en el municipio, respaldo **Interrapidísimo**.
+   - **Ciudades principales y área metropolitana → Coordinadora o TCC** (`BOGOTÁ D.C.`, `MEDELLÍN` y Valle de Aburrá, `CALI` y área metro, `BUCARAMANGA`, `PEREIRA`, `MANIZALES`, `ARMENIA`, `IBAGUÉ`, `CÚCUTA`, `VILLAVICENCIO`, `NEIVA`, `PASTO`, `POPAYÁN`, `TUNJA`, etc.). Evitar Interrapidísimo a domicilio en principales; alternar/testear **TCC** en plazas con devolución alta (ej. Medellín, Bogotá, Cali, Soacha).
+   - **Pueblos, municipios intermedios y veredas → Interrapidísimo o Servientrega** (priorizar **Servientrega** en pueblos donde Interrapidísimo tenga alta devolución o tránsito largo, y **Interrapidísimo** en todas las entregas en **OFICINA** y zonas con buena efectividad histórica como Santander, Boyacá, Cauca, Risaralda, Valle).
+   - **Seguro Antidevolución:**
+     - **Seguro `PLUS` (el más completo/costoso) OBLIGATORIO** en departamentos o ciudades con alta tasa de devolución (**≥ 35%** según métricas de 99 Envíos — especialmente **Meta** `47.8%`, **Bolívar** `40%`, **Atlántico** `40%`, **Norte de Santander** `40%`, **Sucre** `36.4%`, **La Guajira** `36.4%`, **Soacha** `50%`, **Turbo** `66.7%`), así como en entregas en **oficina**, hoteles o direcciones complejas.
+     - **Seguro `BASIC`** en domicilios estándar de ciudades principales y zonas con devolución baja.
+   - **Revisión periódica de métricas:** consultar `GET /api/dev/v1/shipments` (y las métricas de la app de 99 Envíos) para ajustar transportadora y seguro según la tasa real de devolución por zona.
 3. **Pesos y dimensiones estándar:**
    - Intercomunicadores (`V10 2X`, `Q58 Max`): `0.5 kg`, `10x10x10`
    - Impermeable x1: `1.0 kg`, `10x10x10` (x2: `1.5 kg`, `10x10x10`)
