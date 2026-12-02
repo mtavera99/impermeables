@@ -1454,6 +1454,15 @@ async function generateReply(phone, userText) {
         reply = cotizacion.respuestaEnRevision(savedOrder);
         // 🔑 Avisa, no solo pausa: este caso nacía silencioso en la entrega 1.
         revisionHumana = { motivo: "pedido_en_revision", detalle: motivos };
+      } else if (savedOrder && savedOrder.direccion_dudosa) {
+        const nombreCli = String(savedOrder.nombre || "").trim().split(/\s+/)[0];
+        const saludo = nombreCli ? `¡Gracias ${nombreCli}! ` : "¡Gracias! ";
+        const falta =
+          savedOrder.direccion_falta ||
+          "la calle o carrera con el número (ej: «Calle 45 # 12-30»), o si prefieres recogerlo en oficina de Interrapidísimo";
+        reply =
+          `${saludo}Ya anotamos tu pedido ✅ Para poder generar la guía hoy mismo, ` +
+          `confírmame por favor ${falta} 🙌`;
       }
     }
   }
