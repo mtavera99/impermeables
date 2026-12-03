@@ -680,4 +680,21 @@ function obtenerResumen({ diasZombie = 14, diasDevAlerta = 12, ahoraMs = Date.no
         "devoluciones",
         devUrgentes.length ? devUrgentes : devoluciones_sin_llegar
       ),
-  
+    },
+    eventos: st.eventos.slice(0, 40),
+  };
+}
+
+module.exports = {
+  normalizarCodigo,
+  firmar99,
+  credenciales99,
+  leerEstado,
+  guardarEstado,
+  sincronizarCon99Envios,
+  registrarEscaneo,
+  actualizarGuia,
+  obtenerResumen,
+  generarTextoSoporte,
+  buscarGuiaPorCodigo,
+};
