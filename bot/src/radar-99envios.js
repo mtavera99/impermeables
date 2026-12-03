@@ -248,6 +248,8 @@ async function sincronizarCon99Envios({ maxPaginas = 40, limit = 100, fetcher } 
         const codNum = Number(s.cod_value != null ? s.cod_value : s.cod_amount || 0) || 0;
         const declNum = Number(s.declared_value || 0) || 0;
         const st = String(s.status || "CREADO").toUpperCase();
+        const cambioEstado = Boolean(prev && prev.origen === "99ENVIOS" && prev.status !== st);
+        const nowSyncIso = new Date().toISOString();
 
         const merged = {
           // Campos locales preservados siempre
@@ -258,6 +260,7 @@ async function sincronizarCon99Envios({ maxPaginas = 40, limit = 100, fetcher } 
           devolucion_nota: prev ? prev.devolucion_nota || "" : "",
           reclamado_at: prev ? prev.reclamado_at || null : null,
           reclamado_nota: prev ? prev.reclamado_nota || "" : "",
+          estado_cambio_at: cambioEstado ? nowSyncIso : (prev && prev.estado_cambio_at) || null,
           // Campos actualizados desde 99 Envíos
           id: s.id || (prev && prev.id) || "",
           tracking_number: tracking,
@@ -270,9 +273,9 @@ async function sincronizarCon99Envios({ maxPaginas = 40, limit = 100, fetcher } 
           recipient_city: String(s.recipient_city || (prev && prev.recipient_city) || ""),
           cod_value: codNum,
           declared_value: declNum,
-          created_at: s.created_at || (prev && prev.created_at) || new Date().toISOString(),
+          created_at: s.created_at || (prev && prev.created_at) || nowSyncIso,
           origen: "99ENVIOS",
-          sync_at: new Date().toISOString(),
+          sync_at: nowSyncIso,
         };
 
         if (!prev) {
@@ -601,8 +604,22 @@ function obtenerResumen({
   const filtradas =
     !incluirHistorico && fechaCorte
       ? universo.filter((g) => {
+          // 1. Todo lo que sigue vivo/en tránsito (EN_DISTRIBUCION, CREADO, OFICINA, NOVEDAD, zombies)
+          //    SIEMPRE se muestra para poder hacerle seguimiento en vivo.
+          if (ESTADOS_ACTIVOS.has(g.status)) return true;
+          // 2. Todo lo creado desde la fecha de corte en adelante SIEMPRE se muestra.
           const diaCreada = diaBogota(new Date(g.created_at || 0).getTime());
-          return !diaCreada || diaCreada >= fechaCorte;
+          if (!diaCreada || diaCreada >= fechaCorte) return true;
+          // 3. Si una guía que venía en tránsito cambia a DEVUELTO o ENTREGADO desde la fecha de corte,
+          //    aparece inmediatamente para pistolearla o contabilizarla.
+          if (g.estado_cambio_at) {
+            const diaCambio = diaBogota(new Date(g.estado_cambio_at).getTime());
+            if (diaCambio && diaCambio >= fechaCorte) return true;
+          }
+          // 4. Si se escaneó físicamente con la pistola, siempre aparece.
+          if (g.salida_at || g.devolucion_recibida_at) return true;
+          // Lo único que se archiva son los DEVUELTO / ENTREGADO viejos ya cerrados antes del corte.
+          return false;
         })
       : universo;
 

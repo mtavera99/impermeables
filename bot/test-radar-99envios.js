@@ -115,7 +115,39 @@ async function run() {
   check("sincroniza 2 páginas (4 guías)", syncRes.ok && syncRes.total === 4 && syncRes.nuevas === 3 && syncRes.actualizadas === 1, JSON.stringify(syncRes));
 
   const resLimpio = radar.obtenerResumen({ ahoraMs });
-  check("arranque limpio desde 2026-12-03 oculta guías viejas de noviembre", resLimpio.kpis.total_guias === 0 && resLimpio.total_historico === 4);
+  check(
+    "arranque limpio mantiene en tránsito/zombies (2) pero archiva DEVUELTO/ENTREGADO viejos (2)",
+    resLimpio.kpis.total_guias === 2 &&
+      resLimpio.kpis.en_transito === 2 &&
+      resLimpio.kpis.devoluciones_sin_llegar === 0 &&
+      resLimpio.kpis.entregados === 0 &&
+      resLimpio.total_historico === 4,
+    JSON.stringify(resLimpio.kpis)
+  );
+
+  // Simular que mañana una guía que estaba en RECLAME_OFICINA (240099990004) cambia a DEVUELTO:
+  // DEBE aparecer inmediatamente en 'Devoluciones sin llegar' incluso con corte activo!
+  await radar.sincronizarCon99Envios({
+    limit: 2,
+    fetcher: async (_path, q) => {
+      const lista = (paginasMock[q.page] || []).map((x) =>
+        x.tracking_number === "240099990004" ? { ...x, status: "DEVUELTO" } : x
+      );
+      return { status: 200, body: { data: lista } };
+    },
+  });
+  const resNuevaDev = radar.obtenerResumen({ ahoraMs });
+  check(
+    "cuando una guía en tránsito pasa a DEVUELTO hoy, aparece de inmediato en Dev. sin llegar",
+    resNuevaDev.kpis.devoluciones_sin_llegar === 1 &&
+      resNuevaDev.listas.devoluciones_sin_llegar[0].tracking_number === "240099990004",
+    JSON.stringify(resNuevaDev.kpis)
+  );
+  // Restaurar estado mock original para las siguientes pruebas
+  await radar.sincronizarCon99Envios({
+    limit: 2,
+    fetcher: async (_path, q) => ({ status: 200, body: { data: paginasMock[q.page] || [] } }),
+  });
 
   const res1 = radar.obtenerResumen({ ahoraMs, incluirHistorico: true });
   const z1 = res1.listas.zombies.find((g) => g.tracking_number === "240099990001");
