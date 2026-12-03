@@ -33,6 +33,8 @@ const comprobante = require("./comprobante");
 const resumen = require("./resumen");
 const saldoIA = require("./saldo-ia");
 const metaCapi = require("./meta-capi");
+const radar99 = require("./radar-99envios");
+const panelRadar = require("./panel-radar");
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 // 🔴 Normalizar un destinatario SIN romper a los clientes con username.
@@ -607,6 +609,74 @@ app.get("/auditoria", (req, res) => {
       .send(panelAuditoria.render({ token: PANEL_TOKEN, dia: req.query.dia ? String(req.query.dia) : "" }));
   } catch (e) {
     res.status(500).send("Error armando la auditoría: " + esc(e.message));
+  }
+});
+
+// ============================================================================
+// 📡 ESCÁNER & RADAR 99 ENVÍOS — GET /radar · /radar/datos · POST /radar/*
+// Control físico de salidas/devoluciones con pistola de código de barras +
+// sincronización en vivo contra la API B2B de 99 Envíos.
+// ============================================================================
+app.get("/radar", (req, res) => {
+  if (req.query.token !== PANEL_TOKEN) {
+    return res.status(403).send("<h3>Falta el token.</h3><p>Usá /radar?token=TU_PANEL_TOKEN</p>");
+  }
+  try {
+    res
+      .set("Content-Type", "text/html; charset=utf-8")
+      .send(panelRadar.render({ token: PANEL_TOKEN }));
+  } catch (e) {
+    res.status(500).send("Error armando el radar: " + esc(e.message));
+  }
+});
+
+app.get("/radar/datos", (req, res) => {
+  if (req.query.token !== PANEL_TOKEN) {
+    return res.status(403).json({ ok: false, error: "Token inválido" });
+  }
+  try {
+    res.json(radar99.obtenerResumen());
+  } catch (e) {
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
+app.post("/radar/sincronizar", async (req, res) => {
+  if (req.query.token !== PANEL_TOKEN) {
+    return res.status(403).json({ ok: false, error: "Token inválido" });
+  }
+  try {
+    const sync = await radar99.sincronizarCon99Envios();
+    res.json({ ok: true, sync });
+  } catch (e) {
+    console.error("🔴 /radar/sincronizar:", e.message);
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
+app.post("/radar/escanear", (req, res) => {
+  if (req.query.token !== PANEL_TOKEN) {
+    return res.status(403).json({ ok: false, error: "Token inválido" });
+  }
+  try {
+    const r = radar99.registrarEscaneo(req.body || {});
+    res.status(r.ok ? 200 : 400).json(r);
+  } catch (e) {
+    console.error("🔴 /radar/escanear:", e.message);
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
+app.post("/radar/guia", (req, res) => {
+  if (req.query.token !== PANEL_TOKEN) {
+    return res.status(403).json({ ok: false, error: "Token inválido" });
+  }
+  try {
+    const r = radar99.actualizarGuia(req.body || {});
+    res.status(r.ok ? 200 : 400).json(r);
+  } catch (e) {
+    console.error("🔴 /radar/guia:", e.message);
+    res.status(500).json({ ok: false, error: e.message });
   }
 });
 
