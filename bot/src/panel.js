@@ -1454,6 +1454,7 @@ function render(aviso) {
     <a href="#atencion">🔴 Atender${chatsPendientes.length ? ` (${chatsPendientes.length})` : ""}</a>
     ${dePosventa.length ? `<a class="atajoPosventa" href="#atencion">🛟 Posventa (${dePosventa.length})</a>` : ""}
     <a href="#pendientes">📋 Despachar${pendientes.length ? ` (${pendientes.length})` : ""}</a>
+    <a href="/radar?token=${esc(panelToken())}">📡 Radar 99E</a>
     <a href="#chats">💬 Chats</a>
   </nav>
   ${aviso || ""}
