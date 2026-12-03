@@ -199,6 +199,13 @@ function render({ token }) {
       <div class="sync-info" id="syncInfo">Cargando datos...</div>
     </div>
     <div class="topbar-right">
+      <span style="display:inline-flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--line);padding:5px 9px;border-radius:8px;font-size:12px;color:var(--muted)">
+        📅 Desde:
+        <input type="date" id="inpFechaCorte" style="background:#0b0f14;color:var(--txt);border:1px solid var(--line);border-radius:5px;padding:3px 6px;font-size:12px">
+        <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;color:var(--txt)">
+          <input type="checkbox" id="chkHistorico"> Ver histórico
+        </label>
+      </span>
       <button class="btn primary" id="btnSync">🔄 Sincronizar 99 Envíos</button>
       <button class="btn warn" id="btnCopyZombies">📋 Copiar Zombies</button>
       <button class="btn err" id="btnCopyDevs">📋 Copiar Dev. sin llegar</button>
@@ -471,12 +478,19 @@ function render({ token }) {
     qs("bannerConfig").style.display = DATA.configurado ? "none" : "block";
 
     var s = DATA.ultima_sync;
+    var corteTxt = DATA.incluir_historico
+      ? "Mostrando histórico completo (" + DATA.total_historico + " guías)"
+      : "Arranque limpio desde " + (DATA.fecha_corte || "hoy") + " (" + DATA.kpis.total_guias + " activas · " + DATA.total_historico + " en histórico)";
+    var inpCorte = qs("inpFechaCorte");
+    if (inpCorte && DATA.fecha_corte && inpCorte.value !== DATA.fecha_corte) {
+      inpCorte.value = DATA.fecha_corte;
+    }
     if (s && s.at) {
       qs("syncInfo").textContent = s.ok
-        ? "Última sync 99 Envíos: " + fmtFechaCorta(s.at) + " · " + s.total + " guías (" + s.nuevas + " nuevas, " + s.actualizadas + " act.)"
+        ? corteTxt + " · Última sync: " + fmtFechaCorta(s.at)
         : "⚠️ Última sync falló (" + fmtFechaCorta(s.at) + "): " + (s.error || "error");
     } else {
-      qs("syncInfo").textContent = "Aún sin sincronizar con 99 Envíos — presiona 'Sincronizar 99 Envíos'.";
+      qs("syncInfo").textContent = corteTxt;
     }
 
     qs("kDevSin").textContent = k.devoluciones_sin_llegar;
@@ -608,7 +622,8 @@ function render({ token }) {
   }
 
   function cargarDatos() {
-    return fetch("/radar/datos?token=" + encodeURIComponent(TOKEN))
+    var hist = qs("chkHistorico") && qs("chkHistorico").checked ? "&historico=1" : "";
+    return fetch("/radar/datos?token=" + encodeURIComponent(TOKEN) + hist)
       .then(function (r) { return r.json(); })
       .then(function (d) {
         DATA = d;
@@ -618,6 +633,22 @@ function render({ token }) {
       .catch(function (e) {
         qs("syncInfo").textContent = "🔴 Error cargando datos: " + e.message;
       });
+  }
+
+  function guardarFechaCorte() {
+    var val = qs("inpFechaCorte").value || "";
+    fetch("/radar/config?token=" + encodeURIComponent(TOKEN), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ fecha_corte: val })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.ok) throw new Error(d.mensaje || "Error");
+        mostrarToast("📅 Fecha de corte guardada: " + (d.fecha_corte || "Todo"));
+        return cargarDatos();
+      })
+      .catch(function (e) { mostrarToast("🔴 " + e.message); });
   }
 
   function sincronizar99() {
@@ -701,6 +732,8 @@ function render({ token }) {
   qs("btnModoDev").addEventListener("click", function () { cambiarModo("DEVOLUCION"); });
   qs("btnModoSal").addEventListener("click", function () { cambiarModo("SALIDA"); });
   qs("btnSync").addEventListener("click", sincronizar99);
+  qs("inpFechaCorte").addEventListener("change", guardarFechaCorte);
+  qs("chkHistorico").addEventListener("change", cargarDatos);
   qs("btnRegistrar").addEventListener("click", function () { enviarEscaneo(); });
   qs("scanInput").addEventListener("keydown", function (e) {
     if (e.key === "Enter") {

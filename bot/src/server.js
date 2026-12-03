@@ -635,7 +635,20 @@ app.get("/radar/datos", (req, res) => {
     return res.status(403).json({ ok: false, error: "Token inválido" });
   }
   try {
-    res.json(radar99.obtenerResumen());
+    const incluirHistorico = req.query.historico === "1";
+    res.json(radar99.obtenerResumen({ incluirHistorico }));
+  } catch (e) {
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
+app.post("/radar/config", (req, res) => {
+  if (req.query.token !== PANEL_TOKEN) {
+    return res.status(403).json({ ok: false, error: "Token inválido" });
+  }
+  try {
+    const r = radar99.guardarConfig(req.body || {});
+    res.status(r.ok ? 200 : 400).json(r);
   } catch (e) {
     res.status(500).json({ ok: false, error: e.message });
   }

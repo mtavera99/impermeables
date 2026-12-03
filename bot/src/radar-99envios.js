@@ -60,9 +60,12 @@ function normalizarCodigo(raw) {
     .replace(/[^A-Z0-9-]/g, "");
 }
 
+const FECHA_CORTE_DEFAULT = "2026-12-03";
+
 function estadoInicial() {
   return {
     version: 1,
+    fecha_corte: FECHA_CORTE_DEFAULT,
     ultima_sync: null,
     guias: {},
     eventos: [],
@@ -77,6 +80,8 @@ function leerEstado() {
     if (!parsed || typeof parsed !== "object") return estadoInicial();
     return {
       version: 1,
+      fecha_corte:
+        typeof parsed.fecha_corte === "string" ? parsed.fecha_corte : FECHA_CORTE_DEFAULT,
       ultima_sync: parsed.ultima_sync || null,
       guias: parsed.guias && typeof parsed.guias === "object" ? parsed.guias : {},
       eventos: Array.isArray(parsed.eventos) ? parsed.eventos : [],
@@ -85,6 +90,17 @@ function leerEstado() {
     console.error("🔴 radar-99envios leerEstado:", e.message);
     return estadoInicial();
   }
+}
+
+function guardarConfig({ fecha_corte }) {
+  const st = leerEstado();
+  const limpia = String(fecha_corte || "").trim();
+  if (limpia && !/^\d{4}-\d{2}-\d{2}$/.test(limpia)) {
+    return { ok: false, mensaje: "Fecha inválida. Usa formato YYYY-MM-DD." };
+  }
+  st.fecha_corte = limpia;
+  guardarEstado(st);
+  return { ok: true, fecha_corte: st.fecha_corte };
 }
 
 function guardarEstado(estado) {
@@ -572,10 +588,25 @@ function generarTextoSoporte(tipo, lista) {
 /**
  * Construye el resumen completo para el panel: KPIs, categorías, alertas y textos copiables.
  */
-function obtenerResumen({ diasZombie = 14, diasDevAlerta = 12, ahoraMs = Date.now() } = {}) {
+function obtenerResumen({
+  diasZombie = 14,
+  diasDevAlerta = 12,
+  ahoraMs = Date.now(),
+  incluirHistorico = false,
+} = {}) {
   const st = leerEstado();
   const hoy = diaBogota(ahoraMs);
-  const todas = Object.values(st.guias).map((g) => ({
+  const fechaCorte = st.fecha_corte || "";
+  const universo = Object.values(st.guias);
+  const filtradas =
+    !incluirHistorico && fechaCorte
+      ? universo.filter((g) => {
+          const diaCreada = diaBogota(new Date(g.created_at || 0).getTime());
+          return !diaCreada || diaCreada >= fechaCorte;
+        })
+      : universo;
+
+  const todas = filtradas.map((g) => ({
     ...g,
     dias: diasDesde(g.created_at, ahoraMs),
   }));
@@ -644,6 +675,9 @@ function obtenerResumen({ diasZombie = 14, diasDevAlerta = 12, ahoraMs = Date.no
 
   return {
     configurado: credenciales99().configurado,
+    fecha_corte: fechaCorte,
+    incluir_historico: Boolean(incluirHistorico),
+    total_historico: universo.length,
     ultima_sync: st.ultima_sync,
     kpis: {
       total_guias: todas.length,
@@ -691,6 +725,7 @@ module.exports = {
   credenciales99,
   leerEstado,
   guardarEstado,
+  guardarConfig,
   sincronizarCon99Envios,
   registrarEscaneo,
   actualizarGuia,

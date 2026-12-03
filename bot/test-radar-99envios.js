@@ -114,7 +114,10 @@ async function run() {
   });
   check("sincroniza 2 páginas (4 guías)", syncRes.ok && syncRes.total === 4 && syncRes.nuevas === 3 && syncRes.actualizadas === 1, JSON.stringify(syncRes));
 
-  const res1 = radar.obtenerResumen({ ahoraMs });
+  const resLimpio = radar.obtenerResumen({ ahoraMs });
+  check("arranque limpio desde 2026-12-03 oculta guías viejas de noviembre", resLimpio.kpis.total_guias === 0 && resLimpio.total_historico === 4);
+
+  const res1 = radar.obtenerResumen({ ahoraMs, incluirHistorico: true });
   const z1 = res1.listas.zombies.find((g) => g.tracking_number === "240099990001");
   check("guía zombie conserva salida física escaneada antes del sync", Boolean(z1 && z1.salida_at && z1.dias === 20));
   check("detecta 1 devolución sin llegar urgente (>12d)", res1.kpis.devoluciones_sin_llegar === 1 && res1.kpis.devoluciones_urgentes === 1);
@@ -134,7 +137,7 @@ async function run() {
   const dupDev = radar.registrarEscaneo({ codigo: "240099990002", modo: "DEVOLUCION" });
   check("bloquea doble ingreso de la misma devolución", dupDev.ok && dupDev.resultado === "DUPLICADO");
 
-  const res2 = radar.obtenerResumen({ ahoraMs });
+  const res2 = radar.obtenerResumen({ ahoraMs, incluirHistorico: true });
   check("devolución recibida sale de 'sin llegar' y pasa a 'recibidas'", res2.kpis.devoluciones_sin_llegar === 0 && res2.kpis.devoluciones_recibidas === 1);
 
   console.log("\n── 5. Alerta si se escanea como devolución una guía ENTREGADA ──");
