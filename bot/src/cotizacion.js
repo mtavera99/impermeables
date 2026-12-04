@@ -48,6 +48,27 @@ const POLITICA_VERSION = "2026-09-26.1";
 // los lee, no los decide.
 const TOPE_DESCUENTO_1_UNIDAD = 3000;
 
+// Descuento por pago anticipado (transferencia Nequi/Daviplata/Bre-B):
+// - Pedidos < $200.000  → -$5.000
+// - Pedidos >= $200.000 → -$7.000
+const DESCUENTO_ANTICIPADO_MENOR = 5000;
+const DESCUENTO_ANTICIPADO_MAYOR = 7000;
+const UMBRAL_ANTICIPADO_MAYOR = 200000;
+const RE_METODO_ANTICIPADO = /\b(anticipado|adelantado|transferencia|nequi|daviplata|consignaci[oó]n|bre-?b|pse|tarjeta)\b/i;
+
+function infoPagoAnticipado(total) {
+  const t = Number(total);
+  if (!Number.isFinite(t) || t <= DESCUENTO_ANTICIPADO_MAYOR) return null;
+  const descuento = t >= UMBRAL_ANTICIPADO_MAYOR ? DESCUENTO_ANTICIPADO_MAYOR : DESCUENTO_ANTICIPADO_MENOR;
+  return { descuento, totalAnticipado: t - descuento };
+}
+
+function lineaBloqueAnticipado(total) {
+  const ant = infoPagoAnticipado(total);
+  if (!ant) return "";
+  return `· Pago anticipado (transferencia Nequi/Daviplata): **${fmt(ant.totalAnticipado)}** (descuento de ${fmt(ant.descuento)} frente a contraentrega)\n`;
+}
+
 // ---------------------------------------------------------------------------
 // ETAPA 1 — RESOLVER EL DESTINO
 //
@@ -1828,9 +1849,10 @@ function bloqueDeDatosRadio(cot, contexto = {}) {
     `Producto: ${ficha.nombre} — ${o.nombre} = ${o.cajas} = ${o.radios} radios\n` +
     `Destino: ${cot.ciudad}\n` +
     `· **TOTAL a pagar al recibir: ${fmt(cot.total)}** (el envío es GRATIS, ya está incluido)\n` +
+    lineaBloqueAnticipado(cot.total) +
     (cot.ahorro ? `· Ahorro contra comprar las cajas por separado: ${fmt(cot.ahorro)}\n` : "") +
     `\n⛔ NO recalcules nada. NO sumes ningún envío: es gratis.\n` +
-    `⛔ No hay descuentos: no negociés el precio.\n` +
+    `⛔ No hay descuentos en contraentrega: el único beneficio extra es el descuento por pago anticipado.\n` +
     `✅ Podés decirlo así: "${lineaDePrecioRadio(cot)}"`
   );
 }
@@ -2023,11 +2045,12 @@ function bloqueDeDatosV10(cot, contexto = {}) {
     `· Producto (${cuantos}): ${fmt(cot.producto)}\n` +
     `· Envío a ${cot.ciudad}: ${fmt(cot.envio)}\n` +
     `· **TOTAL a pagar al recibir: ${fmt(cot.total)}**\n` +
+    lineaBloqueAnticipado(cot.total) +
     (cot.ahorro ? `· Ahorro del combo contra llevarlos por separado: ${fmt(cot.ahorro)}\n` : "") +
     `\n⛔ NO recalcules nada. NO sumes ni redondeés.\n` +
     `⛔ ${fmt(cot.producto)} es SOLO el producto: no lo presentes como el total.\n` +
     `⛔ El envío NO está incluido en el precio del producto, y NO es gratis.\n` +
-    `⛔ No hay descuentos para este producto: no negociés el precio.\n` +
+    `⛔ No hay descuentos en contraentrega: el único beneficio extra es el descuento por pago anticipado.\n` +
     `✅ Podés decirlo así: "${lineaDePrecioV10(cot)}"`
   );
 }
@@ -2139,6 +2162,7 @@ function bloqueDeDatos(cot, contexto = {}) {
     `Producto: ${fmt(cot.producto)}\n` +
     `Envío: ${fmt(cot.envio)}\n` +
     `TOTAL A COBRAR: ${fmt(cot.total)}\n` +
+    lineaBloqueAnticipado(cot.total) +
     (cot.ahorro ? `Ahorro contra llevar dos sueltos: ${fmt(cot.ahorro)}\n` : "") +
     `\n⛔ NO sumes, NO redondees, NO calcules nada. Estos números ya están validados.\n` +
     `⛔ NO menciones ningún otro valor de dinero que no esté en esta lista.\n` +
@@ -2286,6 +2310,11 @@ function importesAutorizados(cot, contexto = {}) {
     poner(cot.producto, "producto de la cotización");
     poner(cot.envio, "envío de la cotización");
     poner(cot.total, "total de la cotización");
+    const ant = infoPagoAnticipado(cot.total);
+    if (ant) {
+      poner(ant.totalAnticipado, "total con pago anticipado");
+      poner(ant.descuento, "descuento por pago anticipado");
+    }
     if (cot.ahorro) poner(cot.ahorro, "ahorro del combo");
     // ⚠️ El rescate SOLO si el cliente ya objetó el precio. Es la condición de
     // la política vigente, y acá es donde se hace cumplir.
@@ -2525,7 +2554,16 @@ function valoresPorRol(cot, contexto = {}) {
   if (!cot.desgloseDesconocido && Number.isFinite(Number(cot.envio))) {
     mapa.get("envio").add(Number(cot.envio));
   }
-  if (Number.isFinite(Number(cot.total))) mapa.get("total").add(Number(cot.total));
+  if (Number.isFinite(Number(cot.total))) {
+    mapa.get("total").add(Number(cot.total));
+    const ant = infoPagoAnticipado(cot.total);
+    if (ant) {
+      mapa.get("total").add(ant.totalAnticipado);
+      mapa.get("descuento").add(ant.totalAnticipado);
+      mapa.get("descuento").add(ant.descuento);
+      mapa.get("ahorro").add(ant.descuento);
+    }
+  }
   if (Number.isFinite(Number(cot.ahorro)) && cot.ahorro) mapa.get("ahorro").add(Number(cot.ahorro));
   if (contexto.objecionDePrecio && cot.rescate) {
     mapa.get("descuento").add(Number(cot.rescate));
@@ -3415,8 +3453,12 @@ function verificarPedido(order, cot, contexto = {}) {
     });
   }
 
-  // El total aceptado es el de lista, o el de negociación SI estaba autorizado.
+  // El total aceptado es el de lista, el de pago anticipado (si el método es transferencia/anticipado)
+  // o el de negociación SI estaba autorizado.
   const aceptados = [cot.total];
+  const esAnticipado = RE_METODO_ANTICIPADO.test(String(order.pago || order.metodo || ""));
+  const ant = esAnticipado ? infoPagoAnticipado(cot.total) : null;
+  if (ant) aceptados.push(ant.totalAnticipado);
   if (contexto.objecionDePrecio && cot.rescate) aceptados.push(cot.rescate);
   if (!aceptados.includes(total)) {
     problemas.push({
@@ -3599,4 +3641,5 @@ module.exports = {
   afirmaCierre,
   respuestaEnRevision,
   hayObjecionDePrecio,
+  infoPagoAnticipado,
 };
