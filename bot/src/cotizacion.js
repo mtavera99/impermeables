@@ -49,11 +49,11 @@ const POLITICA_VERSION = "2026-09-26.1";
 const TOPE_DESCUENTO_1_UNIDAD = 3000;
 
 // Descuento por pago anticipado (transferencia Nequi/Daviplata/Bre-B):
-// - Pedidos < $200.000  → -$5.000
-// - Pedidos >= $200.000 → -$7.000
+// - Pedidos < $150.000  → -$5.000
+// - Pedidos >= $150.000 → -$7.000
 const DESCUENTO_ANTICIPADO_MENOR = 5000;
 const DESCUENTO_ANTICIPADO_MAYOR = 7000;
-const UMBRAL_ANTICIPADO_MAYOR = 200000;
+const UMBRAL_ANTICIPADO_MAYOR = 150000;
 const RE_METODO_ANTICIPADO = /\b(anticipado|adelantado|transferencia|nequi|daviplata|consignaci[oó]n|bre-?b|pse|tarjeta)\b/i;
 
 function infoPagoAnticipado(total) {
