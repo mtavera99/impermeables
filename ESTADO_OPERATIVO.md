@@ -1,6 +1,6 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-04 (tarde, COT)  
+**Última actualización:** 2026-12-05 (COT)  
 **Último commit de código del bot:** `1f8a738` (descuento pago anticipado: `-$5.000` en `< $150.000`, `-$7.000` en `>= $150.000`)
 
 ## Resumen de hoy (2026-12-04)
@@ -8,6 +8,16 @@
 - **Novedades 99 Envíos:** `9/9` novedades nuevas enviadas (`fallaron: 0`).
 - **Panel de chats pendientes:** reducido de `110` a `64` chats pendientes; permanecen abiertos casos reales de posventa/garantía y pedidos con datos incompletos.
 - **Reels:** Reel 07 (`reel07_costuras_impermeable_ELEVEN.mp4`) renderizado en local y programado para las 18:00 COT en la sesión dedicada `Reels Diarios BikerPro (6 PM)`.
+
+## Novedades 99 Envíos (2026-12-05, Claude Code)
+- **Avisos WhatsApp:** `90/90` enviados vía panel (`/novedades/revisar` + `/novedades/enviar`, lotes de 20, `fallaron: 0`): `74` Reclame en oficina (oficina `Interrapidísimo <municipio>` tomada del tracking, plazo miércoles 9-dic), `12` intento de entrega/telemercadeo y `4` dirección no encontrada.
+- **Autogestión 99:** `12` novedades Interrapidísimo reprogramadas para el lunes 7-dic con la instrucción de llamar antes de llegar (estado `PENDIENTE_GESTION`).
+- **Abiertos para gestión manual:**
+  - `4` guías despachadas a un municipio distinto al de la dirección del cliente (la autogestión no permite cambiar la ciudad: solo reprogramar o devolver). Ya se le pidió la dirección al cliente; definir reexpedición o devolución cuando responda. Revisar el mapeo de ciudad en despacho.
+  - Envía `014166431411`: vía cerrada por el puente festivo; Envía rechaza reprogramación y comentario, la retoma la transportadora.
+  - Incautado Interrapidísimo (desde 10-nov) y Coordinadora "no reclamada en punto drop" (desde 3-nov): gestión humana.
+  - `2` guías de oficina que volvieron a "En distribución" (posible devolución): verificar.
+- **Herramienta:** `novedades_cli.py fetch-v2` falla porque el login v2 ahora pide 2FA (`2FA_REQUIRED`). Alternativas: API B2B `GET /api/dev/v1/novelties` y `/api/dev/v1/shipments?status=...` (sin 2FA, sin tracking), o la sesión del navegador en 99 Envíos (`/api/v2/shipping/guides/{guia}/track` trae la oficina y la fecha).
 
 ## Pendientes para la siguiente sesión / cuenta de respaldo
 1. Configurar las 9 variables de entorno listadas en `AGENTS.md` en el entorno Cloud de la Cuenta 2 (o entorno Claude).
