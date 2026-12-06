@@ -1170,6 +1170,17 @@ async function generateReply(phone, userText) {
       revisionHumana = { motivo: "respuesta_final_rechazada", detalle: porQue };
     }
   }
+  // 💸 Oferta de pago anticipado (6-dic): si el mensaje dice el total y en el hilo
+  // nunca se ofreció, se agrega una línea fija. Solo si sigue pasando la validación
+  // de importes; si no, sale como estaba.
+  if (!order) {
+    const visible = extractMedia(extractOrder(reply).clean).clean;
+    const conOferta = cotizacion.asegurarOfertaAnticipado(reply, visible, cot, conv.messages);
+    if (conOferta !== reply) {
+      const visibleNuevo = extractMedia(extractOrder(conOferta).clean).clean;
+      if (cotizacion.validarRespuesta(visibleNuevo, cot, contextoPrecio).ok) reply = conOferta;
+    }
+  }
   // Combina lo que pidió la IA (marcadores) con la detección por palabras clave del cliente
   // 📸 Las fotos del producto de ESTE hilo, y solo las que existen de verdad.
   //

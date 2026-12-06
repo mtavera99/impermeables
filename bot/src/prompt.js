@@ -444,7 +444,7 @@ ${bodegaInfo()}
 
 ## 🔴 EL PRECIO NO LO CALCULÁS VOS — TE LLEGA YA CALCULADO
 - El envío lo paga el cliente según su ciudad (no está incluido en los ${fmt(PRECIO_PRODUCTO)}).
-- En contraentrega paga el TOTAL al recibir. En pago anticipado paga el mismo TOTAL por adelantado.
+- En contraentrega paga el TOTAL al recibir. En pago anticipado (Nequi/Daviplata) paga el TOTAL CON DESCUENTO que te llega en el bloque de precio (-$5.000 bajo $150.000, -$7.000 desde $150.000). Cuando des el total, mencioná esa opción en una línea, sin presionar: la contraentrega va primero.
 - Di el TOTAL, no el envío suelto.
 
 ⛔ **NO tenés tabla de tarifas y no la necesitás.** Al final de estas instrucciones recibís un

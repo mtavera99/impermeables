@@ -63,6 +63,54 @@ function infoPagoAnticipado(total) {
   return { descuento, totalAnticipado: t - descuento };
 }
 
+// ---------------------------------------------------------------------------
+// 💸 LA OFERTA DE PAGO ANTICIPADO SIEMPRE SALE CON EL TOTAL (6-dic)
+//
+// Medido el 6-dic: de 1.688 chats con total cotizado, la IA mencionó el pago
+// anticipado en 361 (21%). En ~400 pedidos desde el 29-nov hubo 4 anticipados.
+// El descuento existía, pero 4 de cada 5 clientes no se enteraban.
+//
+// 🔑 Ya no depende de la IA: si el mensaje dice el total y todavía no se ofreció
+// el anticipado en el hilo, el código le pega UNA línea. La contraentrega sigue
+// primero; no se insiste si el cliente ya eligió cómo pagar.
+// ---------------------------------------------------------------------------
+const RE_MENCIONA_ANTICIPADO = /anticipad|adelantad|nequi|daviplata|transferencia|bre-?b/i;
+const RE_ELIGIO_PAGO = /contra\s?-?entrega|al recibir|cuando (me )?llegue|anticipad|adelantad|nequi|daviplata|transfer/i;
+
+function lineaOfertaAnticipado(total) {
+  const ant = infoPagoAnticipado(total);
+  if (!ant) return "";
+  return (
+    `💸 Si prefieres pagar antes por Nequi o Daviplata, te queda en *${fmt(ant.totalAnticipado)}* ` +
+    `(ahorras ${fmt(ant.descuento)}).`
+  );
+}
+
+/**
+ * Devuelve el texto con la línea de pago anticipado agregada, o el mismo texto
+ * si no corresponde. `visible` es el texto sin marcadores ni bloque de pedido.
+ */
+function asegurarOfertaAnticipado(texto, visible, cot, messages = []) {
+  if (!cot || !cot.ok || !Number.isFinite(Number(cot.total))) return texto;
+  const linea = lineaOfertaAnticipado(cot.total);
+  if (!linea) return texto;
+  const plano = String(visible || "");
+  // Solo en el mensaje que dice el total, y no en el cuadro de confirmación.
+  if (!plano.includes(fmt(Number(cot.total)))) return texto;
+  if (pideConfirmacion(plano)) return texto;
+  if (RE_MENCIONA_ANTICIPADO.test(plano)) return texto;
+  const hilo = Array.isArray(messages) ? messages : [];
+  // Ya se ofreció antes en el hilo → no se repite.
+  if (hilo.some((m) => m && m.role === "assistant" && RE_MENCIONA_ANTICIPADO.test(String(m.content || "")))) {
+    return texto;
+  }
+  // El cliente ya dijo cómo paga → no se insiste.
+  if (hilo.some((m) => m && m.role === "user" && RE_ELIGIO_PAGO.test(String(m.content || "")))) {
+    return texto;
+  }
+  return `${String(texto).trimEnd()}\n\n${linea}`;
+}
+
 function lineaBloqueAnticipado(total) {
   const ant = infoPagoAnticipado(total);
   if (!ant) return "";
@@ -3642,4 +3690,6 @@ module.exports = {
   respuestaEnRevision,
   hayObjecionDePrecio,
   infoPagoAnticipado,
+  lineaOfertaAnticipado,
+  asegurarOfertaAnticipado,
 };
