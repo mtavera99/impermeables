@@ -3754,7 +3754,12 @@ async function handleWebhook(body) {
               encabezado +
               `Nombre: ${order.nombre}\nCel: ${order.celular || "🔴 FALTA"}\n` +
               `Ciudad: ${order.ciudad}\nDir: ${order.direccion || "🔴 FALTA"}\n` +
-              `Color: ${order.color} · Talla: ${order.talla}\n` +
+              // 6-dic: los intercomunicadores y radios no tienen color ni talla;
+              // antes salía "Color: undefined · Talla: undefined".
+              ([order.color && `Color: ${order.color}`, order.talla && `Talla: ${order.talla}`]
+                .filter(Boolean)
+                .join(" · ")
+                .replace(/(.+)/, "$1\n")) +
               // 🔴 "Total al recibir" estaba fijo en el código y era MENTIRA en
               // los pedidos anticipados: en esos no se recauda nada en la puerta
               // —ya pagó, o debería haber pagado—. Despachar a recaudar un pedido

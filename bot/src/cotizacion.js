@@ -81,7 +81,7 @@ function lineaOfertaAnticipado(total) {
   const ant = infoPagoAnticipado(total);
   if (!ant) return "";
   return (
-    `💸 Si prefieres pagar antes por Nequi o Daviplata, te queda en *${fmt(ant.totalAnticipado)}* ` +
+    `💸 Si prefieres pagar antes (Nequi, Daviplata o Bre-B con llave o QR), te queda en *${fmt(ant.totalAnticipado)}* ` +
     `(ahorras ${fmt(ant.descuento)}).`
   );
 }
@@ -114,7 +114,7 @@ function asegurarOfertaAnticipado(texto, visible, cot, messages = []) {
 function lineaBloqueAnticipado(total) {
   const ant = infoPagoAnticipado(total);
   if (!ant) return "";
-  return `· Pago anticipado (transferencia Nequi/Daviplata): **${fmt(ant.totalAnticipado)}** (descuento de ${fmt(ant.descuento)} frente a contraentrega)\n`;
+  return `· Pago anticipado (Nequi, Daviplata o Bre-B con llave o QR): **${fmt(ant.totalAnticipado)}** (descuento de ${fmt(ant.descuento)} frente a contraentrega)\n`;
 }
 
 // ---------------------------------------------------------------------------
