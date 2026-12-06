@@ -30,6 +30,8 @@ const rechazo = require("./rechazo");
 const plantillas = require("./plantillas");
 const audio = require("./audio");
 const comprobante = require("./comprobante");
+const datosDePago = require("./datos-de-pago");
+const pagoQr = require("./pago-qr");
 const resumen = require("./resumen");
 const saldoIA = require("./saldo-ia");
 const metaCapi = require("./meta-capi");
@@ -3010,6 +3012,22 @@ function anotarEvento(e) {
   if (EVENTOS.length > 60) EVENTOS.shift();
 }
 
+// 📲 QR de pago Bre-B (6-dic). Se sube con el token del panel y queda en el
+// disco de Render (no en el repo). El GET es público: WhatsApp lo descarga
+// para mandárselo al cliente, y es un QR hecho para compartir.
+app.post("/pago/qr", express.raw({ type: () => true, limit: "5mb" }), (req, res) => {
+  if (req.query.token !== PANEL_TOKEN) return res.sendStatus(403);
+  const buf = Buffer.isBuffer(req.body) ? req.body : Buffer.from(req.body || "");
+  const esPng = buf.length > 8 && buf.slice(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+  if (!esPng) return res.status(400).json({ ok: false, error: "Mandá un PNG." });
+  pagoQr.guardar(buf);
+  res.json({ ok: true, bytes: buf.length, url: pagoQr.urlPublica() || "(falta PUBLIC_URL / RENDER_EXTERNAL_URL)" });
+});
+app.get("/pago-qr.png", (req, res) => {
+  if (!pagoQr.existe()) return res.sendStatus(404);
+  res.set("Cache-Control", "public, max-age=300").type("png").sendFile(pagoQr.ARCHIVO);
+});
+
 app.get("/eventos", (req, res) => {
   if (req.query.token !== PANEL_TOKEN) return res.sendStatus(403);
   res.json({
@@ -3056,6 +3074,17 @@ app.get("/eventos", (req, res) => {
 // Se limita a un aviso cada 30 minutos con el acumulado, para que un problema
 // masivo no se convierta en 200 mensajes al dueño.
 // ============================================================================
+// 🔁 Los últimos ids de mensaje ya atendidos (en memoria; 2.000 alcanzan de sobra
+// para las reentregas de Meta, que llegan en segundos o minutos).
+const IDS_PROCESADOS = new Set();
+function yaProcesado(id) {
+  if (!id) return false;
+  if (IDS_PROCESADOS.has(id)) return true;
+  IDS_PROCESADOS.add(id);
+  if (IDS_PROCESADOS.size > 2000) IDS_PROCESADOS.delete(IDS_PROCESADOS.values().next().value);
+  return false;
+}
+
 const SIN_ATRIBUIR = { cuantos: 0, ultimoAviso: 0 };
 const ESPERA_ENTRE_AVISOS_MS = 30 * 60 * 1000;
 
@@ -3199,6 +3228,12 @@ async function handleWebhook(body) {
         // `return`. Hacen exactamente lo mismo. Los `continue` del bucle de
         // adentro (`for (const key of media)`) se quedaron como estaban.
         // ====================================================================
+        // 🔁 Meta a veces reentrega el mismo mensaje (mismo `msg.id`). Procesarlo
+        // dos veces duplicaba respuestas y avisos al dueño (6-dic). Se ignora.
+        if (yaProcesado(msg.id)) {
+          console.log(`🔁 Mensaje repetido de Meta ignorado (${String(msg.id).slice(-8)})`);
+          continue;
+        }
         const quienDelTurno = quienEscribe(msg, value);
         await turnos.enFila(quienDelTurno.id || "sin-remitente", async () => {
         const quien = quienEscribe(msg, value);
@@ -3390,9 +3425,33 @@ async function handleWebhook(body) {
             anotarEvento({ tipo: "comprobante-ilegible", de: from, error: String(lectura.error).slice(0, 160) });
           }
 
+          // 🔕 6-dic: en 48 h llegaron 39 imágenes y casi todas eran fotos de la
+          // dirección, stickers o capturas del anuncio; cada una mandaba alerta.
+          // Ahora solo cuenta como pago si la lectura dice que ES un comprobante,
+          // o si no se pudo leer y el chat estaba esperando un pago anticipado.
+          const esPago = datos ? datos.esComprobante === true : esperaba;
+          if (!esPago) {
+            anotarEvento({ tipo: "imagen-no-comprobante", de: from, que: datos ? String(datos.queEs || "").slice(0, 60) : "ilegible" });
+            console.log(`🖼️ Imagen de ${from} que no es comprobante: sin alerta ni marca de pago.`);
+            await sendText(from, comprobante.respuestaAlCliente(datos));
+            return;
+          }
+          // Mismo comprobante reenviado (o dos capturas seguidas): una sola alerta.
+          const convAntes = store.getConv(from);
+          const repetido =
+            Number(convAntes.comprobanteRecibidoEl || 0) > Date.now() - 30 * 60 * 1000 &&
+            convAntes.comprobanteDatos &&
+            datos &&
+            Number(convAntes.comprobanteDatos.monto || 0) === Number(datos.monto || 0);
+
           // 3. Marcar el pedido para que NO se despache sin verificar la plata.
           store.marcarComprobanteEnChat(from, datos);
           const pedido = store.marcarComprobanteRecibido(from, datos);
+          if (repetido) {
+            console.log(`🔁 Comprobante repetido de ${from}: ya se avisó hace menos de 30 min.`);
+            await sendText(from, comprobante.respuestaAlCliente(datos));
+            return;
+          }
 
           // 4. AVISARLE AL DUEÑO. Esto va aunque no haya pedido y aunque la
           // imagen no se haya podido leer: enterarse es el punto.
@@ -3518,16 +3577,10 @@ async function handleWebhook(body) {
             if (store.marcarPagoAnticipadoEsperado(from)) {
               anotarEvento({ tipo: "pago-anticipado-elegido", de: from, texto: text.slice(0, 80) });
               console.log(`🔖 ${from} va a pagar por adelantado. Chat marcado: queda esperando comprobante.`);
-              if (OWNER) {
-                await sendText(
-                  OWNER,
-                  `🔖 PAGO ANTICIPADO EN CAMINO: ${from}\n\n` +
-                    `El cliente dijo que va a pagar por adelantado:\n"${text.slice(0, 140)}"\n\n` +
-                    `Quedá pendiente del comprobante. Cuando llegue te aviso con los datos.\n` +
-                    `⛔ Este pedido NO se despacha hasta que confirmes que la plata entró: ` +
-                    `sale marcado en «🔴 revisar antes de despachar» del panel.`
-                );
-              }
+              // 🔕 6-dic: ya no se avisa al dueño solo porque el cliente nombró
+              // Nequi o "anticipado" (era la alerta más ruidosa y casi nunca
+              // terminaba en pago). El chat queda marcado; el aviso llega cuando
+              // entra el comprobante o el cliente dice que ya pagó.
             }
           }
 
@@ -3537,7 +3590,11 @@ async function handleWebhook(body) {
           if (comprobante.declaraPagoHecho(text)) {
             anotarEvento({ tipo: "pago-declarado", de: from, texto: text.slice(0, 80) });
             console.log(`💸 ${from} dice que YA PAGÓ: "${text.slice(0, 90)}"`);
-            if (store.debeAvisarPagoDeclarado(from)) {
+            // Si el comprobante ya llegó hace poco, ese aviso (con monto y datos)
+            // alcanza: no se manda otro por el "ya pagué".
+            const comprobanteReciente =
+              Number(store.getConv(from).comprobanteRecibidoEl || 0) > Date.now() - 2 * 60 * 60 * 1000;
+            if (!comprobanteReciente && store.debeAvisarPagoDeclarado(from)) {
               const pedidoDicho = store.pedidoAbiertoDe(from);
               if (OWNER) {
                 await sendText(
@@ -3573,6 +3630,22 @@ async function handleWebhook(body) {
           const envio = await sendText(from, reply);
           if (envio && envio.ok) {
             console.log(`→ Respondido a ${from} (id ${envio.messageId})`);
+            // 📲 QR de pago: una sola vez por chat, justo después de los datos.
+            try {
+              const conv = store.getConv(from);
+              const digitos = [...datosDePago.digitosPermitidos()];
+              if (!conv.qrPagoEnviadoEl && pagoQr.existe() && pagoQr.urlPublica() && pagoQr.traeDatosDePago(reply, digitos)) {
+                const r = await sendImage(from, pagoQr.urlPublica(), pagoQr.CAPTION);
+                if (r && r.ok) {
+                  store.marcarQrPagoEnviado(from);
+                  store.pushMsg(from, "assistant", "[📲 se envió el QR de pago Bre-B]");
+                } else {
+                  console.error(`🔴 QR de pago no enviado a ${from}: ${JSON.stringify(r && r.body).slice(0, 200)}`);
+                }
+              }
+            } catch (e) {
+              console.error(`🔴 Error mandando el QR de pago: ${e.message}`);
+            }
           } else {
             // Un rechazo en el POST /messages NUNCA genera evento `statuses`,
             // porque Meta no creó el mensaje. Si no lo anotamos acá, el fallo
@@ -3706,10 +3779,15 @@ async function handleWebhook(body) {
               // 🏢 Si es entrega en oficina, o si la dirección no está clara, el
               // aviso lo dice ACÁ. Enterarse con el PDF de las guías ya subido
               // cuesta una llamada y un despacho trabado.
-              avisoDireccion(order)
+              avisoDireccion(order) +
+              // 🔕 6-dic: antes esto salía en 2-3 mensajes aparte por el mismo pedido.
+              (revisionHumana
+                ? `\n\n🔧 El bot corrigió algo antes de enviarlo (${revisionHumana.detalle}). El chat quedó en pausa.`
+                : "") +
+              (handoff ? `\n\n🙋 Además pidió hablar con un asesor: el bot quedó en pausa.` : "")
           );
         }
-        if (handoff && OWNER) {
+        if (handoff && OWNER && !order) {
           await sendText(OWNER, `🙋 El cliente ${from} pidió hablar con un asesor. El bot quedó en pausa para ese chat.`);
         }
         // ==================================================================
@@ -3719,7 +3797,7 @@ async function handleWebhook(body) {
         // dueño se enteraba si abría ese chat por casualidad. Acá se conecta la
         // derivación con el aviso, que es lo que pedía la revisión.
         // ==================================================================
-        if (revisionHumana && OWNER) {
+        if (revisionHumana && OWNER && !order) {
           await sendText(
             OWNER,
             `🔧 REVISÁ ESTE CHAT: ${from}

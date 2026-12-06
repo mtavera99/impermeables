@@ -295,7 +295,7 @@ const avisoOk = comprobante.avisoParaDueno({
   datos: comprobante.normalizar({ es_comprobante: true, monto: "85000", banco: "Nequi", fecha: "8 oct" }),
   pedido: pedidoDemo,
 });
-chequear("el aviso con datos dice que llegó un comprobante", /LLEGÓ UN COMPROBANTE/.test(avisoOk));
+chequear("el aviso con datos dice que llegó un pago anticipado para revisar", /PAGO ANTICIPADO · REVISA EL BANCO/.test(avisoOk));
 chequear("…trae el monto leído", /85\.000/.test(avisoOk), avisoOk);
 chequear("…trae el medio", /Nequi/.test(avisoOk));
 chequear("…y dice que NO se despache hasta verificar", /NO SE DESPACHA/.test(avisoOk), avisoOk);

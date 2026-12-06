@@ -1452,8 +1452,12 @@ function marcarPagoVerificado(refPedido, quien) {
     const orders = readJSON(ORDERS_FILE, []);
     const i = indiceDePedido(orders, refPedido);
     if (i === -1) return null;
+    // 💸 6-dic: si el pedido estaba como contraentrega y el cliente pagó antes,
+    // al verificar pasa a anticipado. Si no, la guía saldría a recaudar otra vez.
+    const yaAnticipado = esPagoAnticipado(orders[i]);
     orders[i] = {
       ...orders[i],
+      ...(yaAnticipado ? {} : { pago: "anticipado", pago_original: orders[i].pago || "" }),
       pago_verificado: true,
       pago_verificado_el: new Date().toISOString(),
       pago_verificado_por: String(quien || "el dueño"),
@@ -1546,6 +1550,20 @@ function marcarComprobanteEnChat(phone, datos) {
     writeJSON(CONV_FILE, all);
   } catch (e) {
     console.error(`🔴 No se pudo anotar el comprobante en el chat: ${e.message}`);
+  }
+}
+
+/** 📲 Anota que a este chat ya se le mandó el QR de pago (se manda una sola vez). */
+function marcarQrPagoEnviado(phone) {
+  try {
+    ensure();
+    const all = readJSON(CONV_FILE, {});
+    const c = all[phone] || { messages: [], paused: false };
+    c.qrPagoEnviadoEl = Date.now();
+    all[phone] = c;
+    writeJSON(CONV_FILE, all);
+  } catch (e) {
+    console.error(`🔴 No se pudo anotar el QR de pago en el chat: ${e.message}`);
   }
 }
 
@@ -3084,7 +3102,7 @@ module.exports = {
   guardarCotizacion, leerCotizacion, pedidoPendienteDeOferta, pedidoEnRevisionDe,
   // 💸 Pago anticipado: marcar el chat, anotar el comprobante y confirmar la plata.
   esPagoAnticipado, pedidoAbiertoDe, marcarComprobanteRecibido, marcarPagoVerificado,
-  pedidosConPagoPorVerificar, marcarPagoAnticipadoEsperado, marcarComprobanteEnChat,
+  pedidosConPagoPorVerificar, marcarPagoAnticipadoEsperado, marcarComprobanteEnChat, marcarQrPagoEnviado,
   debeAvisarPagoDeclarado,
   anotarFalloEntrega, fallosDeEntrega,
   guardarPlan, leerPlan, borrarPlan, limpiarPlanesGuardados,

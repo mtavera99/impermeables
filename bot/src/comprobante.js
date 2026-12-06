@@ -296,7 +296,7 @@ function avisoParaDueno({ de, datos, error, pedido, panel } = {}) {
   partes.push(
     dudoso
       ? `📎 IMAGEN EN UN CHAT CON PAGO ANTICIPADO: ${de}`
-      : `💸 LLEGÓ UN COMPROBANTE DE PAGO: ${de}`
+      : `💸 PAGO ANTICIPADO · REVISA EL BANCO\nChat: ${de}`
   );
   partes.push("");
 
@@ -327,7 +327,12 @@ function avisoParaDueno({ de, datos, error, pedido, panel } = {}) {
     const total = Number(pedido.total || 0);
     // Si los dos números existen y no coinciden, se dice. Que el dueño lo
     // descubra después de despachar cuesta la diferencia.
-    if (monto && total && monto !== total) {
+    // Con el descuento por pago anticipado (6-dic) el comprobante trae el total
+    // menos $5.000 / $7.000: eso cuadra.
+    const conDescuento = total - (total >= 150000 ? 7000 : 5000);
+    if (monto && total && monto === conDescuento && monto !== total) {
+      partes.push(`✅ El monto cuadra con el precio de pago anticipado ($${conDescuento.toLocaleString("es-CO")}).`);
+    } else if (monto && total && monto !== total) {
       partes.push(
         `🔴 EL MONTO NO CUADRA: el comprobante dice $${monto.toLocaleString("es-CO")} ` +
           `y el pedido es de $${total.toLocaleString("es-CO")}.`
@@ -339,7 +344,7 @@ function avisoParaDueno({ de, datos, error, pedido, panel } = {}) {
 
   partes.push("");
   partes.push(`⛔ NO SE DESPACHA hasta que confirmes que la plata entró.`);
-  partes.push(`Revisá la cuenta y, si entró, marcá el pago en el panel y despachá.`);
+  partes.push(`Revisá la cuenta y, si entró, tocá «La plata entró» en el panel: el pedido pasa a anticipado y no se recauda en la entrega.`);
   if (panel) partes.push(panel);
 
   return partes.join("\n");
