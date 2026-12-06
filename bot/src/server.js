@@ -3711,7 +3711,17 @@ async function handleWebhook(body) {
         // Cerro pedido: no se le manda ningun seguimiento mas.
         if (order) store.marcarComprado(from);
 
-        if (order && OWNER) {
+        // 🔁 6-dic (caso Inzá): después del "confirmado" el cliente escribió
+        // "estaré pendiente" y "okey"; en cada turno la IA reemitió el bloque.
+        // `saveOrder` no lo guardó otra vez (duplicadoIgnorado), pero el aviso
+        // salía igual: 3 "NUEVO PEDIDO" por una venta. Un duplicado puro ya no
+        // avisa; sí avisa si trajo la confirmación o datos distintos.
+        const avisoRepetido =
+          order && order.duplicadoIgnorado && !order.confirmadoDespues && !order.correccionesSinAplicar;
+        if (avisoRepetido) {
+          console.log(`🔁 Pedido reemitido de ${from}: ya estaba guardado, no se repite el aviso.`);
+        }
+        if (order && OWNER && !avisoRepetido) {
           // 🟠 Si el pedido hubo que RECONSTRUIRLO porque el bloque llegó
           // cortado, el aviso lo dice primero: puede faltarle un campo y el
           // dueño tiene que revisarlo antes de despachar. Antes este pedido
@@ -3792,7 +3802,7 @@ async function handleWebhook(body) {
               (handoff ? `\n\n🙋 Además pidió hablar con un asesor: el bot quedó en pausa.` : "")
           );
         }
-        if (handoff && OWNER && !order) {
+        if (handoff && OWNER && (!order || avisoRepetido)) {
           await sendText(OWNER, `🙋 El cliente ${from} pidió hablar con un asesor. El bot quedó en pausa para ese chat.`);
         }
         // ==================================================================
@@ -3802,7 +3812,7 @@ async function handleWebhook(body) {
         // dueño se enteraba si abría ese chat por casualidad. Acá se conecta la
         // derivación con el aviso, que es lo que pedía la revisión.
         // ==================================================================
-        if (revisionHumana && OWNER && !order) {
+        if (revisionHumana && OWNER && (!order || avisoRepetido)) {
           await sendText(
             OWNER,
             `🔧 REVISÁ ESTE CHAT: ${from}
