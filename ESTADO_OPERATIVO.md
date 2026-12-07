@@ -1,13 +1,19 @@
 # Estado Operativo — BikerPro
 
 **Última actualización:** 2026-12-07 (COT)  
-**Último commit de código del bot:** `1f8a738` (descuento pago anticipado: `-$5.000` en `< $150.000`, `-$7.000` en `>= $150.000`)
+**Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
-## Resumen de hoy (2026-12-04)
-- **Despacho:** `51` guías emitidas en la jornada principal + `2` guías adicionales de la tarde (`53` en total), enviadas a clientes y números de impresión con sus manifiestos.
-- **Novedades 99 Envíos:** `9/9` novedades nuevas enviadas (`fallaron: 0`).
-- **Panel de chats pendientes:** reducido de `110` a `64` chats pendientes; permanecen abiertos casos reales de posventa/garantía y pedidos con datos incompletos.
-- **Reels:** Reel 07 (`reel07_costuras_impermeable_ELEVEN.mp4`) renderizado en local y programado para las 18:00 COT en la sesión dedicada `Reels Diarios BikerPro (6 PM)`.
+## Resumen 2026-12-06 / 07 (Claude Code)
+- **Bot (commits `146d051`, `f6d9407`, `61495f4`, `ef598ca`, en `main`):**
+  - Siempre ofrece pago anticipado con el total y el descuento (`-$5.000` / `-$7.000`).
+  - QR Bre-B: se sube al disco de Render con `POST /pago/qr?token=…` y se sirve en `GET /pago-qr.png`; se manda junto a los datos de pago. Prueba: `bot/test-pago-qr-y-avisos.js`.
+  - Avisos de comprobante sin ruido (indica si el monto cuadra con el total anticipado) y sin alertas de pedido duplicadas.
+- **Meta Ads:** auditoría y ajustes de presupuesto hechos con el token de escritura del `.env` local. Re-auditar el miércoles 9-dic.
+- **Marca:** IG `@bikerproco` y página FB `BikerPro` con logo nuevo (diseño 3, casco + letras), nombre IG "BikerPro | Accesorios para moteros", bio/intro "Accesorios para motociclistas" y portada FB nueva. Archivos en `assets/marca/2026-12/` (sin versionar). El nombre de IG no se puede volver a cambiar hasta ~21-dic.
+- **Chats:** tandas 1–3 aplicadas (pedidos registrados, respuestas y cierres). Quedan ~48 chats abiertos a propósito que requieren decisión del dueño (posventa, guías con problemas).
+- **Despacho:** cola actualizada con pedidos nuevos; guías enviadas a clientes por lotes (primer lote 25/25; el resto en segundo plano).
+- **Reclamo extra en 99:** guía Coordinadora detenida en terminal de origen desde el 2-dic (destino Pasto): se pidió ubicar, priorizar y confirmar fecha. Al cliente aún no se le escribió.
+- **Reels:** Reel 15 (casco + EPS) programado 18:00 COT del 7-dic en IG y FB, con reintentos.
 
 ## Novedades 99 Envíos (2026-12-07, Claude Code)
 - **Avisos WhatsApp:** `93/93` enviados uno por uno por el panel (`fallaron: 0`): `82` Reclame en oficina (plazo miércoles 9-dic; el 8-dic es festivo), `7` intento de entrega y `4` dirección no encontrada. No se avisaron 6 guías que ya figuran entregadas ni 2 que volvieron a "En distribución".
@@ -28,6 +34,11 @@
 - **Herramienta:** `novedades_cli.py fetch-v2` falla porque el login v2 ahora pide 2FA (`2FA_REQUIRED`). Alternativas: API B2B `GET /api/dev/v1/novelties` y `/api/dev/v1/shipments?status=...` (sin 2FA, sin tracking), o la sesión del navegador en 99 Envíos (`/api/v2/shipping/guides/{guia}/track` trae la oficina y la fecha).
 
 ## Pendientes para la siguiente sesión / cuenta de respaldo
-1. Configurar las 9 variables de entorno listadas en `AGENTS.md` en el entorno Cloud de la Cuenta 2 (o entorno Claude).
-2. Dar seguimiento en el próximo turno operativo a los chats de posventa abiertos y nuevos pedidos en `/guias`.
-3. En la sesión Cloud de Reels, definir flujo diario de aprobación antes de las 18:00 COT.
+1. **Guías con ciudad errada (10):** seguir los reclamos de reexpedición abiertos; pedir por soporte las 2 que 99 bloqueó; decidir reexpedición o devolución del resto. No volver a usar `despacho_b2b_30nov.py` (DANE fijos).
+2. **Avisos equivocados:** contactar a mano a los 2 clientes que recibieron aviso de oficina en el municipio errado, o aprobar una plantilla UTILITY de corrección.
+3. **Bot:** tratar como corrección de dirección (no venta nueva) al cliente con novedad que responde con su municipio.
+4. **Chats:** ~48 abiertos que requieren decisión del dueño; un pedido de regalo urgente espera respuesta del cliente.
+5. **Meta Ads:** re-auditar el miércoles 9-dic; medir el efecto del descuento anticipado el 13-dic.
+6. **Herramienta novedades:** `fetch-v2` sigue bloqueado por 2FA; usar API B2B o la sesión del navegador.
+7. **Seguridad:** rotar los tokens de Meta que se pegaron en chat.
+8. Archivos nuevos de `reels/` están en stage local sin commit: revisarlos antes de subirlos.
