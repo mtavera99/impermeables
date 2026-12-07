@@ -1,6 +1,6 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-05 (COT)  
+**Última actualización:** 2026-12-07 (COT)  
 **Último commit de código del bot:** `1f8a738` (descuento pago anticipado: `-$5.000` en `< $150.000`, `-$7.000` en `>= $150.000`)
 
 ## Resumen de hoy (2026-12-04)
@@ -8,6 +8,12 @@
 - **Novedades 99 Envíos:** `9/9` novedades nuevas enviadas (`fallaron: 0`).
 - **Panel de chats pendientes:** reducido de `110` a `64` chats pendientes; permanecen abiertos casos reales de posventa/garantía y pedidos con datos incompletos.
 - **Reels:** Reel 07 (`reel07_costuras_impermeable_ELEVEN.mp4`) renderizado en local y programado para las 18:00 COT en la sesión dedicada `Reels Diarios BikerPro (6 PM)`.
+
+## Novedades 99 Envíos (2026-12-07, Claude Code)
+- **Avisos WhatsApp:** `93/93` enviados uno por uno por el panel (`fallaron: 0`): `82` Reclame en oficina (plazo miércoles 9-dic; el 8-dic es festivo), `7` intento de entrega y `4` dirección no encontrada. No se avisaron 6 guías que ya figuran entregadas ni 2 que volvieron a "En distribución".
+- **Error de ciudad en despacho (urgente):** ya son `7` guías Interrapidísimo creadas con un municipio distinto al de la dirección del cliente (p. ej. dirección en Bogotá → guía a La Primavera, Vichada; Medellín → Planadas; Morales, Cauca → Belén de Umbría). Autogestión solo deja reprogramar o devolver. Dos clientes ya confirmaron su municipio real (Villanueva, Casanare y Choachí): pendiente de reexpedir. A los demás se les pidió la dirección. Revisar el mapeo de ciudad (DIVIPOLA) antes de despachar.
+- **Bot:** a un cliente con novedad de dirección que respondió con su municipio, el bot le cotizó como si fuera una venta nueva en lugar de tratarlo como una corrección de dirección.
+- **Sin cambio:** Envía `014166431411` (vía cerrada), el incautado de Interrapidísimo y la guía de Coordinadora no reclamada siguen en gestión manual.
 
 ## Novedades 99 Envíos (2026-12-05, Claude Code)
 - **Avisos WhatsApp:** `90/90` enviados vía panel (`/novedades/revisar` + `/novedades/enviar`, lotes de 20, `fallaron: 0`): `74` Reclame en oficina (oficina `Interrapidísimo <municipio>` tomada del tracking, plazo miércoles 9-dic), `12` intento de entrega/telemercadeo y `4` dirección no encontrada.
