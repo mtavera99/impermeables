@@ -31,8 +31,11 @@ const GEMINI_BASE = (process.env.GEMINI_BASE_URL || "https://generativelanguage.
 const MAX_BYTES = 8 * 1024 * 1024;
 
 function disponible() {
+  // Audios y comprobantes van SIEMPRE con Gemini, aunque el chat use Claude
+  // (AI_PROVIDER=claude). Solo se apagan con DeepSeek (openai-compat), que no
+  // lee audio ni imágenes.
   const provider = (process.env.AI_PROVIDER || "gemini").toLowerCase();
-  return provider === "gemini" && Boolean(GEMINI_KEY) && Boolean(WA_TOKEN);
+  return provider !== "openai-compat" && Boolean(GEMINI_KEY) && Boolean(WA_TOKEN);
 }
 
 /**

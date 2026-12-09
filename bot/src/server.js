@@ -2619,7 +2619,9 @@ app.get("/probar", async (req, res) => {
       ms: Date.now() - t0,
       modelo: process.env.AI_PROVIDER === "openai-compat"
         ? (process.env.AI_MODEL || "deepseek-chat")
-        : (process.env.GEMINI_MODEL || "gemini-3.1-flash-lite"),
+        : process.env.AI_PROVIDER === "claude"
+          ? (process.env.ANTHROPIC_MODEL || "claude-opus-5-5")
+          : (process.env.GEMINI_MODEL || "gemini-3.1-flash-lite"),
     });
   } catch (e) {
     res.status(500).json({ error: e.message });

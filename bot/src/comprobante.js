@@ -245,7 +245,7 @@ async function leerImagen(buffer, mime) {
 async function leerDeMedia(mediaId, mimeDeclarado) {
   if (!mediaId) return { ok: false, error: "el mensaje no trae id de medios" };
   if (!disponible()) {
-    return { ok: false, error: "lectura de imágenes no disponible (requiere AI_PROVIDER=gemini con GEMINI_API_KEY)" };
+    return { ok: false, error: "lectura de imágenes no disponible (requiere GEMINI_API_KEY y WHATSAPP_TOKEN)" };
   }
   const media = await audio.descargarMedia(mediaId);
   if (!media.ok) return { ok: false, error: media.error };

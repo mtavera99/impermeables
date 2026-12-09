@@ -43,8 +43,29 @@ const AI_KEY = process.env.AI_API_KEY;
 const AI_BASE = (process.env.AI_BASE_URL || "https://api.deepseek.com").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "deepseek-chat";
 
+// Claude (Anthropic). Solo para conversar: audios y comprobantes siguen en
+// Gemini (ver audio.js y comprobante.js), que no dependen de AI_PROVIDER.
+//   AI_PROVIDER=claude  + ANTHROPIC_API_KEY  [+ ANTHROPIC_MODEL, ANTHROPIC_EFFORT]
+// Si Claude falla (caída, sin saldo, llave mala), la respuesta sale con Gemini
+// en la misma llamada: el cliente no se queda sin contestar.
+const ANTHROPIC_KEY = process.env.ANTHROPIC_API_KEY;
+const ANTHROPIC_MODEL = process.env.ANTHROPIC_MODEL || "claude-opus-5-5";
+const ANTHROPIC_EFFORT = process.env.ANTHROPIC_EFFORT || "low";
+let anthropicClient = null;
+function clienteClaude() {
+  if (!anthropicClient) {
+    const Anthropic = require("@anthropic-ai/sdk");
+    const Cls = Anthropic.default || Anthropic;
+    anthropicClient = new Cls({ apiKey: ANTHROPIC_KEY, maxRetries: 2, timeout: 60_000 });
+  }
+  return anthropicClient;
+}
+
 // ¿Hay alguna credencial usable?
-const TIENE_IA = PROVIDER === "gemini" ? !!GEMINI_KEY : !!AI_KEY;
+const TIENE_IA =
+  PROVIDER === "gemini" ? !!GEMINI_KEY
+  : PROVIDER === "claude" ? !!ANTHROPIC_KEY || !!GEMINI_KEY
+  : !!AI_KEY;
 
 // Cuántos mensajes del historial se mandan. El prompt de sistema ya ocupa
 // ~4.300 tokens y viaja en CADA llamada; el historial se suma encima. Mandar
@@ -143,9 +164,57 @@ async function callOpenAICompat(systemPrompt, messages, retries = 2) {
   return text.trim();
 }
 
+// ---- Claude (Anthropic) ----
+// El prompt de sistema (~4.300 tokens) va con cache_control: viaja igual en
+// cada mensaje, así que desde el segundo se cobra a ~10% del precio.
+// max_tokens 4096 y no 1600: el razonamiento interno también cuenta contra el
+// tope, y si se agota se corta el bloque ##ORDER## del final (ver Gemini).
+async function callClaude(systemPrompt, messages) {
+  // La API exige que el primer mensaje sea del cliente y que se alternen; se
+  // juntan los consecutivos del mismo rol por si el historial trae dos seguidos.
+  const msgs = [];
+  for (const m of messages) {
+    const role = m.role === "assistant" ? "assistant" : "user";
+    const content = String(m.content || "");
+    if (!content.trim()) continue;
+    if (msgs.length && msgs[msgs.length - 1].role === role) msgs[msgs.length - 1].content += "\n" + content;
+    else msgs.push({ role, content });
+  }
+  // Si el historial recortado arranca con el bot, se antepone un turno del cliente
+  // en vez de borrar ese mensaje (puede traer la cotización que ya se dio).
+  if (msgs.length && msgs[0].role !== "user") msgs.unshift({ role: "user", content: "(conversación en curso)" });
+  if (!msgs.length) throw new Error("Claude: historial vacío");
+
+  const res = await clienteClaude().messages.create({
+    model: ANTHROPIC_MODEL,
+    max_tokens: 4096,
+    system: [{ type: "text", text: systemPrompt, cache_control: { type: "ephemeral" } }],
+    output_config: { effort: ANTHROPIC_EFFORT },
+    messages: msgs,
+  });
+  if (res.stop_reason === "refusal") throw new Error("Claude: rechazó la respuesta (refusal)");
+  const text = res.content.filter((b) => b.type === "text").map((b) => b.text).join("").trim();
+  if (!text) throw new Error(`Claude: respuesta vacía (stop_reason=${res.stop_reason})`);
+  if (res.stop_reason === "max_tokens") console.log("⚠️ Claude llegó al tope de tokens; puede faltar el ##ORDER##");
+  const u = res.usage || {};
+  console.log(`🤖 Claude ${ANTHROPIC_MODEL}: in ${u.input_tokens} · cache ${u.cache_read_input_tokens || 0} · out ${u.output_tokens}`);
+  return text;
+}
+
 // Punto único de entrada: enruta según el proveedor configurado
 async function callIA(systemPrompt, messages) {
   const hist = recortarHistorial(messages);
+  if (PROVIDER === "claude") {
+    if (ANTHROPIC_KEY) {
+      try {
+        return await callClaude(systemPrompt, hist);
+      } catch (e) {
+        if (!GEMINI_KEY) throw e;
+        console.error(`🔴 Claude falló (${e.status || ""} ${e.message}); respondo con Gemini`);
+      }
+    }
+    return callGemini(systemPrompt, hist);
+  }
   if (PROVIDER === "gemini") return callGemini(systemPrompt, hist);
   return callOpenAICompat(systemPrompt, hist);
 }
