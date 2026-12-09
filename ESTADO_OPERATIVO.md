@@ -1,7 +1,27 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-07 (COT)  
+**Última actualización:** 2026-12-09 13:15 (COT)  
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
+
+## Resumen 2026-12-09 (Antigravity)
+- **Despacho 9-dic (`98/98` guías · `0` fallos):**
+  - Emitidas vía API B2B 99 Envíos con validación 100% contra DIVIPOLA oficial (cero DANE posicionales): `52` Coordinadora, `37` Interrapidísimo, `7` Envía (Caribe), `1` Servientrega, `1` TCC.
+  - Seguros aplicados: `36` `PLUS` (zonas >=35% devolución, Costa, Norte de Santander, oficinas, edificios/batallones) y `62` `BASIC`. Recaudo COD total: `$13.497.000` COP.
+  - `1` guía duplicada en vuelo anulada de inmediato vía API (`ANULADO`).
+  - **Impresión (`3/3 ok`):** PDF de 98 guías empaquetadas en 36 páginas Carta + **5 manifiestos oficiales cerrados en Chrome** (`MAN-2026-1209-D8815E` Coord 52, `MAN-2026-1209-2C49CB` Inter 37, `MAN-2026-1209-B142B4` Envía 7, `MAN-2026-1209-6B2EC1` Servi 1, `MAN-2026-1209-6373A3` TCC 1; PDF oficial de 35 páginas) enviados por WhatsApp a los 3 números de impresión.
+  - **Clientes y conciliación:** `98/98` guías enviadas a clientes (`fallidas: 0`, `no_emparejadas: 0`) y conciliadas en `/guias`.
+  - **Cola `/guias` restante (`7` pendientes):** `2` pedidos anulados en panel (1 cancelado en chat + 1 confusión con cascos); quedan `7` pendientes (`5` con mensaje de seguimiento/oferta COD enviado hoy, `1` esperando ciudad para oficina, `1` programado explícitamente por cliente para el **15 de diciembre**).
+  - **Nota 99 Envíos:** en `Pendientes de Despacho` siguen `183` guías de días anteriores (`130` del 7-dic y `53` del 5-dic) sin tocar por instrucción del dueño.
+- **Novedades 99 Envíos (9-dic):**
+  - `105/105` avisos enviados vía panel (`Plan ID: tcm3yam1`, 6 lotes, `fallaron: 0`): `82` Reclame en oficina (plazo viernes 11-dic) + `23` Intento de entrega. `5` excluidas (reexpedición ciudad errada / incautado) y `6` bloqueadas para revisión manual (telemercadeo / devolución regional).
+- **Chats pendientes (`/panel`):**
+  - Barrido completo en 3 rondas + auditoría profunda del historial completo de los 58 chats cerrados/respondidos (`0` ventas perdidas en los cerrados).
+  - `2` pedidos recuperados y cargados vía `/pedido-manual` (ya despachados hoy dentro de las 98 guías; adicionalmente se recuperaron `9` pedidos el 8-dic noche).
+  - `6` rescates/seguimientos enviados con bot reactivado (incluyendo cotización de 8 radios, revisión de foto de casco y entrega en bodega Bogotá).
+  - **Hallazgo de conversión:** más de 10 leads de intercomunicadores (`V10 2X` / `Q58 Max`) se cayeron entre ayer y hoy porque creían que el combo incluía 2 cascos; conviene revisar creativos/copy del anuncio.
+  - Quedan ~48 chats abiertos en `/panel` (casos reales de posventa, garantías y reclamos).
+- **Producto Digital (`lowticket-bot`):** campañas de Guía Ventilación Mecánica y Guía Frenos de Aire activas (`$15.000/día` c/u, `metaIds` registrados en Render). `Kit Asamblea PH` se dejó pendiente para Claude según instrucción.
+- **Entorno:** Chrome DevTools MCP conectado permanentemente (`--autoConnect`) a Google Chrome local con sesión activa en 99 Envíos.
 
 ## Resumen 2026-12-06 / 07 (Claude Code)
 - **Bot (commits `146d051`, `f6d9407`, `61495f4`, `ef598ca`, en `main`):**
