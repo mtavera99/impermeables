@@ -3,6 +3,15 @@
 **Última actualización:** 2026-12-09 13:15 (COT)  
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
+## Novedades 99 Envíos — cierre del día (2026-12-09 15:25, Claude Code)
+- **Barrido:** `78` en Reclame en oficina + `26` con novedad. De las `90` vigentes (sin ciudad errada ni entregadas), `87` ya tenían aviso de hoy (plan de Antigravity). Se enviaron por el panel las `2` que faltaban (`2/2`, plan `hwa2nwcq`).
+- **Autogestión 99:** `16` intentos de entrega reprogramados (`PENDIENTE_GESTION`): 14 para el 10-dic (oficina: "dejar disponible en oficina y llamar"; domicilio: "llamar antes de llegar"), 1 para el 12-dic (cliente reclama en oficina Pacho) y 1 con dirección corregida por el cliente (Cali). Envía (Lorica, rechazo; la clienta canceló el 3-dic) rechazó la devolución desde autogestión: se devuelve por el flujo de la transportadora.
+- **Reclamo nuevo:** `OTRO_LOGISTICO` para ampliar hasta el 16-dic el plazo en oficina de Guarne (cliente de viaje).
+- **Ciudad errada:** se suma …197408 (dirección Arauca, Caldas → guía Arauca, Arauca), con lo que son `18`. Hoy se confirmó un aviso de oficina en municipio errado a …413624 (Tuta → San Benito Abad).
+- **WhatsApp Web (línea alterna BikerPro), ventana cerrada:** `9` mensajes de corrección de ciudad (disculpa + "lo estamos gestionando" + confirmar dirección y si aún lo quiere): …309492, …308507, …413624, …197408, …512867, …414480, …413654, …513726 y …512903. También se pidió dirección y horario a …195392 (telemercadeo) y se preguntó a …860399 (devolución regional) si aún quiere el pedido.
+- **Bot:** al cliente de Pacho (…513387) el bot le armó un pedido nuevo. Se le aclaró por `/responder` que no es un pedido nuevo y que reclama en oficina, contraentrega.
+- **Decisión del dueño:** ¿reexpedir o dejar devolver las guías de ciudad errada sin reclamo? ¿Reenviar las ya devueltas? Las respuestas de los clientes llegan a la línea alterna (WhatsApp Web).
+
 ## Resumen 2026-12-09 (Antigravity)
 - **Despacho 9-dic (`98/98` guías · `0` fallos):**
   - Emitidas vía API B2B 99 Envíos con validación 100% contra DIVIPOLA oficial (cero DANE posicionales): `52` Coordinadora, `37` Interrapidísimo, `7` Envía (Caribe), `1` Servientrega, `1` TCC.
