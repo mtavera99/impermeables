@@ -7,6 +7,7 @@ const { revisarConfirmacion } = require("./confirmacion");
 const store = require("./store");
 const cotizacion = require("./cotizacion");
 const promesas = require("./promesas");
+const guiasInventadas = require("./guias-inventadas");
 const comercial = require("./comercial");
 const datosDePago = require("./datos-de-pago");
 const posventa = require("./posventa");
@@ -1202,6 +1203,20 @@ async function generateReply(phone, userText) {
         `⚠️  PROMESA SIN RESPALDO SIN REEMPLAZO de ${phone}: ${promesas.resumir(chequeoPromesas)}`
       );
       revisionHumana = { motivo: "promesa_sin_respaldo", detalle: promesas.resumir(chequeoPromesas) };
+    }
+  }
+
+  // 🚫 Guías inventadas (9-dic, caso Estefani): solo puede salir la guía real de
+  // un pedido de este cliente. Ver guias-inventadas.js.
+  {
+    const corregidoGuia = guiasInventadas.corregir(
+      reply,
+      pedidosDelCliente.map((p) => p && p.guia).filter(Boolean)
+    );
+    if (corregidoGuia.cambios.length) {
+      console.warn(`🚫 GUÍA INVENTADA para ${phone}: ${corregidoGuia.cambios.join(" | ")}`);
+      reply = corregidoGuia.texto;
+      revisionHumana = { motivo: "guia_inventada", detalle: corregidoGuia.cambios.join(" · ") };
     }
   }
 
