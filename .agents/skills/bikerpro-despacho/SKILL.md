@@ -23,7 +23,9 @@ description: >-
      - **Seguro `PLUS` (el más completo/costoso) OBLIGATORIO** en departamentos o ciudades con alta tasa de devolución (**≥ 35%** según métricas de 99 Envíos — especialmente **Meta** `47.8%`, **Bolívar** `40%`, **Atlántico** `40%`, **Norte de Santander** `40%`, **Sucre** `36.4%`, **La Guajira** `36.4%`, **Soacha** `50%`, **Turbo** `66.7%`), así como en entregas en **oficina**, hoteles o direcciones complejas.
      - **Seguro `BASIC`** en domicilios estándar de ciudades principales y zonas con devolución baja.
    - **Revisión periódica de métricas:** consultar `GET /api/dev/v1/shipments` (y las métricas de la app de 99 Envíos) para ajustar transportadora y seguro según la tasa real de devolución por zona.
-3. **Pesos y dimensiones estándar:**
+3. **Producto SIEMPRE visible en la etiqueta (obligatorio):** Coordinadora, TCC e Interrapidísimo imprimen el campo `observations` (no `content` ni `items`). Arma la cotización con `n99_b2b.quote_payload(p, carrier, ins, branch_id)` o, si armas el payload a mano, usa `observations = n99_b2b.observaciones(producto, anticipado, oficina)`: el producto exacto (cantidad, referencia, talla/color) va primero. Nunca mandes solo "Pedido BikerPro. Cobrar al recibir." (lotes 7 y 9-dic: bodega no supo qué empacar).
+4. **Envía, Servientrega y TCC vienen en hoja Carta completa:** nunca las recortes a media hoja (el 9-dic Envía salió cortada). Solo Coordinadora (etiqueta pequeña) e Interrapidísimo se agrupan varias por hoja.
+5. **Pesos y dimensiones estándar:**
    - Intercomunicadores (`V10 2X`, `Q58 Max`): `0.5 kg`, `10x10x10`
    - Impermeable x1: `1.0 kg`, `10x10x10` (x2: `1.5 kg`, `10x10x10`)
    - Radios `BF-777S` x1 (2 radios): `0.8 kg`, `15x10x8` · x2 (4 radios): `1.5 kg`, `15x10x8`

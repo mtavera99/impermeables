@@ -60,3 +60,49 @@ def call(method, path, payload=None, query=None, env="production", timeout=30):
             return e.code, json.loads(raw)
         except ValueError:
             return e.code, {"raw": raw[:300]}
+
+
+# ---------------------------------------------------------------------------
+# PRODUCTO VISIBLE EN LA ETIQUETA (9-dic)
+#
+# Coordinadora, TCC e Interrapidísimo imprimen en la etiqueta el campo
+# `observations` (en Coordinadora sale como "Observaciones Cliente"), NO
+# `content` ni `items`. Los lotes del 7 y 9-dic mandaban solo
+# "Pedido BikerPro. Cobrar al recibir." y en bodega no sabían qué empacar.
+# Regla: el producto exacto (cantidad, referencia, talla/color) va PRIMERO en
+# `observations`, para que no se pierda si la transportadora corta el texto.
+# Usar siempre estas funciones al armar la cotización.
+# ---------------------------------------------------------------------------
+def observaciones(contenido, anticipado=False, oficina=False, largo_max=150):
+    """'2 INTERCOMUNICADORES V10 2X · Pedido BikerPro. Cobrar al recibir.'"""
+    prod = " ".join(str(contenido or "").split()).upper()
+    if not prod:
+        raise ValueError("Falta el producto: sin él la bodega no sabe qué empacar")
+    cola = "Pedido BikerPro." + (" Reclama en oficina." if oficina else "")
+    cola += " Pago anticipado, NO cobrar." if anticipado else " Cobrar al recibir."
+    texto = prod + " · " + cola
+    if len(texto) > largo_max:  # se recorta la cola, nunca el producto
+        texto = (prod + " · " + ("NO COBRAR" if anticipado else "COBRAR AL RECIBIR"))[:largo_max]
+    return texto
+
+
+def quote_payload(p, carrier, ins, branch_id):
+    """Payload de POST /api/dev/v1/quotes. `p` trae: city_code, w, dims, total,
+    anticipado, es_oficina, nombre, tel, direccion, content (producto exacto)."""
+    pay = {
+        "carrier_code": carrier,
+        "destination_city_code": p["city_code"],
+        "dimensions": {"weight_kg": p["w"], "length_cm": p["dims"][0], "width_cm": p["dims"][1], "height_cm": p["dims"][2]},
+        "declared_value": p["total"],
+        "applies_cod": not p["anticipado"],
+        "insurance_type": ins,
+        "delivery_type": "OFICINA" if p["es_oficina"] else "DOMICILIO",
+        "branch_id": branch_id,
+        "recipient": {"name": p["nombre"], "phone": p["tel"], "address": p["direccion"][:200], "city_code": p["city_code"]},
+        "items": [{"name": p["content"][:100], "quantity": 1, "unit_price": p["total"]}],
+        "content": p["content"],
+        "observations": observaciones(p["content"], p["anticipado"], p["es_oficina"]),
+    }
+    if not p["anticipado"]:
+        pay["cod_amount"] = p["total"]
+    return pay
