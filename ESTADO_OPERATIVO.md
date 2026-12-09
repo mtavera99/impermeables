@@ -10,7 +10,9 @@
 - **Ciudad errada:** se suma …197408 (dirección Arauca, Caldas → guía Arauca, Arauca), con lo que son `18`. Hoy se confirmó un aviso de oficina en municipio errado a …413624 (Tuta → San Benito Abad).
 - **WhatsApp Web (línea alterna BikerPro), ventana cerrada:** `9` mensajes de corrección de ciudad (disculpa + "lo estamos gestionando" + confirmar dirección y si aún lo quiere): …309492, …308507, …413624, …197408, …512867, …414480, …413654, …513726 y …512903. También se pidió dirección y horario a …195392 (telemercadeo) y se preguntó a …860399 (devolución regional) si aún quiere el pedido.
 - **Bot:** al cliente de Pacho (…513387) el bot le armó un pedido nuevo. Se le aclaró por `/responder` que no es un pedido nuevo y que reclama en oficina, contraentrega.
-- **Decisión del dueño:** ¿reexpedir o dejar devolver las guías de ciudad errada sin reclamo? ¿Reenviar las ya devueltas? Las respuestas de los clientes llegan a la línea alterna (WhatsApp Web).
+- **Decisión del dueño: REEXPEDIR todas.** A las 15:31 se abrieron `7` reclamos `OTRO_LOGISTICO` de reexpedición, con la dirección real y manteniendo el recaudo: …512867, …413624, …197408, …513703, …513726, …512903 (más …194520, el plazo de Guarne). Ya estaban abiertos …309548, …309492, …308507 y …414500.
+- **Bloqueadas:** …414480 y …413654 no admiten reclamo porque 99 les abrió una reprogramación automática el 7-dic, y ese trámite no deja comentar. Hay que pedirlas por el soporte en vivo de 99, que exige aceptar su política (pendiente del OK del dueño).
+- **Pendiente:** ¿reenviar las `6` que ya se devolvieron? Las respuestas de los clientes llegan a la línea alterna (WhatsApp Web).
 
 ## Resumen 2026-12-09 (Antigravity)
 - **Despacho 9-dic (`98/98` guías · `0` fallos):**
