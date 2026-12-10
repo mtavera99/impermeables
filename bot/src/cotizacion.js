@@ -3418,6 +3418,55 @@ function elHiloResolvioElDestino(messages, delPedido, deLaCotizacion) {
   });
 }
 
+// ============================================================================
+// 🔴 "NO CUADRA CON LA COTIZACIÓN" POR UNA CIUDAD MAL ESCRITA (9 y 10-dic)
+//
+// Pedidos confirmados quedaban en REVISAR y al cliente se le decía "estoy
+// confirmando el valor del envío"… y nadie le volvía a escribir. La cotización
+// guardaba la ciudad tal como la escribió el cliente ("Abejoral", "el municipio
+// de Suárez", "Fontibon", y hasta "Y los cables") y el pedido la trae bien escrita
+// ("Abejorral, Antioquia", "Bogotá (Fontibón)"). El total era el mismo.
+//
+// 🔑 Lo que importa no es la cadena sino el PRECIO: se re-cotiza con la ciudad del
+// pedido (mismo producto, mismas unidades). Si esa ciudad se resuelve y da el MISMO
+// total que la cotización validada, no hay nada que revisar.
+// ============================================================================
+//
+// ⚠️ Mismo total NO basta si las dos ciudades son municipios reales distintos
+// (Santa Rosa de Osos ≠ Santa Rosa de Cabal: misma banda, otro pueblo, y la guía
+// iría al equivocado). Solo se perdona cuando la ciudad cotizada NO es un
+// municipio reconocido (un typo o una frase: quedó en tarifa predeterminada) o
+// cuando las dos se resuelven al MISMO municipio.
+function mismaTarifaEnElDestinoDelPedido(order, cot) {
+  if (!order || !cot || !cot.ok || !String(order.ciudad || "").trim()) return false;
+  try {
+    const dCot = resolverDestino(String(cot.ciudad || ""));
+    const dPed = resolverDestino(String(order.ciudad));
+    const norm = (s) =>
+      String(s || "")
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .toLowerCase()
+        .trim();
+    const cotNoEsMunicipio = !dCot || dCot.estado !== "reconocida";
+    // Reconocidas las dos: el mismo sitio si un nombre contiene al otro
+    // ("Fontibon" ⊂ "Bogotá (Fontibón)"). Osos y Cabal no se contienen.
+    const a = norm(dCot && dCot.ciudad);
+    const b = norm(dPed && dPed.ciudad);
+    const mismoMunicipio =
+      dCot && dPed && dCot.estado === "reconocida" && dPed.estado === "reconocida" &&
+      a && b && (a === b || a.includes(b) || b.includes(a));
+    if (!cotNoEsMunicipio && !mismoMunicipio) return false;
+    const re = calcular(String(order.ciudad), "", {
+      producto: cot.productoId,
+      cantidad: { uds: Number(cot.uds) },
+    });
+    return Boolean(re && re.ok && Number(re.total) === Number(cot.total));
+  } catch (e) {
+    return false;
+  }
+}
+
 /**
  * @returns {{ok:boolean, problemas:Array, totalEsperado:number|null}}
  */
@@ -3468,7 +3517,7 @@ function verificarPedido(order, cot, contexto = {}) {
         detalle: `el pedido va a "${order.ciudad}", que es zona de difícil acceso: confirmá cobertura antes de despachar`,
       });
     }
-  } else if (!mismaCiudad) {
+  } else if (!mismaCiudad && !mismaTarifaEnElDestinoDelPedido(order, cot)) {
     problemas.push({
       tipo: "ciudad_distinta",
       detalle: `el pedido va a "${order.ciudad}" y la cotización era para "${cot.ciudad}"`,

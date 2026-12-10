@@ -834,7 +834,15 @@ function zonaDificilDe(ciudad) {
     if (ZONA_DIFICIL_ACCESO[c]) return ZONA_DIFICIL_ACCESO[c];
   }
   const m = mejorCoincidencia(n, Object.keys(ZONA_DIFICIL_ACCESO));
-  return m ? ZONA_DIFICIL_ACCESO[m] : null;
+  if (!m) return null;
+  // 🔴 10-dic: "San Andrés de Sotavento" (Córdoba, banda E) caía en "SAN ANDRES",
+  // la isla, y el bot no cotizaba: "déjame confirmarte el envío" y silencio. Si
+  // el tarifario tiene un municipio MÁS LARGO que contiene al de difícil acceso,
+  // ese es el destino real.
+  const todasLasBandas = [].concat(...Object.values(BANDAS).map((b) => b.ciudades || []));
+  const deBanda = mejorCoincidencia(n, todasLasBandas);
+  if (deBanda && deBanda.length > m.length && contiene(deBanda, m)) return null;
+  return ZONA_DIFICIL_ACCESO[m];
 }
 
 /**
