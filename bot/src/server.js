@@ -3814,7 +3814,7 @@ async function handleWebhook(body) {
         // dueño se enteraba si abría ese chat por casualidad. Acá se conecta la
         // derivación con el aviso, que es lo que pedía la revisión.
         // ==================================================================
-        if (revisionHumana && OWNER && (!order || avisoRepetido)) {
+        if (revisionHumana && !revisionHumana.silencioso && OWNER && (!order || avisoRepetido)) {
           await sendText(
             OWNER,
             `🔧 REVISÁ ESTE CHAT: ${from}

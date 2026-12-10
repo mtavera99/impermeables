@@ -308,7 +308,7 @@ console.log("\n── R6b. 🙋 La derivación a un humano AVISA ──");
   const fuenteServer = fs.readFileSync(`${__dirname}/src/server.js`, "utf8");
   chequear(
     "🔑 server.js le avisa al dueño cuando hay revisión",
-    /revisionHumana && OWNER/.test(fuenteServer),
+    /revisionHumana && (!revisionHumana\.silencioso && )?OWNER/.test(fuenteServer),
     "sin esto la pausa es silenciosa"
   );
   chequear(

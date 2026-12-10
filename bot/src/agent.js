@@ -1231,9 +1231,15 @@ async function generateReply(phone, userText) {
             .join(" | ")
       );
       reply = corregido.texto;
+      // 10-dic: "¿dónde están ubicados?" → el modelo decía "estamos en todo el
+      // país", se corregía a "Nuestra bodega está en Bogotá" (bien) y el chat
+      // quedaba en pausa (mal): 5+ leads callados en un día. Si lo único
+      // corregido fue la ubicación, la respuesta ya es cierta: se sigue atendiendo.
+      const soloUbicacion = corregido.cambios.every((c) => c.clave === "ubicacion_equivocada" && c.despues !== null);
       revisionHumana = {
         motivo: "promesa_sin_respaldo",
         detalle: corregido.cambios.map((c) => `${c.clave}: "${c.antes}"`).join(" · "),
+        ...(soloUbicacion ? { sinPausa: true, silencioso: true } : {}),
       };
     } else {
       console.warn(

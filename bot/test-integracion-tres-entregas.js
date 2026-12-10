@@ -269,7 +269,7 @@ async function turno(telefono, cliente, ...respuestasIA) {
     const fuenteServer = fs.readFileSync(`${__dirname}/src/server.js`, "utf8");
     chequear(
       "server.js manda el aviso cuando hay revisionHumana",
-      /revisionHumana && OWNER/.test(fuenteServer),
+      /revisionHumana && (!revisionHumana\.silencioso && )?OWNER/.test(fuenteServer),
       "sin esto, los dos motivos vuelven a ser silenciosos"
     );
   }

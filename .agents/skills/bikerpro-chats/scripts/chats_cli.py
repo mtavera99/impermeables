@@ -8,6 +8,7 @@ import re
 import ssl
 import sys
 import urllib.request
+import urllib.parse
 
 def load_dotenv():
     env_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", ".env"))
@@ -157,6 +158,17 @@ def apply_plan(plan_path: str):
         else:
             errors.append({"reply": entry["to"], "res": r1})
 
+    # 10-dic: /atendido NO prende el bot. Un lead rescatado que contesta y
+    # encuentra el chat en pausa es una venta perdida: estos se reactivan.
+    reactivated = 0
+    for tel in plan.get("reactivar", []):
+        try:
+            body = urllib.parse.urlencode({"token": PANEL_TOKEN, "tel": tel, "valor": "0"}).encode()
+            urllib.request.urlopen(urllib.request.Request(f"{BASE_URL}/pausar", data=body), context=SSL_CTX, timeout=20)
+            reactivated += 1
+        except Exception as e:
+            errors.append({"reactivar": tel, "res": str(e)})
+
     for tel in plan.get("close_only", []):
         r2 = post_json("/atendido", {"tel": tel})
         if r2.get("ok"):
@@ -169,6 +181,7 @@ def apply_plan(plan_path: str):
         "recovered_orders": recovered,
         "replied": replied,
         "closed": closed,
+        "reactivated": reactivated,
         "errors": errors,
     }, indent=2, ensure_ascii=False))
 
