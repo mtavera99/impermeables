@@ -3,6 +3,22 @@
 **Última actualización:** 2026-12-09 13:15 (COT)  
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
+## Novedades 99 Envíos (2026-12-10 11:20, Claude Code)
+- **Barrido:** `79` en Reclame en oficina + `31` con novedad. Avisos por el panel: `83/83` enviados (plan `ta81rzrn`, `fallaron: 0`): `70` Reclame en oficina (plazo 11, 14 o 15-dic según la fecha de llegada; Guarne hasta el 16-dic) y `13` intentos de entrega o telemercadeo, más el punto drop de Coordinadora en Itagüí.
+- **No se avisaron:**
+  - Ciudad errada con reclamo abierto (12).
+  - Ya entregadas (3).
+  - Devolución ratificada o regional (4).
+  - Cali …197723, que está en reparto.
+  - Lejanías …193852: el cliente no puede recoger y acepta la devolución.
+  - Cartagena …596677: dice que no pidió y el bot le confirmó la cancelación.
+  - Lorica: canceló.
+  - San Alberto (Envía): en reexpedición.
+- **Autogestión:** `6` intentos reprogramados para el 11-dic (El Carmen de Bolívar, Barrancas y Cali sur, con la indicación de oficina; Chinchiná, Barbosa y Cali, con "llamar antes"). Envía (Cartagena …479404 y Aguachica …623726, obstrucción en la vía) rechaza la reprogramación.
+- **Ciudad errada nueva:** …513568 (dirección en Toledo, Norte de Santander → guía a Toledo, Antioquia). Se abrió el reclamo `OTRO_LOGISTICO` de reexpedición. Con esta son `19`.
+- **WhatsApp Web (línea alterna):** corrección enviada a Toledo, mensaje de obstrucción en la vía a los 2 clientes de Envía y respuesta al cliente de Palmira (…512903), que mandó una nota de voz (se le pidió confirmar por escrito). Ninguno de los demás clientes de ayer ha respondido.
+- **Sin cambio:** …414480 y …413654 siguen bloqueadas en 99 (PQR automática).
+
 ## Novedades 99 Envíos — cierre del día (2026-12-09 15:25, Claude Code)
 - **Barrido:** `78` en Reclame en oficina + `26` con novedad. De las `90` vigentes (sin ciudad errada ni entregadas), `87` ya tenían aviso de hoy (plan de Antigravity). Se enviaron por el panel las `2` que faltaban (`2/2`, plan `hwa2nwcq`).
 - **Autogestión 99:** `16` intentos de entrega reprogramados (`PENDIENTE_GESTION`): 14 para el 10-dic (oficina: "dejar disponible en oficina y llamar"; domicilio: "llamar antes de llegar"), 1 para el 12-dic (cliente reclama en oficina Pacho) y 1 con dirección corregida por el cliente (Cali). Envía (Lorica, rechazo; la clienta canceló el 3-dic) rechazó la devolución desde autogestión: se devuelve por el flujo de la transportadora.
