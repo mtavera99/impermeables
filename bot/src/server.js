@@ -3799,7 +3799,7 @@ async function handleWebhook(body) {
               avisoDireccion(order) +
               // 🔕 6-dic: antes esto salía en 2-3 mensajes aparte por el mismo pedido.
               (revisionHumana
-                ? `\n\n🔧 El bot corrigió algo antes de enviarlo (${revisionHumana.detalle}). El chat quedó en pausa.`
+                ? `\n\n🔧 El bot corrigió algo antes de enviarlo (${revisionHumana.detalle}). ${revisionHumana.sinPausa ? "El bot sigue atendiendo." : "El chat quedó en pausa."}`
                 : "") +
               (handoff ? `\n\n🙋 Además pidió hablar con un asesor: el bot quedó en pausa.` : "")
           );
@@ -3825,7 +3825,9 @@ async function handleWebhook(body) {
               `Lo que se cambió: ${revisionHumana.detalle}
 
 ` +
-              `El cliente recibió una versión sin esa promesa. El chat quedó en pausa: seguí vos.`
+              (revisionHumana.sinPausa
+                ? `El bot le pidió al cliente que precise y SIGUE atendiendo: mirá si hace falta intervenir.`
+                : `El cliente recibió una versión sin esa promesa. El chat quedó en pausa: seguí vos.`)
           );
         }
         // ==================================================================

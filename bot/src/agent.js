@@ -8,6 +8,7 @@ const store = require("./store");
 const cotizacion = require("./cotizacion");
 const promesas = require("./promesas");
 const guiasInventadas = require("./guias-inventadas");
+const fleteEnVivo = require("./flete-en-vivo");
 const comercial = require("./comercial");
 const datosDePago = require("./datos-de-pago");
 const posventa = require("./posventa");
@@ -730,6 +731,36 @@ async function generateReply(phone, userText) {
     ofrecerComboDeRescate: retrocedio,
     producto: productoId,
   });
+  // 🚚 Destino difícil sin tarifa (o un producto que no es impermeable en zona
+  // difícil): antes el bot decía "déjame confirmarte el envío" y se pausaba. Ahora
+  // se cotiza en vivo con 99 Envíos y se sigue vendiendo. Ver `flete-en-vivo.js`.
+  if (!cot.ok && ["dificil_sin_tarifa", "producto_en_zona_dificil", "dificil_sin_promo"].includes(cot.motivo)) {
+    try {
+      const uds = Number(cot.uds) || Number(cantidad && cantidad.uds) || 1;
+      const esImpermeable = !productoId || productoId === "impermeable";
+      const vivo = await fleteEnVivo.cotizar99(destino.ciudad, {
+        pesoKg: esImpermeable ? Math.max(1, uds) : Math.max(1, Math.ceil(uds / 2)),
+        contenido: `${uds} ${productoId || "impermeable"}`.toUpperCase(),
+      });
+      if (vivo) {
+        const conVivo = cotizacion.calcular(destino.ciudad, userText, {
+          cantidad,
+          ofrecerComboDeRescate: retrocedio,
+          producto: productoId,
+          fleteEnVivo: vivo,
+        });
+        if (conVivo.ok) {
+          console.log(
+            `🚚 FLETE EN VIVO para ${phone}: ${vivo.municipio} (${vivo.depto}) con ${vivo.transportadora}, ` +
+              `99 cobra $${vivo.costo99} → recargo $${vivo.recargo} → total $${conVivo.total}.`
+          );
+          cot = conVivo;
+        }
+      }
+    } catch (e) {
+      console.warn(`🚚 Flete en vivo falló para ${phone}: ${e.message}. Se escala como antes.`);
+    }
+  }
   // 🏷️ La cotización guardada es la que trae `oferta_id`: un identificador que
   // PERSISTE mientras las condiciones no cambien, en vez de nacer en cada mensaje.
   if (cot.ok) cot = store.guardarCotizacion(phone, cot);
@@ -1052,15 +1083,21 @@ async function generateReply(phone, userText) {
         console.warn(`🔧 Se reemplazó la respuesta por la línea de precio calculada para ${phone}.`);
       } else {
         // 🔑 Preguntó otra cosa: no se le contesta con un precio.
+        // 🔴 10-dic: antes era "Dame un momento para revisarlo y te escribo
+        // enseguida" + chat en pausa, y nadie volvía a escribir. Ahora el bot NO se
+        // pausa: le pide al cliente que precise y sigue atendiendo. Al dueño le
+        // llega el aviso igual.
         reply =
-          "Con gusto te confirmo eso 🙌 Dame un momento para revisarlo y te escribo enseguida.";
+          "Perdón, se me enredó la respuesta 🙏 ¿Me confirmás qué necesitás (cuántas unidades y " +
+          "para qué ciudad) y te doy el total exacto?";
         console.warn(
           `🔧 Respuesta no validada para ${phone} y el cliente NO preguntó por precio: ` +
-            "se escala en vez de contestarle con la línea de precio."
+            "se le pide que precise y se avisa al dueño, SIN pausar el chat."
         );
         revisionHumana = {
           motivo: "respuesta_no_validada",
           detalle: (validacion.problemas || []).map((p) => p.detalle).join(" · "),
+          sinPausa: true,
         };
       }
     }
@@ -1602,7 +1639,7 @@ async function generateReply(phone, userText) {
 
   // Un pedido en revisión o una promesa corregida mandan el chat a un humano igual
   // que un ##HANDOFF##: el dueño tiene que cerrar esa venta a mano.
-  if (handoff || revisionHumana) store.setPaused(phone, true);
+  if (handoff || (revisionHumana && !revisionHumana.sinPausa)) store.setPaused(phone, true);
 
   // 🪖 Aclaración de cascos en el cuadro de confirmación de intercomunicadores.
   // La pone el CÓDIGO, no el modelo: ver `conAclaracionDeCascos`.

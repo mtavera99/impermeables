@@ -43,6 +43,8 @@ const catalogo = require("./catalogo");
 // Versión de la política. Va pegada a cada cotización guardada: si mañana cambia
 // un precio o un tope de descuento, se puede saber con qué reglas se cotizó.
 const POLITICA_VERSION = "2026-09-26.1";
+// Pueblo de banda E contra el que se mide el recargo del flete en vivo.
+const CIUDAD_REFERENCIA_BANDA_E = "San Gil";
 
 // Los topes de descuento APROBADOS hoy. No se habilitan nuevos acá: este módulo
 // los lee, no los decide.
@@ -1639,6 +1641,46 @@ function calcular(ciudad, texto, opciones = {}) {
   if (destino.estado === "ambiguo") {
     return { ok: false, motivo: "ambiguo", destino, uds: cantidad.uds };
   }
+  // 🚚 FLETE EN VIVO (10-dic): si `agent.js` ya cotizó el destino difícil contra
+  // 99 Envíos, se cobra el total de banda E de este mismo producto y cantidad MÁS
+  // el recargo real del destino. Ver `flete-en-vivo.js`. Un impermeable suelto
+  // con total confirmado por el dueño (Tadó, El Charco) conserva ese total.
+  const esDificil = destino.estado === "dificil_sin_tarifa" || destino.estado === "dificil_con_tarifa";
+  const productoDelTurno = opciones.producto || catalogo.PRODUCTO_POR_DEFECTO;
+  const conTotalDelDueno =
+    destino.estado === "dificil_con_tarifa" && productoDelTurno === catalogo.PRODUCTO_POR_DEFECTO && cantidad.uds === 1;
+  if (
+    esDificil &&
+    !conTotalDelDueno &&
+    opciones.fleteEnVivo &&
+    Number.isFinite(Number(opciones.fleteEnVivo.recargo)) &&
+    !cantidad.ambiguo &&
+    !cantidad.escalar
+  ) {
+    const base = calcular(CIUDAD_REFERENCIA_BANDA_E, "", { producto: productoDelTurno, cantidad });
+    if (base && base.ok && Number.isFinite(Number(base.total))) {
+      const total = Math.ceil((Number(base.total) + Number(opciones.fleteEnVivo.recargo)) / 1000) * 1000;
+      const producto = Number.isFinite(Number(base.producto)) ? Number(base.producto) : null;
+      return {
+        ...base,
+        destino,
+        ciudad: destino.ciudad,
+        banda: "F",
+        reconocida: true,
+        producto,
+        envio: producto != null ? total - producto : null,
+        total,
+        ahorro: null,
+        rescate: null,
+        comboDeRescate: null,
+        dificilAcceso: true,
+        fleteEnVivo: { ...opciones.fleteEnVivo },
+        politica: POLITICA_VERSION,
+        creado: Date.now(),
+        firma: `${POLITICA_VERSION}|${fletes.normalizar(String(destino.ciudad || ""))}|${cantidad.uds}|${total}|vivo`,
+      };
+    }
+  }
   if (destino.estado === "dificil_sin_tarifa") {
     return { ok: false, motivo: "dificil_sin_tarifa", destino, uds: cantidad.uds };
   }
@@ -1830,6 +1872,14 @@ function opcionDeRadios(ficha, uds) {
 function lineaDePrecioRadio(cot) {
   const ficha = catalogo.de(cot.productoId);
   const o = opcionDeRadios(ficha, cot.uds);
+  // 🚚 Zona de difícil acceso cotizada en vivo: ahí el envío NO es gratis.
+  if (cot.fleteEnVivo && Number(cot.envio) > 0 && Number(cot.producto) > 0) {
+    return (
+      `El ${o.nombre} (${o.cajas}, ${o.radios} radios) te queda en ${fmt(cot.total)} en total: ` +
+      `${fmt(cot.producto)} los radios + ${fmt(cot.envio)} de envío a ${cot.ciudad}, que es zona de ` +
+      `difícil acceso, y pagás cuando lo recibís 📦`
+    );
+  }
   return (
     `El ${o.nombre} (${o.cajas}, ${o.radios} radios) te queda en ${fmt(cot.total)} con envío gratis ` +
     `a ${cot.ciudad}` +

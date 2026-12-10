@@ -76,7 +76,7 @@ for (const t of inventados) chequear(`inventado cae: "${t}"`, !dp.revisar(t, con
 const src = fs.readFileSync(path.join(__dirname, "src", "agent.js"), "utf8");
 chequear("generateReply corrige ANTES de pausar el chat",
   src.indexOf("datosDePago.corregir(reply)") > 0 &&
-  src.indexOf("datosDePago.corregir(reply)") < src.indexOf("if (handoff || revisionHumana) store.setPaused"));
+  src.indexOf("datosDePago.corregir(reply)") < src.indexOf("if (handoff || (revisionHumana && !revisionHumana.sinPausa)) store.setPaused"));
 const prompt = fs.readFileSync(path.join(__dirname, "src", "prompt.js"), "utf8");
 chequear("el guion prohíbe inventar datos de pago", /NUNCA inventes datos de pago/.test(prompt));
 chequear("y ningún número real quedó escrito en el código",
