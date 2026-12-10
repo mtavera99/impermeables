@@ -1243,7 +1243,12 @@ async function generateReply(phone, userText) {
       // cuando el bot afirmó haber hecho algo o conocer el estado del despacho:
       // eso es posventa y lo tiene que ver una persona.
       const PAUSAN = new Set(["operacion_ya_hecha", "conoce_el_despacho"]);
-      const soloCorreccionesDeVenta = corregido.cambios.every((c) => c.despues !== null && !PAUSAN.has(c.clave));
+      // ...y solo si ya compró: antes de comprar, "ya actualicé tu celular" es
+      // tomar datos de una venta, no posventa (10-dic, radios a Sogamoso).
+      const yaCompro = pedidosDelCliente.some((p) => p && !p.anulado);
+      const soloCorreccionesDeVenta = corregido.cambios.every(
+        (c) => c.despues !== null && (!yaCompro || !PAUSAN.has(c.clave))
+      );
       revisionHumana = {
         motivo: "promesa_sin_respaldo",
         detalle: corregido.cambios.map((c) => `${c.clave}: "${c.antes}"`).join(" · "),
