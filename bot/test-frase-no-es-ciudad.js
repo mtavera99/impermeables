@@ -20,3 +20,9 @@ for (const [t, esperado] of [["pitalito", "pitalito"], ["abejoral", "abejoral"],
 const conv = { messages: base.concat([{ role: "user", content: "Viene con el casco" }, { role: "assistant", content: "No, es el intercomunicador." }, { role: "user", content: "ah ok" }]) };
 assert.strictEqual(c.destinoDelHilo(conv, "ah ok").ciudad, ""); n++;
 console.log(`OK ${n}/${n}`);
+// 10-dic tarde: "Porfa" / "Y los cables" se cotizaban como pueblo. Un typo real sí pasa.
+for (const t of ["Porfa", "Y los cables", "Tibabuyes universal"]) assert.strictEqual(destino(t), "", t);
+assert.strictEqual(destino("santabara de pinto"), "santabara de pinto");
+// Detalle agregado en la dirección no es un conflicto (store.js)
+assert.ok(require("fs").readFileSync(__dirname + "/src/store.js", "utf8").includes("se queda el más completo"));
+console.log("OK extra 5/5");

@@ -2286,6 +2286,7 @@ function saveOrder(order, contexto = {}) {
     if (repetido && !repetido.guia) {
       const j = indiceDePedido(orders, repetido.id || repetido.fecha);
       const diferencias = [];
+      const mejoras = {};
       for (const campo of ["nombre", "celular", "ciudad", "direccion", "color", "talla", "pago"]) {
         const nuevo = String(record[campo] == null ? "" : record[campo]).trim();
         const viejo = String(repetido[campo] == null ? "" : repetido[campo]).trim();
@@ -2294,7 +2295,23 @@ function saveOrder(order, contexto = {}) {
         // radios quedó en REVISAR por una tilde. Se usa la misma comparación por
         // significado que el resto del archivo (sin tildes, sin signos, misma ciudad).
         if (!nuevo || mismoValorDeCampo(campo, nuevo, viejo)) continue;
+        // 🔴 10-dic: "Hospital La Vega (sobre las perimetrales)" vs "Hospital La
+        // Vega", o "Azul (2XL) y Morado (L)" vs "Azul y Morado", dejaban el pedido
+        // en REVISAR y al cliente esperando con el chat en pausa. Si un valor es el
+        // otro con más o menos detalle, no hay conflicto: se queda el más completo.
+        if (campo === "direccion" || campo === "color") {
+          const pal = (v) => aplanarTexto(v).split(/\s+/).filter(Boolean);
+          const pn = pal(nuevo), pv = pal(viejo);
+          const dentro = (a, b) => a.length > 0 && a.every((w) => b.includes(w));
+          if (dentro(pn, pv)) continue;
+          if (dentro(pv, pn)) { mejoras[campo] = nuevo; continue; }
+        }
         diferencias.push(`${campo}: el pedido guardado dice "${viejo || "(vacío)"}" y el cliente ahora dice "${nuevo}"`);
+      }
+      if (j !== -1 && !diferencias.length && Object.keys(mejoras).length) {
+        orders[j] = { ...orders[j], ...mejoras };
+        writeJSON(ORDERS_FILE, orders);
+        console.log(`🔧 ${record.nombre || "?"}: el cliente agregó detalle (${Object.keys(mejoras).join(", ")}); se actualizó sin revisión.`);
       }
       if (j !== -1 && diferencias.length) {
         orders[j] = {

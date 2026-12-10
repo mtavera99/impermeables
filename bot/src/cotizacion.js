@@ -979,10 +979,51 @@ const PALABRAS_DE_FRASE = new Set(
     "quiero queria quisiera necesito pense pensaba crei era eran es son esta estan " +
     "gracias molestia disculpa disculpe perdon pena favor precio precios vale cuesta " +
     "cuanto foto fotos video talla color colores interesa gusta pero porque igual " +
-    "bueno listo claro ok okay vale hola buenas buenos dias tardes noches entonces " +
+    "porfa porfis plis cables bueno listo claro ok okay vale hola buenas buenos dias tardes noches entonces " +
     "garantia pago pagar envio enviar mandar manda mandame recoger llamar llame " +
     "audifonos intercomunicador intercomunicadores impermeable radios radio").split(" ")
 );
+// ¿Se parece a un municipio real? DIVIPOLA + tarifario, con tolerancia a typos
+// ("abejoral", "sanbisente"). Lo que no se parece a ninguno (un barrio, una
+// vereda, "Porfa", "Y los cables") no se toma como destino: se vuelve a preguntar.
+let _municipiosConocidos = null;
+function municipiosConocidos() {
+  if (_municipiosConocidos) return _municipiosConocidos;
+  const plano = (x) => sinTilde(x).replace(/[^a-z ]+/g, " ").replace(/\s+/g, " ").trim();
+  const set = new Set();
+  const add = (x) => {
+    const p = plano(x);
+    if (!p) return;
+    set.add(p.replace(/ /g, ""));
+    set.add(p.replace(/^(el|la|los|las) /, "").replace(/ /g, ""));
+  };
+  try { for (const r of require("./divipola-municipios.json")) add(r[1]); } catch (e) {}
+  for (const b of Object.values(fletes.BANDAS || {})) for (const c of b.ciudades || []) add(c);
+  for (const c of Object.keys(fletes.ZONA_DIFICIL_ACCESO || {})) add(c);
+  _municipiosConocidos = { set, lista: [...set], plano };
+  return _municipiosConocidos;
+}
+function distancia(a, b) {
+  if (Math.abs(a.length - b.length) > 3) return 9;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return prev[b.length];
+}
+function pareceMunicipio(cand) {
+  const { set, lista, plano } = municipiosConocidos();
+  const p = plano(cand).replace(/^(el|la|los|las) /, "").replace(/ /g, "");
+  if (!p || p.length < 3) return false;
+  if (set.has(p)) return true;
+  const tope = p.length <= 7 ? 1 : p.length <= 11 ? 2 : 3;
+  return lista.some((m) => distancia(p, m) <= tope);
+}
+
 function esFraseYNoLugar(cand) {
   const palabras = sinTilde(String(cand || "")).toLowerCase().split(/[^a-zñ]+/).filter(Boolean);
   return palabras.some((p) => PALABRAS_DE_FRASE.has(p));
@@ -1390,7 +1431,7 @@ function destinoDelHilo(conv, userText) {
     // "San Onofre Sucre" y después todo pedido que dijera "San Onofre" quedaba
     // frenado por ciudad_distinta.
     const leido = municipioEn(userText);
-    if (leido && !esFraseYNoLugar(leido.municipio)) {
+    if (leido && !esFraseYNoLugar(leido.municipio) && pareceMunicipio(leido.municipio)) {
       return { ciudad: leido.ciudad, varias: [], origen: "respuesta_a_la_pregunta" };
     }
   }
@@ -1454,7 +1495,7 @@ function destinoDelHilo(conv, userText) {
     // perdiendo su destino dos mensajes más tarde.
     if (botPidioCiudad(messages.slice(0, i))) {
       const leido = municipioEn(texto);
-      if (leido && !esFraseYNoLugar(leido.municipio)) {
+      if (leido && !esFraseYNoLugar(leido.municipio) && pareceMunicipio(leido.municipio)) {
         return { ciudad: leido.ciudad, varias: [], origen: "historial · respondio_la_pregunta" };
       }
     }
