@@ -1218,7 +1218,7 @@ async function generateReply(phone, userText) {
   // Interrapidísimo en Jamundí" (correcto) de prometer una sede concreta.
   const ctxPromesas = {
     ciudad: cot.ok ? cot.ciudad : "",
-    referencia: sedeEspecificaEn(userText, cot.ok ? cot.ciudad : ""),
+    referencia: sedeEspecificaEn(userText, cot.ok ? cot.ciudad : "", { soloNombrePropio: true }),
   };
   const chequeoPromesas = promesas.revisar(reply, ctxPromesas);
   if (!chequeoPromesas.ok) {
@@ -1235,11 +1235,19 @@ async function generateReply(phone, userText) {
       // país", se corregía a "Nuestra bodega está en Bogotá" (bien) y el chat
       // quedaba en pausa (mal): 5+ leads callados en un día. Si lo único
       // corregido fue la ubicación, la respuesta ya es cierta: se sigue atendiendo.
-      const soloUbicacion = corregido.cambios.every((c) => c.clave === "ubicacion_equivocada" && c.despues !== null);
+      // 10-dic (revisión de ~3.000 chats): unos 40 chats de VENTA quedaron en
+      // pausa por correcciones que ya estaban bien hechas ("quedan pocas" →
+      // "hay disponibilidad", "llega mañana" → "1 a 3 días hábiles", "estamos
+      // en todo el país" → "la bodega está en Bogotá"). El cliente ya recibió la
+      // versión cierta: pausar solo lo dejaba sin respuesta. Se sigue pausando
+      // cuando el bot afirmó haber hecho algo o conocer el estado del despacho:
+      // eso es posventa y lo tiene que ver una persona.
+      const PAUSAN = new Set(["operacion_ya_hecha", "conoce_el_despacho"]);
+      const soloCorreccionesDeVenta = corregido.cambios.every((c) => c.despues !== null && !PAUSAN.has(c.clave));
       revisionHumana = {
         motivo: "promesa_sin_respaldo",
         detalle: corregido.cambios.map((c) => `${c.clave}: "${c.antes}"`).join(" · "),
-        ...(soloUbicacion ? { sinPausa: true, silencioso: true } : {}),
+        ...(soloCorreccionesDeVenta ? { sinPausa: true, silencioso: true } : {}),
       };
     } else {
       console.warn(

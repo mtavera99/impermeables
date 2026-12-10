@@ -745,7 +745,13 @@ const datosBase = {
     // server.js antes de llamarlo— así que la prueba pasaba por un camino que en
     // producción no existe: el bot callado no habría armado ese pedido.
     // ==========================================================================
-    chequear("13· 🔑 el chat quedó en pausa de verdad", store.isPaused(tel) === true);
+    // 🔁 10-dic: DECISIÓN NUEVA. La revisión de ~3.000 chats mostró unos 40 chats de
+    // venta callados por pausas tras correcciones que ya habían salido bien. La
+    // frase falsa ya no llega al cliente, así que la venta sigue: no se pausa.
+    chequear(
+      "13· 🔑 la corrección ya salió cierta: el chat SIGUE atendido (10-dic)",
+      store.isPaused(tel) === false && t.revisionHumana && t.revisionHumana.sinPausa === true
+    );
 
     const fuenteServer = require("fs").readFileSync(`${__dirname}/src/server.js`, "utf8");
     chequear(
@@ -760,7 +766,7 @@ const datosBase = {
       return turno(tel, texto, "(el bot no debería llegar acá)");
     };
     const r1 = await comoEnProduccion("¿y cuándo me llega?");
-    chequear("13· 🔑 el cliente escribe y el bot NO contesta", r1.pausado === true && r1.reply === null);
+    chequear("13· 🔑 el cliente escribe y el bot SÍ contesta", r1.pausado !== true);
     chequear(
       "13· y NO se creó ningún pedido mientras estaba en pausa",
       store.todosLosPedidos().filter((p) => p.telefono_chat === tel).length === 0,

@@ -962,6 +962,32 @@ function noEsUnDestino(texto) {
   return RE_NO_ES_DESTINO.some((re) => re.test(crudo));
 }
 
+// ============================================================================
+// 🔴 10-dic (revisión de ~3.000 chats): después de "¿para qué ciudad sería?",
+// CUALQUIER respuesta se tomaba como municipio. "Pero vende casco", "Viene con el
+// casco" y "Disculpa la molestia" se cotizaron como pueblos de banda E: "...$25.100
+// de envío a Pero vende casco". Un municipio no lleva estas palabras; una frase sí.
+// Solo aplica a la respuesta a la pregunta: un nombre reconocido entra por otro lado.
+// ============================================================================
+const MUNICIPIOS_CON_DEPTO_EN_EL_NOMBRE = [
+  "santa fe de antioquia", "ciudad bolivar", "el carmen de bolivar", "san jacinto del cauca",
+  "puerto boyaca", "manaure balcon del cesar", "san juan del cesar", "puerto santander",
+  "puerto narino", "san jose del guaviare",
+];
+const PALABRAS_DE_FRASE = new Set(
+  ("casco cascos vende venden vendes viene vienen trae traen tiene tienen tienes " +
+    "quiero queria quisiera necesito pense pensaba crei era eran es son esta estan " +
+    "gracias molestia disculpa disculpe perdon pena favor precio precios vale cuesta " +
+    "cuanto foto fotos video talla color colores interesa gusta pero porque igual " +
+    "bueno listo claro ok okay vale hola buenas buenos dias tardes noches entonces " +
+    "garantia pago pagar envio enviar mandar manda mandame recoger llamar llame " +
+    "audifonos intercomunicador intercomunicadores impermeable radios radio").split(" ")
+);
+function esFraseYNoLugar(cand) {
+  const palabras = sinTilde(String(cand || "")).toLowerCase().split(/[^a-zñ]+/).filter(Boolean);
+  return palabras.some((p) => PALABRAS_DE_FRASE.has(p));
+}
+
 function municipioEn(texto) {
   const crudo = String(texto == null ? "" : texto);
   // ⛔ La guarda del bug del 29-sep. Ver `noEsUnDestino`.
@@ -971,7 +997,12 @@ function municipioEn(texto) {
   // 🔑 El departamento se quita ANTES de medir el largo de la frase. Si no,
   // "Campo de la Cruz Atlántico" son cinco palabras y se descartaba entero.
   let sinDepto = crudo;
-  if (depto) {
+  // 🔴 10-dic: "Puerto Boyacá" quedaba en "Puerto" porque "Boyacá" se tomaba como
+  // el departamento y se recortaba. Estos municipios llevan el departamento en
+  // su propio nombre (DIVIPOLA): si el texto los nombra, no se recorta.
+  const plano = sinTilde(crudo).toLowerCase();
+  const conDeptoEnElNombre = MUNICIPIOS_CON_DEPTO_EN_EL_NOMBRE.some((m) => plano.includes(m));
+  if (depto && !conDeptoEnElNombre) {
     const i = sinTilde(crudo).lastIndexOf(depto);
     if (i > 0) sinDepto = crudo.slice(0, i).replace(/[\s,.;:]+$/, "");
   }
@@ -1359,7 +1390,9 @@ function destinoDelHilo(conv, userText) {
     // "San Onofre Sucre" y después todo pedido que dijera "San Onofre" quedaba
     // frenado por ciudad_distinta.
     const leido = municipioEn(userText);
-    if (leido) return { ciudad: leido.ciudad, varias: [], origen: "respuesta_a_la_pregunta" };
+    if (leido && !esFraseYNoLugar(leido.municipio)) {
+      return { ciudad: leido.ciudad, varias: [], origen: "respuesta_a_la_pregunta" };
+    }
   }
 
   // El cliente dice su municipio sin que nadie le haya preguntado.
@@ -1421,7 +1454,7 @@ function destinoDelHilo(conv, userText) {
     // perdiendo su destino dos mensajes más tarde.
     if (botPidioCiudad(messages.slice(0, i))) {
       const leido = municipioEn(texto);
-      if (leido) {
+      if (leido && !esFraseYNoLugar(leido.municipio)) {
         return { ciudad: leido.ciudad, varias: [], origen: "historial · respondio_la_pregunta" };
       }
     }

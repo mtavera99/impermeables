@@ -1719,6 +1719,9 @@ app.get("/chats-de-producto", (req, res) => {
       if (producto && prod !== producto && delAnuncio !== producto) continue;
       salida.push({
         tel: "…" + String(tel).slice(-4),
+        // 10-dic: con ids=1 se devuelve el id del chat (el mismo de /chat?id=)
+        // para poder reactivar el bot en lote desde chats_cli. Detrás del token.
+        ...(req.query.ids === "1" ? { id: tel } : {}),
         producto: prod,
         anuncio_id: (c.anuncio && (c.anuncio.source_id || c.anuncio.anuncio_id)) || "",
         pausado: Boolean(c.paused),

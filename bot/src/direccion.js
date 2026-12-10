@@ -333,7 +333,7 @@ const aplanarSede = (s) =>
  *
  * @returns {string} el nombre de la sede pedida, o "" si no pidió ninguna
  */
-function sedeEspecificaEn(direccionTexto, ciudad) {
+function sedeEspecificaEn(direccionTexto, ciudad, opciones = {}) {
   const crudo = String(direccionTexto == null ? "" : direccionTexto);
   if (!crudo.trim()) return "";
   if (!RE_OFICINA.test(aplanarSede(crudo))) return "";
@@ -345,9 +345,13 @@ function sedeEspecificaEn(direccionTexto, ciudad) {
     .map((w) => w.trim())
     .filter(Boolean);
 
-  for (const palabra of trozos) {
+  for (const [i, palabra] of trozos.entries()) {
     const plana = aplanarSede(palabra);
     if (plana.length < 4) continue;
+    // 10-dic: sobre un MENSAJE libre (no una dirección) salía "Mándalo" o
+    // "reclamo" como sede: "tomando Manda como referencia de tu zona". Ahí solo
+    // cuenta un nombre propio que no sea la primera palabra de la frase.
+    if (opciones.soloNombrePropio && (i === 0 || !/^[A-ZÁÉÍÓÚÑ]/.test(palabra))) continue;
     if (NO_ES_SEDE.has(plana)) continue;
     if (RE_NOMBRE_TRANSPORTADORA.test(plana)) continue;
     // La ciudad no es una sede: es el destino.

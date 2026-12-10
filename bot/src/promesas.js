@@ -243,7 +243,9 @@ const REEMPLAZOS = {
     "El conjunto va encima de la ropa y la bolsa es amplia; si querés te confirmo las medidas exactas antes de que lo pidas",
   ajuste_de_talla:
     "Te recomiendo pedir una talla más de la que usás normalmente, porque va encima de la ropa",
-  escasez_inventada: "Hay disponibilidad, así que podés pedirlo con calma",
+  // 10-dic: era "Hay disponibilidad, así que podés pedirlo con calma": le
+  // decía al cliente que no había apuro, justo cuando iba a decidir.
+  escasez_inventada: "Hay disponibilidad, así que te lo podemos despachar de una",
   // 🔑 Tono tranquilo y corto, sin advertencias. Es el ejemplo que dio el dueño:
   // se confirma la entrega en oficina, se usa lo que el cliente dijo como
   // REFERENCIA de su zona, y se promete lo único que sí controlamos — avisarle la
