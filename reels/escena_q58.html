@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #0B1014;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    color: #fff;
+  }
+  #stage { width: 1080px; height: 1920px; position: relative; }
+  canvas { display: block; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+</div>
+<script>
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+const W = 1080, H = 1920;
+
+const CARD = { x: 0, y: 0, w: 1080, h: 1920, r: 0 };
+
+function easeOutCubic(x) {
+  x = Math.max(0, Math.min(1, x));
+  return 1 - Math.pow(1 - x, 3);
+}
+function easeInOut(x) {
+  x = Math.max(0, Math.min(1, x));
+  return x * x * (3 - 2 * x);
+}
+
+function roundRectPath(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawPill(cx, cy, text, opts = {}) {
+  const font = opts.font || "800 34px -apple-system, 'Helvetica Neue', Arial";
+  const padX = opts.padX || 30, padY = opts.padY || 16;
+  const bg = opts.bg || "rgba(11,16,20,0.84)";
+  const fg = opts.fg || "#FFFFFF";
+  const border = opts.border || null;
+  const glow = opts.glow || null;
+
+  ctx.save();
+  ctx.font = font;
+  const tw = ctx.measureText(text).width;
+  const th = parseInt(font.match(/(\d+)px/)[1], 10);
+  const bx = cx - tw / 2 - padX;
+  const by = cy - th / 2 - padY;
+  const bw = tw + padX * 2;
+  const bh = th + padY * 2;
+
+  if (glow) {
+    ctx.shadowColor = glow;
+    ctx.shadowBlur = 22;
+  }
+  roundRectPath(bx, by, bw, bh, bh / 2);
+  ctx.fillStyle = bg;
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  if (border) {
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = border;
+    ctx.stroke();
+  }
+  ctx.fillStyle = fg;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, cx, cy + 2);
+  ctx.restore();
+}
+
+// =========================================================================
+// SUBTÍTULOS VIRALES SOBRE PANTALLA COMPLETA (con viñeta superior limpia)
+// =========================================================================
+function drawTopArea(t, dur, groups, spec) {
+  // Viñeta superior sutil para legibilidad perfecta sobre pantalla completa
+  const topGrad = ctx.createLinearGradient(0, 0, 0, 540);
+  topGrad.addColorStop(0, "rgba(8,12,16,0.92)");
+  topGrad.addColorStop(0.68, "rgba(8,12,16,0.68)");
+  topGrad.addColorStop(1, "rgba(8,12,16,0)");
+  ctx.fillStyle = topGrad;
+  ctx.fillRect(0, 0, W, 540);
+
+  // Barra de progreso superior
+  const prog = Math.min(1, t / Math.max(0.1, dur));
+  ctx.fillStyle = "rgba(255,255,255,0.12)";
+  ctx.fillRect(0, 0, W, 8);
+  const gProg = ctx.createLinearGradient(0, 0, W * prog, 0);
+  gProg.addColorStop(0, "#F59E0B");
+  gProg.addColorStop(1, "#EF4444");
+  ctx.fillStyle = gProg;
+  ctx.fillRect(0, 0, W * prog, 8);
+
+  if (t < 2.0) {
+    const sc = 0.92 + 0.08 * easeOutCubic(t / 0.45);
+    ctx.save();
+    ctx.translate(W / 2, 295);
+    ctx.scale(sc, sc);
+    drawPill(0, -165, "BIKERPRO · CIENCIA EN RUTA", {
+      font: "800 28px -apple-system, 'Helvetica Neue', Arial",
+      bg: "rgba(15,23,42,0.85)", fg: "#F59E0B", border: "rgba(245,158,11,0.55)", padX: 26, padY: 11
+    });
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.lineJoin = "round";
+    ctx.font = "800 78px -apple-system, 'Helvetica Neue', Arial";
+    ctx.lineWidth = 12;
+    ctx.strokeStyle = "rgba(0,0,0,0.75)";
+    ctx.strokeText(spec.portada_top, 0, -52);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillText(spec.portada_top, 0, -52);
+
+    ctx.font = "900 104px -apple-system, 'Helvetica Neue', Arial";
+    ctx.lineWidth = 14;
+    ctx.strokeText(spec.portada_bot, 0, 62);
+    ctx.fillStyle = "#F59E0B";
+    ctx.fillText(spec.portada_bot, 0, 62);
+    ctx.restore();
+    return;
+  }
+
+  // Karaoke viral por frases naturales (2-3 palabras, palabra activa con pop + contorno limpio)
+  let active = null;
+  for (const g of groups) {
+    if (t >= g.s && t <= g.e + 0.30) { active = g; break; }
+  }
+  if (!active) {
+    for (let i = groups.length - 1; i >= 0; i--) {
+      if (t >= groups[i].s) { active = groups[i]; break; }
+    }
+  }
+  if (!active) return;
+
+  const wlist = active.words;
+  // Dividir en 1 o 2 líneas según ancho real (máx 860px por línea)
+  ctx.save();
+  ctx.font = "900 72px -apple-system, 'Helvetica Neue', Arial";
+  ctx.textBaseline = "middle";
+  ctx.textAlign = "center";
+  ctx.lineJoin = "round";
+  const sp = 24;
+
+  const lines = [];
+  let cur = [];
+  let curW = 0;
+  for (const item of wlist) {
+    const ww = ctx.measureText(item.w).width;
+    if (cur.length && curW + sp + ww > 880) {
+      lines.push(cur);
+      cur = [item];
+      curW = ww;
+    } else {
+      cur.push(item);
+      curW += (cur.length > 1 ? sp : 0) + ww;
+    }
+  }
+  if (cur.length) lines.push(cur);
+
+  const startY = lines.length === 2 ? 250 : 300;
+  lines.forEach((line, li) => {
+    const widths = line.map(it => ctx.measureText(it.w).width);
+    const totalW = widths.reduce((a, b) => a + b, 0) + sp * (line.length - 1);
+    let x = (W - totalW) / 2;
+    const y = startY + li * 96;
+    line.forEach((it, idx) => {
+      const isNow = t >= it.s && t <= it.e + 0.14;
+      const cxWord = x + widths[idx] / 2;
+      ctx.save();
+      ctx.translate(cxWord, y);
+      if (isNow) ctx.scale(1.07, 1.07);
+      ctx.lineWidth = 13;
+      ctx.strokeStyle = "rgba(0,0,0,0.82)";
+      ctx.strokeText(it.w, 0, 0);
+      ctx.shadowColor = isNow ? "rgba(255,255,255,0.45)" : "rgba(0,0,0,0.6)";
+      ctx.shadowBlur = isNow ? 16 : 6;
+      ctx.fillStyle = isNow ? "#FFFFFF" : "rgba(226,232,240,0.52)";
+      ctx.fillText(it.w, 0, 0);
+      ctx.restore();
+      x += widths[idx] + sp;
+    });
+  });
+  ctx.restore();
+}
+
+// =========================================================================
+// DIBUJO DE CASCO VECTORIAL DETALLADO (con degradados y visera)
+// =========================================================================
+function drawDetailedHelmet(cx, cy, r, primaryColor, facingRight = true, ledColor = "#22C55E", t = 0) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  if (!facingRight) ctx.scale(-1, 1);
+
+  // Sombra base
+  ctx.shadowColor = "rgba(0,0,0,0.5)";
+  ctx.shadowBlur = 24;
+
+  // Calota principal con degradado
+  const g = ctx.createRadialGradient(-r * 0.25, -r * 0.35, r * 0.1, 0, 0, r * 1.1);
+  g.addColorStop(0, primaryColor === "red" ? "#EF4444" : "#3B82F6");
+  g.addColorStop(0.65, primaryColor === "red" ? "#B91C1C" : "#1E3A5F");
+  g.addColorStop(1, "#0F172A");
+
+  ctx.beginPath();
+  ctx.moveTo(-r * 0.92, r * 0.32);
+  ctx.bezierCurveTo(-r * 1.05, -r * 0.72, -r * 0.15, -r * 1.08, r * 0.62, -r * 0.72);
+  ctx.bezierCurveTo(r * 0.98, -r * 0.52, r * 1.08, 0.05 * r, r * 0.95, r * 0.52);
+  ctx.bezierCurveTo(r * 0.72, r * 0.85, r * 0.08, r * 0.92, -r * 0.58, r * 0.76);
+  ctx.bezierCurveTo(-r * 0.85, r * 0.68, -r * 0.92, r * 0.45, -r * 0.92, r * 0.32);
+  ctx.closePath();
+  ctx.fillStyle = g;
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = "rgba(255,255,255,0.22)";
+  ctx.stroke();
+
+  // Visera oscura con brillo
+  const vg = ctx.createLinearGradient(0, -r * 0.45, r * 0.95, r * 0.28);
+  vg.addColorStop(0, "#0F172A");
+  vg.addColorStop(0.5, "#1E293B");
+  vg.addColorStop(1, "#334155");
+  ctx.beginPath();
+  ctx.moveTo(r * 0.15, -r * 0.42);
+  ctx.quadraticCurveTo(r * 0.88, -r * 0.38, r * 0.96, r * 0.16);
+  ctx.quadraticCurveTo(r * 0.55, r * 0.34, r * 0.12, r * 0.12);
+  ctx.closePath();
+  ctx.fillStyle = vg;
+  ctx.fill();
+  ctx.strokeStyle = "rgba(56,189,248,0.5)";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  // Reflejo blanco suave en visera
+  ctx.beginPath();
+  ctx.moveTo(r * 0.28, -r * 0.28);
+  ctx.quadraticCurveTo(r * 0.62, -r * 0.26, r * 0.74, -r * 0.02);
+  ctx.strokeStyle = "rgba(255,255,255,0.35)";
+  ctx.lineWidth = 5;
+  ctx.lineCap = "round";
+  ctx.stroke();
+
+  // Módulo intercomunicador Q58 Max en el lateral
+  roundRectPath(-r * 0.35, r * 0.22, r * 0.68, r * 0.30, 14);
+  ctx.fillStyle = "#0B111A";
+  ctx.fill();
+  ctx.strokeStyle = "#475569";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  // LED parpadeante del Q58 Max
+  const pulse = 0.55 + 0.45 * Math.sin(t * 7);
+  ctx.beginPath();
+  ctx.arc(r * 0.14, r * 0.37, 6.5, 0, Math.PI * 2);
+  ctx.fillStyle = ledColor;
+  ctx.shadowColor = ledColor;
+  ctx.shadowBlur = 14 * pulse;
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  ctx.restore();
+}
+
+// =========================================================================
+// ESCENA 1 (0% - 24%): MOTO RODANDO A 80+ KM/H + VIENTO AERODINÁMICO VIVO
+// =========================================================================
+function drawScene1(t, localT) {
+  const { x, y, w, h } = CARD;
+  // Cielo degradado nocturno
+  const sky = ctx.createLinearGradient(x, y, x, y + h);
+  sky.addColorStop(0, "#0F172A");
+  sky.addColorStop(0.55, "#172538");
+  sky.addColorStop(1, "#1E293B");
+  ctx.fillStyle = sky;
+  ctx.fillRect(x, y, w, h);
+
+  // Skyline nocturno en paralaje lento (anclado a roadY = 1140)
+  const cityShift = (t * 95) % 420;
+  ctx.fillStyle = "#111A27";
+  for (let bx = x - 420; bx < x + w + 420; bx += 140) {
+    const bh = 220 + ((Math.abs(bx) * 37) % 240);
+    const by = y + 1140 - bh;
+    ctx.fillRect(bx - cityShift, by, 118, bh);
+    // Ventanitas encendidas
+    ctx.fillStyle = "rgba(250,204,21,0.35)";
+    for (let wy = by + 24; wy < y + 1110; wy += 42) {
+      if ((bx + wy) % 3 === 0) ctx.fillRect(bx - cityShift + 18, wy, 16, 14);
+      if ((bx + wy) % 2 === 0) ctx.fillRect(bx - cityShift + 68, wy, 16, 14);
+    }
+    ctx.fillStyle = "#111A27";
+  }
+
+  // Baranda vial (centrada en pantalla completa)
+  const roadY = y + 1140;
+  ctx.fillStyle = "#263242";
+  ctx.fillRect(x, roadY - 36, w, 16);
+  const postShift = (t * 580) % 180;
+  for (let px = x - 180; px < x + w + 180; px += 180) {
+    ctx.fillRect(px - postShift, roadY - 40, 14, 42);
+  }
+
+  // Asfalto + líneas blancas a 80+ km/h
+  const roadGrad = ctx.createLinearGradient(x, roadY, x, y + h);
+  roadGrad.addColorStop(0, "#334155");
+  roadGrad.addColorStop(1, "#1E293B");
+  ctx.fillStyle = roadGrad;
+  ctx.fillRect(x, roadY, w, y + h - roadY);
+
+  // Línea blanca continua superior
+  ctx.fillStyle = "rgba(255,255,255,0.65)";
+  ctx.fillRect(x, roadY + 12, w, 6);
+
+  // Líneas punteadas corriendo rápido
+  const dashShift = (t * 1150) % 260;
+  ctx.fillStyle = "#FFFFFF";
+  for (let lx = x - 260; lx < x + w + 260; lx += 260) {
+    ctx.fillRect(lx - dashShift, roadY + 235, 130, 18);
+  }
+
+  // MOTO DEPORTIVA ANIMADA (suspensión + ruedas girando)
+  const mx = x + w * 0.50;
+  const bounce = Math.sin(t * 22) * 4;
+  const my = roadY + 135 + bounce;
+
+  // Sombra bajo la moto
+  ctx.fillStyle = "rgba(0,0,0,0.45)";
+  ctx.beginPath();
+  ctx.ellipse(mx, roadY + 205, 255, 22, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Ruedas girando con radios reales
+  const wheelAngle = t * 24;
+  [mx - 175, mx + 175].forEach((wx) => {
+    const wy = my + 20;
+    ctx.save();
+    ctx.translate(wx, wy);
+    // Neumático
+    ctx.beginPath();
+    ctx.arc(0, 0, 88, 0, Math.PI * 2);
+    ctx.fillStyle = "#0F1419";
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "#475569";
+    ctx.stroke();
+    // Rin
+    ctx.beginPath();
+    ctx.arc(0, 0, 56, 0, Math.PI * 2);
+    ctx.fillStyle = "#1E293B";
+    ctx.fill();
+    ctx.strokeStyle = "#EF4444";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    // Radios girando
+    ctx.rotate(wheelAngle);
+    ctx.strokeStyle = "#94A3B8";
+    ctx.lineWidth = 5;
+    for (let s = 0; s < 5; s++) {
+      const a = (s * Math.PI * 2) / 5;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(Math.cos(a) * 52, Math.sin(a) * 52);
+      ctx.stroke();
+    }
+    ctx.restore();
+  });
+
+  // Carenado rojo deportivo + escape
+  ctx.save();
+  // Escape
+  ctx.fillStyle = "#64748B";
+  ctx.beginPath();
+  ctx.moveTo(mx - 195, my + 12);
+  ctx.lineTo(mx - 90, my + 24);
+  ctx.lineTo(mx - 95, my + 48);
+  ctx.lineTo(mx - 205, my + 32);
+  ctx.closePath();
+  ctx.fill();
+
+  // Cuerpo rojo degradado
+  const bgMoto = ctx.createLinearGradient(mx - 200, my - 120, mx + 210, my + 40);
+  bgMoto.addColorStop(0, "#EF4444");
+  bgMoto.addColorStop(1, "#991B1B");
+  ctx.fillStyle = bgMoto;
+  ctx.beginPath();
+  ctx.moveTo(mx - 210, my - 72);
+  ctx.lineTo(mx - 55, my - 65);
+  ctx.lineTo(mx + 45, my - 115);
+  ctx.lineTo(mx + 185, my - 88);
+  ctx.lineTo(mx + 225, my - 35);
+  ctx.lineTo(mx + 115, my + 25);
+  ctx.lineTo(mx - 95, my + 15);
+  ctx.closePath();
+  ctx.fill();
+
+  // Luz LED delantera encendida con haz
+  const beam = ctx.createLinearGradient(mx + 210, my - 58, mx + 480, my + 10);
+  beam.addColorStop(0, "rgba(255,255,255,0.55)");
+  beam.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = beam;
+  ctx.beginPath();
+  ctx.moveTo(mx + 205, my - 65);
+  ctx.lineTo(mx + 470, my - 105);
+  ctx.lineTo(mx + 470, my + 35);
+  ctx.closePath();
+  ctx.fill();
+
+  // Siluetas piloto + pasajero
+  ctx.fillStyle = "#111827";
+  // Piloto torso
+  roundRectPath(mx - 10, my - 205, 88, 125, 34);
+  ctx.fill();
+  // Pasajero torso
+  roundRectPath(mx - 115, my - 215, 86, 130, 34);
+  ctx.fill();
+  ctx.restore();
+
+  // Cascos detallados
+  drawDetailedHelmet(mx + 56, my - 245, 58, "red", true, "#22C55E", t);
+  drawDetailedHelmet(mx - 62, my - 262, 55, "blue", true, "#38BDF8", t);
+
+  // ONDAS AERODINÁMICAS DE VIENTO ANIMADAS (fluyendo de derecha a izquierda!)
+  ctx.save();
+  ctx.lineCap = "round";
+  for (let i = 0; i < 6; i++) {
+    const baseY = my - 325 + i * 36;
+    const speedX = 720 + i * 65;
+    const phase = (t * 6 + i * 0.9);
+    ctx.beginPath();
+    for (let sx = x + w + 20; sx >= x - 20; sx -= 18) {
+      // Elevación aerodinámica sobre los cascos
+      const distHead = Math.abs(sx - (mx + 10));
+      const bump = Math.exp(-(distHead * distHead) / 28000) * (-55 + i * 8);
+      // Turbulencia detrás de los cascos (sx < mx - 80)
+      const turb = sx < mx - 60 ? Math.sin(sx * 0.045 + phase * 3.5) * (16 + i * 2) : Math.sin(sx * 0.015 + phase) * 5;
+      const sy = baseY + bump + turb;
+      if (sx === x + w + 20) ctx.moveTo(sx, sy);
+      else ctx.lineTo(sx, sy);
+    }
+    const wg = ctx.createLinearGradient(x, baseY, x + w, baseY);
+    wg.addColorStop(0, "rgba(56,189,248,0.08)");
+    wg.addColorStop(0.45, "rgba(56,189,248,0.85)");
+    wg.addColorStop(1, "rgba(255,255,255,0.35)");
+    ctx.strokeStyle = wg;
+    ctx.lineWidth = i % 2 === 0 ? 5 : 3.5;
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Badges animados (zona segura debajo de subtítulos y arriba de controles IG)
+  const kmh = Math.min(92, Math.floor(74 + localT * 4.2));
+  drawPill(x + 185, y + 515, `${kmh} km/h`, { bg: "rgba(11,16,20,0.88)", fg: "#F59E0B", border: "#F59E0B" });
+  drawPill(x + w - 210, y + 515, "TURBULENCIA", { bg: "rgba(127,29,29,0.9)", fg: "#FFF", border: "#EF4444", font: "800 30px -apple-system, Arial" });
+  drawPill(W / 2, y + h - 220, "EL VIENTO TAPA TU VOZ", { bg: "rgba(11,16,20,0.9)", fg: "#FFF", border: "#F59E0B" });
+}
+
+// =========================================================================
+// ESCENA 2 (24% - 49%): CASCO + ONDAS ROJAS PULSANTES + MEDIDOR 95 dB VIVO
+// =========================================================================
+function drawScene2(t, localT) {
+  const { x, y, w, h } = CARD;
+  const bg = ctx.createRadialGradient(W / 2, y + 920, 40, W / 2, y + 920, 820);
+  bg.addColorStop(0, "#1E293B");
+  bg.addColorStop(1, "#0D141D");
+  ctx.fillStyle = bg;
+  ctx.fillRect(x, y, w, h);
+
+  // Casco grande al centro
+  const hcx = W / 2 - 40, hcy = y + 910;
+  drawDetailedHelmet(hcx, hcy, 225, "red", false, "#EF4444", t);
+
+  // Ondas sonoras ROJAS expandiéndose en tiempo real hacia el oído
+  ctx.save();
+  for (let i = 0; i < 5; i++) {
+    const p = ((t * 1.6) + i * 0.2) % 1.0;
+    const rad = 50 + p * 310;
+    const alpha = (1 - p) * 0.9;
+    ctx.beginPath();
+    ctx.arc(hcx + 35, hcy + 15, rad, -0.85, 0.85);
+    ctx.strokeStyle = `rgba(239,68,68,${alpha.toFixed(2)})`;
+    ctx.lineWidth = 10 * (1 - p * 0.5);
+    ctx.shadowColor = "#EF4444";
+    ctx.shadowBlur = 22;
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  drawPill(W / 2, y + 515, "RUIDO DENTRO DEL CASCO", { bg: "rgba(11,16,20,0.88)", fg: "#F59E0B", border: "#F59E0B", font: "800 30px -apple-system, Arial" });
+
+  // Panel medidor de decibeles animado (zona segura sobre controles de IG)
+  const px = x + 56, py = y + h - 555, pw = w - 112, ph = 355;
+  roundRectPath(px, py, pw, ph, 28);
+  ctx.fillStyle = "rgba(11,16,20,0.88)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(71,85,105,0.65)";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  const grow = easeOutCubic(Math.min(1, localT / 1.4));
+  const bars = [
+    { lbl: "Hablar normal", pct: 0.60, col: "#22C55E", txt: "60 dB" },
+    { lbl: "Tráfico urbano", pct: 0.78, col: "#EAB308", txt: "78 dB" },
+    { lbl: "Viento a 80+ km/h", pct: 0.95, col: "#EF4444", txt: "95 dB · COMO UNA LICUADORA" },
+  ];
+  bars.forEach((b, i) => {
+    const by = py + 32 + i * 104;
+    ctx.font = "700 28px -apple-system, 'Helvetica Neue', Arial";
+    ctx.fillStyle = "#CBD5E1";
+    ctx.textAlign = "left";
+    ctx.fillText(b.lbl, px + 30, by + 12);
+
+    const maxW = pw - 60;
+    const jitter = i === 2 ? Math.sin(t * 24) * 14 : 0;
+    const fw = Math.max(40, maxW * b.pct * grow + jitter);
+    roundRectPath(px + 30, by + 32, maxW, 50, 14);
+    ctx.fillStyle = "#1E293B";
+    ctx.fill();
+    roundRectPath(px + 30, by + 32, Math.min(maxW, fw), 50, 14);
+    ctx.fillStyle = b.col;
+    ctx.fill();
+
+    ctx.font = "800 28px -apple-system, 'Helvetica Neue', Arial";
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillText(b.txt, px + 50, by + 66);
+  });
+}
+
+// =========================================================================
+// ESCENA 3 (49% - 69%): VISTA CENITAL TOP-DOWN EN MOVIMIENTO + CÁMARA LENTA
+// =========================================================================
+function drawScene3(t, localT) {
+  const { x, y, w, h } = CARD;
+  // Pasto verde bosque
+  ctx.fillStyle = "#355834";
+  ctx.fillRect(x, y, w, h);
+
+  // Carretera asfalto central
+  const rx = x + 195, rw = w - 390;
+  ctx.fillStyle = "#3E4754";
+  ctx.fillRect(rx, y, rw, h);
+
+  // Líneas blancas laterales
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(rx + 14, y, 10, h);
+  ctx.fillRect(rx + rw - 24, y, 10, h);
+
+  // Velocidad en cámara lenta después de 1.5s
+  const slowMo = localT > 1.5 ? 0.35 : 1.0;
+  const scroll = (localT * 420 * slowMo) % 160;
+
+  // Línea amarilla central moviéndose
+  ctx.fillStyle = "#EAB308";
+  for (let ly = y - 160; ly < y + h + 160; ly += 160) {
+    ctx.fillRect(W / 2 - 7, ly + scroll, 14, 78);
+  }
+
+  // Árboles en movimiento a ambos lados
+  const treeScroll = (localT * 380 * slowMo) % 340;
+  for (let ty = y - 340; ty < y + h + 340; ty += 340) {
+    [
+      [x + 88, ty + treeScroll, 62],
+      [x + 125, ty + 165 + treeScroll, 42],
+      [x + w - 92, ty + 80 + treeScroll, 66],
+      [x + w - 120, ty + 240 + treeScroll, 46],
+    ].forEach(([tx, tyy, tr]) => {
+      ctx.beginPath();
+      ctx.arc(tx + 8, tyy + 10, tr, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(0,0,0,0.22)";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(tx, tyy, tr, 0, Math.PI * 2);
+      ctx.fillStyle = "#264626";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(tx - tr * 0.2, tyy - tr * 0.2, tr * 0.65, 0, Math.PI * 2);
+      ctx.fillStyle = "#3D6B37";
+      ctx.fill();
+    });
+  }
+
+  // Carro adelante frenando
+  const carX = W / 2 + 52, carY = y + 660, carW = 165, carH = 275;
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,0.45)";
+  ctx.shadowBlur = 20;
+  roundRectPath(carX, carY, carW, carH, 34);
+  ctx.fillStyle = "#E2E8F0";
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  // Parabrisas y techo
+  roundRectPath(carX + 20, carY + 62, carW - 40, 140, 18);
+  ctx.fillStyle = "#1E293B";
+  ctx.fill();
+  roundRectPath(carX + 28, carY + 95, carW - 56, 76, 12);
+  ctx.fillStyle = "#CBD5E1";
+  ctx.fill();
+
+  // Luces de freno ROJAS con glow pulsante
+  const brakeGlow = 0.7 + 0.3 * Math.sin(t * 16);
+  ctx.shadowColor = "#EF4444";
+  ctx.shadowBlur = 32 * brakeGlow;
+  ctx.fillStyle = "#EF4444";
+  ctx.fillRect(carX + 16, carY + carH - 14, 44, 16);
+  ctx.fillRect(carX + carW - 60, carY + carH - 14, 44, 16);
+  ctx.restore();
+
+  // Moto acercándose peligrosamente
+  const motoProg = easeOutCubic(Math.min(1, localT / 4.0));
+  const motoY = (y + h - 380) - motoProg * 150;
+  const motoX = W / 2 + 134;
+
+  // Zona roja punteada de peligro entre moto y carro
+  const zoneTop = carY + carH + 20;
+  const zoneBot = motoY - 22;
+  if (zoneBot > zoneTop + 40) {
+    ctx.save();
+    roundRectPath(carX - 8, zoneTop, carW + 16, zoneBot - zoneTop, 18);
+    ctx.fillStyle = "rgba(239,68,68,0.34)";
+    ctx.fill();
+    ctx.setLineDash([14, 10]);
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "#F59E0B";
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.save();
+    ctx.textAlign = "center";
+    ctx.font = "900 40px -apple-system, 'Helvetica Neue', Arial";
+    ctx.fillStyle = "#FFFFFF";
+    const midZ = (zoneTop + zoneBot) / 2;
+    ctx.fillText("45 METROS", carX + carW / 2, midZ - 14);
+    ctx.fillStyle = "#F59E0B";
+    ctx.fillText("A CIEGAS", carX + carW / 2, midZ + 34);
+    ctx.restore();
+  }
+
+  // Moto vista cenital
+  ctx.save();
+  ctx.translate(motoX, motoY);
+  roundRectPath(-24, -10, 48, 128, 22);
+  ctx.fillStyle = "#DC2626";
+  ctx.fill();
+  // Manubrio
+  ctx.fillStyle = "#94A3B8";
+  ctx.fillRect(-46, 16, 92, 10);
+  // Casco del piloto (girando levemente hacia atrás!)
+  const headTurn = Math.sin(t * 4) * 0.4;
+  ctx.rotate(headTurn);
+  ctx.beginPath();
+  ctx.arc(0, 52, 26, 0, Math.PI * 2);
+  ctx.fillStyle = "#0F172A";
+  ctx.fill();
+  ctx.strokeStyle = "#F59E0B";
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  ctx.restore();
+
+  drawPill(W / 2, y + 515, "VOLTEAR 2 SEGUNDOS = PELIGRO", { bg: "rgba(127,29,29,0.92)", fg: "#FFF", border: "#EF4444", font: "800 30px -apple-system, Arial" });
+  if (localT > 1.5) {
+    drawPill(x + 175, y + 615, "cámara lenta", { bg: "rgba(11,16,20,0.82)", fg: "#E2E8F0", border: "#64748B", font: "700 26px -apple-system, Arial", padX: 20, padY: 10 });
+  }
+  drawPill(W / 2, y + h - 220, "NUNCA QUITES LA VISTA DE LA VÍA", { bg: "rgba(11,16,20,0.9)", fg: "#F59E0B", border: "#F59E0B", font: "800 30px -apple-system, Arial" });
+}
+
+// =========================================================================
+// ESCENA 4 (69% - 100%): SOLUCIÓN Q58 MAX — ONDAS SENOIDALES VERDES VIVAS
+// =========================================================================
+function drawScene4(t, localT) {
+  const { x, y, w, h } = CARD;
+  const bg = ctx.createRadialGradient(W / 2, y + 920, 30, W / 2, y + 920, 820);
+  bg.addColorStop(0, "#142634");
+  bg.addColorStop(1, "#0D151E");
+  ctx.fillStyle = bg;
+  ctx.fillRect(x, y, w, h);
+
+  drawPill(W / 2, y + 515, "SOLUCIÓN: INTERCOMUNICADOR Q58 MAX", {
+    bg: "rgba(20,83,45,0.92)", fg: "#FFF", border: "#22C55E", font: "800 30px -apple-system, Arial"
+  });
+
+  // Ondas senoidales verdes animadas fluyendo continuamente entre ambos cascos
+  const hy = y + 915;
+  const xL = x + 280, xR = x + w - 280;
+  ctx.save();
+  for (let wv = 0; wv < 3; wv++) {
+    ctx.beginPath();
+    for (let px = xL; px <= xR; px += 6) {
+      const norm = (px - xL) / (xR - xL);
+      const env = Math.sin(norm * Math.PI);
+      const amp = (28 + wv * 14) * env;
+      const py = hy + Math.sin(norm * 10 - t * (7 + wv * 1.5) + wv * 2) * amp;
+      if (px === xL) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = wv === 0 ? "#22C55E" : wv === 1 ? "#34D399" : "rgba(56,189,248,0.8)";
+    ctx.lineWidth = wv === 0 ? 6 : 3.5;
+    ctx.shadowColor = "#22C55E";
+    ctx.shadowBlur = 18;
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Dos cascos detallados frente a frente con Q58 LED parpadeante
+  const floatL = Math.sin(t * 3.2) * 8;
+  const floatR = Math.sin(t * 3.2 + 1.5) * 8;
+  drawDetailedHelmet(x + 215, hy + floatL, 152, "red", true, "#22C55E", t);
+  drawDetailedHelmet(x + w - 215, hy + floatR, 152, "blue", false, "#38BDF8", t + 0.5);
+
+  // Beneficios entrando escalonados
+  const items = [
+    { delay: 0.2, y: y + 1255, txt: "REDUCCIÓN DE RUIDO DE VIENTO", col: "#22C55E" },
+    { delay: 0.8, y: y + 1370, txt: "HASTA 1 KM CASCO A CASCO · LUZ LED", col: "#38BDF8" },
+    { delay: 1.4, y: y + 1485, txt: "GPS · MÚSICA · LLAMADAS SIN SOLTAR", col: "#F59E0B" },
+  ];
+  items.forEach((it) => {
+    if (localT >= it.delay) {
+      const p = easeOutCubic(Math.min(1, (localT - it.delay) / 0.45));
+      ctx.save();
+      ctx.globalAlpha = p;
+      drawPill(W / 2, it.y + (1 - p) * 24, it.txt, {
+        bg: "rgba(15,23,42,0.9)", fg: "#FFFFFF", border: it.col, font: "800 31px -apple-system, Arial"
+      });
+      ctx.restore();
+    }
+  });
+
+  // CTA final pulsante (en zona segura sobre el pie de IG)
+  const ctaScale = 1 + 0.025 * Math.sin(t * 6);
+  ctx.save();
+  ctx.translate(W / 2, y + h - 245);
+  ctx.scale(ctaScale, ctaScale);
+  drawPill(0, 0, "COMENTA 'Q58' · PAGO CONTRA ENTREGA", {
+    bg: "#F59E0B", fg: "#0B1014", glow: "rgba(245,158,11,0.55)", font: "900 35px -apple-system, Arial", padX: 38, padY: 20
+  });
+  ctx.restore();
+}
+
+// =========================================================================
+// FUNCIÓN PRINCIPAL LLAMADA POR PLAYWRIGHT EN CADA FRAME (t en segundos)
+// =========================================================================
+window.renderAt = function (t, dur, groups, spec) {
+  ctx.fillStyle = "#0B1014";
+  ctx.fillRect(0, 0, W, H);
+
+  // Escena 100% pantalla completa de borde a borde
+  const pct = t / Math.max(0.1, dur);
+  if (pct < 0.24) {
+    drawScene1(t, t);
+  } else if (pct < 0.49) {
+    drawScene2(t, t - dur * 0.24);
+  } else if (pct < 0.69) {
+    drawScene3(t, t - dur * 0.49);
+  } else {
+    drawScene4(t, t - dur * 0.69);
+  }
+
+  // Subtítulos y portada encima de la escena pantalla completa
+  drawTopArea(t, dur, groups, spec);
+};
+</script>
+</body>
+</html>

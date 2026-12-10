@@ -335,8 +335,30 @@ function esSoloCortesia(texto) {
 }
 
 /** ¿Está pidiendo explícitamente OTRA compra? */
+// ============================================================================
+// 🔴 "SI LAS COSAS SALEN BIEN NECESITO OTROS" NO ES UNA COMPRA (10-dic)
+//
+// Caso radios Alvarado: el cliente confirmó y escribió "muchas gracias, si las
+// cosas salen bien necesito otros". RE_OTRA_COMPRA lo leyó como compra
+// adicional, que está EXENTA del antiduplicados, y los dos bloques que la IA
+// reemitió después entraron como pedidos nuevos: 3 pedidos por una venta.
+//
+// 🔑 Una intención condicionada o a futuro no es comprar ahora. Si la frase trae
+// una condición o un "más adelante", no cuenta como compra adicional.
+// ============================================================================
+const RE_COMPRA_CONDICIONAL = new RegExp(
+  [
+    "\\bsi\\s+(las cosas|todo|me|les|nos|funciona|funcionan|salen|sale|resulta|resultan|van|va|quedo|quedamos|sirve|sirven|gusta|gustan)\\b",
+    "\\b(mas adelante|despues|luego|en otra ocasion|otro dia|otra vez sera|proximamente|a futuro|en un futuro|el otro mes|el proximo mes|mas tarde)\\b",
+    "\\b(de pronto|tal vez|talvez|quizas|quiza|puede que|a lo mejor|seguramente|ojala)\\b",
+    "\\bcuando\\s+(me|lleguen|llegue|tenga|tengamos|pruebe|probemos|vea|veamos|reciba|recibamos|salgan|funcionen)\\b",
+  ].join("|")
+);
+
 function pideOtraCompra(texto) {
-  return RE_OTRA_COMPRA.test(plano(texto));
+  const t = plano(texto);
+  if (!RE_OTRA_COMPRA.test(t)) return false;
+  return !RE_COMPRA_CONDICIONAL.test(t);
 }
 
 /**

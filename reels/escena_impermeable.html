@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #070B14; font-family: Arial, Helvetica, sans-serif; }
+  canvas { display: block; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W = 1080, H = 1920;
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+
+const C = {
+  bg1: "#070B14",
+  bg2: "#0F172A",
+  cyan: "#38BDF8",
+  amber: "#F59E0B",
+  red: "#EF4444",
+  green: "#22C55E",
+  white: "#FFFFFF",
+  slate: "#94A3B8",
+  muted: "#E2E8F0",
+};
+
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const easeOut = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawPill(x, y, text, color, bg, fontSize = 30) {
+  ctx.save();
+  ctx.font = `900 ${fontSize}px Arial`;
+  const tw = ctx.measureText(text).width;
+  const pw = tw + 52, ph = fontSize + 28;
+  roundRect(x - pw / 2, y - ph / 2, pw, ph, ph / 2);
+  ctx.fillStyle = bg;
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = color;
+  ctx.stroke();
+  ctx.fillStyle = color;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, x, y + 2);
+  ctx.restore();
+}
+
+function drawRain(t, intensity = 1, yMax = H) {
+  ctx.save();
+  ctx.strokeStyle = `rgba(56,189,248,${0.32 * intensity})`;
+  ctx.lineWidth = 3;
+  for (let i = 0; i < 75; i++) {
+    const rx = ((i * 173 + t * 520) % (W + 200)) - 100;
+    const ry = ((i * 257 + t * 1450) % (yMax + 160)) - 80;
+    ctx.beginPath();
+    ctx.moveTo(rx, ry);
+    ctx.lineTo(rx - 26, ry + 58);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawMotoRain(t, progress) {
+  const sky = ctx.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, "#050A14");
+  sky.addColorStop(0.55, "#0B162C");
+  sky.addColorStop(1, "#090E1A");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, H);
+
+  const roadY = 1230;
+  ctx.fillStyle = "#0F172A";
+  ctx.fillRect(0, roadY, W, H - roadY);
+  ctx.fillStyle = "#475569";
+  ctx.fillRect(0, roadY, W, 6);
+
+  // Rayas carretera + charcos
+  const dashOffset = (t * 720) % 190;
+  ctx.fillStyle = "rgba(255,255,255,0.85)";
+  for (let x = -190; x < W + 190; x += 190) {
+    ctx.fillRect(x - dashOffset, roadY + 135, 105, 14);
+  }
+  for (let i = 0; i < 4; i++) {
+    const px = ((i * 340 - t * 680) % (W + 300) + W + 300) % (W + 300) - 150;
+    ctx.fillStyle = "rgba(56,189,248,0.16)";
+    ctx.beginPath();
+    ctx.ellipse(px, roadY + 75 + (i % 2) * 110, 85, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Moto + piloto con impermeable filtrándose
+  const bob = Math.sin(t * 14) * 3;
+  const mx = W * 0.5, my = roadY - 12 + bob;
+  ctx.save();
+  ctx.translate(mx, my);
+
+  // Sombra
+  ctx.fillStyle = "rgba(0,0,0,0.5)";
+  ctx.beginPath(); ctx.ellipse(0, 12, 235, 22, 0, 0, Math.PI * 2); ctx.fill();
+
+  // Ruedas
+  for (const wx of [-145, 145]) {
+    ctx.beginPath(); ctx.arc(wx, -68, 72, 0, Math.PI * 2);
+    ctx.fillStyle = "#111827"; ctx.fill();
+    ctx.lineWidth = 10; ctx.strokeStyle = "#334155"; ctx.stroke();
+    const ang = t * 14;
+    for (let k = 0; k < 5; k++) {
+      const a = ang + (k * Math.PI * 2) / 5;
+      ctx.beginPath();
+      ctx.moveTo(wx, -68);
+      ctx.lineTo(wx + Math.cos(a) * 52, -68 + Math.sin(a) * 52);
+      ctx.strokeStyle = "#94A3B8"; ctx.lineWidth = 4; ctx.stroke();
+    }
+  }
+
+  // Chasis moto
+  ctx.beginPath();
+  ctx.moveTo(-185, -138); ctx.lineTo(-45, -112); ctx.lineTo(75, -148);
+  ctx.lineTo(180, -118); ctx.lineTo(135, -62); ctx.lineTo(-140, -68);
+  ctx.closePath();
+  ctx.fillStyle = "#DC2626"; ctx.fill();
+
+  // Luz frontal
+  const lg = ctx.createLinearGradient(175, -125, 420, -90);
+  lg.addColorStop(0, "rgba(253,224,71,0.55)");
+  lg.addColorStop(1, "rgba(253,224,71,0)");
+  ctx.fillStyle = lg;
+  ctx.beginPath(); ctx.moveTo(175, -125); ctx.lineTo(440, -175); ctx.lineTo(440, -45); ctx.closePath(); ctx.fill();
+
+  // Piloto con chaqueta impermeable filtrándose (mancha azul creciendo)
+  roundRect(-38, -280, 96, 130, 32);
+  ctx.fillStyle = "#1E293B"; ctx.fill();
+  const wetAlpha = 0.25 + 0.45 * Math.sin(t * 4) * 0.5 + 0.35;
+  ctx.fillStyle = `rgba(56,189,248,${wetAlpha})`;
+  ctx.beginPath(); ctx.ellipse(15, -215, 28, 42, 0, 0, Math.PI * 2); ctx.fill();
+
+  // Casco
+  ctx.beginPath(); ctx.arc(16, -320, 48, 0, Math.PI * 2);
+  ctx.fillStyle = "#E11D48"; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(22, -338); ctx.lineTo(64, -326); ctx.lineTo(58, -298); ctx.lineTo(22, -304); ctx.closePath();
+  ctx.fillStyle = "#38BDF8"; ctx.fill();
+  ctx.restore();
+
+  drawRain(t, 1.1, roadY + 260);
+
+  // Cronómetro 00:15 MIN + alerta arriba
+  const minVal = Math.min(15, Math.floor(progress * 22));
+  drawPill(250, 560, `00:${String(minVal).padStart(2, "0")} MIN BAJO LLUVIA`, C.amber, "rgba(245,158,11,0.16)", 28);
+  drawPill(790, 560, "FILTRACIÓN ACTIVA", C.red, "rgba(239,68,68,0.18)", 28);
+  drawPill(W / 2, 1650, "EL AGUA SE CUELA POR EL PECHO", C.white, "rgba(15,23,42,0.92)", 30);
+}
+
+function drawMicroZoom(t, progress) {
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "#080D1A");
+  bg.addColorStop(1, "#0B1324");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  drawPill(W / 2, 540, "ZOOM MICROSCÓPICO · COSTURA CON HILO", C.red, "rgba(239,68,68,0.16)", 28);
+
+  // Dos capas de plástico unidas por costura de aguja e hilo
+  const cx = W / 2, cy = 1040;
+  roundRect(110, cy - 290, 860, 580, 42);
+  ctx.fillStyle = "#111C33"; ctx.fill();
+  ctx.lineWidth = 4; ctx.strokeStyle = "rgba(239,68,68,0.45)"; ctx.stroke();
+
+  // Costura central con huecos visibles
+  ctx.fillStyle = "#1E293B";
+  ctx.fillRect(140, cy - 16, 800, 32);
+
+  for (let i = 0; i < 8; i++) {
+    const hx = 200 + i * 95;
+    // Hueco de aguja
+    ctx.beginPath(); ctx.arc(hx, cy, 18, 0, Math.PI * 2);
+    ctx.fillStyle = "#060B16"; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = C.amber; ctx.stroke();
+
+    // Hilo cruzando
+    ctx.beginPath(); ctx.moveTo(hx - 14, cy - 22); ctx.lineTo(hx + 14, cy + 22);
+    ctx.strokeStyle = "#CBD5E1"; ctx.lineWidth = 5; ctx.stroke();
+
+    // Gotas azules entrando por los huecos a 60 km/h
+    const dropY = ((t * 320 + i * 70) % 240);
+    ctx.beginPath();
+    ctx.arc(hx, cy + 24 + dropY, 12, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(56,189,248,${1 - dropY / 240})`;
+    ctx.fill();
+  }
+
+  // Flechas de presión de aire 60 km/h
+  drawPill(cx, cy - 220, "PRESIÓN DEL VIENTO A 60 KM/H", C.cyan, "rgba(56,189,248,0.14)", 26);
+  drawPill(cx, cy + 225, "CADA PUNTADA = MILES DE HUEQUITOS", C.red, "rgba(239,68,68,0.18)", 28);
+
+  drawPill(W / 2, 1650, "POR AHÍ ENTRA EL AGUA A TU ROPA", C.amber, "rgba(245,158,11,0.15)", 30);
+}
+
+function drawTermosellado(t) {
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "#06111B");
+  bg.addColorStop(1, "#0B1628");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  drawPill(W / 2, 540, "PVC SILICONADO CALIBRE 8 · TERMOSELLADO", C.green, "rgba(34,197,94,0.16)", 28);
+
+  // Barrera curva hermética repeliendo gotas
+  const cy = 1040;
+  roundRect(110, cy - 290, 860, 580, 42);
+  ctx.fillStyle = "#0F1D32"; ctx.fill();
+  ctx.lineWidth = 4; ctx.strokeStyle = "rgba(34,197,94,0.6)"; ctx.stroke();
+
+  // Unión fundida verde brillante (0 huecos)
+  ctx.shadowColor = C.green; ctx.shadowBlur = 24;
+  ctx.fillStyle = C.green;
+  ctx.fillRect(150, cy - 12, 780, 24);
+  ctx.shadowBlur = 0;
+
+  // Gotas rebotando arriba sin pasar abajo
+  for (let i = 0; i < 10; i++) {
+    const gx = 190 + i * 76;
+    const phase = (t * 2.2 + i * 0.37) % 1;
+    const gy = phase < 0.5
+      ? (cy - 210) + phase * 2 * 185
+      : (cy - 25) - (phase - 0.5) * 2 * 90;
+    const spread = phase >= 0.5 ? (phase - 0.5) * 70 * (i % 2 === 0 ? 1 : -1) : 0;
+    ctx.beginPath();
+    ctx.arc(gx + spread, gy, 11, 0, Math.PI * 2);
+    ctx.fillStyle = C.cyan;
+    ctx.fill();
+  }
+
+  drawPill(W / 2, cy - 215, "LLUVIA REBOTA · 0 FILTRACIONES", C.cyan, "rgba(56,189,248,0.14)", 26);
+  drawPill(W / 2, cy + 145, "UNIONES FUNDIDAS SIN UN SOLO HUECO", C.green, "rgba(34,197,94,0.16)", 28);
+  drawPill(W / 2, 1650, "CERO AGUA EN PECHO Y ENTREPIERNA", C.white, "rgba(15,23,42,0.92)", 30);
+}
+
+function drawProducto(t) {
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "#08121E");
+  bg.addColorStop(1, "#0B101D");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  drawPill(W / 2, 540, "CONJUNTO IMPERMEABLE BIKERPRO · 4 PIEZAS", C.green, "rgba(34,197,94,0.16)", 28);
+
+  const pulse = 1 + Math.sin(t * 5) * 0.03;
+  // Chaqueta + Pantalón + Zapatones + Bolsa estilizados
+  ctx.save();
+  ctx.translate(W / 2, 930);
+  ctx.scale(pulse, pulse);
+
+  // Glow
+  ctx.shadowColor = "rgba(56,189,248,0.35)";
+  ctx.shadowBlur = 40;
+
+  // Chaqueta
+  roundRect(-150, -210, 300, 230, 36);
+  ctx.fillStyle = "#1E293B"; ctx.fill();
+  ctx.lineWidth = 5; ctx.strokeStyle = "#475569"; ctx.stroke();
+
+  // Franja reflectiva neón
+  ctx.fillStyle = "#FACC15";
+  ctx.fillRect(-146, -105, 292, 22);
+
+  // Capota
+  ctx.beginPath(); ctx.arc(0, -225, 65, Math.PI, 0); ctx.fillStyle = "#334155"; ctx.fill();
+
+  // Pantalón
+  roundRect(-110, 35, 95, 190, 22); ctx.fillStyle = "#1E293B"; ctx.fill();
+  roundRect(15, 35, 95, 190, 22); ctx.fillStyle = "#1E293B"; ctx.fill();
+  ctx.fillStyle = "#FACC15";
+  ctx.fillRect(-108, 120, 91, 16);
+  ctx.fillRect(17, 120, 91, 16);
+
+  // Zapatones a los lados
+  drawPill(-290, 140, "ZAPATONES", C.cyan, "rgba(56,189,248,0.16)", 24);
+  drawPill(290, 140, "BOLSA", C.cyan, "rgba(56,189,248,0.16)", 24);
+  ctx.restore();
+
+  drawPill(W / 2, 1300, "CHAQUETA · PANTALÓN · ZAPATONES · BOLSA", C.white, "rgba(255,255,255,0.08)", 28);
+  drawPill(W / 2, 1410, "$59.900 + ENVÍO · PAGO CONTRA ENTREGA", C.amber, "rgba(245,158,11,0.16)", 30);
+
+  // Botón CTA
+  ctx.save();
+  ctx.shadowColor = "rgba(245,158,11,0.5)";
+  ctx.shadowBlur = 32;
+  roundRect(W / 2 - 390, 1540, 780, 96, 48);
+  ctx.fillStyle = C.amber;
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "#0A0E17";
+  ctx.font = "900 31px Arial";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("COMENTA 'LLUVIA' · PAGO CONTRA ENTREGA", W / 2, 1589);
+  ctx.restore();
+}
+
+function drawSubtitles(t, groups, spec) {
+  const topGrad = ctx.createLinearGradient(0, 0, 0, 520);
+  topGrad.addColorStop(0, "rgba(5,8,15,0.92)");
+  topGrad.addColorStop(0.65, "rgba(5,8,15,0.62)");
+  topGrad.addColorStop(1, "rgba(5,8,15,0)");
+  ctx.fillStyle = topGrad;
+  ctx.fillRect(0, 0, W, 520);
+
+  if (t < 2.2) {
+    drawPill(W / 2, 135, "BIKERPRO · CIENCIA EN RUTA", C.amber, "rgba(245,158,11,0.14)", 26);
+    ctx.save();
+    ctx.textAlign = "center";
+    ctx.lineJoin = "round";
+    ctx.font = "900 66px Arial";
+    ctx.lineWidth = 14; ctx.strokeStyle = "#000000"; ctx.strokeText(spec.portada_top, W / 2, 265);
+    ctx.fillStyle = "#FFFFFF"; ctx.fillText(spec.portada_top, W / 2, 265);
+
+    ctx.font = "900 84px Arial";
+    ctx.lineWidth = 16; ctx.strokeStyle = "#000000"; ctx.strokeText(spec.portada_bot, W / 2, 375);
+    ctx.fillStyle = C.amber; ctx.fillText(spec.portada_bot, W / 2, 375);
+    ctx.restore();
+    return;
+  }
+
+  let g = groups.find((x) => t >= x.s - 0.06 && t <= x.e + 0.18);
+  if (!g) g = groups.find((x) => t < x.s) || groups[groups.length - 1];
+  if (!g) return;
+
+  ctx.save();
+  ctx.font = "900 66px Arial";
+  ctx.textBaseline = "middle";
+  ctx.lineJoin = "round";
+  const words = g.words;
+  const gap = 24;
+  const widths = words.map((w) => ctx.measureText(w.w).width);
+  const totalW = widths.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
+  let x = (W - totalW) / 2;
+  const y = 305;
+
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    const active = t >= w.s - 0.04 && t <= w.e + 0.08;
+    const cxWord = x + widths[i] / 2;
+    ctx.save();
+    ctx.translate(cxWord, y);
+    if (active) ctx.scale(1.07, 1.07);
+    ctx.textAlign = "center";
+    ctx.lineWidth = 13;
+    ctx.strokeStyle = "rgba(0,0,0,0.92)";
+    ctx.strokeText(w.w, 0, 0);
+    if (active) {
+      ctx.shadowColor = "rgba(255,255,255,0.45)";
+      ctx.shadowBlur = 18;
+      ctx.fillStyle = "#FFFFFF";
+    } else {
+      ctx.fillStyle = "rgba(226,232,240,0.52)";
+    }
+    ctx.fillText(w.w, 0, 0);
+    ctx.restore();
+    x += widths[i] + gap;
+  }
+  ctx.restore();
+}
+
+window.renderAt = function (t, dur, groups, spec) {
+  ctx.clearRect(0, 0, W, H);
+  const p = clamp(t / dur, 0, 1);
+
+  if (p < 0.25) drawMotoRain(t, p / 0.25);
+  else if (p < 0.52) drawMicroZoom(t, (p - 0.25) / 0.27);
+  else if (p < 0.76) drawTermosellado(t);
+  else drawProducto(t);
+
+  drawSubtitles(t, groups, spec);
+
+  const grad = ctx.createLinearGradient(0, 0, W * p, 0);
+  grad.addColorStop(0, C.amber);
+  grad.addColorStop(1, C.red);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W * p, 9);
+};
+</script>
+</body>
+</html>

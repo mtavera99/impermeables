@@ -1909,6 +1909,19 @@ function esPedidoDuplicado(orders, nuevo) {
   return null;
 }
 
+const VENTANA_ADICIONAL_REPETIDA_MS = 2 * 60 * 60 * 1000; // 2 horas
+
+/** Una compra adicional idéntica de este cliente, guardada hace poco. */
+function adicionalYaGuardada(orders, nuevo, ahora = Date.now()) {
+  for (const o of pedidosDelMismoCliente(orders, nuevo)) {
+    if (o.compra_adicional !== true || o.anulado) continue;
+    if (!mismoPedido(o, nuevo)) continue;
+    const cuando = new Date(o.fecha).getTime();
+    if (Number.isFinite(cuando) && ahora - cuando <= VENTANA_ADICIONAL_REPETIDA_MS) return o;
+  }
+  return null;
+}
+
 /**
  * El cliente ya compró antes, pero este pedido NO es idéntico. Puede ser una
  * compra de verdad o el bot confundiéndose: se guarda y se marca.
@@ -2015,7 +2028,13 @@ function saveOrder(order, contexto = {}) {
     // ⚠️ El anti-duplicados NO se retira para nada más: el bloque reemitido por el
     // modelo, que es para lo que existe, se sigue ignorando igual.
     // ======================================================================
-    const repetido = record.compra_adicional === true ? null : esPedidoDuplicado(orders, record);
+    // 🔴 10-dic: la compra adicional se salta el antiduplicados UNA vez. Si ya hay
+    // una compra adicional idéntica de este cliente en las últimas 2 horas, el
+    // bloque nuevo es la IA reemitiéndola, no una tercera compra.
+    const repetido =
+      record.compra_adicional === true
+        ? adicionalYaGuardada(orders, record)
+        : esPedidoDuplicado(orders, record);
     if (record.compra_adicional === true) {
       console.log(
         `🛒 COMPRA ADICIONAL de ${record.nombre || "?"}: el cliente pidió otro pedido ` +

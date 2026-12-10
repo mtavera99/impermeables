@@ -19,3 +19,12 @@ datos-privados/
 # Cache de Python
 __pycache__/
 *.pyc
+
+# Reels: renders (mp4/mp3/png) y dependencias quedan solo en local
+reels/renders/
+reels/node_modules/
+.DS_Store
+reels/sfx/
+reels/cola_publicacion.json
+reels/logs/
+reels/.publicando.lock
