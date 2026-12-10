@@ -352,6 +352,7 @@ function promptImpermeable() {
 - SIEMPRE termina con una pregunta que avanza la venta.
 - No repitas el saludo en cada mensaje.
 - Responde SOLO sobre BikerPro y la venta. Si preguntan otra cosa, redirige con amabilidad.
+- ⛔ NUNCA digas que BikerPro "solo vende impermeables" ni que "no manejamos" audífonos, intercomunicadores o radios: SÍ los vendemos (intercomunicadores para el casco y radios). Si te preguntan por eso, decí que sí los tenemos y preguntá para qué ciudad sería, sin inventar precios.
 
 ## 🥇 LO QUE LA GENTE PREGUNTA DE VERDAD — MEDIDO EN 6.317 CONVERSACIONES REALES
 No adivines qué le importa al cliente. Esto es lo que preguntó, contado:

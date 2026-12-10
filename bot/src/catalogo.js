@@ -1127,6 +1127,11 @@ const SENALES_DE_CATEGORIA = [
   { categoria: "intercomunicador", re: /\bhablar\b[^.]{0,20}\b(?:en|desde|por)\s+(?:la\s+)?mot/, confianza: "media", senal: "hablar en moto" },
   { categoria: "intercomunicador", re: /\bcomunicar\w*\b[^.]{0,25}\bcasco/, confianza: "media", senal: "comunicarse con casco" },
   { categoria: "intercomunicador", re: /\bdiadema\w*\b[^.]{0,15}\bcasco/, confianza: "media", senal: "diadema para casco" },
+  // 10-dic: cliente que entró por el anuncio del impermeable escribió "estoy
+  // interesado en los audífonos, para poner en los cascos" y el bot le contestó
+  // "no manejamos audífonos ni accesorios para cascos". Así lo nombra la gente.
+  { categoria: "intercomunicador", re: /\b(?:aud[ií]fon|auricular|manos\s+libres|bluetooth)\w*\b[^.?!]{0,60}\bcasco|\bcascos?\b[^.?!]{0,30}\b(?:aud[ií]fon|auricular|bluetooth)/, confianza: "media", senal: "audífonos para el casco" },
+  { categoria: "intercomunicador", re: /\bpara\s+(?:poner|instalar|colocar|montar)\w*\s+en\s+(?:el|los|mi|mis|la|las)\s+cascos?\b/, confianza: "media", senal: "para poner en el casco" },
 ];
 
 /** El producto que se asume para una categoría cuando no hay más señales. */
