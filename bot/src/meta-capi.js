@@ -37,6 +37,20 @@ function hashSha256(val) {
   return crypto.createHash("sha256").update(clean).digest("hex");
 }
 
+// Meta acepta eventos con event_time de hasta 7 días atrás. Se manda la hora
+// real del pedido (no la del despacho) para que la compra quede en el día del
+// chat y dentro de la ventana de atribución del clic. Si el pedido es más viejo
+// que ~7 días, o la fecha no sirve, se usa la hora actual.
+const MAX_ATRAS_SEG = 7 * 24 * 3600 - 3600;
+function eventTimeDelPedido(pedido, ahoraMs = Date.now()) {
+  const ahora = Math.floor(ahoraMs / 1000);
+  const t = Date.parse(String((pedido && pedido.fecha) || ""));
+  if (!Number.isFinite(t)) return ahora;
+  const seg = Math.floor(t / 1000);
+  if (seg > ahora || ahora - seg > MAX_ATRAS_SEG) return ahora;
+  return seg;
+}
+
 function construirPayloadPurchase(pedido, ctwaClid, cfg = getConfig()) {
   if (!pedido || pedido.anulado) return null;
   const clid = String(ctwaClid || pedido.ctwa_clid || "").trim();
@@ -62,7 +76,7 @@ function construirPayloadPurchase(pedido, ctwaClid, cfg = getConfig()) {
     data: [
       {
         event_name: "Purchase",
-        event_time: Math.floor(Date.now() / 1000),
+        event_time: eventTimeDelPedido(pedido),
         event_id: eventId,
         action_source: "business_messaging",
         messaging_channel: "whatsapp",
@@ -125,6 +139,7 @@ async function enviarPurchase(pedido, { ctwaClid, fetchFn = fetch, onResult } = 
 }
 
 module.exports = {
+  eventTimeDelPedido,
   getConfig,
   estaActivo,
   normalizarTelefonoCo,
