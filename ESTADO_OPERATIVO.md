@@ -1,7 +1,26 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-09 13:19 (COT)  
+**Última actualización:** 2026-12-11 17:35 (COT)  
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
+
+## Despacho 11-dic (2026-12-11 17:35, Claude Code)
+- **82/82 guías emitidas** por la API B2B, todas pasaron el candado de destino. Por transportadora: Interrapidísimo 41, Coordinadora 35, Envía 6. Recaudo COD: $10.302.000. Anticipados sin recaudo: …8304 ($145.000) y Itagüí …6515 ($77.000).
+- **Manifiestos oficiales cerrados en 99:** Coordinadora `MAN-2026-1211-983C15` (35), Interrapidísimo `MAN-2026-1211-A8D333` (41), Envía `MAN-2026-1211-DEE7B7` (6). Se mandó un PDF de 54 hojas (guías + manifiestos) a los 3 números de impresión: 3/3 ok.
+- **Clientes:** 82/82 guías enviadas, 0 fallidas, `/guias` conciliado. Render dio un 502 a mitad del envío; se retomó en lotes de 8 sin duplicar.
+- **⛔ Servientrega y TCC en pausa** por orden del dueño: en los puntos cobran $1.000 extra por paquete. Quimbaya (…8072) pidió oficina Servientrega y se mandó a oficina Interrapidísimo Quimbaya; ya se le avisó.
+- **Panel (con OK del dueño):**
+  - 11 pedidos pasaron de REVISAR a LISTO.
+  - Anulados: Turbaco …8146 (canceló) y los duplicados de $125.000 de Mosquera …2604 y Soacha …7600.
+  - Itagüí …6955 y Medellín …5938 se registraron de nuevo con $82.000.
+  - Pago verificado: Itagüí $77.000 y el pedido del 6-dic de la guía 64532842323 ($113.000 pagados por Nequi; el reclamo en 99 lo abrió la sesión de Chats). Al cliente se le preguntó si el mensajero cobró.
+  - Se registró el reenvío de Cali (2 V10, $122.000, oficina principal Interrapidísimo): la guía 240067514389 del 3-dic había vuelto devuelta.
+- **No salieron:**
+  - Medellín …8152: el panel dice $125.000 y el chat $122.000.
+  - …7678: la ciudad quedó como "Exacto".
+  - …7407: 4 radios a oficina sin municipio.
+  - …4545: vereda Campo Gala sin municipio.
+  - Siguen en REVISAR: Fonseca y Peque (anticipados sin verificar), radios Bogotá, "Llegar", vereda en Huila, La Vega, Soacha $113.000 y Ciudad Bolívar (retenido).
+- **Candado:** se arregló el falso bloqueo de "El Peñol, Antioquia" (`3683d7b`).
 
 ## Ciudad errada en guías: causa y candado (2026-12-10 noche, Claude Code)
 - Las 15 guías con municipio equivocado (La Primavera, Planadas, Tumaco, San Benito Abad, Santa Fe de Antioquia, Toledo, Arauca) son TODAS Interrapidísimo creadas entre el 30-nov y el 3-dic por `despacho_b2b_30nov.py` (DANE fijos por posición). Los despachos del 5, 9 y 10-dic no tienen ninguna.
