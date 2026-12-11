@@ -742,6 +742,12 @@ function guardarAtribucion(phone, anuncio) {
 
   if (!c.anuncio) {
     c.anuncio = registro; // primer toque: el que trajo al cliente
+  } else if (c.anuncio.source_type === "tiktok-descarte" && anuncio.source_type !== "tiktok-descarte") {
+    // El "TikTok por descarte" es una suposición: si después llega un anuncio
+    // real (referral de Meta o código TT-), ese manda. La suposición se guarda
+    // aparte para poder medir cuánto se equivoca.
+    c.anuncioDescartado = c.anuncio;
+    c.anuncio = registro;
   } else if (c.anuncio.source_id !== anuncio.source_id) {
     // Volvió por otro anuncio. No se pisa el primero: el cliente se paga una
     // vez, pero saber que volvió a hacer clic también dice algo.

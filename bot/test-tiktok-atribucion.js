@@ -53,6 +53,32 @@ store.guardarAtribucion(tel, tiktokAds.atribucion(v10));
 const a = store.atribucionDe(tel);
 chequear("atribución guardada", a && a.source_id === "tiktok:TT-V10A" && a.canal === "tiktok", JSON.stringify(a));
 
+// 4. TikTok por descarte (WhatsApp nativo, sin código)
+const nuevo = { messages: [], paused: false };
+const e = (texto, extra = {}) => tiktokAds.esProbableTikTok({ texto, conv: nuevo, tieneReferral: false, env: {}, ...extra });
+chequear("descarte: 'Hola' nuevo -> TikTok", e("Hola"));
+chequear("descarte: 'Buenas, precio?' -> TikTok", e("Buenas, cuánto vale el combo?"));
+chequear("descarte: prellenado Meta intercom -> no", !e("¡Hola! Quiero la promo de intercomunicadores!"));
+chequear("descarte: prellenado Meta Q58 -> no", !e("¡Hola! Quiero la promo del Q58MAX"));
+chequear("descarte: prellenado Meta info -> no", !e("¡Hola! Quiero más información."));
+chequear("descarte: prellenado Meta radios -> no", !e("¡Hola! Quiero más información de la promo RADIOS!"));
+chequear("descarte: prellenado Meta genérico -> no", !e("¡Hola! Me gustaría conseguir más información sobre esto."));
+chequear("descarte: spam regalo -> no", !e("Presidente X: Regalo Navideño de $300.000 para ti"));
+chequear("descarte: con referral -> no", !e("Hola", { tieneReferral: true }));
+chequear("descarte: chat con historia -> no", !e("Hola", { conv: { messages: [{ role: "user" }] } }));
+chequear("descarte: apagado con env -> no", !e("Hola", { env: { TIKTOK_DESCARTE: "0" } }));
+chequear("descarte: no fija producto", catalogo.productoDelAnuncio(tiktokAds.atribucionDescarte()) == null);
+
+const tel2 = "573000000002";
+store.guardarAtribucion(tel2, tiktokAds.atribucionDescarte());
+store.guardarAtribucion(tel2, { source_id: "120249619616140390", source_type: "ad", titulo: "Intercom" });
+const conv2 = store.getConv(tel2);
+chequear(
+  "descarte: un anuncio real de Meta reemplaza la suposición",
+  conv2.anuncio.source_id === "120249619616140390" && conv2.anuncioDescartado && conv2.anuncioDescartado.source_id === "tiktok:descarte",
+  JSON.stringify(conv2)
+);
+
 fs.rmSync(DIR, { recursive: true, force: true });
 console.log(`\n${ok} ok · ${mal} mal`);
 process.exit(mal ? 1 : 0);

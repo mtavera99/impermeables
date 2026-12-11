@@ -74,4 +74,67 @@ function atribucion(hallado) {
   };
 }
 
-module.exports = { ANUNCIOS, detectar, atribucion };
+// ============================================================================
+// 🎯 TIKTOK POR DESCARTE (11-dic)
+//
+// El anuncio de TikTok ahora abre WhatsApp NATIVO: el enlace wa.me con código
+// mandaba al cliente a una página intermedia en inglés ("Open app") y de 105
+// clics llegó 1 chat. Pero WhatsApp nativo no deja mensaje prellenado, así que
+// el código TT- ya no llega.
+//
+// Queda marcar por DESCARTE: un chat NUEVO (sin historia, ni archivada) que no
+// trae referral de Meta y no empieza con un texto prellenado de Meta
+// ("¡Hola! Quiero la promo…", "¡Hola! Quiero más información…") es
+// probablemente de TikTok. Es una estimación: Meta deja una base de chats "sin
+// anuncio" escritos a mano (~5/día). Por eso va con su propio source_id
+// (`tiktok:descarte`) y NO fija producto: el producto se sigue sacando de lo
+// que diga el cliente, nunca de una heurística.
+//
+// Apagar con TIKTOK_DESCARTE=0 en Render cuando TikTok no esté pautando.
+// ============================================================================
+
+// Los prellenados de los anuncios de Meta (medidos en 2.784 chats, 9 al 11-dic).
+const PRELLENADO_META = /^[¡!]?\s*hola[!.,]?\s*(quiero (la promo|m[aá]s informaci[oó]n)|me gustar[ií]a conseguir m[aá]s informaci[oó]n)/i;
+// Spam de cadenas ("Regalo Navideño…", "acepta mi invitación…") y enlaces.
+const SPAM = /(regalo|invitaci[oó]n|https?:\/\/|www\.)/i;
+
+const SOURCE_DESCARTE = "tiktok:descarte";
+
+/**
+ * ¿Este primer mensaje es probablemente de un anuncio de TikTok?
+ * @param {{texto:string, conv:object, tieneReferral:boolean, env?:object}} p
+ */
+function esProbableTikTok({ texto, conv, tieneReferral, env = process.env }) {
+  if (String(env.TIKTOK_DESCARTE || "1") === "0") return false;
+  if (tieneReferral) return false;
+  const t = String(texto || "").trim();
+  if (!t) return false;
+  // Solo el PRIMER mensaje de un número que nunca escribió.
+  if (conv && ((conv.messages && conv.messages.length) || conv.anuncio)) return false;
+  if (PRELLENADO_META.test(t)) return false;
+  if (SPAM.test(t)) return false;
+  return true;
+}
+
+function atribucionDescarte() {
+  return {
+    source_id: SOURCE_DESCARTE,
+    source_url: null,
+    source_type: "tiktok-descarte",
+    canal: "tiktok",
+    // Sin nombre de producto a propósito: ver arriba.
+    titulo: "TikTok (probable, por descarte)",
+    body: null,
+    ctwa_clid: null,
+  };
+}
+
+module.exports = {
+  ANUNCIOS,
+  detectar,
+  atribucion,
+  esProbableTikTok,
+  atribucionDescarte,
+  SOURCE_DESCARTE,
+  PRELLENADO_META,
+};
