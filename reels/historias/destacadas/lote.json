@@ -1,0 +1,281 @@
+{
+ "nota": "Historias para las destacadas de @bikerproco. Cada grupo = una destacada; la 1a es la portada (ícono).",
+ "destacadas": {
+  "COMO COMPRAR": [
+   "c0_portada",
+   "c1_pasos",
+   "c2_pago",
+   "c3_envios",
+   "c4_contacto"
+  ],
+  "PRODUCTOS": [
+   "p0_portada",
+   "p1_v10",
+   "p2_q58",
+   "p3_radios",
+   "p4_impermeable"
+  ],
+  "GARANTIAS": [
+   "g0_portada",
+   "g1_garantia",
+   "g2_cubre",
+   "g3_como"
+  ],
+  "OPINIONES": [
+   "o0_portada",
+   "o1",
+   "o2",
+   "o3",
+   "o4",
+   "o5",
+   "o6"
+  ]
+ },
+ "historias": [
+  {
+   "id": "c0_portada",
+   "tipo": "portada",
+   "icon": "carrito",
+   "title": "Cómo comprar",
+   "sub": "Fácil, rápido y seguro"
+  },
+  {
+   "id": "c1_pasos",
+   "tipo": "pasos",
+   "tag": "CÓMO COMPRAR",
+   "title": "Tu pedido en <em>3 pasos</em>",
+   "items": [
+    "Escríbenos<small>Por WhatsApp o por mensaje directo en Instagram</small>",
+    "Confirma tus datos<small>Nombre, celular, ciudad y dirección (o la oficina donde lo recoges)</small>",
+    "Recibe tu pedido<small>Te enviamos el número de guía para que lo rastrees</small>"
+   ],
+   "cta": "Escríbenos y tomamos tu pedido 🏍️"
+  },
+  {
+   "id": "c2_pago",
+   "tipo": "pago",
+   "tag": "FORMAS DE PAGO",
+   "title": "Tú eliges <em>cómo pagar</em>",
+   "opts": [
+    {
+     "k": "Contraentrega",
+     "d": "Pagas en efectivo cuando el pedido llega a tus manos. Cero riesgo."
+    },
+    {
+     "k": "Pago anticipado",
+     "pill": "PRECIO ESPECIAL",
+     "d": "Paga por Nequi, Daviplata o Bre-B y obtén un descuento especial. Pregúntalo por el chat."
+    }
+   ],
+   "cta": "¿Dudas? Escríbenos <span>PAGO</span>"
+  },
+  {
+   "id": "c3_envios",
+   "tipo": "lista",
+   "tag": "ENVÍOS",
+   "title": "Llegamos a <em>toda Colombia</em>",
+   "items": [
+    "Despachamos desde nuestra bodega en Bogotá",
+    "Ciudades principales: 1 a 3 días hábiles",
+    "Pueblos y veredas: a domicilio o a la oficina de la transportadora",
+    "Te enviamos la guía por WhatsApp para rastrearla",
+    "Coordinadora, Interrapidísimo, Envía y más"
+   ],
+   "cta": "Pregúntanos el envío a tu ciudad"
+  },
+  {
+   "id": "c4_contacto",
+   "tipo": "contacto",
+   "tag": "ESCRÍBENOS",
+   "title": "Pide <em>aquí</em>",
+   "sub": "Toca <b>@bikerproco</b> y en nuestro perfil encuentras nuestras líneas de WhatsApp.",
+   "lines": [
+    {
+     "l": "WHATSAPP",
+     "n": "Ver en el perfil"
+    },
+    {
+     "l": "INSTAGRAM · MENSAJE DIRECTO",
+     "n": "@bikerproco",
+     "ig": true
+    }
+   ],
+   "cta": "Te respondemos en minutos ⚡",
+   "ctaY": true
+  },
+  {
+   "id": "p0_portada",
+   "tipo": "portada",
+   "icon": "caja",
+   "title": "Productos",
+   "sub": "Lo más pedido por los moteros"
+  },
+  {
+   "id": "p1_v10",
+   "tipo": "producto",
+   "tag": "MÁS VENDIDO",
+   "title": "Combo <em>V10 2X</em>",
+   "img": "../../../docs/img/v10-puesto.png",
+   "pos": "50% 40%",
+   "plabel": "COMBO x2",
+   "price": "$99.900",
+   "chips": [
+    "2 intercomunicadores",
+    "Casco a casco",
+    "Música, GPS y llamadas"
+   ],
+   "note": "No incluye cascos · Envío no incluido",
+   "cta": "Escríbenos <span>V10</span> y te asesoramos"
+  },
+  {
+   "id": "p2_q58",
+   "tipo": "producto",
+   "tag": "PREMIUM",
+   "title": "Combo <em>Q58 Max</em>",
+   "img": "../../../docs/img/q58-pantalla.jpg",
+   "ratio": "1/1",
+   "pos": "50% 50%",
+   "plabel": "COMBO x2",
+   "price": "$129.900",
+   "chips": [
+    "2 intercomunicadores",
+    "Pantalla",
+    "Música, GPS y llamadas"
+   ],
+   "note": "No incluye cascos · Envío no incluido",
+   "cta": "Escríbenos <span>Q58</span> y te asesoramos"
+  },
+  {
+   "id": "p3_radios",
+   "tipo": "producto",
+   "tag": "ENVÍO GRATIS",
+   "title": "Radios <em>Baofeng BF-777S</em>",
+   "img": "../../../docs/img/radio-contenido.jpg",
+   "pos": "50% 35%",
+   "plabel": "PAR x2",
+   "price": "$99.000",
+   "chips": [
+    "4 radios $169.000",
+    "6 radios $229.000",
+    "Sin señal ni minutos"
+   ],
+   "note": "Envío GRATIS a toda Colombia",
+   "cta": "Escríbenos <span>RADIOS</span>"
+  },
+  {
+   "id": "p4_impermeable",
+   "tipo": "producto",
+   "tag": "PARA LA LLUVIA",
+   "title": "Impermeable <em>4 piezas</em>",
+   "img": "../../../docs/img/conjunto-calle.jpg",
+   "pos": "50% 30%",
+   "plabel": "CONJUNTO",
+   "price": "$59.900",
+   "chips": [
+    "Chaqueta + pantalón",
+    "Zapatones + bolsa",
+    "Franja reflectiva de colores"
+   ],
+   "note": "Tallas S a 3XL · Envío no incluido",
+   "cta": "Escríbenos <span>IMPERMEABLE</span>"
+  },
+  {
+   "id": "g0_portada",
+   "tipo": "portada",
+   "icon": "escudo",
+   "title": "Garantías",
+   "sub": "Compra con tranquilidad"
+  },
+  {
+   "id": "g1_garantia",
+   "tipo": "garantia",
+   "tag": "GARANTÍA",
+   "pre": "Todos nuestros productos tienen",
+   "big": "30–90",
+   "bigSub": "DÍAS DE GARANTÍA",
+   "title": "Por <em>defectos de fábrica</em>",
+   "cta": "Según el producto · Pregúntanos"
+  },
+  {
+   "id": "g2_cubre",
+   "tipo": "lista",
+   "tag": "GARANTÍA",
+   "title": "¿Qué <em>cubre</em>?",
+   "items": [
+    "Defectos de fábrica",
+    "Producto que llega con fallas",
+    "Producto incompleto o distinto al pedido",
+    "✗ Golpes, caídas o mal uso",
+    "✗ Daños por manipulación o reparaciones de terceros"
+   ],
+   "cta": "Te respondemos rápido 🛡️"
+  },
+  {
+   "id": "g3_como",
+   "tipo": "pasos",
+   "tag": "GARANTÍA",
+   "title": "¿Cómo la <em>hago válida</em>?",
+   "items": [
+    "Escríbenos<small>Por la misma línea donde hiciste tu compra</small>",
+    "Envía foto o video<small>Con tu número de guía o tu nombre</small>",
+    "Lo solucionamos<small>Revisamos tu caso y te damos solución</small>"
+   ],
+   "cta": "Escríbenos <span>GARANTÍA</span>"
+  },
+  {
+   "id": "o0_portada",
+   "tipo": "portada",
+   "icon": "estrella",
+   "title": "Opiniones",
+   "sub": "Lo que dicen nuestros clientes"
+  },
+  {
+   "id": "o1",
+   "tipo": "opinion",
+   "tag": "CLIENTES REALES",
+   "title": "Lo <em>recomiendo</em>",
+   "img": "out/op/op1.jpg",
+   "cta": "Haz tu pedido · Escríbenos 🏍️"
+  },
+  {
+   "id": "o2",
+   "tipo": "opinion",
+   "tag": "CLIENTES REALES",
+   "title": "¡Me gustó <em>el pedido</em>!",
+   "img": "out/op/op0.jpg",
+   "cta": "Haz tu pedido · Escríbenos 🏍️"
+  },
+  {
+   "id": "o3",
+   "tipo": "opinion",
+   "tag": "CLIENTES REALES",
+   "title": "Me gustó <em>mucho</em>",
+   "img": "out/op/op6.jpg",
+   "cta": "Haz tu pedido · Escríbenos 🏍️"
+  },
+  {
+   "id": "o4",
+   "tipo": "opinion",
+   "tag": "CLIENTES REALES",
+   "title": "Muy <em>chévere</em>",
+   "img": "out/op/op7.jpg",
+   "cta": "Haz tu pedido · Escríbenos 🏍️"
+  },
+  {
+   "id": "o5",
+   "tipo": "opinion",
+   "tag": "CLIENTES REALES",
+   "title": "Muy <em>satisfecho</em>",
+   "img": "out/op/op2.jpg",
+   "cta": "Haz tu pedido · Escríbenos 🏍️"
+  },
+  {
+   "id": "o6",
+   "tipo": "opinion",
+   "tag": "CLIENTES REALES",
+   "title": "Ya retiré <em>mi conjunto</em>",
+   "img": "out/op/op8.jpg",
+   "cta": "Haz tu pedido · Escríbenos 🏍️"
+  }
+ ]
+}
