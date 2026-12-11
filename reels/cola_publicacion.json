@@ -60,9 +60,12 @@
   {
     "video": "renders/reel26_puerta_carro_VEC.mp4",
     "caption": "renders/reel26_puerta_carro_VEC_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-09 (vectorial, aperturas nuevas)",
-    "version": "vectorial"
+    "version": "vectorial",
+    "publicado_en": "2026-12-11T23:33:54.083Z",
+    "ig": "https://www.instagram.com/reel/Dg06vIxzIRB/",
+    "fb": "https://www.facebook.com/reel/1161150699983130"
   },
   {
     "video": "renders/reel27_bajar_en_neutro_VEC.mp4",
