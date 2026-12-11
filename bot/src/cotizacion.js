@@ -706,8 +706,9 @@ const NO_ES_CIUDAD = new Set(
     .split(/\s+/)
 );
 
+// 10-dic: "Somos de mariquita Tolima" se cotizó como "envío a Somos de mariquita".
 const RE_RELLENO_CIUDAD =
-  /^\s*(?:es\s+)?(?:para|en|de|desde|hacia|soy\s+de|vivo\s+en|estoy\s+en|seria\s+para|ser[ií]a\s+en|ac[aá]\s+en|aqu[ií]\s+en|mi\s+ciudad\s+es|la\s+ciudad\s+es)\s+/i;
+  /^\s*(?:es\s+)?(?:para|en|de|desde|hacia|soy\s+de|somos\s+de|vivo\s+en|vivimos\s+en|estoy\s+en|estamos\s+en|seria\s+para|ser[ií]a\s+en|ac[aá]\s+en|aqu[ií]\s+en|mi\s+ciudad\s+es|la\s+ciudad\s+es)\s+/i;
 
 // ============================================================================
 // 🔴 EL SALUDO TAPABA LA CIUDAD (caso 26-sep)

@@ -1553,6 +1553,38 @@ function marcarComprobanteEnChat(phone, datos) {
   }
 }
 
+/**
+ * 🖼️ Re-etiqueta en el historial una imagen que resultó NO ser comprobante.
+ *
+ * 10-dic: el cliente mandó una foto de la caja de radios preguntando si venía
+ * todo eso. En el historial quedó como "posible comprobante de pago" y la IA,
+ * al leerlo, reemitió el pedido como pago anticipado: pedido duplicado. La
+ * etiqueta provisional se pone antes de leer la imagen (para que nunca se
+ * pierda el mensaje); si la lectura dice que no es un pago, se corrige acá.
+ */
+function reetiquetarImagenNoComprobante(phone, mediaId, queEs) {
+  try {
+    ensure();
+    const all = readJSON(CONV_FILE, {});
+    const c = all[phone];
+    if (!c || !Array.isArray(c.messages)) return false;
+    for (let i = c.messages.length - 1; i >= 0; i--) {
+      const m = c.messages[i];
+      if (m && m.role === "user" && m.comprobante === true && (!mediaId || m.mediaId === mediaId)) {
+        const que = String(queEs || "").trim();
+        m.content = `[el cliente mandó una imagen${que ? ` (se ve: ${que})` : ""}; NO es un comprobante de pago]`;
+        m.comprobante = false;
+        writeJSON(CONV_FILE, all);
+        return true;
+      }
+    }
+    return false;
+  } catch (e) {
+    console.error(`🔴 No se pudo re-etiquetar la imagen del chat: ${e.message}`);
+    return false;
+  }
+}
+
 /** 📲 Anota que a este chat ya se le mandó el QR de pago (se manda una sola vez). */
 function marcarQrPagoEnviado(phone) {
   try {
@@ -3154,7 +3186,7 @@ module.exports = {
   guardarCotizacion, leerCotizacion, pedidoPendienteDeOferta, pedidoEnRevisionDe,
   // 💸 Pago anticipado: marcar el chat, anotar el comprobante y confirmar la plata.
   esPagoAnticipado, pedidoAbiertoDe, marcarComprobanteRecibido, marcarPagoVerificado,
-  pedidosConPagoPorVerificar, marcarPagoAnticipadoEsperado, marcarComprobanteEnChat, marcarQrPagoEnviado,
+  pedidosConPagoPorVerificar, marcarPagoAnticipadoEsperado, marcarComprobanteEnChat, reetiquetarImagenNoComprobante, marcarQrPagoEnviado,
   debeAvisarPagoDeclarado,
   anotarFalloEntrega, fallosDeEntrega,
   guardarPlan, leerPlan, borrarPlan, limpiarPlanesGuardados,

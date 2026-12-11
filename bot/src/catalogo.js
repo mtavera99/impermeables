@@ -1594,7 +1594,13 @@ function unidadesPedidas(texto, productoId) {
     /\b(?:quiero|necesito|llevo|mandame|mande?me|envieme|envia?me)\s+(?:solo\s+)?(?:uno|una|1)\b/.test(t) ||
     /\bcuanto\s+(?:vale|cuesta|sale)\s+(?:uno|una|1)\b/.test(t) ||
     /\b(?:venden|hay|tienen|se\s+puede\s+comprar)\s+(?:uno|una|1)\b/.test(t) ||
-    /^(?:\s*y\s+)?(?:uno|una)\s*\??$/.test(t.trim());
+    /^(?:\s*y\s+)?(?:uno|una)\s*\??$/.test(t.trim()) ||
+    // 10-dic (Topagá): "uno solo", "una sola unidad" y "cuánto vale un solo
+    // intercomunicador" no se reconocían, se seguía cotizando el combo y el total
+    // de una unidad se borraba de la respuesta ("...a Topagá, el total.").
+    /\b(?:uno|una)\s+sol[oa]\b(?!\s+(?!porfa|por\s+favor|gracias|nada|para|pls|plis|ya)[a-z])/.test(t) ||
+    /\b(?:un|una)\s+sol[oa]\s+(?:unidad|interco\w*|equipo|dispositivo|aparato|casco)\b/.test(t) ||
+    /\b(?:una|1)\s+unidad\b/.test(t);
 
   const pideDos =
     /\bcombo\b/.test(t) ||

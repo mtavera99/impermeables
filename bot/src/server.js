@@ -3460,6 +3460,9 @@ async function handleWebhook(body) {
           if (!esPago) {
             anotarEvento({ tipo: "imagen-no-comprobante", de: from, que: datos ? String(datos.queEs || "").slice(0, 60) : "ilegible" });
             console.log(`🖼️ Imagen de ${from} que no es comprobante: sin alerta ni marca de pago.`);
+            // Que el historial no siga diciendo "posible comprobante": la IA lo lee
+            // y puede reemitir el pedido como pago anticipado (10-dic, radios).
+            if (datos) store.reetiquetarImagenNoComprobante(from, mediaId, datos.queEs);
             await sendText(from, comprobante.respuestaAlCliente(datos));
             return;
           }
