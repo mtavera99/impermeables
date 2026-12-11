@@ -13,6 +13,25 @@
 - Portadas: se quitaron las historias viejas (bolsa, estrella y la de Productos) y quedaron como portada las nuevas (carrito, caja, escudo, estrella sobre círculo amarillo).
 - Pago anticipado: se dice "precio especial / descuento" sin montos. Contacto: se invita al perfil para ver las líneas de WhatsApp.
 
+## Novedades 99 Envíos (2026-12-11 16:20, Claude Code)
+- **Barrido (API v2 desde Chrome; `fetch-v2` sigue con 2FA):** `92` en Reclame en oficina + `29` con novedad. Hoy no se había mandado ningún aviso (se revisaron los 101 chats).
+- **Avisos por el panel:** `101/101` enviados (plan `4p0ji7v7`, `fallaron: 0`).
+  - `87` Reclame en oficina, más el punto drop de Coordinadora en Villavicencio. Plazo según la llegada: miércoles 16-dic (llegaron 10–11-dic y Guarne), martes 15 (llegaron 7–9-dic) y lunes 14 (más viejas).
+  - `14` intentos de entrega o telemercadeo, incluidas las 2 de Envía en Santa Marta (no estaba / sin dinero).
+- **Autogestión 99:** `12` intentos de Interrapidísimo reprogramados para el 12-dic.
+  - `5` con dirección de oficina (Tarso, Lenguazaque, Orocué, Cáceres, Carolina del Príncipe): "dejar en oficina y llamar".
+  - `7` a domicilio (Puerto Tejada, Santander de Quilichao ×2, Facatativá, Tenjo, Cali, Marinilla): "llamar antes".
+- **WhatsApp Web:** Cartagena …553336 (Envía, obstrucción en la vía): se le pidió una referencia o que lo reclame en la oficina.
+- **No se avisaron:**
+  - Entregadas hoy (4): Anolaima, Istmina, Quibdó y Popayán.
+  - Devuelta …196819, Cali.
+  - En devolución regional …198454, Tuluá.
+  - Ciudad errada con reclamo (9).
+  - Lejanías y Cartagena …596677 (cancelaron).
+  - Pueblo Bello (en reparto).
+  - Soledad …519606 (Envía no dice el motivo).
+  - Incautado.
+
 ## Novedades 99 Envíos (2026-12-10 11:20, Claude Code)
 - **Barrido:** `79` en Reclame en oficina + `31` con novedad. Avisos por el panel: `83/83` enviados (plan `ta81rzrn`, `fallaron: 0`): `70` Reclame en oficina (plazo 11, 14 o 15-dic según la fecha de llegada; Guarne hasta el 16-dic) y `13` intentos de entrega o telemercadeo, más el punto drop de Coordinadora en Itagüí.
 - **No se avisaron:**
