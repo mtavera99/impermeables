@@ -2287,6 +2287,9 @@ app.post("/pedido-manual", async (req, res) => {
     // confundir con una que el bot cerró solo, o el cierre del bot se infla.
     origen: "manual",
     registrado_por: "dueño",
+    // recompra=1: el cliente ya compró lo mismo antes y ahora pide OTRO igual.
+    // Sin esto, el antiduplicados lo toma por el pedido viejo y no lo guarda.
+    ...(String(b.recompra || "") === "1" ? { compra_adicional: true } : {}),
   });
 
   if (guardado && guardado.duplicadoIgnorado) {
