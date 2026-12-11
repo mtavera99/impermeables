@@ -526,7 +526,7 @@ function seguir() {
 
   const src2 = fs.readFileSync(`${__dirname}/src/seguimiento.js`, "utf8");
   const iReclama = src2.indexOf("reclamarSeguimiento(phone");
-  const iManda = src2.indexOf("await sendText(phone, textoDe(productoId, paso.n))");
+  const iManda = src2.indexOf("await sendText(phone, texto)");
   chequear(
     "🔑 el código reserva el turno ANTES de mandar",
     iReclama > 0 && iManda > 0 && iReclama < iManda,

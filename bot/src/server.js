@@ -3952,6 +3952,22 @@ app.get("/seguimiento", (req, res) => {
 
 // Dispara una pasada de seguimiento AHORA, sin esperar los 30 min.
 // Sirve para probar. Respeta todas las reglas (no manda a quien no toca).
+// 🧪 Resultado de la prueba de descuento en el toque de 20 h (11-dic).
+// A = texto normal, B = promo "solo por hoy". Ver oferta-seguimiento.js.
+app.get("/prueba-descuento", (req, res) => {
+  if (req.query.token !== PANEL_TOKEN) return res.sendStatus(403);
+  res.json({
+    nota:
+      "Toque de 20 h. A recibe el texto de siempre, B la promo. Compra = pedido confirmado y no anulado " +
+      "después del mensaje. Comparar tasaCompra y ventasPorEnviado; decidir con 2-3 semanas de datos.",
+    activa: !["0", "no", "off", "false", "apagado"].includes(
+      String(process.env.SEGUIMIENTO_PRUEBA_DESCUENTO ?? "1").trim().toLowerCase()
+    ),
+    seguimientoActivo: process.env.SEGUIMIENTO_ACTIVO === "1",
+    grupos: store.estadisticasPruebaDescuento(),
+  });
+});
+
 app.get("/seguimiento/correr", async (req, res) => {
   // 🔴🔴 ESTA ERA LA PEOR: no pedía NADA y manda mensajes de WhatsApp a los
   // clientes (`sendText` y `sendTemplate` dentro de correrSeguimientos).

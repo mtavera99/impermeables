@@ -2331,7 +2331,11 @@ function bloqueDeDatosV10(cot, contexto = {}) {
     `\n⛔ NO recalcules nada. NO sumes ni redondeés.\n` +
     `⛔ ${fmt(cot.producto)} es SOLO el producto: no lo presentes como el total.\n` +
     `⛔ El envío NO está incluido en el precio del producto, y NO es gratis.\n` +
-    `⛔ No hay descuentos en contraentrega: el único beneficio extra es el descuento por pago anticipado.\n` +
+    (contexto.ofertaSeguimiento && cot.rescate
+      ? `🧪 PROMO DEL SEGUIMIENTO VIGENTE: ayer se le ofreció "solo por hoy" el combo en ${fmt(cot.rescate)} ` +
+        `TOTAL contraentrega. Si la acepta, el TOTAL a cobrar es ${fmt(cot.rescate)} (usalo en el cuadro y en el pedido). ` +
+        `No ofrezcas otro descuento encima: el pago anticipado NO se suma a esta promo.\n`
+      : `⛔ No hay descuentos en contraentrega: el único beneficio extra es el descuento por pago anticipado.\n`) +
     `✅ Podés decirlo así: "${lineaDePrecioV10(cot)}"`
   );
 }
@@ -2450,7 +2454,12 @@ function bloqueDeDatos(cot, contexto = {}) {
     // El precio de negociación se NOMBRA solo cuando ya se cumplió su condición.
     // Antes vivía en una tabla que el modelo leía siempre: ahí podía ofrecerlo de
     // entrada, que es regalar plata a quien iba a comprar igual.
-    (contexto.objecionDePrecio && cot.rescate
+    (contexto.ofertaSeguimiento && cot.rescate
+      ? `\n🧪 PROMO DEL SEGUIMIENTO VIGENTE: ayer se le ofreció "solo por hoy" ${fmt(cot.rescate)} ` +
+        `TOTAL por los ${cot.uds}, contraentrega. Si la acepta, el TOTAL a cobrar es ${fmt(cot.rescate)} ` +
+        `(usalo en el cuadro y en el pedido). No ofrezcas otro descuento encima. ` +
+        `El pago anticipado NO se suma a esta promo.`
+      : contexto.objecionDePrecio && cot.rescate
       ? `\n💬 El cliente YA se quejó del precio, así que podés ofrecer UNA sola vez ` +
         `${fmt(cot.rescate)} como precio final PAGANDO CONTRAENTREGA, condicionado a cerrar ahora. ` +
         `No negocies un tercer precio ni encadenes rebajas.\n` +

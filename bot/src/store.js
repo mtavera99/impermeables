@@ -604,6 +604,62 @@ function repararTotalesRotos() {
   return { reparados, detalle };
 }
 
+/**
+ * 🧪 Anota a qué grupo de la prueba de descuento entró el cliente (A control,
+ * B promo) y qué se le ofreció. No se pisa: la primera vez es la que cuenta.
+ * Ver oferta-seguimiento.js.
+ */
+function guardarPruebaDescuento(phone, registro) {
+  ensure();
+  const all = readJSON(CONV_FILE, {});
+  const c = all[phone];
+  if (!c || c.pruebaDescuento) return false;
+  c.pruebaDescuento = registro;
+  all[phone] = c;
+  writeJSON(CONV_FILE, all);
+  return true;
+}
+
+/**
+ * 🧪 Resultado de la prueba: por grupo, cuántos entraron, cuántos compraron
+ * DESPUÉS del mensaje y cuánta plata entró. Compra = pedido no anulado y no
+ * `sin_confirmar` de ese chat, con fecha posterior al envío.
+ */
+function estadisticasPruebaDescuento() {
+  ensure();
+  const todas = readJSON(CONV_FILE, {});
+  const pedidos = readJSON(ORDERS_FILE, []);
+  const r = {
+    A: { grupo: "control (texto normal)", enviados: 0, compraron: 0, ventas: 0 },
+    B: { grupo: "promo solo por hoy", enviados: 0, compraron: 0, ventas: 0, alPrecioPromo: 0 },
+  };
+  for (const [tel, c] of Object.entries(todas)) {
+    const p = c && c.pruebaDescuento;
+    if (!p || !r[p.grupo]) continue;
+    const g = r[p.grupo];
+    g.enviados++;
+    const desde = Number(p.enviadoEl || 0);
+    const suyos = pedidos.filter(
+      (o) =>
+        o && String(o.telefono_chat) === String(tel) && !o.anulado && !o.sin_confirmar &&
+        Date.parse(o.fecha || o.creado || 0) > desde
+    );
+    if (suyos.length) {
+      g.compraron++;
+      for (const o of suyos) {
+        const t = Number(o.total) || 0;
+        g.ventas += t;
+        if (p.grupo === "B" && p.total && t === Number(p.total)) g.alPrecioPromo++;
+      }
+    }
+  }
+  for (const g of Object.values(r)) {
+    g.tasaCompra = g.enviados ? Math.round((g.compraron / g.enviados) * 1000) / 10 : 0;
+    g.ventasPorEnviado = g.enviados ? Math.round(g.ventas / g.enviados) : 0;
+  }
+  return r;
+}
+
 /** Anota que este cliente compró después del paso N de seguimiento. */
 function marcarCompraDeSeguimiento(phone, paso) {
   ensure();
@@ -3231,7 +3287,7 @@ module.exports = {
   guardarPlan, leerPlan, borrarPlan, limpiarPlanesGuardados,
   registrarArranque, estadoDelDisco, tamanosEnDisco,
   marcarComprado, registrarSeguimiento, reclamarSeguimiento, reclamarRescateCuadro, repararTotalesRotos,
-  estadisticasSeguimiento, marcarCompraDeSeguimiento, marcarNoMolestar, todasLasConversaciones,
+  estadisticasSeguimiento, marcarCompraDeSeguimiento, guardarPruebaDescuento, estadisticasPruebaDescuento, marcarNoMolestar, todasLasConversaciones,
   // 📦 Archivo de conversaciones viejas: baja el costo de cada mensaje sin borrar nada.
   archivarConversacionesViejas, recuperarDelArchivo, leerArchivada, migrarArchivoUnico, ultimaActividad, DIAS_ACTIVAS,
   guardarPerfil, guardarAtribucion, atribucionDe, fijarProductoActivo, fijarCategoria,

@@ -674,7 +674,15 @@ async function generateReply(phone, userText) {
   // La cantidad se lee distinto según el producto: la del impermeable cuenta
   // tallas ("una S y una XL" son dos conjuntos), y el V10 no tiene tallas. Ver
   // `cantidadDelProducto`.
-  const cantidad = cantidadDelProducto(productoId, conv, userText, previa);
+  // 🧪 Promo del seguimiento de 20 h (grupo B): si contesta "dale" sin decir
+  // cuántos, la cantidad es la de la promo (los dos), no la que tenía antes.
+  const ofertaSeg = require("./oferta-seguimiento");
+  const promoSeg = ofertaSeg.promoActiva(conv, productoId);
+  const previaCant =
+    promoSeg && !cotizacion.resolverCantidad(userText, 0).explicita
+      ? { ...(previa || {}), uds: promoSeg.uds }
+      : previa;
+  const cantidad = cantidadDelProducto(productoId, conv, userText, previaCant);
   // ==========================================================================
   // 🔴 A QUIEN YA COMPRÓ NO SE LE VUELVE A PEDIR LA CIUDAD
   //
@@ -794,6 +802,18 @@ async function generateReply(phone, userText) {
     // informativa de una señal de compra. Ver `notaDelTurnoV10`.
     userText,
   };
+  // 🧪 Si la promo del seguimiento sigue vigente y la cotización de este turno es
+  // la misma (producto, ciudad, cantidad), ese total queda autorizado: se trata
+  // como el precio de rescate, contraentrega. Ver oferta-seguimiento.js.
+  {
+    const vigente = ofertaSeg.ofertaVigente(conv, productoId, cot);
+    if (vigente) {
+      cot = { ...cot, rescate: vigente.total };
+      contextoPrecio.objecionDePrecio = true;
+      contextoPrecio.ofertaSeguimiento = vigente;
+      console.log(`🧪 ${phone}: promo del seguimiento vigente, se respeta $${vigente.total} por ${vigente.uds}.`);
+    }
+  }
   if (cot.comboDeRescate && objecionDePrecio && !rescateYaOfrecido) {
     console.log(
       `🎯 RESCATE DEL COMBO autorizado para ${phone}: venía por 2, volvió a 1 por precio. ` +

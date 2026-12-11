@@ -572,7 +572,18 @@ async function correrSeguimientos() {
     }
 
     if (paso.tipo === "texto") {
-      const r = await sendText(phone, textoDe(productoId, paso.n));
+      // 🧪 Toque de 20 h: mitad recibe la promo "solo por hoy" (oferta-seguimiento.js).
+      let texto = textoDe(productoId, paso.n);
+      if (paso.n === 2) {
+        try {
+          const d = require("./oferta-seguimiento").decidirPaso2(phone, c, productoId);
+          if (d.registro) store.guardarPruebaDescuento(phone, d.registro);
+          if (d.texto) texto = d.texto;
+        } catch (e) {
+          console.error(`[seguimiento 2] ${phone} prueba de descuento falló (${e.message}): va el texto normal`);
+        }
+      }
+      const r = await sendText(phone, texto);
       if (r && r.ok === false) {
         console.error(
           `🔴 [seguimiento ${paso.n}] ${phone} NO SE ENTREGÓ: ${JSON.stringify(r.body?.error || r.body).slice(0, 180)}. ` +
