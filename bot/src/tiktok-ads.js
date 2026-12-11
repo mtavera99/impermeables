@@ -1,0 +1,76 @@
+// ============================================================================
+// 🎯 DE QUÉ ANUNCIO DE TIKTOK VINO EL CLIENTE
+//
+// Meta manda el anuncio gratis en `messages[].referral`. TikTok NO: un anuncio
+// de TikTok que lleva a WhatsApp solo abre el chat, sin decir de dónde viene.
+//
+// La única forma de saberlo es el MENSAJE PRELLENADO. Cada anuncio de TikTok
+// apunta a un enlace `wa.me/<número>?text=...` distinto, y ese texto termina en
+// un código entre corchetes: `[TT-V10A]`. El cliente toca "Enviar mensaje", el
+// chat se abre con el texto ya escrito, y el primer mensaje trae el código.
+//
+// Con ese código se guarda la atribución igual que la de Meta
+// (`store.guardarAtribucion`), así que el pedido la recoge al cerrarse y el CPA
+// por anuncio sale solo, con `source_id = "tiktok:TT-V10A"`.
+//
+// 🔑 El `titulo` nombra el producto a propósito: `catalogo.productoDelAnuncio`
+// lee el título para saber de qué producto es el chat. Con dos
+// intercomunicadores, el título tiene que decir CUÁL (V10 o Q58).
+//
+// Para agregar un anuncio nuevo: sumar su código acá y usar el mismo código en
+// el enlace de ese anuncio en TikTok Ads Manager. Un código que no esté en la
+// lista igual se guarda como TikTok, solo que sin producto.
+// ============================================================================
+
+const ANUNCIOS = {
+  "TT-V10A": { titulo: "TikTok · V10 2X · parrillero", producto: "V10" },
+  "TT-V10B": { titulo: "TikTok · V10 2X · $100K vs $800K", producto: "V10" },
+  "TT-V10C": { titulo: "TikTok · V10 2X · la ruta", producto: "V10" },
+  "TT-Q58A": { titulo: "TikTok · Q58 Max · son dos", producto: "Q58" },
+  "TT-Q58B": { titulo: "TikTok · Q58 Max · verde lima", producto: "Q58" },
+};
+
+// `[TT-V10A]`, `[tt-v10a]`, `[ TT-V10A ]`. Exige los corchetes para no
+// confundir con algo que el cliente escriba suelto.
+const PATRON = /\[\s*(TT-[A-Z0-9]{2,8})\s*\]/i;
+
+/**
+ * Busca el código de anuncio de TikTok en un mensaje.
+ * @param {string} texto primer mensaje del cliente
+ * @returns {null | {codigo:string, titulo:string, producto:string|null, limpio:string}}
+ *   `limpio` es el mismo mensaje sin el código, para que la IA no lo lea.
+ */
+function detectar(texto) {
+  const m = String(texto || "").match(PATRON);
+  if (!m) return null;
+  const codigo = m[1].toUpperCase();
+  const ficha = ANUNCIOS[codigo] || null;
+  const limpio = String(texto)
+    .replace(PATRON, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  return {
+    codigo,
+    titulo: ficha ? ficha.titulo : `TikTok · ${codigo}`,
+    producto: ficha ? ficha.producto : null,
+    limpio,
+  };
+}
+
+/**
+ * Registro de atribución con la misma forma que el referral de Meta.
+ * @param {{codigo:string, titulo:string}} hallado resultado de `detectar`
+ */
+function atribucion(hallado) {
+  return {
+    source_id: `tiktok:${hallado.codigo}`,
+    source_url: null,
+    source_type: "tiktok",
+    canal: "tiktok",
+    titulo: hallado.titulo,
+    body: null,
+    ctwa_clid: null,
+  };
+}
+
+module.exports = { ANUNCIOS, detectar, atribucion };

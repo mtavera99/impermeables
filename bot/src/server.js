@@ -35,6 +35,7 @@ const pagoQr = require("./pago-qr");
 const resumen = require("./resumen");
 const saldoIA = require("./saldo-ia");
 const metaCapi = require("./meta-capi");
+const tiktokAds = require("./tiktok-ads");
 const radar99 = require("./radar-99envios");
 const panelRadar = require("./panel-radar");
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -3302,6 +3303,24 @@ async function handleWebhook(body) {
           console.log(`🎯 ${from} viene del anuncio ${ref.source_id} (${ref.source_url || "sin url"})`);
         }
         let text = msg.text?.body?.trim();
+
+        // ====================================================================
+        // 🎯 DE QUÉ ANUNCIO DE TIKTOK VINO (no hay referral: va en el texto)
+        //
+        // TikTok no manda referral. Cada anuncio abre WhatsApp con un mensaje
+        // prellenado que termina en un código `[TT-...]`. Se guarda como la
+        // atribución de Meta y se le quita al texto para que la IA no lo lea.
+        // Ver src/tiktok-ads.js.
+        // ====================================================================
+        if (from && text && !(ref && ref.source_id)) {
+          const tt = tiktokAds.detectar(text);
+          if (tt) {
+            store.guardarAtribucion(from, tiktokAds.atribucion(tt));
+            anotarEvento({ tipo: "anuncio-detectado", de: from, anuncio: `tiktok:${tt.codigo}`, origen: "tiktok" });
+            console.log(`🎯 ${from} viene de TikTok ${tt.codigo} (${tt.titulo})`);
+            text = tt.limpio || "Hola";
+          }
+        }
 
         // ====================================================================
         // 🔑 LAS RESPUESTAS A LOS BOTONES DE UNA PLANTILLA SON MENSAJES, PERO
