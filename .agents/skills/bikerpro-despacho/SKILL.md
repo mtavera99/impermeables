@@ -24,6 +24,11 @@ description: >-
      - **Seguro `BASIC`** en domicilios estándar de ciudades principales y zonas con devolución baja.
    - **Revisión periódica de métricas:** consultar `GET /api/dev/v1/shipments` (y las métricas de la app de 99 Envíos) para ajustar transportadora y seguro según la tasa real de devolución por zona.
 3. **Producto SIEMPRE visible en la etiqueta (obligatorio):** Coordinadora, TCC e Interrapidísimo imprimen el campo `observations` (no `content` ni `items`). Arma la cotización con `n99_b2b.quote_payload(p, carrier, ins, branch_id)` o, si armas el payload a mano, usa `observations = n99_b2b.observaciones(producto, anticipado, oficina)`: el producto exacto (cantidad, referencia, talla/color) va primero. Nunca mandes solo "Pedido BikerPro. Cobrar al recibir." (lotes 7 y 9-dic: bodega no supo qué empacar).
+3b. **Candado de destino (obligatorio, desde el 10-dic):** entre el 30-nov y el 3-dic salieron 15 guías Interrapidísimo a otro municipio (Bogotá → La Primavera, Medellín → Planadas, Toledo N. de Santander → Toledo Antioquia…) porque un script tenía los códigos DANE fijos por posición. Ahora `n99_b2b` no deja cotizar si el código no corresponde al cliente:
+   - Saca el código con `n99_b2b.codigo_municipio(municipio, departamento)` (DIVIPOLA). Nunca tablas fijas ni índices.
+   - Pasa en `p["ciudad_pedido"]` la ciudad + dirección tal como están en el panel. `quote_payload` llama `verificar_destino` y `call()` rechaza cualquier `POST /quotes` con un código no verificado.
+   - Si lanza `DestinoErrado`, **esa guía no se emite**: se revisa el chat. Si es un homónimo (Armenia, Rionegro, Florencia, Mosquera, San Martín, Toledo…) y el chat confirma el departamento, pasa `p["depto_confirmado"]`. Nunca adivinar "la ciudad más grande".
+   - Antes de cada lote: `python3 scripts/n99_b2b.py --probar-destino` (debe decir `fallas: 0`).
 4. **Envía, Servientrega y TCC vienen en hoja Carta completa:** nunca las recortes a media hoja (el 9-dic Envía salió cortada). Solo Coordinadora (etiqueta pequeña) e Interrapidísimo se agrupan varias por hoja.
 5. **Pesos y dimensiones estándar:**
    - Intercomunicadores (`V10 2X`, `Q58 Max`): `0.5 kg`, `10x10x10`

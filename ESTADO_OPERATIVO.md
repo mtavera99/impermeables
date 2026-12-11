@@ -3,6 +3,11 @@
 **Última actualización:** 2026-12-09 13:19 (COT)  
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
+## Ciudad errada en guías: causa y candado (2026-12-10 noche, Claude Code)
+- Las 15 guías con municipio equivocado (La Primavera, Planadas, Tumaco, San Benito Abad, Santa Fe de Antioquia, Toledo, Arauca) son TODAS Interrapidísimo creadas entre el 30-nov y el 3-dic por `despacho_b2b_30nov.py` (DANE fijos por posición). Los despachos del 5, 9 y 10-dic no tienen ninguna.
+- **Candado nuevo en `n99_b2b.py`:** `codigo_municipio()` + `verificar_destino()`; `quote_payload` exige `p["ciudad_pedido"]` y `call()` rechaza `POST /quotes` con código no verificado. Homónimos sin departamento (Armenia, Rionegro, Florencia, Mosquera…) se frenan hasta confirmar en el chat (`p["depto_confirmado"]`). Prueba: `python3 .agents/skills/bikerpro-despacho/scripts/n99_b2b.py --probar-destino`. Medido sobre 435 pedidos reales: 404 pasan, 16 se frenan para revisión.
+- Pedidos pasados a LISTO hoy (anulado + registrado a mano, con OK del dueño): …8050, …4157, …8072, …2114 y …0337 (recompra Topagá). Duplicado de $94.000 de …8050 anulado. Para lo próximo, usar el botón "revisado, a LISTO" (`/aprobar-revision`, commit `e0f1c1f`).
+
 ## Historias destacadas IG (2026-12-10 noche, Claude Code)
 - Publicadas 21 historias (`reels/historias/destacadas/`, render `node historias/destacadas/render.js`) y armadas en el perfil de @bikerproco desde Chrome: **Comprar** (+5), **Productos** (+5), **Garantías** (nueva, 4, garantía 30–90 días por defectos de fábrica) y **Opiniones** (+7, con 6 pantallazos reales de WhatsApp recortados sin nombre ni número; los originales quedan fuera de git en `out/op/`).
 - Portadas: se quitaron las historias viejas (bolsa, estrella y la de Productos) y quedaron como portada las nuevas (carrito, caja, escudo, estrella sobre círculo amarillo).
