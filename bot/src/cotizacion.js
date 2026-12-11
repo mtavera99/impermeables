@@ -1056,6 +1056,9 @@ const PALABRAS_DE_FRASE = new Set(
     "quiero queria quisiera necesito pense pensaba crei era eran es son esta estan " +
     "gracias molestia disculpa disculpe perdon pena favor precio precios vale cuesta " +
     "cuanto foto fotos video talla color colores interesa gusta pero porque igual " +
+    // 11-dic: "Negra" (el color de la franja) se tomó como ciudad: se parece a Neira.
+    "negro negra blanco blanca rojo roja verde azul morado morada rosado rosada gris " +
+    "amarillo amarilla naranja franja " +
     "porfa porfis plis cables bueno listo claro ok okay vale hola buenas buenos dias tardes noches entonces " +
     "garantia pago pagar envio enviar mandar manda mandame recoger llamar llame " +
     "audifonos intercomunicador intercomunicadores impermeable radios radio").split(" ")
@@ -1074,10 +1077,31 @@ function municipiosConocidos() {
     set.add(p.replace(/ /g, ""));
     set.add(p.replace(/^(el|la|los|las) /, "").replace(/ /g, ""));
   };
-  try { for (const r of require("./divipola-municipios.json")) add(r[1]); } catch (e) {}
+  // 11-dic: "Sincé" no se reconocía: en DIVIPOLA es "SAN LUIS DE SINCÉ". La gente
+  // dice el nombre corto (Sincé, Mompox, Tumaco, Mariquita, Cúcuta): se agrega.
+  const deptos = new Map();
+  const conDepto = (nombre, depto) => {
+    const k = plano(nombre).replace(/ /g, "");
+    if (!deptos.has(k)) deptos.set(k, new Set());
+    deptos.get(k).add(plano(depto));
+  };
+  try {
+    for (const r of require("./divipola-municipios.json")) {
+      add(r[1]);
+      conDepto(r[1], r[2]);
+      conDepto(plano(r[1]).replace(/^(el|la|los|las) /, ""), r[2]);
+      // "PIENDAMO - TUNIA": cada parte por separado.
+      if (/ - /.test(r[1])) for (const parte of r[1].split(" - ")) { add(parte); conDepto(parte, r[2]); }
+      const corto = plano(r[1]).match(/^(?:san|santa) [a-z]+ de (.+)$/);
+      if (corto && !DEPARTAMENTOS.includes(corto[1])) {
+        add(corto[1]);
+        conDepto(corto[1], r[2]);
+      }
+    }
+  } catch (e) {}
   for (const b of Object.values(fletes.BANDAS || {})) for (const c of b.ciudades || []) add(c);
   for (const c of Object.keys(fletes.ZONA_DIFICIL_ACCESO || {})) add(c);
-  _municipiosConocidos = { set, lista: [...set], plano };
+  _municipiosConocidos = { set, lista: [...set], plano, deptos };
   return _municipiosConocidos;
 }
 function distancia(a, b) {
@@ -1099,6 +1123,71 @@ function pareceMunicipio(cand) {
   if (set.has(p)) return true;
   const tope = p.length <= 7 ? 1 : p.length <= 11 ? 2 : 3;
   return lista.some((m) => distancia(p, m) <= tope);
+}
+
+/**
+ * ¿Existe ESTE municipio en ESTE departamento? (DIVIPOLA, sin typos).
+ * 11-dic: "…Cl. 20 #1-105, La Unión nariño" dentro de los datos se ignoraba y se
+ * cotizó con la ciudad anterior (Pasto). Con la pareja verificada es un destino.
+ * "Jose Bello Sucre" sigue en duda: Bello no está en Sucre.
+ */
+/**
+ * "Palestina" a secas, cuando el destino ya era "Palestina Huila": es el mismo
+ * sitio y el departamento no se pierde (11-dic).
+ */
+function conservarDepartamento(x, establecido) {
+  if (!x || !establecido) return x;
+  const a = fletes.normalizar(x);
+  const b = fletes.normalizar(establecido);
+  if (!b.startsWith(a + " ")) return x;
+  const resto = b.slice(a.length + 1).replace(/[()]/g, "").trim();
+  return departamentoEn(resto) && municipioEnDepartamento(x, departamentoEn(resto)) ? establecido : x;
+}
+
+function municipiosHomonimos(municipio) {
+  const { deptos, plano } = municipiosConocidos();
+  const de = deptos.get(plano(municipio).replace(/^(el|la|los|las) /, "").replace(/ /g, ""));
+  return Boolean(de && de.size > 1);
+}
+
+function municipioEnDepartamento(municipio, depto) {
+  if (!municipio || !depto) return false;
+  const { deptos, plano } = municipiosConocidos();
+  const k = plano(municipio).replace(/^(el|la|los|las) /, "").replace(/ /g, "");
+  const d = plano(depto);
+  const de = deptos.get(k) || deptos.get(plano(municipio).replace(/ /g, ""));
+  if (!de || !d) return false;
+  return [...de].some((x) => x === d || x.startsWith(d + " ") || x.replace(/ /g, "") === d.replace(/ /g, ""));
+}
+
+/**
+ * La respuesta a "¿para qué ciudad?" con el departamento mal escrito o con relleno:
+ * "Since suque", "Municipio since suque" (11-dic: el bot preguntó 6 veces).
+ * Se toma el municipio del principio si lo que sigue se parece a un departamento.
+ */
+function municipioConDeptoMalEscrito(texto) {
+  const plano = sinTilde(texto).replace(/[^a-z ]+/g, " ").replace(/\s+/g, " ").trim()
+    .replace(/^(?:(?:el|mi)\s+)?(?:municipio|pueblo)\s+(?:de\s+)?/, "");
+  const w = plano
+    .replace(/^(?:(?:vivo|estoy|soy|queda|es)\s+)?(?:en|de|para)\s+/, "")
+    .split(" ")
+    .filter(Boolean);
+  if (!w.length || w.length > 5) return null;
+  // 11-dic: "Vivo en cundinamarca nemocón": el departamento ANTES del municipio.
+  for (let k = 1; k <= 3 && k < w.length; k++) {
+    const depto = DEPARTAMENTOS.find((d) => d.length >= 4 && distancia(w.slice(0, k).join(" "), d) <= 1);
+    const cand = w.slice(k).join(" ");
+    if (depto && !esFraseYNoLugar(cand) && pareceMunicipio(cand)) return { municipio: cand, depto: "" };
+  }
+  for (let k = w.length; k >= 1; k--) {
+    const cand = w.slice(0, k).join(" ");
+    if (esFraseYNoLugar(cand) || !pareceMunicipio(cand)) continue;
+    const resto = w.slice(k).join(" ");
+    if (!resto) return { municipio: cand, depto: "" };
+    const depto = DEPARTAMENTOS.find((d) => d.length >= 4 && distancia(resto, d) <= 2);
+    if (depto) return { municipio: cand, depto };
+  }
+  return null;
 }
 
 function esFraseYNoLugar(cand) {
@@ -1161,6 +1250,9 @@ function destinoPlausibleEn(texto) {
   // palabra genérica todavía no está en el vocabulario: "el pueblo" y "la bodega de
   // mi jefe" quedan fuera sin tener que enumerarlos uno por uno.
   if (!depto && !pareceNombrePropio(leido.municipio)) return null;
+  // 11-dic: "Daniela Córdoba" (nombre + apellido que es departamento) dio la
+  // ciudad "Daniela" y el bot le dijo "oficina de Interrapidísimo en Daniela".
+  if (depto && (esFraseYNoLugar(leido.municipio) || !pareceMunicipio(leido.municipio))) return null;
 
   return {
     ciudad: leido.ciudad,
@@ -1407,14 +1499,20 @@ function destinoDelHilo(conv, userText) {
   // 11-dic: "ciudad bolivar Antioquia" se leía como la localidad de Bogotá. Una
   // localidad de Bogotá dicha con OTRO departamento es ese municipio, no Bogotá.
   const deptoDelTurno = departamentoEn(userText || "");
-  const enEsteTurno = ciudadesEn(userText || "").map((x) =>
-    deptoDelTurno &&
-    !/^(?:cundinamarca|bogota)/.test(deptoDelTurno) &&
-    !sinTilde(x).toLowerCase().includes(deptoDelTurno) && // "Ciudad Bolívar" no es el depto Bolívar
-    (fletes.LOCALIDADES_BOGOTA || []).includes(fletes.normalizar(x))
-      ? `${x} ${deptoDelTurno.replace(/\b\w/g, (l) => l.toUpperCase())}`
-      : x
-  );
+  const conDeptoDelTurno = (x) => `${x} ${deptoDelTurno.replace(/\b\w/g, (l) => l.toUpperCase())}`;
+  const enEsteTurno = ciudadesEn(userText || "").map((x) => {
+    if (!deptoDelTurno || sinTilde(x).toLowerCase().includes(deptoDelTurno)) return x; // "Ciudad Bolívar" no es el depto Bolívar
+    if (
+      !/^(?:cundinamarca|bogota)/.test(deptoDelTurno) &&
+      (fletes.LOCALIDADES_BOGOTA || []).includes(fletes.normalizar(x))
+    ) {
+      return conDeptoDelTurno(x);
+    }
+    // 11-dic: "En palestina Huila" quedó en "palestina" y después hubo que
+    // preguntarle "¿Huila o Caldas?". Un homónimo dicho con su departamento lo conserva.
+    if (municipiosHomonimos(x) && municipioEnDepartamento(x, deptoDelTurno)) return conDeptoDelTurno(x);
+    return x;
+  }).map((x) => conservarDepartamento(x, establecido));
 
   // ==========================================================================
   // 🔴 EL NOMBRE DEL CLIENTE NO PUEDE CONTAMINAR EL MUNICIPIO
@@ -1485,6 +1583,22 @@ function destinoDelHilo(conv, userText) {
       botPidioCiudad(messages) || enEsteTurno.some((c) => senalDeDestinoPara(userText, c));
 
     const pidieronDatos = esMensajeDeDatos(userText, messages);
+
+    // 🔑 11-dic: "Interrapidísimo, barrio…, Cl. 20 #1-105, La Unión nariño". El
+    // municipio con SU departamento (verificado en DIVIPOLA) dentro de los datos es
+    // el destino, aunque antes se hubiera cotizado otra ciudad.
+    const baseDelTurno =
+      enEsteTurno.length === 1 && deptoDelTurno
+        ? sinTilde(enEsteTurno[0]).replace(new RegExp(`\\s+${deptoDelTurno}$`), "").trim()
+        : "";
+    const verificada =
+      baseDelTurno &&
+      fletes.normalizar(enEsteTurno[0]) !== fletes.normalizar(establecido) &&
+      municipioEnDepartamento(baseDelTurno, deptoDelTurno) &&
+      departamentoPegadoA(sinTilde(userText), baseDelTurno);
+    if (pidieronDatos && !comoDestino && verificada) {
+      return { ciudad: enEsteTurno[0], varias: [], origen: "municipio_y_departamento_en_los_datos" };
+    }
 
     if (pidieronDatos && !comoDestino) {
       // ====================================================================
@@ -1560,6 +1674,11 @@ function destinoDelHilo(conv, userText) {
     if (leido && !esFraseYNoLugar(leido.municipio) && pareceMunicipio(leido.municipio)) {
       return { ciudad: leido.ciudad, varias: [], origen: "respuesta_a_la_pregunta" };
     }
+    const malEscrito = municipioConDeptoMalEscrito(userText);
+    if (malEscrito) {
+      const ciudad = malEscrito.depto ? `${malEscrito.municipio} ${malEscrito.depto}` : malEscrito.municipio;
+      return { ciudad: ciudad.replace(/\b\w/g, (l) => l.toUpperCase()), varias: [], origen: "respuesta_a_la_pregunta" };
+    }
   }
 
   // El cliente dice su municipio sin que nadie le haya preguntado.
@@ -1600,11 +1719,20 @@ function destinoDelHilo(conv, userText) {
   // ==========================================================================
   // ⚠️ Se recorre sobre `messages` y no sobre los mensajes del cliente filtrados,
   // porque hace falta saber QUÉ le había dicho el bot justo antes de cada uno.
+  const guardadaDelHilo = (conv && conv.cotizacion && conv.cotizacion.ciudad) || "";
   for (let i = messages.length - 1; i >= 0; i--) {
     if (!messages[i] || messages[i].role !== "user") continue;
     const texto = String(messages[i].content || "");
 
-    const enTarifario = ciudadesEn(texto);
+    const deptoDelMensaje = departamentoEn(texto);
+    const enTarifario = ciudadesEn(texto).map((x) =>
+      deptoDelMensaje &&
+      !sinTilde(x).includes(deptoDelMensaje) &&
+      municipiosHomonimos(x) &&
+      municipioEnDepartamento(x, deptoDelMensaje)
+        ? `${x} ${deptoDelMensaje.replace(/\b\w/g, (l) => l.toUpperCase())}`
+        : conservarDepartamento(x, guardadaDelHilo)
+    );
     if (enTarifario.length > 1) {
       return { ciudad: "", varias: enTarifario, origen: "varios_en_el_historial" };
     }
@@ -1623,6 +1751,11 @@ function destinoDelHilo(conv, userText) {
       const leido = municipioEn(texto);
       if (leido && !esFraseYNoLugar(leido.municipio) && pareceMunicipio(leido.municipio)) {
         return { ciudad: leido.ciudad, varias: [], origen: "historial · respondio_la_pregunta" };
+      }
+      const malEscrito = municipioConDeptoMalEscrito(texto);
+      if (malEscrito) {
+        const ciudad = malEscrito.depto ? `${malEscrito.municipio} ${malEscrito.depto}` : malEscrito.municipio;
+        return { ciudad: ciudad.replace(/\b\w/g, (l) => l.toUpperCase()), varias: [], origen: "historial · respondio_la_pregunta" };
       }
     }
   }

@@ -1614,6 +1614,17 @@ function unidadesPedidas(texto, productoId) {
     /\b2\s+interco/.test(t) ||
     /\bdos\s+interco/.test(t);
 
+  // 11-dic (Buga): "no quiero sino uno nomás, pensé que era más económico los
+  // dos" se leyó como dos y se le volvió a cotizar el combo. "Sino uno" y "uno
+  // nomás" son la decisión; "los dos" ahí es la explicación.
+  const sinoUno =
+    /\b(?:no\s+(?:\w+\s+){0,2}(?:sino|mas\s+que)|solo\s+por)\s+(?:uno|una|1)\b/.test(t) ||
+    /\b(?:por\s+)?(?:uno|una)\s+(?:nomas|no\s+mas)\b/.test(t);
+  if (/\b(?:uno|una|1)\s+sino\s+(?:los\s+|las\s+)?(?:dos|2)\b/.test(t)) return 2;
+  if (sinoUno && !/\b(?:mejor|prefiero|pensandolo\s+bien)\s+(?:mandeme\s+|mande\s+|me\s+manda\s+)?(?:los\s+)?(?:dos|2)\b/.test(t)) {
+    return 1;
+  }
+
   if (pideUna && !pideDos) return 1;
   if (pideDos && !pideUna) return 2;
   if (pideUna && pideDos) {
