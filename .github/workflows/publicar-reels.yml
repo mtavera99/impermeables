@@ -1,0 +1,85 @@
+name: Publicar Reels
+
+# Publica en IG (@bikerproco) y FB (BikerPro) el siguiente Reel "aprobado" de
+# reels/cola_publicacion.json, en las franjas de 6:30, 12:30 y 18:30 (Colombia).
+# Corre en GitHub: no depende de que el Mac esté prendido.
+#
+# - Los videos/portadas/textos viven en la rama `reels-media`
+#   (se suben con `bash reels/subir_media_cola.sh`).
+# - El cron de GitHub se atrasa o se salta corridas (ver estado-cuenta.yml), por
+#   eso hay 5 intentos por franja. publicar_siguiente.js (modo franja) publica
+#   solo una vez por franja y solo dentro de las 3 h siguientes.
+# - Token: secreto META_PUBLISH_TOKEN, o META_ADS_TOKEN si no existe.
+# - Push a la rama `prueba-publicador` = prueba en seco (no publica nada).
+
+on:
+  schedule:
+    # UTC. Colombia = UTC-5: 11:30 UTC = 6:30, 17:30 UTC = 12:30, 23:30 UTC = 18:30.
+    - cron: "31,51 11,17,23 * * *"
+    - cron: "13,37 0,12,18 * * *"
+    - cron: "17 1,13,19 * * *"
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: "Prueba en seco (no publica)"
+        type: boolean
+        default: false
+  push:
+    branches: [prueba-publicador]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar-reels
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      REELS_MODO_FRANJA: "1"
+      REELS_DRY_RUN: ${{ (github.event_name == 'push' || inputs.prueba) && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Traer los archivos del siguiente Reel
+        id: media
+        run: |
+          SIG=$(node -e '
+            const c=require("./reels/cola_publicacion.json");
+            const it=c.find(x=>x.estado==="aprobado");
+            if(it) console.log([it.video,it.caption,it.video.replace(/\.mp4$/,"_cover.jpg")].map(p=>"reels/"+p).join(" "));')
+          if [ -z "$SIG" ]; then echo "Cola vacía"; exit 0; fi
+          git fetch -q --depth=1 origin reels-media
+          for f in $SIG; do git checkout FETCH_HEAD -- "$f" 2>/dev/null || echo "no está en reels-media: $f"; done
+          git reset -q -- reels/renders   # que la media no quede en el commit de main
+          ls -la reels/renders/ || true
+
+      - name: Instalar ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
+      - name: Publicar
+        working-directory: reels
+        env:
+          META_PUBLISH_TOKEN: ${{ secrets.META_PUBLISH_TOKEN || secrets.META_ADS_TOKEN }}
+        run: node publicar_siguiente.js
+
+      - name: Guardar estado de la cola
+        if: always() && env.REELS_DRY_RUN != '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reels/cola_publicacion.json reels/historial_publicaciones.json
+          git diff --cached --quiet && { echo "Sin cambios"; exit 0; }
+          git commit -m "Reels: publicado $(date -u +%FT%H:%MZ)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
