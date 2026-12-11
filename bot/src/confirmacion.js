@@ -90,6 +90,8 @@ const RE_SI = new RegExp(
  *                  el cliente no ha tenido oportunidad de contestar
  *   no-se-sabe ... contestó algo que no se reconoce: se guarda marcado
  */
+const RE_SI_EMOJI = /^(?:(?:👍|👌|✅|🤝|💯|🙌|✔️?|☑️)[\u{1F3FB}-\u{1F3FF}\uFE0F]*\s*)+$/u;
+
 function estadoDeConfirmacion(messages) {
   const msgs = Array.isArray(messages) ? messages : [];
 
@@ -110,6 +112,9 @@ function estadoDeConfirmacion(messages) {
 
   // Se recorren del más nuevo al más viejo: manda lo último que dijo.
   for (let i = despues.length - 1; i >= 0; i--) {
+    // 10-dic: un 👍 solo, como respuesta al cuadro, es un sí (radios a Sogamoso:
+    // quedó "sin confirmar" y el chat se fue a revisión).
+    if (RE_SI_EMOJI.test(String(despues[i].content || "").trim())) return "si";
     const c = clasificar(limpiar(despues[i].content));
     if (c) return c;
   }

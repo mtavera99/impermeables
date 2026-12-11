@@ -141,7 +141,9 @@ function numeroDelBot() {
     : `+${n}`;
 }
 
-function render(aviso) {
+function render(aviso, opciones = {}) {
+  // ?todos=1 muestra todos los chats (por defecto, los 60 primeros).
+  const maxChats = opciones.todos ? Infinity : 60;
   const tk = panelToken();
   const numBot = numeroDelBot();
   const convs = store.todasLasConversaciones();
@@ -943,7 +945,7 @@ function render(aviso) {
 
   const bloquesConv = lista.length
     ? lista
-        .slice(0, 60)
+        .slice(0, maxChats)
         .map((x) => {
           const e = prior.get(x.tel);
           const etiquetaAtencion = e

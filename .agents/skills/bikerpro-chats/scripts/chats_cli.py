@@ -72,7 +72,7 @@ def clean_html(s: str) -> str:
 
 
 def fetch_chats():
-    url = f"{BASE_URL}/panel?token={PANEL_TOKEN}"
+    url = f"{BASE_URL}/panel?token={PANEL_TOKEN}&todos=1"
     raw = urllib.request.urlopen(url, context=SSL_CTX, timeout=25).read().decode("utf-8", errors="replace")
     convs = re.findall(r'<details class="conv[^"]*" id="c([^"]+)">(.*?)</details>', raw, re.S)
 

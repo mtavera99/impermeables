@@ -1895,15 +1895,31 @@ function diferenciasEntre(viejo, nuevo, campos) {
   return fuera;
 }
 
-function esPedidoDuplicado(orders, nuevo) {
+function esPedidoDuplicado(orders, nuevo, contexto = {}) {
   const ahora = Date.now();
   for (const o of pedidosDelMismoCliente(orders, nuevo)) {
     if (!mismoPedido(o, nuevo)) continue;
 
-    // Ya se despachó: el cliente está contestando la guía, no comprando de nuevo.
-    if (o.guia) return o;
-
     const cuando = new Date(o.fecha).getTime();
+
+    // Ya se despachó: el cliente está contestando la guía, no comprando de nuevo.
+    // 🔴 10-dic (radios a Plato): un cliente que compró el 26-nov volvió a pedir
+    // el MISMO combo y lo confirmó con "confirmo"; el pedido se tiró como
+    // duplicado y el bot le mandó la guía vieja. Si el despachado tiene más de 7
+    // días y el nuevo viene confirmado, es una recompra: se guarda, marcada
+    // `posible_duplicado` para que alguien la mire antes de despachar.
+    if (o.guia) {
+      const viejo = Number.isFinite(cuando) && ahora - cuando > 7 * 24 * 60 * 60 * 1000;
+      // ...y solo si el cuadro que confirmó se mandó DESPUÉS de ese despacho: un
+      // "ok" a la guía no trae cuadro nuevo, así que sigue siendo duplicado.
+      const cuadro = Number(contexto.cuadroEnviadoEl) || 0;
+      if (viejo && nuevo.sin_confirmar !== true && cuadro > cuando) {
+        nuevo.posible_duplicado = true;
+        continue;
+      }
+      return o;
+    }
+
     if (Number.isFinite(cuando) && ahora - cuando <= VENTANA_PEDIDO_DUPLICADO_MS) return o;
   }
   return null;
@@ -2034,7 +2050,7 @@ function saveOrder(order, contexto = {}) {
     const repetido =
       record.compra_adicional === true
         ? adicionalYaGuardada(orders, record)
-        : esPedidoDuplicado(orders, record);
+        : esPedidoDuplicado(orders, record, contexto);
     if (record.compra_adicional === true) {
       console.log(
         `🛒 COMPRA ADICIONAL de ${record.nombre || "?"}: el cliente pidió otro pedido ` +

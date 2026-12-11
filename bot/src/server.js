@@ -169,7 +169,7 @@ app.get("/panel", (req, res) => {
     } else if (req.query.r) {
       aviso = `<div class="res mal">🔴 No se pudo enviar: ${esc(req.query.r)}</div>`;
     }
-    res.set("Content-Type", "text/html; charset=utf-8").send(panel.render(aviso));
+    res.set("Content-Type", "text/html; charset=utf-8").send(panel.render(aviso, { todos: req.query.todos === "1" }));
   } catch (e) {
     res.status(500).send("Error armando el panel: " + esc(e.message));
   }

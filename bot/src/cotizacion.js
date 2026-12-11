@@ -589,12 +589,48 @@ function ciudadesEn(texto) {
     }
   }
 
+  const conDepartamento = [];
+  // 10-dic (Girón): "Es en barrio convivir de Girón Santander" no daba ciudad,
+  // porque Girón no está en el tarifario, y el bot preguntó la ciudad en bucle.
+  // Un municipio de la DIVIPOLA seguido de SU departamento es inconfundible.
+  {
+    const norm = " " + fletes.normalizar(crudo).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ") + " ";
+    let filas = [];
+    try { filas = require("./divipola-municipios.json"); } catch (e) {}
+    for (const [, mun, depto] of filas) {
+      const m = fletes.normalizar(mun).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").trim();
+      const d = fletes.normalizar(depto).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").trim().split(" ")[0];
+      if (m.length < 4 || !norm.includes(` ${m} ${d}`)) continue;
+      if (fletes.bandaDe(m)) continue; // la ventana de abajo ya la encuentra
+      if ([...vistas].some((v) => v.includes(m) || m.includes(v))) continue;
+      vistas.add(m);
+      // El nombre tal como lo escribió el cliente (con sus tildes).
+      const pal = crudo.split(/[\s,.;:()]+/).filter(Boolean);
+      const n = m.split(" ").length;
+      let original = "";
+      for (let k = 0; k + n <= pal.length && !original; k++) {
+        const v = pal.slice(k, k + n).join(" ");
+        if (fletes.normalizar(v).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").trim() === m) original = v;
+      }
+      salida.push(original || mun);
+      conDepartamento.push(original || mun);
+    }
+  }
+  // Si el cliente nombró un municipio CON su departamento, ese es el destino: una
+  // palabra suelta que también es ciudad ("Pedro Bello, San Onofre Sucre") es
+  // un apellido o un barrio, no un segundo destino.
+  if (conDepartamento.length) return salida;
+
   for (const trozo of crudo.split(/[,.;:\n()/|?¿!¡]+/)) {
     const palabras = trozo.trim().split(/\s+/).filter(Boolean);
     for (const n of [1, 2, 3]) {
       for (let i = 0; i + n <= palabras.length; i++) {
         const cand = palabras.slice(i, i + n).join(" ");
         if (cand.length < 4 || /\d/.test(cand)) continue;
+        // 10-dic: "Para La unión, Antioquia" daba DOS ciudades ("LA UNION Antioquia"
+        // y "Para La unión") y el bot preguntaba "¿a cuál de esas?". Una ventana que
+        // empieza con preposición no es un nombre: el nombre es la ventana sin ella.
+        if (n > 1 && /^(para|pa|en|a|al|de|del|desde|hacia|por|hasta)\s/i.test(cand)) continue;
         if (!fletes.bandaDe(cand) && !fletes.departamentosPosibles(cand) && !fletes.zonaDificilDe(cand)) {
           continue;
         }

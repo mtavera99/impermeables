@@ -1523,6 +1523,19 @@ async function generateReply(phone, userText) {
       const contextoPedido = {
         pedidoPendienteId: store.pedidoPendienteDeOferta(phone, cot.oferta_id),
         hayCorreccion: pidioUnaCorreccion(userText),
+        // Cuándo se mandó el último cuadro "Confirmemos tu pedido" (ver
+        // esPedidoDuplicado: una recompra se reconoce porque se confirmó un
+        // cuadro NUEVO, posterior al pedido ya despachado).
+        cuadroEnviadoEl: (() => {
+          const ms = (conv && conv.messages) || [];
+          for (let i = ms.length - 1; i >= 0; i--) {
+            const m = ms[i];
+            if (m && m.role === "assistant" && /confirmemos tu pedido/i.test(String(m.content || ""))) {
+              return Number(m.at) || 0;
+            }
+          }
+          return 0;
+        })(),
       };
       savedOrder = store.saveOrder({
         ...conDireccion,
@@ -1602,9 +1615,24 @@ async function generateReply(phone, userText) {
           `🔴 RESPUESTA DE CIERRE REEMPLAZADA (${phone}): el pedido requiere revisión (${motivos}) ` +
             "y el mensaje le confirmaba la venta al cliente. Se manda una respuesta que no promete despacho."
         );
-        reply = cotizacion.respuestaEnRevision(savedOrder);
-        // 🔑 Avisa, no solo pausa: este caso nacía silencioso en la entrega 1.
-        revisionHumana = { motivo: "pedido_en_revision", detalle: motivos };
+        // 10-dic (Q58 a Medellín): si lo ÚNICO pendiente es ver la plata de un
+        // pago anticipado que todavía no llega, no hay nada que "confirmar del
+        // envío": se le pide el comprobante y el bot sigue atendiendo.
+        const soloFaltaComprobante =
+          !savedOrder.comprobante_recibido &&
+          store.motivosDeRevision(savedOrder).every((m) => m.clave === "pago_anticipado_sin_verificar");
+        if (soloFaltaComprobante) {
+          const nom = String(savedOrder.nombre || "").trim().split(/\s+/)[0];
+          const tot = Number(savedOrder.total) > 0 ? ` de $${Number(savedOrder.total).toLocaleString("es-CO")}` : "";
+          reply =
+            `${nom ? `¡Gracias ${nom}! ` : "¡Gracias! "}Ya tengo tus datos anotados ✅ ` +
+            `Apenas me mandes por acá el comprobante del pago${tot}, lo verificamos y queda listo para despacho 📦`;
+          revisionHumana = { motivo: "pedido_en_revision", detalle: motivos, sinPausa: true, silencioso: true };
+        } else {
+          reply = cotizacion.respuestaEnRevision(savedOrder);
+          // 🔑 Avisa, no solo pausa: este caso nacía silencioso en la entrega 1.
+          revisionHumana = { motivo: "pedido_en_revision", detalle: motivos };
+        }
       } else if (savedOrder && savedOrder.direccion_dudosa) {
         const nombreCli = String(savedOrder.nombre || "").trim().split(/\s+/)[0];
         const saludo = nombreCli ? `¡Gracias ${nombreCli}! ` : "¡Gracias! ";
