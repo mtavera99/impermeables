@@ -25,7 +25,6 @@ reels/renders/
 reels/node_modules/
 .DS_Store
 reels/sfx/
-reels/cola_publicacion.json
 reels/logs/
 reels/.publicando.lock
 reels/historias/out/

@@ -1,0 +1,110 @@
+[
+  {
+    "video": "renders/reel21_no_te_vi_cruce_PRO2.mp4",
+    "caption": "renders/reel21_no_te_vi_cruce_PRO2_caption.txt",
+    "estado": "publicado",
+    "aprobado_por": "dueño 2026-12-09",
+    "publicado_en": "2026-12-10T00:07:40.929Z",
+    "ig": "https://www.instagram.com/reel/Dgv1APdQQ8h/",
+    "fb": "https://www.facebook.com/reel/2185410222851912"
+  },
+  {
+    "video": "renders/reel22_presion_llanta_VEC.mp4",
+    "caption": "renders/reel22_presion_llanta_VEC_caption.txt",
+    "estado": "publicado",
+    "aprobado_por": "dueño 2026-12-09 (vectorial, aperturas nuevas)",
+    "version": "vectorial",
+    "publicado_en": "2026-12-10T16:09:07.146Z",
+    "ig": "https://www.instagram.com/reel/DgxjCGiMEIK/",
+    "fb": "https://www.facebook.com/reel/1156167160454940"
+  },
+  {
+    "video": "renders/reel23_frenar_en_curva_VEC.mp4",
+    "caption": "renders/reel23_frenar_en_curva_VEC_caption.txt",
+    "estado": "publicado",
+    "aprobado_por": "dueño 2026-12-09 (vectorial, aperturas nuevas)",
+    "version": "vectorial",
+    "publicado_en": "2026-12-10T17:34:47.796Z",
+    "ig": "https://www.instagram.com/reel/Dgxs1TqzYGI/",
+    "fb": "https://www.facebook.com/reel/1819201859304924"
+  },
+  {
+    "video": "renders/reel35_lluvia_VEC.mp4",
+    "caption": "renders/reel35_lluvia_VEC_caption.txt",
+    "estado": "publicado",
+    "aprobado_por": "dueño 2026-12-09 (vectorial, aperturas nuevas)",
+    "publicado_en": "2026-12-11T00:42:00.718Z",
+    "ig": "https://www.instagram.com/reel/DgydunGRFeO/",
+    "fb": "https://www.facebook.com/reel/1895729885077177"
+  },
+  {
+    "video": "renders/reel24_contramanubrio_VEC.mp4",
+    "caption": "renders/reel24_contramanubrio_VEC_caption.txt",
+    "estado": "aprobado",
+    "aprobado_por": "dueño 2026-12-09 (vectorial, aperturas nuevas)",
+    "version": "vectorial"
+  },
+  {
+    "video": "renders/reel25_huecos_VEC.mp4",
+    "caption": "renders/reel25_huecos_VEC_caption.txt",
+    "estado": "aprobado",
+    "aprobado_por": "dueño 2026-12-09 (vectorial, aperturas nuevas)",
+    "version": "vectorial"
+  },
+  {
+    "video": "renders/reel26_puerta_carro_VEC.mp4",
+    "caption": "renders/reel26_puerta_carro_VEC_caption.txt",
+    "estado": "aprobado",
+    "aprobado_por": "dueño 2026-12-09 (vectorial, aperturas nuevas)",
+    "version": "vectorial"
+  },
+  {
+    "video": "renders/reel27_bajar_en_neutro_VEC.mp4",
+    "caption": "renders/reel27_bajar_en_neutro_VEC_caption.txt",
+    "estado": "aprobado",
+    "aprobado_por": "dueño 2026-12-09 (vectorial, aperturas nuevas)",
+    "version": "vectorial"
+  },
+  {
+    "video": "renders/reel28_correa_casco_VEC.mp4",
+    "caption": "renders/reel28_correa_casco_VEC_caption.txt",
+    "estado": "aprobado",
+    "aprobado_por": "dueño 2026-12-09 (vectorial, aperturas nuevas)",
+    "version": "vectorial"
+  },
+  {
+    "video": "renders/reel29_cadena_VEC.mp4",
+    "caption": "renders/reel29_cadena_VEC_caption.txt",
+    "estado": "aprobado",
+    "aprobado_por": "dueño 2026-12-09 (vectorial, aperturas nuevas)",
+    "version": "vectorial"
+  },
+  {
+    "video": "renders/reel30_ir_por_la_orilla_VEC.mp4",
+    "caption": "renders/reel30_ir_por_la_orilla_VEC_caption.txt",
+    "estado": "aprobado",
+    "aprobado_por": "dueño 2026-12-09 (vectorial, aperturas nuevas)",
+    "version": "vectorial"
+  },
+  {
+    "video": "renders/reel31_parrillero_v10_VEC.mp4",
+    "caption": "renders/reel31_parrillero_v10_VEC_caption.txt",
+    "estado": "aprobado",
+    "aprobado_por": "dueño 2026-12-09 (vectorial, aperturas nuevas)",
+    "version": "vectorial"
+  },
+  {
+    "video": "renders/reel32_calentar_moto_VEC.mp4",
+    "caption": "renders/reel32_calentar_moto_VEC_caption.txt",
+    "estado": "aprobado",
+    "aprobado_por": "dueño 2026-12-09 (vectorial, aperturas nuevas)",
+    "version": "vectorial"
+  },
+  {
+    "video": "renders/reel33_testigo_llanta_VEC.mp4",
+    "caption": "renders/reel33_testigo_llanta_VEC_caption.txt",
+    "estado": "aprobado",
+    "aprobado_por": "dueño 2026-12-09 (vectorial, aperturas nuevas)",
+    "version": "vectorial"
+  }
+]
