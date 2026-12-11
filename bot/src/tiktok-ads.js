@@ -26,6 +26,7 @@ const ANUNCIOS = {
   "TT-V10A": { titulo: "TikTok · V10 2X · parrillero", producto: "V10" },
   "TT-V10B": { titulo: "TikTok · V10 2X · $100K vs $800K", producto: "V10" },
   "TT-V10C": { titulo: "TikTok · V10 2X · la ruta", producto: "V10" },
+  "TT-V10D": { titulo: "TikTok · V10 2X · video real", producto: "V10" },
   "TT-Q58A": { titulo: "TikTok · Q58 Max · son dos", producto: "Q58" },
   "TT-Q58B": { titulo: "TikTok · Q58 Max · verde lima", producto: "Q58" },
 };
