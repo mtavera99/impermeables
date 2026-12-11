@@ -71,6 +71,9 @@ const RE_SI = new RegExp(
   "^(?:" +
     "si\\b|sii+|sip\\b|claro|obvio|por supuesto|de una|dale|vale\\b|bueno\\b" +
     "|ok\\b|okey|oki|listo|perfecto|correcto|exacto|asi es|todo bien|de acuerdo" +
+    // 11-dic: "Es correcto" (Medellín) y "Todo vien" quedaron en REVISAR.
+    "|es correcto|esta correcto|todo correcto|todo esta (?:bien|correcto)|todo vien|esta bien|ta bien" +
+    "|eso es\\b|asi esta bien|sisas|si senor|si senora" +
     "|confirmo|confirmado|confirmamos|lo confirmo" +
     "|hagale|hagalo|hazlo|mandalo|mandame|enviamelo|enviame|despachalo|despachame" +
     "|quiero|lo quiero|los quiero|acepto|procede|procedamos|adelante" +

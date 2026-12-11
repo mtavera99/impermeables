@@ -52,6 +52,7 @@ function disponible() {
 async function descargarMedia(mediaId) {
   try {
     const meta = await fetch(`${GRAPH}/${mediaId}`, {
+      signal: AbortSignal.timeout(15000), // 11-dic: nunca colgarse sin contestar
       headers: { Authorization: `Bearer ${WA_TOKEN}` },
     });
     const info = await meta.json().catch(() => ({}));
@@ -62,7 +63,10 @@ async function descargarMedia(mediaId) {
       return { ok: false, error: `archivo demasiado grande (${info.file_size} bytes)` };
     }
     // La URL de descarga TAMBIÉN necesita el token: sin él devuelve 401.
-    const bin = await fetch(info.url, { headers: { Authorization: `Bearer ${WA_TOKEN}` } });
+    const bin = await fetch(info.url, {
+      signal: AbortSignal.timeout(20000),
+      headers: { Authorization: `Bearer ${WA_TOKEN}` },
+    });
     if (!bin.ok) return { ok: false, error: `descarga falló con HTTP ${bin.status}` };
     const buffer = Buffer.from(await bin.arrayBuffer());
     if (buffer.length > MAX_BYTES) return { ok: false, error: "archivo demasiado grande" };
@@ -137,6 +141,7 @@ async function urlDeMedia(mediaId) {
   if (!mediaId) return { ok: false, error: "no hay id de medios" };
   try {
     const meta = await fetch(`${GRAPH}/${mediaId}`, {
+      signal: AbortSignal.timeout(15000), // 11-dic: nunca colgarse sin contestar
       headers: { Authorization: `Bearer ${WA_TOKEN}` },
     });
     const info = await meta.json().catch(() => ({}));

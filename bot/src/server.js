@@ -3019,9 +3019,34 @@ app.get("/webhook", (req, res) => {
 });
 
 // Recepción de mensajes (Meta)
+// 🔌 APAGADO ORDENADO (11-dic). Render manda SIGTERM en cada despliegue y Node
+// moría al instante: dos clientes mandaron una foto a las 22:19 y 22:21, justo
+// en el reinicio; la foto quedó guardada pero el bot murió leyéndola y nunca
+// contestó. Ahora, al recibir SIGTERM, deja de aceptar mensajes nuevos (503:
+// Meta los reintenta contra la instancia nueva) y espera a que terminen los
+// que están en curso, hasta 25 s.
+let webhooksEnCurso = 0;
+let apagando = false;
 app.post("/webhook", (req, res) => {
+  if (apagando) return res.sendStatus(503);
   res.sendStatus(200); // responder rápido a Meta y procesar aparte
-  handleWebhook(req.body).catch((e) => console.error("handleWebhook:", e.message));
+  webhooksEnCurso++;
+  handleWebhook(req.body)
+    .catch((e) => console.error("handleWebhook:", e.message))
+    .finally(() => { webhooksEnCurso--; });
+});
+process.on("SIGTERM", () => {
+  if (apagando) return;
+  apagando = true;
+  const inicio = Date.now();
+  console.log(`🔌 SIGTERM: esperando ${webhooksEnCurso} mensaje(s) en curso antes de apagar.`);
+  const t = setInterval(() => {
+    if (webhooksEnCurso <= 0 || Date.now() - inicio > 25000) {
+      clearInterval(t);
+      console.log(`🔌 Apagando (quedaban ${webhooksEnCurso}, ${Date.now() - inicio} ms).`);
+      process.exit(0);
+    }
+  }, 200);
 });
 
 // ============================================================================

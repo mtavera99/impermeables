@@ -204,6 +204,8 @@ async function leerImagen(buffer, mime) {
   const url = `${GEMINI_BASE}/v1beta/models/${GEMINI_MODEL}:generateContent?key=${key}`;
   try {
     const res = await fetch(url, {
+      // 11-dic: sin límite, una lectura colgada dejaba al cliente sin respuesta.
+      signal: AbortSignal.timeout(25000),
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

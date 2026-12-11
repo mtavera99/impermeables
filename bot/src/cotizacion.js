@@ -261,7 +261,47 @@ function resolverDestino(ciudad) {
   // La política vigente se conserva (se cotiza con el predeterminado), pero
   // queda marcado para que el panel y el guion puedan tratarlo distinto.
   // ========================================================================
+  // 11-dic: "Medellim" y "Abello" (= "a Bello") se cobraron como pueblo. Si
+  // el nombre NO es un municipio real y está a una letra de una ciudad del
+  // tarifario, se cotiza con esa ciudad.
+  const corregida = corregirTipeoDeCiudad(nombre);
+  if (corregida) {
+    const titulo = corregida.toLowerCase().replace(/(^|\s)\S/g, (x) => x.toUpperCase());
+    const r = resolverDestino(titulo);
+    if (r && r.estado === "reconocida") return { ...r, corregidaDe: nombre };
+  }
   return { estado: "predeterminada", ciudad: nombre, banda: fletes.BANDA_POR_DEFECTO };
+}
+
+let _municipiosReales = null;
+let _ciudadesTarifario = null;
+function corregirTipeoDeCiudad(nombre) {
+  const n = fletes.normalizar(nombre);
+  if (!n || n.length < 4 || /\s/.test(n)) return "";
+  if (!_municipiosReales) {
+    _municipiosReales = new Set();
+    try { for (const r of require("./divipola-municipios.json")) _municipiosReales.add(fletes.normalizar(r[1])); } catch (e) {}
+  }
+  if (_municipiosReales.has(n)) return ""; // es un pueblo de verdad, no un error
+  if (!_ciudadesTarifario) {
+    _ciudadesTarifario = [];
+    for (const b of Object.values(fletes.BANDAS || {}))
+      for (const c of b.ciudades || []) {
+        const k = fletes.normalizar(c);
+        if (k && !/\s/.test(k)) _ciudadesTarifario.push(k);
+      }
+  }
+  // "Abello" = "a Bello": la preposición pegada.
+  if (n.startsWith("A") && _ciudadesTarifario.includes(n.slice(1)) && n.length >= 5) return n.slice(1);
+  if (n.length < 6) return "";
+  // Una sola letra cambiada, misma longitud ("MEDELLIM" → "MEDELLIN").
+  const hits = _ciudadesTarifario.filter((c) => {
+    if (c.length !== n.length) return false;
+    let d = 0;
+    for (let i = 0; i < c.length && d < 2; i++) if (c[i] !== n[i]) d++;
+    return d === 1;
+  });
+  return hits.length === 1 ? hits[0] : "";
 }
 
 // ---------------------------------------------------------------------------
@@ -1322,9 +1362,41 @@ function senalDeDestinoPara(texto, ciudad) {
  *
  * @returns {{ciudad:string, varias:string[], origen:string}}
  */
+// 11-dic: el bot preguntó "¿Mosquera, Cundinamarca o Mosquera, Nariño?", el
+// cliente contestó "Cundinamarca" y se cotizó como si la ciudad fuera
+// "Cundinamarca" (banda E, $25.100) en vez de Mosquera (banda A, $13.100).
+// Si el mensaje es SOLO un departamento, se busca el municipio homónimo que el
+// cliente dijo antes y que existe en ese departamento.
+function municipioDelDepartamentoSuelto(messages, userText) {
+  const depto = departamentoEn(userText);
+  if (!depto) return "";
+  const resto = sinTilde(userText)
+    .replace(new RegExp(`\\b${depto.replace(/ /g, "\\s+")}\\b`), " ")
+    .replace(/\b(?:es|el|la|de|del|en|para|si|sí|seria|sería|por favor|porfa)\b/g, " ")
+    .replace(/[^a-z]+/g, "");
+  if (resto) return "";
+  for (let i = messages.length - 1; i >= 0; i--) {
+    const m = messages[i];
+    if (!m || m.role !== "user") continue;
+    const texto = String(m.content || "");
+    if (sinTilde(texto).trim() === sinTilde(String(userText)).trim()) continue;
+    const cands = [ciudadPlausible(texto), ...ciudadesEn(texto)].filter(Boolean);
+    for (const cand of cands) {
+      const deptos = fletes.departamentosPosibles(cand) || [];
+      const d = deptos.find((x) => sinTilde(x) === depto);
+      if (d) return `${cand} ${d}`;
+    }
+  }
+  return "";
+}
+
 function destinoDelHilo(conv, userText) {
   const messages = (conv && conv.messages) || [];
   const establecido = (conv && conv.cotizacion && conv.cotizacion.ciudad) || "";
+  {
+    const conDepto = municipioDelDepartamentoSuelto(messages, userText);
+    if (conDepto) return { ciudad: conDepto, varias: [], origen: "departamento_para_el_homonimo" };
+  }
   const enEsteTurno = ciudadesEn(userText || "");
 
   // ==========================================================================
@@ -3146,6 +3218,7 @@ function depurarImportes(texto, cot, contexto = {}) {
   const salida = enOraciones(texto)
     .map(({ cuerpo, cierre }) => {
       if (!cuerpo.trim() || limpio(cuerpo)) return cuerpo + cierre;
+      if (cierre.includes("\n")) cierre = cierre.replace(/\n+/g, "");
 
       // La oración tiene algo mal: se intenta salvar cláusula por cláusula antes
       // de descartarla. "Las tallas van de S a 3XL y cada conjunto sale en
@@ -3158,8 +3231,19 @@ function depurarImportes(texto, cot, contexto = {}) {
         if (limpio(pedazo)) buenos.push(pedazo.trim());
         else quitadas.push(pedazo.trim());
       }
-      if (buenos.length === 0) return "";
-      return buenos.join(", ") + (cierre || ".");
+      // 11-dic: rescatar pedazos sueltos armaba frases rotas ("¡Excelente
+      // elección!Arauca), pagas al recibir"). Un pedazo se conserva solo si se
+      // sostiene solo: 4+ palabras y paréntesis parejos. Si no, cae la oración.
+      const seSostiene = (p) =>
+        p.split(/\s+/).filter(Boolean).length >= 4 &&
+        (p.match(/\(/g) || []).length === (p.match(/\)/g) || []).length;
+      if (buenos.length === 0 || !buenos.every(seSostiene)) {
+        buenos.forEach((b) => quitadas.push(b));
+        // Se deja un separador: si no, la oración siguiente quedaba pegada a la
+        // anterior ("¡Buenísimo!Si prefieres...").
+        return " ";
+      }
+      return " " + buenos.join(", ") + (cierre || ".");
     })
     .join("");
 
