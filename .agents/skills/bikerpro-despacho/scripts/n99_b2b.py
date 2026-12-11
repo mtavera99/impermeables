@@ -228,7 +228,14 @@ def verificar_destino(city_code, ciudad_pedido, depto_confirmado=None):
         raise DestinoErrado("El código %s es %s (%s) y el cliente dijo: %r" % (city_code, mun, dep, ciudad_pedido))
     # "Puerto Boyacá" no es Boyacá, "San Andrés de Sotavento" no es San Andrés:
     # si el texto trae un municipio de nombre más largo que contiene el dicho, es ese.
+    # Salvo que el departamento dicho sea el del código y no el del nombre largo
+    # ("El Peñol, Antioquia" es Peñol, Antioquia, no El Peñol, Nariño).
+    nombrados = _deptos_nombrados(texto)
+    if depto_confirmado:
+        nombrados = nombrados | {d for _, _, d in _divipola() if _n(depto_confirmado) in _nombres_depto(d)}
     for _, mm, dd in _divipola():
+        if dep in nombrados and dd not in nombrados:
+            continue
         for x in _nombres_mun(mm):
             if x != dicho and len(x) > len(dicho) and _contiene(x, dicho) and _contiene(texto, x):
                 raise DestinoErrado("El cliente dijo %s (%s), no %s (%s): %r" % (mm, dd, mun, dep, ciudad_pedido))
@@ -310,6 +317,10 @@ _CASOS_DESTINO = [
     ("MOMPOS", "BOLIVAR", "Mompós · Calle real", 1),
     ("SANTANDER DE QUILICHAO", "CAUCA", "Santander de Quilichao · Santander de Quilichao centro", 1),
     ("TOPAGA", "BOYACA", "Topagá · Calle 4 #5-04", 1),
+    ("PENOL", "ANTIOQUIA", "El Peñol, Antioquia · Oficina Interrapidísimo", 1),
+    ("EL PENOL", "NARINO", "El Peñol, Antioquia · Oficina Interrapidísimo", 0),
+    ("BOYACA", "BOYACA", "Puerto Boyacá, Boyacá · Oficina", 0),
+    ("PUERTO BOYACA", "BOYACA", "Puerto Boyacá, Boyacá · Oficina", 1),
 ]
 
 
