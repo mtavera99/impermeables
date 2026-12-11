@@ -2452,8 +2452,10 @@ function bloqueDeDatos(cot, contexto = {}) {
     // entrada, que es regalar plata a quien iba a comprar igual.
     (contexto.objecionDePrecio && cot.rescate
       ? `\n💬 El cliente YA se quejó del precio, así que podés ofrecer UNA sola vez ` +
-        `${fmt(cot.rescate)} como precio final, condicionado a cerrar ahora. ` +
-        `No negocies un tercer precio ni encadenes rebajas.`
+        `${fmt(cot.rescate)} como precio final PAGANDO CONTRAENTREGA, condicionado a cerrar ahora. ` +
+        `No negocies un tercer precio ni encadenes rebajas.\n` +
+        `⛔ Ese descuento NO es del pago anticipado: nunca digas "si pagás anticipado te lo dejo en ${fmt(cot.rescate)}". ` +
+        `El anticipado conserva su propio precio; si querés nombrarlo, va aparte.`
       : `⛔ NO ofrezcas ni menciones ningún descuento: el cliente no se ha quejado del precio.`) +
     // ========================================================================
     // 🔑 EL RESCATE DEL COMBO — caso Jorge. El cliente venía por DOS, vio el total
@@ -3157,6 +3159,24 @@ function validarRespuesta(texto, cot, contexto = {}) {
     }
   }
 
+  // 11-dic (Medellín): "si lo pagas anticipado, te lo puedo dejar en
+  // $79.000", cuando anticipado ya era $77.000. El descuento de cierre es sobre
+  // el precio CONTRAENTREGA; el anticipado tiene su propio precio. Si una frase
+  // ata el precio de rescate al pago anticipado, se quita.
+  if (contexto.objecionDePrecio && cot && cot.rescate) {
+    // Se mira por tramo (cortado en emojis y en " y " / " o "), no por oración:
+    // "$79.000 pagando al recibir 🙌 y si pagás por Nequi queda en $77.000" está bien.
+    const tramos = enOraciones(texto).flatMap(({ cuerpo }) =>
+      cuerpo.split(/\p{Extended_Pictographic}|\s+[yo]\s+/iu)
+    );
+    for (const tramo of tramos) {
+      const plano = tramo.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      const conRescate = extraerImportes(tramo).some((x) => Number(x.valor) === Number(cot.rescate));
+      if (conRescate && /anticipad|adelantad|nequi|daviplata|bre-?b|transferen/.test(plano)) {
+        problemas.push({ tipo: "rescate_atado_al_anticipado", detalle: tramo.trim().slice(0, 120) });
+      }
+    }
+  }
   return { ok: problemas.length === 0, problemas, importes };
 }
 
@@ -3218,6 +3238,11 @@ function depurarImportes(texto, cot, contexto = {}) {
   const salida = enOraciones(texto)
     .map(({ cuerpo, cierre }) => {
       if (!cuerpo.trim() || limpio(cuerpo)) return cuerpo + cierre;
+      // El rescate atado al anticipado no se arregla quitando un pedazo: cae entera.
+      if (validarRespuesta(cuerpo, cot, contexto).problemas.some((p) => p.tipo === "rescate_atado_al_anticipado")) {
+        quitadas.push(cuerpo.trim());
+        return " ";
+      }
       if (cierre.includes("\n")) cierre = cierre.replace(/\n+/g, "");
 
       // La oración tiene algo mal: se intenta salvar cláusula por cláusula antes

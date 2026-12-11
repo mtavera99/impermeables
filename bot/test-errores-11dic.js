@@ -47,5 +47,18 @@ chequear("Abello → Bello", /bello/i.test(c.resolverDestino("Abello").ciudad));
 chequear("Abejorral (pueblo real) no se toca", c.resolverDestino("Abejorral").estado === "predeterminada");
 chequear("Tena (pueblo real) no se toca", c.resolverDestino("Tena").ciudad === "Tena");
 
+// Descuento de cierre ($3.000) atado al pago anticipado (caso real, Medellín).
+{
+  const cm = c.calcular("Medellin", "uno");
+  const ctx = { objecionDePrecio: true };
+  const malo = c.depurarImportes("Si lo pagas anticipado, te lo puedo dejar en $79.000 en total. ¿Te lo envío?", cm, ctx);
+  chequear("rescate atado al anticipado se quita", !/79\.000/.test(malo.texto), malo.texto);
+  const bien = "Te lo dejo en $79.000 contraentrega, o en $77.000 si pagás anticipado.";
+  chequear("rescate contraentrega + anticipado aparte pasa", c.validarRespuesta(bien, cm, ctx).ok);
+  const bien2 = "Te ayudo: te lo dejo en $79.000 pagando al recibir si lo cerramos hoy 🙌 Y si pagás por Nequi queda en $77.000.";
+  chequear("rescate y anticipado en tramos distintos pasa", c.validarRespuesta(bien2, cm, ctx).ok);
+  chequear("sin queja, el anticipado normal no se toca", c.validarRespuesta("Si pagás anticipado te queda en $77.000.", cm, {}).ok);
+}
+
 console.log(mal ? `🔴 ${ok}/${ok + mal}` : `🟢 ${ok}/${ok} correctos.`);
 process.exit(mal ? 1 : 0);
