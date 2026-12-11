@@ -50,9 +50,12 @@
   {
     "video": "renders/reel25_huecos_VEC.mp4",
     "caption": "renders/reel25_huecos_VEC_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-09 (vectorial, aperturas nuevas)",
-    "version": "vectorial"
+    "version": "vectorial",
+    "publicado_en": "2026-12-11T20:57:40.223Z",
+    "ig": "https://www.instagram.com/reel/Dg0o2NaNy2-/",
+    "fb": "https://www.facebook.com/reel/2279420706289378"
   },
   {
     "video": "renders/reel26_puerta_carro_VEC.mp4",
