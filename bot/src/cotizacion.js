@@ -1129,8 +1129,15 @@ function municipioEn(texto) {
   if (!cand) return null;
 
   const esAmbiguo = Boolean(fletes.departamentosPosibles(cand));
+  // 11-dic: "ciudad bolivar Antioquia" quedaba en "ciudad bolivar", que es la
+  // localidad de Bogotá (banda A, $13.100): se cobró $12.000 de menos. Si el
+  // nombre es una localidad de Bogotá y el departamento es OTRO, se conserva.
+  const localidadConOtroDepto =
+    depto &&
+    !/^(?:cundinamarca|bogota)/.test(sinTilde(depto).toLowerCase()) &&
+    (fletes.LOCALIDADES_BOGOTA || []).includes(fletes.normalizar(cand));
   return {
-    ciudad: esAmbiguo && depto ? `${cand} ${depto}` : cand,
+    ciudad: (esAmbiguo || localidadConOtroDepto) && depto ? `${cand} ${depto}` : cand,
     municipio: cand,
     depto,
   };
@@ -1397,7 +1404,17 @@ function destinoDelHilo(conv, userText) {
     const conDepto = municipioDelDepartamentoSuelto(messages, userText);
     if (conDepto) return { ciudad: conDepto, varias: [], origen: "departamento_para_el_homonimo" };
   }
-  const enEsteTurno = ciudadesEn(userText || "");
+  // 11-dic: "ciudad bolivar Antioquia" se leía como la localidad de Bogotá. Una
+  // localidad de Bogotá dicha con OTRO departamento es ese municipio, no Bogotá.
+  const deptoDelTurno = departamentoEn(userText || "");
+  const enEsteTurno = ciudadesEn(userText || "").map((x) =>
+    deptoDelTurno &&
+    !/^(?:cundinamarca|bogota)/.test(deptoDelTurno) &&
+    !sinTilde(x).toLowerCase().includes(deptoDelTurno) && // "Ciudad Bolívar" no es el depto Bolívar
+    (fletes.LOCALIDADES_BOGOTA || []).includes(fletes.normalizar(x))
+      ? `${x} ${deptoDelTurno.replace(/\b\w/g, (l) => l.toUpperCase())}`
+      : x
+  );
 
   // ==========================================================================
   // 🔴 EL NOMBRE DEL CLIENTE NO PUEDE CONTAMINAR EL MUNICIPIO
@@ -2593,6 +2610,13 @@ function importesAutorizados(cot, contexto = {}) {
     for (const [n, v] of Object.entries(ficha.precios)) {
       poner(v, `precio base de ${n} ${ficha.nombreCorto}`);
     }
+    // 11-dic: en un chat de un intercomunicador se puede nombrar el combo del
+    // OTRO modelo (el cliente vio $99.900 del V10 hablando del Q58).
+    const otroId = { intercom_v10_2x: "intercom_q58_max", intercom_q58_max: "intercom_v10_2x" }[ficha.id];
+    const otro = otroId && catalogo.de(otroId);
+    if (otro && otro.precios && otro.precios[2] && !mapa.has(Number(otro.precios[2]))) {
+      poner(otro.precios[2], `precio base del combo de 2 ${otro.nombreCorto} (el otro modelo)`);
+    }
   } else {
     poner(fletes.PRECIO_PRODUCTO, "precio base del conjunto");
     poner(fletes.PROMO_2_UNIDADES, "precio base de dos conjuntos");
@@ -3735,6 +3759,14 @@ function mismaTarifaEnElDestinoDelPedido(order, cot) {
     const mismoMunicipio =
       dCot && dPed && dCot.estado === "reconocida" && dPed.estado === "reconocida" &&
       a && b && (a === b || a.includes(b) || b.includes(a));
+    // 11-dic: el pedido dice "Mosquera" y la cotización "MOSQUERA (Cundinamarca)":
+    // el homónimo ya se resolvió al cotizar, así que es el mismo destino.
+    if (
+      dPed && dPed.estado === "ambiguo" && dCot && dCot.desambiguada &&
+      b && a.replace(/\s*\(.*$/, "").trim() === b
+    ) {
+      return true;
+    }
     if (!cotNoEsMunicipio && !mismoMunicipio) return false;
     const re = calcular(String(order.ciudad), "", {
       producto: cot.productoId,

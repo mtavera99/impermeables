@@ -1212,6 +1212,12 @@ async function generateReply(phone, userText) {
     );
   }
 
+  // 🚚 11-dic: la transportadora que nombra el bot tiene que ser la de la guía.
+  if (pedidosDelCliente.length > 0) {
+    const guiaNueva = pedidosDelCliente[pedidosDelCliente.length - 1].guia;
+    if (guiaNueva) reply = posventa.corregirTransportadora(reply, guiaNueva);
+  }
+
   const mediaRes = extractMedia(reply);
   reply = mediaRes.clean;
 
@@ -1239,6 +1245,7 @@ async function generateReply(phone, userText) {
   const ctxPromesas = {
     ciudad: cot.ok ? cot.ciudad : "",
     referencia: sedeEspecificaEn(userText, cot.ok ? cot.ciudad : "", { soloNombrePropio: true }),
+    pagoVerificado: pedidosDelCliente.some((p) => p && !p.anulado && p.pago_verificado === true),
   };
   const chequeoPromesas = promesas.revisar(reply, ctxPromesas);
   if (!chequeoPromesas.ok) {
@@ -1262,7 +1269,7 @@ async function generateReply(phone, userText) {
       // versión cierta: pausar solo lo dejaba sin respuesta. Se sigue pausando
       // cuando el bot afirmó haber hecho algo o conocer el estado del despacho:
       // eso es posventa y lo tiene que ver una persona.
-      const PAUSAN = new Set(["operacion_ya_hecha", "conoce_el_despacho"]);
+      const PAUSAN = new Set(["operacion_ya_hecha", "conoce_el_despacho", "pago_confirmado"]);
       // ...y solo si ya compró: antes de comprar, "ya actualicé tu celular" es
       // tomar datos de una venta, no posventa (10-dic, radios a Sogamoso).
       const yaCompro = pedidosDelCliente.some((p) => p && !p.anulado);

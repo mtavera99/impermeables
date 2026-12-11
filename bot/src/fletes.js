@@ -1146,6 +1146,7 @@ module.exports = {
   departamentosPosibles,
   fmt,
   normalizar,
+  LOCALIDADES_BOGOTA,
   tablaFletesTexto,
   zonaDificilDe,
 };

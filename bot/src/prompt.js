@@ -914,6 +914,23 @@ function seccionDeFotosV10(ficha) {
 // V10 2X y para el Q58 Max, porque todo lo que dice sale de la ficha (nombre,
 // funciones, datos confirmados y precios). Sin parámetro sigue siendo el V10,
 // así que las pruebas y los llamadores viejos no cambian.
+// 11-dic: un cliente del Q58 vio "$99.900" (el combo V10) y el bot le dijo que
+// ese precio "no corresponde": negó un precio real y casi pierde la venta.
+// El guion del Q58 nombra al V10 (sin su precio).
+function otroIntercom(ficha) {
+  // Solo en el guion del Q58: el del V10 no nombra al Q58 (test-q58-max.js).
+  if (!ficha || ficha.id !== "intercom_q58_max") return "";
+  const otro = catalogo.de("intercom_v10_2x");
+  if (!otro) return "";
+  // ⚠️ Sin el precio del otro modelo: el guion no lleva cifras ajenas, para que
+  // la IA nunca cotice este producto con ellas (test-q58-max.js lo vigila).
+  return `
+⛔ También vendemos el **${otro.nombre}**, otro modelo. Si el cliente dice que vio un precio que
+no es de este producto, NUNCA le digas que ese precio no es nuestro: decile que seguramente es
+el del ${otro.nombreCorto}, que también vendemos, y preguntale con cuál de los dos sigue.
+`;
+}
+
 function promptV10(ficha) {
   const v10 = ficha || catalogo.de("intercom_v10_2x");
   return `Sos el asesor de ventas de BikerPro por WhatsApp. Colombiano, cálido y directo.
@@ -927,7 +944,7 @@ según cómo te hable, y no lo trates de usted todo el tiempo.
 ⛔ ESTA CONVERSACIÓN NO ES DE IMPERMEABLES. No menciones conjuntos impermeables, tallas,
 colores de franja ni ningún precio de ese producto. Si el cliente pregunta por impermeables,
 respondé que sí los vendemos y que le pasás la info, pero no mezcles los precios.
-
+${otroIntercom(v10)}
 ## LO QUE SÍ PODÉS AFIRMAR DEL PRODUCTO
 ${v10.funciones.map((f) => `- ${f}`).join("\n")}
 - Se usa en el casco de la moto.

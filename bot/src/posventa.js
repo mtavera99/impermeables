@@ -429,6 +429,54 @@ function intencionDelTurno(texto, ctx = {}) {
 // No hay campo de "entregado" en el sistema, así que no se afirma una entrega.
 // ============================================================================
 
+
+// ============================================================================
+// 🚚 LA TRANSPORTADORA SALE DE LA GUÍA, NO DEL MODELO (11-dic)
+//
+// Un cliente con guía 2400… (Interrapidísimo) preguntó "nombre de la
+// transportadora" y el modelo contestó "Coordinadora". El cliente no encontró
+// el paquete y se fue molesto. Primero se mira el registro de guías enviadas
+// (lo leyó de la etiqueta); si no está, el formato del número, que en 99
+// Envíos es fijo por transportadora.
+// ============================================================================
+const NOMBRES_TRANSPORTADORA = ["Interrapidísimo", "Coordinadora", "Servientrega", "Envía", "TCC"];
+
+function transportadoraDeGuia(guia) {
+  const g = String(guia || "").replace(/\D/g, "");
+  if (!g) return null;
+  try {
+    const reg = require("./store").guiaYaEnviada(g);
+    const t = reg && reg.transportadora && require("./guias").TRANSPORTADORAS[reg.transportadora];
+    if (t) return t.nombre;
+  } catch {
+    /* sigue con el formato */
+  }
+  if (/^24\d{10}$/.test(g)) return "Interrapidísimo";
+  if (/^014\d{9}$/.test(g)) return "Envía";
+  if (/^6\d{10}$/.test(g)) return "Coordinadora";
+  return null;
+}
+
+/**
+ * Si la respuesta nombra una transportadora que no es la de la guía del
+ * cliente, la cambia por la correcta. No toca respuestas que hablan de recoger
+ * en oficina (puede ser un pedido nuevo) ni las que ya nombran la correcta.
+ */
+function corregirTransportadora(texto, guia) {
+  const buena = transportadoraDeGuia(guia);
+  const t = String(texto || "");
+  if (!buena || !t) return t;
+  const p = plano(t);
+  if (/\boficina\b/.test(p) || p.includes(plano(buena))) return t;
+  let out = t;
+  for (const n of NOMBRES_TRANSPORTADORA) {
+    if (n === buena) continue;
+    const re = new RegExp(`\\b${plano(n).replace(/i/g, "[iíIÍ]").replace(/a/g, "[aáAÁ]")}\\b`, "gi");
+    out = out.replace(re, buena);
+  }
+  return out;
+}
+
 /**
  * @returns {{clave:string, frase:string, guia:string}}
  */
@@ -441,7 +489,7 @@ function estadoDelPedido(order) {
   if (guia) {
     return {
       clave: "despachado",
-      frase: `ya está despachado y viaja con la transportadora (guía ${guia})`,
+      frase: `ya está despachado y viaja con ${transportadoraDeGuia(guia) || "la transportadora"} (guía ${guia})`,
       guia,
     };
   }
@@ -496,6 +544,8 @@ function respuestaDeEstado(order) {
 }
 
 module.exports = {
+  transportadoraDeGuia,
+  corregirTransportadora,
   RE_PREGUNTA_ESTADO,
   RE_SOLO_CORTESIA,
   RE_OTRA_COMPRA,

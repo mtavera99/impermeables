@@ -1593,7 +1593,9 @@ function unidadesPedidas(texto, productoId) {
     /\bsolo\s+(?:uno|una)\b/.test(t) ||
     /\b(?:quiero|necesito|llevo|mandame|mande?me|envieme|envia?me)\s+(?:solo\s+)?(?:uno|una|1)\b/.test(t) ||
     /\bcuanto\s+(?:vale|cuesta|sale)\s+(?:uno|una|1)\b/.test(t) ||
-    /\b(?:venden|hay|tienen|se\s+puede\s+comprar)\s+(?:uno|una|1)\b/.test(t) ||
+    // 11-dic: "hay una entrada a la derecha" (dirección) se leía como pedir 1.
+    // Solo cuenta si después no viene otro sustantivo que no sea el producto.
+    /\b(?:venden|hay|tienen|se\s+puede\s+comprar)\s+(?:uno|una|1)\b(?!\s+(?!sol[oa]\b|interco|unidad|equipo|nomas|no\s+mas|de\s+(?:esos|estos))[a-z])/.test(t) ||
     /^(?:\s*y\s+)?(?:uno|una)\s*\??$/.test(t.trim()) ||
     // 10-dic (Topagá): "uno solo", "una sola unidad" y "cuánto vale un solo
     // intercomunicador" no se reconocían, se seguía cotizando el combo y el total

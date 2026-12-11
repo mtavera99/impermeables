@@ -74,6 +74,9 @@ const RE_SI = new RegExp(
     // 11-dic: "Es correcto" (Medellín) y "Todo vien" quedaron en REVISAR.
     "|es correcto|esta correcto|todo correcto|todo esta (?:bien|correcto)|todo vien|esta bien|ta bien" +
     "|eso es\\b|asi esta bien|sisas|si senor|si senora" +
+    // 11-dic: "Oquei", "Así mismo", "Pago contra entrega" como respuesta al cuadro.
+    "|oquei|okay|okei|okis|asi mismo|asimismo|eso mismo|tal cual|todo en orden" +
+    "|(?:pago\\s+)?contra\\s*entrega\\b|pago al recibir" +
     "|confirmo|confirmado|confirmamos|lo confirmo" +
     "|hagale|hagalo|hazlo|mandalo|mandame|enviamelo|enviame|despachalo|despachame" +
     "|quiero|lo quiero|los quiero|acepto|procede|procedamos|adelante" +

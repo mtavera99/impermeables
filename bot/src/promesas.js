@@ -38,6 +38,18 @@ const CIUDAD_BODEGA = "bogota";
 
 const REGLAS = [
   {
+    // 11-dic: "El equipo ya confirmó tu pago" a una clienta cuyo comprobante
+    // nadie había revisado. Si la plata no entró, el bot ya le dijo que sí.
+    // Solo se permite cuando el pedido tiene el pago verificado en el panel.
+    clave: "pago_confirmado",
+    aplica: (ctx) => !(ctx && ctx.pagoVerificado),
+    patron:
+      /\bya (se )?(confirm|verific|valid|aprob)\w* (tu|su|el) (pago|transferencia|comprobante)\b|\b(tu|su|el) (pago|transferencia) (ya )?(fue|esta|quedo|qued[oó]) (confirmad|verificad|validad|aprobad)\w*|\bpago (confirmado|verificado|aprobado)\b|\b(confirmo|confirmaron|verifico|verificaron|valido|validaron)\s+(tu|su|el) (pago|transferencia)\b/,
+    porQue:
+      "afirma que el pago ya está verificado. El bot no ve la cuenta: eso lo revisa el dueño en el panel.",
+    queHacerEnLugar: "decir que el comprobante está con el equipo para verificarlo.",
+  },
+  {
     clave: "operacion_ya_hecha",
     // "ya actualicé tu pedido", "ya cambié el teléfono", "ya lo modifiqué"
     patron:
@@ -158,6 +170,7 @@ function revisar(texto, contexto = {}) {
   if (!t) return { ok: true, hallazgos };
 
   for (const r of REGLAS) {
+    if (r.aplica && !r.aplica(contexto)) continue;
     const m = t.match(r.patron);
     if (m) {
       hallazgos.push({
@@ -234,6 +247,7 @@ function revisar(texto, contexto = {}) {
 // Con qué se reemplaza cada afirmación. No es "no puedo ayudarte": es lo mismo
 // que se quería decir, dicho sin prometer lo que no se puede sostener.
 const REEMPLAZOS = {
+  pago_confirmado: "Tu comprobante ya está con el equipo, que verifica el pago",
   operacion_ya_hecha:
     "Ya le paso tu solicitud al equipo para que la ajusten y te confirmo en un momento",
   conoce_el_despacho: "Déjame confirmar cómo va tu envío y te escribo enseguida",
@@ -395,6 +409,7 @@ function corregir(texto, contexto = {}) {
     const plano = aplanar(pedazo);
     if (!plano) return null;
     for (const r of REGLAS) {
+      if (r.aplica && !r.aplica(contexto)) continue;
       if (r.patron.test(plano) && REEMPLAZOS[r.clave]) {
         if (r.clave === "oficina_asegurada") {
           // El nombre de la sede que nombró se conserva como referencia de zona.
