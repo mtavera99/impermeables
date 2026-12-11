@@ -63,6 +63,9 @@ chequear("descarte: prellenado Meta Q58 -> no", !e("¡Hola! Quiero la promo del 
 chequear("descarte: prellenado Meta info -> no", !e("¡Hola! Quiero más información."));
 chequear("descarte: prellenado Meta radios -> no", !e("¡Hola! Quiero más información de la promo RADIOS!"));
 chequear("descarte: prellenado Meta genérico -> no", !e("¡Hola! Me gustaría conseguir más información sobre esto."));
+chequear("descarte: prellenado Meta con 'Enlace:' -> no", !e("Enlace:   ¡Hola! Quiero más información."));
+chequear("descarte: posventa -> no", !e("Me llegó el impermeable pero llegó roto"));
+chequear("descarte: pedido que hice -> no", !e("Por favor. Un pedido que hice no ha llegado"));
 chequear("descarte: spam regalo -> no", !e("Presidente X: Regalo Navideño de $300.000 para ti"));
 chequear("descarte: con referral -> no", !e("Hola", { tieneReferral: true }));
 chequear("descarte: chat con historia -> no", !e("Hola", { conv: { messages: [{ role: "user" }] } }));

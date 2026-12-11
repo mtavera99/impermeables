@@ -94,9 +94,13 @@ function atribucion(hallado) {
 // ============================================================================
 
 // Los prellenados de los anuncios de Meta (medidos en 2.784 chats, 9 al 11-dic).
-const PRELLENADO_META = /^[¡!]?\s*hola[!.,]?\s*(quiero (la promo|m[aá]s informaci[oó]n)|me gustar[ií]a conseguir m[aá]s informaci[oó]n)/i;
+// Sin ancla al inicio: a veces llega con algo antes ("Enlace: ¡Hola! Quiero…").
+const PRELLENADO_META = /[¡!]?\s*hola[!.,]?\s*(quiero (la promo|m[aá]s informaci[oó]n)|me gustar[ií]a conseguir m[aá]s informaci[oó]n)/i;
 // Spam de cadenas ("Regalo Navideño…", "acepta mi invitación…") y enlaces.
 const SPAM = /(regalo|invitaci[oó]n|https?:\/\/|www\.)/i;
+
+// Posventa: un cliente viejo que escribe desde otro número no es TikTok.
+const POSVENTA = /(me (lleg[oó]|lleg[oó])|mi pedido|pedido que hice|ya (lo )?(recib|compr)|gu[ií]a|garant[ií]a|devoluci[oó]n)/i;
 
 const SOURCE_DESCARTE = "tiktok:descarte";
 
@@ -113,6 +117,7 @@ function esProbableTikTok({ texto, conv, tieneReferral, env = process.env }) {
   if (conv && ((conv.messages && conv.messages.length) || conv.anuncio)) return false;
   if (PRELLENADO_META.test(t)) return false;
   if (SPAM.test(t)) return false;
+  if (POSVENTA.test(t)) return false;
   return true;
 }
 
