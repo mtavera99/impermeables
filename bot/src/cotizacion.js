@@ -1116,6 +1116,28 @@ function distancia(a, b) {
   }
   return prev[b.length];
 }
+/**
+ * 11-dic: ¿la ciudad del pedido NOMBRA un municipio real? Pedidos salieron como
+ * LISTO con ciudad "Exacto", "Llegar", "No especificada", el nombre del cliente
+ * ("Juan David") o solo el departamento ("Huila (Vereda …)"), y se frenaron
+ * recién en el despacho. Estricto (sin typos): alguna ventana de 1 a 4 palabras
+ * tiene que ser un municipio de la DIVIPOLA o del tarifario.
+ */
+function ciudadEsMunicipio(ciudad) {
+  const { set, plano } = municipiosConocidos();
+  const w = plano(ciudad).split(" ").filter(Boolean);
+  for (let n = Math.min(4, w.length); n >= 1; n--)
+    for (let i = 0; i + n <= w.length; i++) {
+      const k = w.slice(i, i + n).join("");
+      if (k.length >= 3 && set.has(k)) return true;
+    }
+  // Localidades de Bogotá ("Suba", "Bosa") y typos que el tarifario ya conoce
+  // ("Medellim", "Suacha"). Un corregimiento suelto ("Doradal", "El Bordo") NO
+  // pasa: para la guía hace falta su municipio.
+  const r = resolverDestino(ciudad);
+  return Boolean(r && (r.estado === "reconocida" || /^dificil/.test(r.estado)));
+}
+
 function pareceMunicipio(cand) {
   const { set, lista, plano } = municipiosConocidos();
   const p = plano(cand).replace(/^(el|la|los|las) /, "").replace(/ /g, "");
@@ -4141,6 +4163,7 @@ function hayObjecionDePrecio(mensajes, opciones = {}) {
 
 module.exports = {
   POLITICA_VERSION,
+  ciudadEsMunicipio,
   TOPE_DESCUENTO_1_UNIDAD,
   resolverDestino,
   resolverConDepartamento,

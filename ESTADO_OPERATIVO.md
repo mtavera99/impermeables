@@ -1,7 +1,18 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-11 17:35 (COT)  
+**Última actualización:** 2026-12-11 18:00 (COT)  
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
+
+## Rescate de frenados 11-dic (2026-12-11 18:00, Claude Code)
+- **Lote 2: 7 guías** (Coordinadora 5 `MAN-2026-1211-E0BC88`, Interrapidísimo 2 `MAN-2026-1211-0007E2`), COD $842.000. Impresión 3/3 ok, clientes 7/7, conciliado. Sin Servientrega ni TCC.
+  - Salvados con datos del chat: La Vega (aprobado), Soacha $113.000 (aprobado), Paipa (cliente pidió oficina; aprobado) y Medellín …8152 (el bot puso el nombre como ciudad; registrado de nuevo a $122.000).
+  - Más los 3 nuevos LISTO: Cajicá, Bogotá (radios) y Medellín …0884.
+  - Anulado: radios Bogotá …5633 (el cliente desistió: los quería programados en frecuencias itinerantes).
+- **Mensaje a 8 clientes** (`/responder`, 8/8 ok) pidiendo lo que falta:
+  - Municipio: …7678 (¿Medellín? Despachar el 15-dic), …7407 (oficina de radios), …4545 (vereda Campo Gala), …7546 ("Llegar") y …1981 (vereda en Huila).
+  - Pasar de anticipado a contraentrega: Fonseca …6319 y Peque …0760.
+  - Elegir 1 o 2 V10: Ciudad Bolívar …8533.
+- **Bot (candado nuevo):** motivo de revisión `ciudad_sin_municipio`. Un pedido sin guía cuya ciudad no nombra un municipio real (DIVIPOLA o tarifario) queda en REVISAR, y el bot le pregunta el municipio al cliente sin pausar el chat. Además, `sin_telefono` ahora también frena celulares de relleno (0000…) o cortos. Prueba: `bot/test-ciudad-sin-municipio.js`. Sobre 3.024 pedidos históricos marcaría ~59 (~2%), en su mayoría corregimientos sueltos (Doradal, El Bordo), a los que igual hay que ponerles municipio para la guía.
 
 ## Despacho 11-dic (2026-12-11 17:35, Claude Code)
 - **82/82 guías emitidas** por la API B2B, todas pasaron el candado de destino. Por transportadora: Interrapidísimo 41, Coordinadora 35, Envía 6. Recaudo COD: $10.302.000. Anticipados sin recaudo: …8304 ($145.000) y Itagüí …6515 ($77.000).

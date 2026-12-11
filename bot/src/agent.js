@@ -1648,7 +1648,25 @@ async function generateReply(phone, userText) {
         const soloFaltaComprobante =
           !savedOrder.comprobante_recibido &&
           store.motivosDeRevision(savedOrder).every((m) => m.clave === "pago_anticipado_sin_verificar");
-        if (soloFaltaComprobante) {
+        // 11-dic: si lo único pendiente es el municipio (y quizá el comprobante),
+        // no hay nada que revisar a mano todavía: se le pregunta al cliente y el
+        // bot sigue atendiendo para tomar la respuesta.
+        const claves = store.motivosDeRevision(savedOrder).map((m) => m.clave);
+        const soloFaltaMunicipio =
+          claves.includes("ciudad_sin_municipio") &&
+          claves.every((c) => c === "ciudad_sin_municipio" || c === "pago_anticipado_sin_verificar");
+        if (soloFaltaMunicipio) {
+          const nom = String(savedOrder.nombre || "").trim().split(/\s+/)[0];
+          const dir = String(savedOrder.direccion || "").trim();
+          const oficina = /oficina|interrapid/i.test(dir);
+          reply =
+            `${nom ? `¡Gracias ${nom}! ` : "¡Gracias! "}Ya tengo tus datos anotados ✅ ` +
+            (oficina
+              ? "Solo me falta saber en qué ciudad o municipio queda la oficina de Interrapidísimo donde lo vas a reclamar"
+              : `Solo me falta confirmar en qué ciudad o municipio queda ${dir ? `la dirección «${dir.slice(0, 80)}»` : "la dirección"}`) +
+            " para poder sacar la guía 📦";
+          revisionHumana = { motivo: "pedido_en_revision", detalle: motivos, sinPausa: true, silencioso: true };
+        } else if (soloFaltaComprobante) {
           const nom = String(savedOrder.nombre || "").trim().split(/\s+/)[0];
           const tot = Number(savedOrder.total) > 0 ? ` de $${Number(savedOrder.total).toLocaleString("es-CO")}` : "";
           reply =

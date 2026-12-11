@@ -1125,8 +1125,26 @@ const MOTIVOS_REVISION = [
     detalle: (o) => o.motivo_sin_confirmar || "",
   },
   {
+    // 11-dic: 12 pedidos llegaron a LISTO con ciudad "Exacto", "Llegar", "No
+    // especificada", el nombre del cliente ("Juan David") o solo el departamento
+    // ("Huila (Vereda …)", "Santander"), y se frenaron recién al sacar la guía.
+    // Si la ciudad no nombra un municipio real, el pedido no está listo. Solo
+    // mira pedidos sin guía: lo ya despachado no se vuelve a marcar.
+    clave: "ciudad_sin_municipio",
+    cuando: (o) => !o.guia && !cotizacion.ciudadEsMunicipio(o.ciudad),
+    etiqueta: "la ciudad no es un municipio reconocido",
+    detalle: (o) =>
+      `dice "${String(o.ciudad || "").slice(0, 40) || "(vacía)"}" — hay que confirmar con el cliente ` +
+      "el municipio (si es vereda, corregimiento u oficina, el municipio donde queda)",
+  },
+  {
     clave: "sin_telefono",
-    cuando: (o) => o.sinTelefono === true || !String(o.celular || "").trim(),
+    // 11-dic: también un celular de relleno ("0000000000") o demasiado corto.
+    cuando: (o) => {
+      if (o.sinTelefono === true) return true;
+      const d = String(o.celular || "").replace(/\D/g, "");
+      return d.length < 7 || /^0+$/.test(d);
+    },
     etiqueta: "no tiene celular y la transportadora lo exige para la guía",
     detalle: () => "",
   },
