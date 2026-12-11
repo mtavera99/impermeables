@@ -708,6 +708,20 @@ function render(aviso, opciones = {}) {
                <button type="submit" class="mini destacado">✅ la plata entró</button>
              </form>`
                 : ""
+            }${
+              // ✅ "Ya lo revisé" (10-dic): pasa a LISTO lo que el bot frenó por
+              // precaución. No aplica al pago anticipado (eso es "la plata entró").
+              !opciones.despachado &&
+              store.motivosDeRevision(p).some((m) => m.clave !== "pago_anticipado_sin_verificar")
+                ? `<form method="post" action="/aprobar-revision" class="acc"
+                 onsubmit="return confirm('¿Ya revisaste el pedido de ${esc(
+                   String(p.nombre || "").replace(/'/g, "")
+                 )} y está bien? Pasa a LISTO y sale en la cola de despacho.')">
+               <input type="hidden" name="token" value="${esc(panelToken())}">
+               <input type="hidden" name="fecha" value="${esc(p.id || p.fecha)}">
+               <button type="submit" class="mini destacado">✅ revisado, a LISTO</button>
+             </form>`
+                : ""
             }<form method="post" action="/anular" class="acc"
                  onsubmit="return confirm('¿Anular el pedido de ${esc(
                    String(p.nombre || "").replace(/'/g, "")

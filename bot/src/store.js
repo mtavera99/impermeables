@@ -1160,10 +1160,16 @@ const MOTIVOS_REVISION = [
  * Por qué este pedido NO está listo para despachar.
  * @returns {Array<{clave:string, etiqueta:string, detalle:string}>} vacío si está listo
  */
+// ✅ Motivos que el dueño ya revisó a mano (10-dic). El pago anticipado NO se
+// puede aprobar así: para eso está "la plata entró", que es mirar el banco.
+const MOTIVO_NO_APROBABLE = "pago_anticipado_sin_verificar";
+
 function motivosDeRevision(order) {
   if (!order) return [];
+  const aprobados = Array.isArray(order.revision_aprobada_claves) ? order.revision_aprobada_claves : [];
   return MOTIVOS_REVISION.filter((m) => {
     try {
+      if (m.clave !== MOTIVO_NO_APROBABLE && aprobados.includes(m.clave)) return false;
       return m.cuando(order) === true;
     } catch {
       return false;
@@ -1437,6 +1443,39 @@ function marcarComprobanteRecibido(phone, datos) {
     return orders[i];
   } catch (e) {
     console.error(`🔴 No se pudo anotar el comprobante: ${e.message}`);
+    return null;
+  }
+}
+
+/**
+ * ✅ "YA LO REVISÉ, ESTÁ BIEN" (10-dic). Pedidos reales que el bot marcó en
+ * REVISAR ("no dijo un sí claro", "datos que no coinciden") se quedaban trabados:
+ * el panel no tenía cómo pasarlos a LISTO, y registrarlos de nuevo lo frena el
+ * candado antiduplicados. Esto aprueba SOLO los motivos que tiene ahora; si
+ * después aparece uno nuevo, vuelve a REVISAR. El pago anticipado no se aprueba
+ * acá (eso es "la plata entró").
+ * @returns {object|null} el pedido actualizado
+ */
+function aprobarRevision(refPedido, quien) {
+  try {
+    ensure();
+    const orders = readJSON(ORDERS_FILE, []);
+    const i = indiceDePedido(orders, refPedido);
+    if (i === -1 || orders[i].anulado) return null;
+    const claves = motivosDeRevision(orders[i]).map((m) => m.clave).filter((c) => c !== MOTIVO_NO_APROBABLE);
+    if (!claves.length) return null;
+    const previas = Array.isArray(orders[i].revision_aprobada_claves) ? orders[i].revision_aprobada_claves : [];
+    orders[i] = {
+      ...orders[i],
+      revision_aprobada_claves: [...new Set([...previas, ...claves])],
+      revision_aprobada_el: new Date().toISOString(),
+      revision_aprobada_por: String(quien || "el dueño"),
+    };
+    writeJSON(ORDERS_FILE, orders);
+    console.log(`✅ REVISIÓN APROBADA: ${orders[i].nombre || "?"} (${claves.join(", ")})`);
+    return orders[i];
+  } catch (e) {
+    console.error(`🔴 No se pudo aprobar la revisión: ${e.message}`);
     return null;
   }
 }
@@ -3202,6 +3241,7 @@ module.exports = {
   MOTIVOS_REVISION,
   pedidosAnulados,
   anularPedido,
+  aprobarRevision,
   reactivarPedido,
   // Se exportan para poder probar el candado antiduplicados sin tocar el disco:
   // es el que decide si una venta es real, y de eso dependen el CPA y el cierre.

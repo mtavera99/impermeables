@@ -2112,6 +2112,27 @@ app.post("/desmarcar-despachado", (req, res) => {
   res.redirect(`/panel?token=${encodeURIComponent(PANEL_TOKEN)}&r=${encodeURIComponent(aviso)}#pendientes`);
 });
 
+// ✅ "Ya lo revisé": pasa a LISTO un pedido que el bot dejó en REVISAR.
+app.post("/aprobar-revision", (req, res) => {
+  if (req.body?.token !== PANEL_TOKEN && req.query.token !== PANEL_TOKEN) return res.sendStatus(403);
+  const ref = String(req.body?.fecha || req.body?.id || "");
+  const r = store.aprobarRevision(ref, String(req.body?.quien || "el dueño"));
+  const sigue = r ? store.textoDeRevision(r) : "";
+  const aviso = !r
+    ? "No se pudo: el pedido no existe, está anulado o no tiene nada que aprobar."
+    : sigue
+    ? `✅ Revisión de ${r.nombre || "?"} aprobada, pero sigue frenado: ${sigue}`
+    : `✅ ${r.nombre || "?"} pasó a LISTO. Ya sale en la cola de despacho.`;
+  anotarEvento({ tipo: r ? "revision-aprobada" : "revision-aprobar-fallida", fecha: ref });
+  if (req.body?.volver === "chat" && req.body?.chat) {
+    return res.redirect(
+      `/chat?token=${encodeURIComponent(PANEL_TOKEN)}&id=${encodeURIComponent(String(req.body.chat))}` +
+        `&r=${encodeURIComponent(aviso)}`
+    );
+  }
+  res.redirect(`/panel?token=${encodeURIComponent(PANEL_TOKEN)}&r=${encodeURIComponent(aviso)}#pendientes`);
+});
+
 app.post("/pago-verificado", (req, res) => {
   if (req.body?.token !== PANEL_TOKEN && req.query.token !== PANEL_TOKEN) return res.sendStatus(403);
   const ref = String(req.body?.fecha || req.body?.id || "");
