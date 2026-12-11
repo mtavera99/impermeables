@@ -13,6 +13,7 @@ const store = require("./store");
 const seguimiento = require("./seguimiento");
 const recordatorioEntrega = require("./recordatorio-entrega");
 const rescateCuadro = require("./rescate-cuadro");
+const dispararReels = require("./disparar-reels");
 const panel = require("./panel");
 const panelGuias = require("./panel-guias");
 const guias = require("./guias");
@@ -3365,6 +3366,13 @@ async function handleWebhook(body) {
             anotarEvento({ tipo: "anuncio-detectado", de: from, anuncio: `tiktok:${tt.codigo}`, origen: "tiktok" });
             console.log(`🎯 ${from} viene de TikTok ${tt.codigo} (${tt.titulo})`);
             text = tt.limpio || "Hola";
+          } else if (
+            tiktokAds.esProbableTikTok({ texto: text, conv: store.getConv(from), tieneReferral: false })
+          ) {
+            // WhatsApp nativo de TikTok: no hay código. Ver esProbableTikTok.
+            store.guardarAtribucion(from, tiktokAds.atribucionDescarte());
+            anotarEvento({ tipo: "anuncio-detectado", de: from, anuncio: tiktokAds.SOURCE_DESCARTE, origen: "tiktok" });
+            console.log(`🎯 ${from} probable TikTok (chat nuevo sin anuncio de Meta)`);
           }
         }
 
@@ -3984,6 +3992,15 @@ app.get("/seguimiento/correr", async (req, res) => {
   }
 });
 
+// 🎬 Disparador de Reels: estado, y ?disparar=1 corre el workflow ya (publica solo si toca franja).
+app.get("/reels/disparador", async (req, res) => {
+  if (req.query.token !== PANEL_TOKEN) return res.sendStatus(403);
+  if (req.query.disparar === "1") {
+    try { await dispararReels.disparar("manual"); } catch (e) { return res.status(502).json({ error: e.message }); }
+  }
+  res.json(dispararReels.estado());
+});
+
 // 🚚 Recordatorio pre-entrega: qué haría, a quién le toca, y cómo van los riesgos.
 // No manda nada. Igual que /seguimiento, pide el token del panel.
 app.get("/recordatorio-entrega", (req, res) => {
@@ -4076,6 +4093,7 @@ app.listen(PORT, () => {
   seguimiento.arrancar(); // reloj del seguimiento de 72h (solo si esta activo)
   recordatorioEntrega.arrancar(); // recordatorio pre-entrega 24-48h (solo si esta activo)
   rescateCuadro.arrancar(); // rescate del cuadro sin responder a los 20 min (va con el seguimiento)
+  dispararReels.arrancar(); // pide a GitHub publicar el Reel de cada franja (6:30, 12:30, 18:30)
   // 🔧 25-nov: repara los totales "[object Object]N" que dejó el bug de /pedido-manual.
   try {
     const r = store.repararTotalesRotos();
