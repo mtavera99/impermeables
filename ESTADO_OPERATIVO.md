@@ -1,7 +1,11 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-09 13:15 (COT)  
+**Última actualización:** 2026-12-09 13:19 (COT)  
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
+
+## Historias destacadas IG (2026-12-10 noche, Claude Code)
+- Publicadas 21 historias (`reels/historias/destacadas/`, render `node historias/destacadas/render.js`) y armadas en el perfil de @bikerproco desde Chrome: **Comprar** (+5), **Productos** (+5), **Garantías** (nueva, 4, garantía 30–90 días por defectos de fábrica) y **Opiniones** (+7, con 6 pantallazos reales de WhatsApp recortados sin nombre ni número; los originales quedan fuera de git en `out/op/`).
+- Pago anticipado: se dice "precio especial / descuento" sin montos. Contacto: se invita al perfil para ver las líneas de WhatsApp.
 
 ## Novedades 99 Envíos (2026-12-10 11:20, Claude Code)
 - **Barrido:** `79` en Reclame en oficina + `31` con novedad. Avisos por el panel: `83/83` enviados (plan `ta81rzrn`, `fallaron: 0`): `70` Reclame en oficina (plazo 11, 14 o 15-dic según la fecha de llegada; Guarne hasta el 16-dic) y `13` intentos de entrega o telemercadeo, más el punto drop de Coordinadora en Itagüí.
@@ -18,6 +22,13 @@
 - **Ciudad errada nueva:** …513568 (dirección en Toledo, Norte de Santander → guía a Toledo, Antioquia). Se abrió el reclamo `OTRO_LOGISTICO` de reexpedición. Con esta son `19`.
 - **WhatsApp Web (línea alterna):** corrección enviada a Toledo, mensaje de obstrucción en la vía a los 2 clientes de Envía y respuesta al cliente de Palmira (…512903), que mandó una nota de voz (se le pidió confirmar por escrito). Ninguno de los demás clientes de ayer ha respondido.
 - **Sin cambio:** …414480 y …413654 siguen bloqueadas en 99 (PQR automática).
+## Reels estilo v2 (2026-12-09 14:20, Claude Code)
+- Estilo nuevo aprobado por el dueño: SFX, 6 transiciones, punch-ins, título de gancho y portada diseñada (`reels/GUIA-ESTILO-REELS.md`).
+- **Publicación automática instalada:** launchd `com.bikerpro.reels` (plist en `reels/launchd/`) publica 3/día a las 6:30, 12:30 y 18:30 COT (antes 19:00; cambiado el 10-dic por el dueño) el siguiente ítem `aprobado` de `reels/cola_publicacion.json` (no versionada). Log: `reels/logs/auto_publicacion.log`. Desactivar: `launchctl unload ~/Library/LaunchAgents/com.bikerpro.reels.plist`.
+- Reel 21 publicado 9-dic 19:07 (IG `Dgv1APdQQ8h`, FB `2185410222851912`, con portada). Cola aprobada: 22 y 23 (10-dic 6:30 y 12:30), 24–33 (10-dic 19:00 → 13-dic 19:00). Reels 18 y 20 (estilo viejo) NO se publican.
+- Voz: Gemini TTS "Puck" con acento paisa (`--voice=gemini:Puck`, clave `GEMINI_TTS_KEY` en `.env`) + tiempos por palabra con Azure STT. Escenas v3 en `escena_pro.html`: `street3d`, `character`, `bigSide`, paletas de día.
+- **Estilo vectorial APROBADO (9-dic noche):** el v4 con fotos IA fue rechazado; el dueño mandó 4 referencias y aprobó el nuevo estilo `reels/escena_vector.html` (ilustración vectorial, un solo mundo, cámara con zoom continuo a cada pieza, subtítulos pequeños). Reel 35 "lluvia" (`--spec=lluvia`) quedó en cola tras el 23 (sale 10-dic 19:00). Luego el dueño pidió rehacer todo el lote en vectorial sin mostrárselo ni gastar voz: los Reels 22–33 se re-renderizaron como `*_VEC.mp4` (`reels/specs_vectoriales.js`, reusan la voz `_PRO2`) y reemplazan a los `_PRO2` en `cola_publicacion.json`. Motor ampliado: mundos día/atardecer/amanecer/noche/lluvia, tarjetas ilustradas (curva, contramanubrio, puerta, carril, manómetro, labrado, correa, loma, reloj, combo V10, kit).
+- Regla del dueño: antes de cada lote, investigar qué está pegando en IG/TikTok/FB Reels; meta viralidad (hoy ningún reel pasa de 3.700 vistas). Hallazgos y plan v4 en `reels/GUIA-ESTILO-REELS.md`.
 
 ## Novedades 99 Envíos — cierre del día (2026-12-09 15:25, Claude Code)
 - **Barrido:** `78` en Reclame en oficina + `26` con novedad. De las `90` vigentes (sin ciudad errada ni entregadas), `87` ya tenían aviso de hoy (plan de Antigravity). Se enviaron por el panel las `2` que faltaban (`2/2`, plan `hwa2nwcq`).
@@ -48,7 +59,17 @@
   - **Hallazgo de conversión:** más de 10 leads de intercomunicadores (`V10 2X` / `Q58 Max`) se cayeron entre ayer y hoy porque creían que el combo incluía 2 cascos; conviene revisar creativos/copy del anuncio.
   - Quedan ~48 chats abiertos en `/panel` (casos reales de posventa, garantías y reclamos).
 - **Producto Digital (`lowticket-bot`):** campañas de Guía Ventilación Mecánica y Guía Frenos de Aire activas (`$15.000/día` c/u, `metaIds` registrados en Render). `Kit Asamblea PH` se dejó pendiente para Claude según instrucción.
-- **Entorno:** Chrome DevTools MCP conectado permanentemente (`--autoConnect`) a Google Chrome local con sesión activa en 99 Envíos.
+- **Reels (`reels/` — 8 y 9-dic):**
+  - `reels/publicar_reel.js` mejorado con subida resumable a `rupload` de Instagram en bloques de `512 KB` (elimina el corte a los 34 s / `ProcessingFailedError`).
+  - `reels/escena_pro.html` y `reels/render_animado.js` ampliados con 20 escenas dinámicas multicámara nuevas (estilo `@moto_aprende` + `@soy_motologia`, 8–10 cortes de escenario distintos por video).
+  - **Publicados en `@bikerproco` (IG) y `BikerPro` (FB):**
+    - **Reel 16** (`reel16_quiz_encandilado_noche_PRO.mp4` — Quiz luces altas): 8-dic · IG `DgtM4q0OY-D` / FB `1465524052354322`.
+    - **Reel 17** (`reel17_quiz_freno_emergencia_PRO.mp4` — Quiz freno emergencia): 8-dic · IG `DgtlGwltHp2` / FB `1007407199100549`.
+    - **Reel 19** (`reel19_chillido_freno_PRO.mp4` — Chillido de freno): 9-dic 11:18 COT · IG `Dgu_Zj-poco` / FB `1203494355920363`.
+  - **Renderizados, aprobados y programados para HOY 9-dic** (cron exacto activo; si se cierra la sesión anterior, verificar en `reels/historial_publicaciones.json` o reprogramar en la nueva sesión):
+    - **15:00 COT (3:00 p. m.):** **Reel 18** (`reels/renders/reel18_vs_nkd_gn_PRO.mp4` + `_caption.txt` — *NKD 125 vs GN 125*).
+    - **18:30 COT (6:30 p. m.):** **Reel 20** (`reels/renders/reel20_mito_intercom_PRO.mp4` + `_caption.txt` — *Intercomunicador $100K vs $800K → Combo V10*).
+- **Entorno y disco:** Chrome DevTools MCP conectado (`--autoConnect`); liberados ~2.8 GB de cachés temporales seguros en el Mac (`80%` uso).
 
 ## Resumen 2026-12-06 / 07 (Claude Code)
 - **Bot (commits `146d051`, `f6d9407`, `61495f4`, `ef598ca`, en `main`):**
@@ -88,4 +109,5 @@
 5. **Meta Ads:** re-auditar el miércoles 9-dic; medir el efecto del descuento anticipado el 13-dic.
 6. **Herramienta novedades:** `fetch-v2` sigue bloqueado por 2FA; usar API B2B o la sesión del navegador.
 7. **Seguridad:** rotar los tokens de Meta que se pegaron en chat.
-8. Archivos nuevos de `reels/` están en stage local sin commit: revisarlos antes de subirlos.
+8. **Reels pendientes de hoy 9-dic:** confirmar publicación automática de **Reel 18** (`15:00 COT`) y **Reel 20** (`18:30 COT`) en `reels/historial_publicaciones.json` (si se cerró la sesión de Reels, dispararlos con `node reels/publicar_reel.js`) y producir el banco del 10-dic.
+9. Archivos nuevos de `reels/` están en stage local sin commit: revisarlos antes de subirlos.
