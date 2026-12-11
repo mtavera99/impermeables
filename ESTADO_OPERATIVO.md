@@ -1,6 +1,6 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-11 18:20 (COT)  
+**Última actualización:** 2026-12-11 18:35 (COT)  
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
 ## Rescate de frenados 11-dic (2026-12-11 18:00, Claude Code)
@@ -9,6 +9,7 @@
   - Más los 3 nuevos LISTO: Cajicá, Bogotá (radios) y Medellín …0884.
   - Anulado: radios Bogotá …5633 (el cliente desistió: los quería programados en frecuencias itinerantes).
 - **Lote 3 (18:20): 2 guías Coordinadora PLUS** (Itagüí Q58 ×2 $152.000 y Cali impermeable XL $82.000), manifiesto `MAN-2026-1211-000179`, impresión 3/3 ok. **Falta mandarles la guía a estos 2 clientes y conciliar** (no se pidió todavía).
+- **Lote 4 (18:35): 1 guía Coordinadora**, Cali …8321, impermeable XL, **pago anticipado $77.000 por Nequi, verificado por el dueño** (se anuló el registro de $82.000 contraentrega y se registró de nuevo como anticipado). Va sin recaudo. Manifiesto `MAN-2026-1211-F18F55`, impresión 3/3 ok. Falta mandarle la guía y conciliar.
 - **Mensaje a 8 clientes** (`/responder`, 8/8 ok) pidiendo lo que falta:
   - Municipio: …7678 (¿Medellín? Despachar el 15-dic), …7407 (oficina de radios), …4545 (vereda Campo Gala), …7546 ("Llegar") y …1981 (vereda en Huila).
   - Pasar de anticipado a contraentrega: Fonseca …6319 y Peque …0760.
