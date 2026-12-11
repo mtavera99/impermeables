@@ -5,6 +5,7 @@
 
 ## Historias destacadas IG (2026-12-10 noche, Claude Code)
 - Publicadas 21 historias (`reels/historias/destacadas/`, render `node historias/destacadas/render.js`) y armadas en el perfil de @bikerproco desde Chrome: **Comprar** (+5), **Productos** (+5), **Garantías** (nueva, 4, garantía 30–90 días por defectos de fábrica) y **Opiniones** (+7, con 6 pantallazos reales de WhatsApp recortados sin nombre ni número; los originales quedan fuera de git en `out/op/`).
+- Portadas: se quitaron las historias viejas (bolsa, estrella y la de Productos) y quedaron como portada las nuevas (carrito, caja, escudo, estrella sobre círculo amarillo).
 - Pago anticipado: se dice "precio especial / descuento" sin montos. Contacto: se invita al perfil para ver las líneas de WhatsApp.
 
 ## Novedades 99 Envíos (2026-12-10 11:20, Claude Code)
