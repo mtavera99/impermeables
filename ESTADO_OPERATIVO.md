@@ -1,6 +1,6 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-11 18:45 (COT)  
+**Última actualización:** 2026-12-11 19:10 (COT)  
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
 ## Rescate de frenados 11-dic (2026-12-11 18:00, Claude Code)
@@ -10,6 +10,8 @@
   - Anulado: radios Bogotá …5633 (el cliente desistió: los quería programados en frecuencias itinerantes).
 - **Lote 3 (18:20): 2 guías Coordinadora PLUS** (Itagüí Q58 ×2 $152.000 y Cali impermeable XL $82.000), manifiesto `MAN-2026-1211-000179`, impresión 3/3 ok. Guía enviada a los 2 clientes y conciliado (18:45).
 - **Lote 4 (18:35): 1 guía Coordinadora**, Cali …8321, impermeable XL, **pago anticipado $77.000 por Nequi, verificado por el dueño** (se anuló el registro de $82.000 contraentrega y se registró de nuevo como anticipado). Va sin recaudo. Manifiesto `MAN-2026-1211-F18F55`, impresión 3/3 ok. Guía enviada al cliente y conciliado (18:45).
+- **Quedan para el próximo despacho (orden del dueño, 19:10):** Medellín …2175 (impermeable XXL franja blanca $82.000), Soacha …3821 (2 Q58 $143.000, taller Autopista Sur, PLUS) y Santander de Quilichao …4789 (pedido manual $254.900 a oficina Interrapidísimo: 2 impermeables L y M franja azul **más** el combo de 2 V10 2X, un solo recaudo; poner ambos productos en las observaciones).
+- **Ojo talla:** la guía 64532848190 (Medellín …8047) se imprimió con XXL, pero el cliente cambió a 3XL (el panel ya dice 3XL). Confirmar con bodega que el paquete salga en 3XL.
 - **Mensaje a 8 clientes** (`/responder`, 8/8 ok) pidiendo lo que falta:
   - Municipio: …7678 (¿Medellín? Despachar el 15-dic), …7407 (oficina de radios), …4545 (vereda Campo Gala), …7546 ("Llegar") y …1981 (vereda en Huila).
   - Pasar de anticipado a contraentrega: Fonseca …6319 y Peque …0760.
