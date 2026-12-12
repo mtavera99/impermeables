@@ -95,4 +95,9 @@ for (const [t, n] of [
   caso(`"${t}" → ${n}`, () => assert.strictEqual(catalogo.unidadesPedidas(t, Q58), n));
 }
 
+// 7. "Calima Darién" (DIVIPOLA: CALIMA) es un destino; antes el bot preguntaba la ciudad en bucle
+for (const t of ["Calima Darien", "Calima Darien valle del cauca", "El Darién"]) {
+  caso(`"${t}" es destino`, () => assert.ok(destino([PREGUNTA], t).ciudad, "sin ciudad"));
+}
+
 console.log(`\n${ok} pruebas OK`);

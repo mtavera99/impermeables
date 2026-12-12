@@ -1099,6 +1099,13 @@ function municipiosConocidos() {
       }
     }
   } catch (e) {}
+  // 11-dic: nombres de uso común que no son el de la DIVIPOLA. "Calima Darién"
+  // (DIVIPOLA: CALIMA, cabecera El Darién) no se reconocía y el bot preguntó la
+  // ciudad tres veces seguidas.
+  for (const [nombre, depto] of [["CALIMA DARIEN", "VALLE DEL CAUCA"], ["DARIEN", "VALLE DEL CAUCA"]]) {
+    add(nombre);
+    conDepto(nombre, depto);
+  }
   for (const b of Object.values(fletes.BANDAS || {})) for (const c of b.ciudades || []) add(c);
   for (const c of Object.keys(fletes.ZONA_DIFICIL_ACCESO || {})) add(c);
   _municipiosConocidos = { set, lista: [...set], plano, deptos };
