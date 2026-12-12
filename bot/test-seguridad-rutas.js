@@ -31,6 +31,8 @@ const ABIERTAS_A_PROPOSITO = {
   "GET /health": "chequeo de salud. Devuelve {ok:true} y nada más.",
   "GET /tt/:codigo":
     "página puente de los anuncios de TikTok: la abre cualquiera que toca el anuncio. Solo cuenta el clic y abre WhatsApp; no muestra datos.",
+  "POST /tt/v/:visita/toque":
+    "la página puente avisa que el cliente tocó el botón de WhatsApp. Solo suma 1 al embudo de esa visita (id aleatorio de 5 letras); no devuelve datos.",
   "GET /pago-qr.png":
     "QR de pago Bre-B para mandárselo al cliente: WhatsApp lo descarga sin token. Es un QR hecho para compartir; no trae datos de clientes.",
   "POST /webhook":

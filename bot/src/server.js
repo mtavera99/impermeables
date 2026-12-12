@@ -38,6 +38,7 @@ const saldoIA = require("./saldo-ia");
 const metaCapi = require("./meta-capi");
 const tiktokAds = require("./tiktok-ads");
 const tiktokPuente = require("./tiktok-puente");
+const tiktokEventos = require("./tiktok-eventos");
 const radar99 = require("./radar-99envios");
 const panelRadar = require("./panel-radar");
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -2003,7 +2004,36 @@ app.post("/anular", (req, res) => {
 // ⚠️ No le escribe nada a ningún cliente, y solo toca pedidos SIN guía a los
 // que les encuentra una guía ya enviada. No puede marcar algo que no salió.
 // ============================================================================
+// TikTok: misma regla que Meta (pedido despachado = venta). TikTok descarta
+// eventos repetidos con el mismo event_id; el Set evita llamadas de más.
+const tiktokPedidosAvisados = new Set();
+function dispararTiktokSiAplica(refPedido) {
+  if (!refPedido || !tiktokEventos.estaActivo()) return;
+  try {
+    const pedido = store.todosLosPedidos().find((p) => p && (p.id === refPedido || p.fecha === refPedido));
+    if (!pedido || pedido.anulado) return;
+    const clave = String(pedido.id || pedido.fecha);
+    if (tiktokPedidosAvisados.has(clave)) return;
+    const atrib = store.atribucionDe(pedido.telefono_chat);
+    if (!atrib || atrib.source_type !== "tiktok" || !(atrib.tt_visita || atrib.ttclid)) return;
+    const visita = tiktokPuente.buscarVisita(atrib.tt_visita) || { ttclid: atrib.ttclid };
+    tiktokPedidosAvisados.add(clave);
+    tiktokEventos
+      .enviar("PlaceAnOrder", {
+        eventId: `pedido-${clave}`,
+        visita,
+        telefono: pedido.telefono_chat,
+        valor: pedido.total,
+        codigo: String(atrib.source_id || "").replace(/^tiktok:/, ""),
+      })
+      .catch(() => {});
+  } catch (e) {
+    console.warn(`⚠️  Error preparando TikTok PlaceAnOrder para ${refPedido}: ${e.message}`);
+  }
+}
+
 function dispararCapiSiAplica(refPedido) {
+  dispararTiktokSiAplica(refPedido);
   if (!refPedido || !metaCapi.estaActivo()) return;
   try {
     const pedido = store.todosLosPedidos().find((p) => p && (p.id === refPedido || p.fecha === refPedido));
@@ -3091,8 +3121,19 @@ app.get("/tt/:codigo", (req, res) => {
   const codigo = tiktokPuente.normalizarCodigo(req.params.codigo);
   if (!codigo) return res.status(404).send("No encontrado");
   const ua = String(req.get("user-agent") || "");
-  tiktokPuente.registrarClic(codigo, { ua, ttclid: req.query.ttclid });
-  res.set("Cache-Control", "no-store").type("html").send(tiktokPuente.pagina(codigo, ua));
+  const ip = String(req.get("x-forwarded-for") || req.ip || "").split(",")[0].trim();
+  const visita = tiktokPuente.registrarClic(codigo, {
+    ua,
+    ip,
+    ttclid: req.query.ttclid,
+    url: `https://${req.get("host")}${req.originalUrl}`,
+  });
+  res.set("Cache-Control", "no-store").type("html").send(tiktokPuente.pagina(codigo, ua, visita));
+});
+// El cliente tocó "Escríbenos por WhatsApp" en la página puente (sendBeacon).
+app.post("/tt/v/:visita/toque", (req, res) => {
+  tiktokPuente.registrarToque(req.params.visita);
+  res.sendStatus(204);
 });
 app.get("/tt-clics", (req, res) => {
   if (req.query.token !== PANEL_TOKEN) return res.sendStatus(403);
@@ -3377,7 +3418,14 @@ async function handleWebhook(body) {
         if (from && text && !(ref && ref.source_id)) {
           const tt = tiktokAds.detectar(text);
           if (tt) {
-            store.guardarAtribucion(from, tiktokAds.atribucion(tt));
+            // Puente v2: el código trae la visita → embudo y aviso a TikTok.
+            const visitaTt = tiktokPuente.registrarChat(tt.codigo, tt.visita);
+            store.guardarAtribucion(from, tiktokAds.atribucion(tt, visitaTt));
+            if (visitaTt && !visitaTt.repetido) {
+              tiktokEventos
+                .enviar("Contact", { eventId: `chat-${visitaTt.id}`, visita: visitaTt, telefono: from, codigo: tt.codigo })
+                .catch(() => {});
+            }
             anotarEvento({ tipo: "anuncio-detectado", de: from, anuncio: `tiktok:${tt.codigo}`, origen: "tiktok" });
             console.log(`🎯 ${from} viene de TikTok ${tt.codigo} (${tt.titulo})`);
             text = tt.limpio || "Hola";

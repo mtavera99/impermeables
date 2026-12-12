@@ -38,8 +38,9 @@ const ANUNCIOS = {
 };
 
 // `[TT-V10A]`, `[tt-v10a]`, `[ TT-V10A ]`. Exige los corchetes para no
-// confundir con algo que el cliente escriba suelto.
-const PATRON = /\[\s*(TT-[A-Z0-9]{2,8})\s*\]/i;
+// confundir con algo que el cliente escriba suelto. Desde el puente v2 (12-dic)
+// puede traer el id de la visita: `[TT-V10D-K3F9Q]` (ver tiktok-puente.js).
+const PATRON = /\[\s*(TT-[A-Z0-9]{2,8})(?:-([A-Z0-9]{5}))?\s*\]/i;
 
 /**
  * Busca el código de anuncio de TikTok en un mensaje.
@@ -51,6 +52,7 @@ function detectar(texto) {
   const m = String(texto || "").match(PATRON);
   if (!m) return null;
   const codigo = m[1].toUpperCase();
+  const visita = m[2] ? m[2].toUpperCase() : null;
   const ficha = ANUNCIOS[codigo] || null;
   const limpio = String(texto)
     .replace(PATRON, "")
@@ -60,6 +62,7 @@ function detectar(texto) {
     codigo,
     titulo: ficha ? ficha.titulo : `TikTok · ${codigo}`,
     producto: ficha ? ficha.producto : null,
+    visita,
     limpio,
   };
 }
@@ -68,7 +71,7 @@ function detectar(texto) {
  * Registro de atribución con la misma forma que el referral de Meta.
  * @param {{codigo:string, titulo:string}} hallado resultado de `detectar`
  */
-function atribucion(hallado) {
+function atribucion(hallado, visita = null) {
   return {
     source_id: `tiktok:${hallado.codigo}`,
     source_url: null,
@@ -77,6 +80,9 @@ function atribucion(hallado) {
     titulo: hallado.titulo,
     body: null,
     ctwa_clid: null,
+    // Puente v2: con esto se le avisa a TikTok el chat y la compra de este clic.
+    tt_visita: hallado.visita || null,
+    ttclid: (visita && visita.ttclid) || null,
   };
 }
 
