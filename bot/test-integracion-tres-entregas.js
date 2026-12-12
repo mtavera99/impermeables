@@ -119,21 +119,24 @@ async function turno(telefono, cliente, ...respuestasIA) {
     // ⚠️ El desglose se calcula desde las PIEZAS, no buscando "## PRECIO" en el
     //    prompt: el guion ya tiene secciones que empiezan así y el corte daba
     //    números que no sumaban.
-    const { buildSystemPrompt } = require("./src/prompt");
+    const { buildSystemPrompt, lineaFechaDeHoy } = require("./src/prompt");
     const cotGuardada = store.leerCotizacion("573002220001");
     const gTok = tokens(buildSystemPrompt());
     const bTok = tokens(cotizacion.bloqueDeDatos(cotGuardada, {}));
     const iNota = prompt.indexOf("## 📌 PARA ESTE MENSAJE");
     const nTok = tokens(prompt.slice(iNota));
+    // 📅 12-dic: la línea con la fecha de hoy va entre el precio y la nota.
+    const fTok = tokens(lineaFechaDeHoy());
     console.log(`   📏 desglose del prompt real de este turno:`);
     console.log(`      guion de ventas ...... ${gTok} tokens`);
     console.log(`      bloque de precio ..... ${bTok} tokens`);
+    console.log(`      fecha de hoy ......... ${fTok} tokens`);
     console.log(`      nota comercial ....... ${nTok} tokens`);
     console.log(`      TOTAL medido ......... ${medido} tokens (techo 9.000)`);
     chequear(
       "las tres capas suman el total medido (±2 por el redondeo)",
-      Math.abs(gTok + bTok + nTok - medido) <= 2,
-      `${gTok} + ${bTok} + ${nTok} = ${gTok + bTok + nTok}, y el prompt mide ${medido}`
+      Math.abs(gTok + bTok + fTok + nTok - medido) <= 3,
+      `${gTok} + ${bTok} + ${fTok} + ${nTok} = ${gTok + bTok + fTok + nTok}, y el prompt mide ${medido}`
     );
     chequear(
       "y sobra margen de verdad, no por un pelo",

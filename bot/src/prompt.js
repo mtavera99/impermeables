@@ -1097,4 +1097,15 @@ pregunta algo que no podés resolver: decile que un asesor le escribe enseguida 
 ${pagoAnticipadoInfo()}`;
 }
 
-module.exports = { buildSystemPrompt, promptV10 };
+// 📅 12-dic: el bot no sabía qué día era y le dijo a un cliente, un sábado, que
+// "siendo hoy jueves" le llegaba el lunes. Esta línea le da la fecha de Colombia
+// en cada turno. Va en agent.js al final del guion, no dentro de
+// buildSystemPrompt(), para no cambiar el guion que miden las pruebas de tamaño.
+function lineaFechaDeHoy(ahora = new Date()) {
+  const fecha = new Intl.DateTimeFormat("es-CO", {
+    timeZone: "America/Bogota", weekday: "long", day: "numeric", month: "long", year: "numeric",
+  }).format(ahora);
+  return `📅 Hoy es ${fecha} (hora de Colombia). Usá esta fecha si hablás de días de entrega; no supongas otro día.`;
+}
+
+module.exports = { buildSystemPrompt, promptV10, lineaFechaDeHoy };

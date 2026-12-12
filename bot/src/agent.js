@@ -1,6 +1,6 @@
 // Cerebro del bot: arma el historial, llama a Gemini y procesa la respuesta
 // (detecta pedidos confirmados y solicitudes de pasar a un humano).
-const { buildSystemPrompt } = require("./prompt");
+const { buildSystemPrompt, lineaFechaDeHoy } = require("./prompt");
 const { respuestaDeArranque } = require("./primer-mensaje");
 const { revisarDireccionDePedido, sedeEspecificaEn, estadoDeLaSede } = require("./direccion");
 const { revisarConfirmacion } = require("./confirmacion");
@@ -881,7 +881,8 @@ async function generateReply(phone, userText) {
     // son una mejora a medir: son el precio, y el precio no puede fallar.
     // ========================================================================
     const guionConPrecio =
-      buildSystemPrompt(productoId) + "\n\n" + cotizacion.bloqueDeDatos(cot, contextoPrecio);
+      buildSystemPrompt(productoId) + "\n\n" + cotizacion.bloqueDeDatos(cot, contextoPrecio) +
+      "\n\n" + lineaFechaDeHoy();
     const conNota = comercial.guionConNota(guionConPrecio, conv.messages, userText, {
       sinPromo2: Boolean(
         cot.sinPromo2 || (cot.destino && cot.destino.sinPromo2) || cot.motivo === "dificil_sin_promo"
