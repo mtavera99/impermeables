@@ -9,7 +9,7 @@
 - **Autogestión 99:** `5` novedades de Interrapidísimo reprogramadas para el lunes 14-dic (Socorro, Chinchiná: "llamar antes"; San Benito Abad, Guarne, Uribia: dirección de oficina). Las demás ya estaban en gestión desde ayer.
 - **No se avisaron:** 3 entregadas hoy, 3 que volvieron de oficina a "en distribución" (Puerto Boyacá, Remedios, Puerto Gaitán; posible devolución), ciudad errada (6), Lejanías y Cartagena …596677 (cancelaron), Tenjo …822356 (devolución ratificada hoy tras telemercadeo), Mutatá …288242 (devolución regional), Soledad …519606 (Envía, sigue sin motivo), incautado.
 - **Cartagena …479404 (Envía):** entregada hoy. Aguachica …623726: el cliente fijó fecha de entrega con Envía.
-- **⛔ WhatsApp Web no envía:** cada mensaje se borra con el aviso "Tu período de suscripción ha finalizado" (probable extensión WA Web Plus). Quedaron SIN enviar: seguimiento a Cartagena …553336, y preguntar a Tenjo y Mutatá si aún quieren el pedido.
+- **WhatsApp Web (línea alterna):** 3 mensajes enviados a las 14:56–15:01: seguimiento a Cartagena …553336 (obstrucción en la vía) y pregunta a Tenjo …822356 (devuelta) y Mutatá …288242 (en devolución) de si aún quieren el pedido. Ojo: el aviso "Tu período de suscripción ha finalizado" es de una función extra y no bloquea; enviar con clic en el botón de enviar (Enter a veces no envía).
 
 ## Rescate de frenados 11-dic (2026-12-11 18:00, Claude Code)
 - **Lote 2: 7 guías** (Coordinadora 5 `MAN-2026-1211-E0BC88`, Interrapidísimo 2 `MAN-2026-1211-0007E2`), COD $842.000. Impresión 3/3 ok, clientes 7/7, conciliado. Sin Servientrega ni TCC.
