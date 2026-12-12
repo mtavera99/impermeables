@@ -70,16 +70,22 @@
   {
     "video": "renders/reel27_bajar_en_neutro_VEC.mp4",
     "caption": "renders/reel27_bajar_en_neutro_VEC_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-09 (vectorial, aperturas nuevas)",
-    "version": "vectorial"
+    "version": "vectorial",
+    "publicado_en": "2026-12-12T11:34:06.160Z",
+    "ig": "https://www.instagram.com/reel/Dg2NKf_BHK0/",
+    "fb": "https://www.facebook.com/reel/1833552801245106"
   },
   {
     "video": "renders/reel28_correa_casco_VEC.mp4",
     "caption": "renders/reel28_correa_casco_VEC_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-09 (vectorial, aperturas nuevas)",
-    "version": "vectorial"
+    "version": "vectorial",
+    "publicado_en": "2026-12-12T17:34:35.364Z",
+    "ig": "https://www.instagram.com/reel/Dg22ZtNCvR0/",
+    "fb": "https://www.facebook.com/reel/1450320010179665"
   },
   {
     "video": "renders/reel29_cadena_VEC.mp4",
