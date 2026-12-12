@@ -90,9 +90,12 @@
   {
     "video": "renders/reel29_cadena_VEC.mp4",
     "caption": "renders/reel29_cadena_VEC_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-09 (vectorial, aperturas nuevas)",
-    "version": "vectorial"
+    "version": "vectorial",
+    "publicado_en": "2026-12-12T23:37:07.264Z",
+    "ig": "https://www.instagram.com/reel/Dg3f4uGIjgk/",
+    "fb": "https://www.facebook.com/reel/1514856320576587"
   },
   {
     "video": "renders/reel30_ir_por_la_orilla_VEC.mp4",
