@@ -37,6 +37,7 @@ const resumen = require("./resumen");
 const saldoIA = require("./saldo-ia");
 const metaCapi = require("./meta-capi");
 const tiktokAds = require("./tiktok-ads");
+const tiktokPuente = require("./tiktok-puente");
 const radar99 = require("./radar-99envios");
 const panelRadar = require("./panel-radar");
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -3082,6 +3083,20 @@ app.post("/pago/qr", express.raw({ type: () => true, limit: "5mb" }), (req, res)
 app.get("/pago-qr.png", (req, res) => {
   if (!pagoQr.existe()) return res.sendStatus(404);
   res.set("Cache-Control", "public, max-age=300").type("png").sendFile(pagoQr.ARCHIVO);
+});
+
+// 🌉 Página puente de los anuncios de TikTok: cuenta el clic y abre WhatsApp
+// con el código del anuncio ya escrito. Ver src/tiktok-puente.js.
+app.get("/tt/:codigo", (req, res) => {
+  const codigo = tiktokPuente.normalizarCodigo(req.params.codigo);
+  if (!codigo) return res.status(404).send("No encontrado");
+  const ua = String(req.get("user-agent") || "");
+  tiktokPuente.registrarClic(codigo, { ua, ttclid: req.query.ttclid });
+  res.set("Cache-Control", "no-store").type("html").send(tiktokPuente.pagina(codigo, ua));
+});
+app.get("/tt-clics", (req, res) => {
+  if (req.query.token !== PANEL_TOKEN) return res.sendStatus(403);
+  res.json({ dias: tiktokPuente.clics(Number(req.query.dias) || 7) });
 });
 
 app.get("/eventos", (req, res) => {

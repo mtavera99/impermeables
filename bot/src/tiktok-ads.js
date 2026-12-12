@@ -29,6 +29,12 @@ const ANUNCIOS = {
   "TT-V10D": { titulo: "TikTok · V10 2X · video real", producto: "V10" },
   "TT-Q58A": { titulo: "TikTok · Q58 Max · son dos", producto: "Q58" },
   "TT-Q58B": { titulo: "TikTok · Q58 Max · verde lima", producto: "Q58" },
+  // Anuncios del grupo con página puente (11-dic): un código por video.
+  "TT-V10E": { titulo: "TikTok · V10 2X · video real (puente)", producto: "V10" },
+  "TT-V10F": { titulo: "TikTok · V10 2X · parrillero (puente)", producto: "V10" },
+  "TT-V10G": { titulo: "TikTok · V10 2X · la ruta (puente)", producto: "V10" },
+  "TT-V10H": { titulo: "TikTok · V10 2X · $100K vs $800K (puente)", producto: "V10" },
+  "TT-Q58C": { titulo: "TikTok · Q58 Max · son dos (puente)", producto: "Q58" },
 };
 
 // `[TT-V10A]`, `[tt-v10a]`, `[ TT-V10A ]`. Exige los corchetes para no
