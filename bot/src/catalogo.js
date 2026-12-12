@@ -683,6 +683,15 @@ const PRODUCTOS = {
           "Sí 👍 Los dos Q58 Max se emparejan entre sí para hablar de casco a casco. Una vez " +
           "vinculados, el piloto y el acompañante —o dos motociclistas— se comunican en ruta.",
       },
+      // 12-dic: el dueño confirmó que el Q58 conecta 3 motos o más en grupo.
+      grupo: {
+        pregunta: ["cuantos se conectan", "cuántos se conectan", "cuantos dispositivos", "cuántos dispositivos",
+          "cuantos aparatos", "cuántos aparatos", "en grupo", "grupal", "3 motos", "tres motos",
+          "varias motos", "todo el parche", "todo el grupo", "con cuantos", "con cuántos"],
+        respuesta:
+          "Sí 👍 El Q58 Max conecta 3 motos o más en grupo, así todo el parche va comunicado " +
+          "en ruta 🏍️🏍️🏍️ Pedís uno por casco: el combo trae 2 y podés sumar los que necesités.",
+      },
       ruido: {
         pregunta: ["ruido", "se escucha bien", "viento", "cancelacion", "cancelación"],
         respuesta:
@@ -743,8 +752,6 @@ const PRODUCTOS = {
       "meter al agua", "meterlo al agua", "meter en agua", "meterlo en agua",
       "bajo el agua", "dentro del agua", "hundir", "hundirlo",
       "lavar", "lavarlo", "piscina", "nadar", "al rio", "al río", "al mar",
-      "cuantos dispositivos", "cuántos dispositivos", "cuantos aparatos",
-      "cuántos aparatos", "cuantos se conectan", "cuántos se conectan",
       "watts", "vatios", "potencia del parlante",
       "que marca", "qué marca", "homologado", "certificado por",
     ],
