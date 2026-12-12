@@ -2007,8 +2007,81 @@ const aplanarTexto = (v) =>
     .join(" ")
     .trim();
 
+// ============================================================================
+// 🔴 12-dic: EL BOT REEMITÍA EL PEDIDO CON DATOS MÁS POBRES Y SE CREABA OTRO
+//
+// Casos reales del 12-dic (Pereira y Bogotá): el dueño ya había confirmado el
+// pedido y el cliente contestó "Ok gracias" o repitió la dirección. La IA volvió
+// a emitir el bloque, pero con el nombre a medias (solo el primer nombre en vez del
+// nombre completo), un celular de relleno ("3000000000") y la dirección en otro
+// orden o abreviada ("Mz-1 Cs-2" vs "Mz 1 Casa 2"). Eso se leía como "cambia
+// a QUIÉN va dirigido" y quedaban DOS pedidos en REVISAR por una sola venta.
+//
+// 🔑 Ahora:
+//   · nombre: si las palabras de uno están todas en el otro, es la misma persona
+//   · celular: uno de relleno (0000…, 3000000000, 3001234567) no es un dato
+//   · dirección: se comparan las palabras sin importar el orden, con las
+//     abreviaturas de siempre expandidas (mz, cs, cra, cl, apto…)
+//
+// ⚠️ Lo que NO cambia: otro nombre de verdad, otro celular real u otra dirección
+// siguen siendo diferencias y siguen frenando el pedido.
+// ============================================================================
+const ABREVIATURAS_DIRECCION = {
+  mz: "manzana", mza: "manzana", manz: "manzana",
+  cs: "casa", cas: "casa",
+  cl: "calle", cll: "calle", cal: "calle", clle: "calle",
+  cra: "carrera", kra: "carrera", kr: "carrera", cr: "carrera", carr: "carrera",
+  ap: "apartamento", apt: "apartamento", apto: "apartamento", apartamento: "apartamento",
+  br: "barrio", bro: "barrio", barr: "barrio",
+  int: "interior", dg: "diagonal", diag: "diagonal",
+  tv: "transversal", trans: "transversal", transv: "transversal",
+  av: "avenida", avda: "avenida", no: "", n: "", nro: "",
+};
+
+/** Las palabras de una dirección, sin orden, con las abreviaturas expandidas. */
+function palabrasDeDireccion(v) {
+  return String(v == null ? "" : v)
+    .replace(/(\d)([a-zA-Z])/g, "$1 $2")
+    .replace(/([a-zA-Z])(\d)/g, "$1 $2")
+    .split(" ")
+    .map((w) => aplanarTexto(w))
+    .join(" ")
+    .split(/\s+/)
+    .map((w) => (w in ABREVIATURAS_DIRECCION ? ABREVIATURAS_DIRECCION[w] : w))
+    .filter(Boolean);
+}
+
+/** Un celular que no dice nada: vacío, corto, ceros o un relleno conocido. */
+function celularDeRelleno(v) {
+  const d = String(v == null ? "" : v).replace(/\D/g, "").slice(-10);
+  if (d.length < 7) return true;
+  if (/^0+$/.test(d)) return true;
+  if (/^3?(\d)\1+$/.test(d)) return true; // 3000000000, 3333333333
+  return ["3001234567", "1234567890", "3123456789"].includes(d);
+}
+
+/** ¿Todas las palabras de `a` están en `b`? (sin importar el orden) */
+const palabrasDentro = (a, b) => a.length > 0 && a.every((w) => b.includes(w));
+
 /** ¿Los dos valores de ESTE campo significan lo mismo? */
 function mismoValorDeCampo(campo, a, b) {
+  if (campo === "nombre") {
+    const pa = aplanarTexto(a).split(" ").filter(Boolean);
+    const pb = aplanarTexto(b).split(" ").filter(Boolean);
+    if (palabrasDentro(pa, pb) || palabrasDentro(pb, pa)) return true;
+    return aplanarTexto(a) === aplanarTexto(b);
+  }
+  if (campo === "celular") {
+    if (celularDeRelleno(a) || celularDeRelleno(b)) return true;
+    const d = (v) => String(v || "").replace(/\D/g, "").slice(-10);
+    return d(a) === d(b);
+  }
+  if (campo === "direccion") {
+    const pa = palabrasDeDireccion(a).sort().join(" ");
+    const pb = palabrasDeDireccion(b).sort().join(" ");
+    if (pa && pa === pb) return true;
+    return aplanarTexto(a) === aplanarTexto(b);
+  }
   if (campo === "total" || campo === "unidades") {
     return Number(a || 0) === Number(b || 0);
   }
@@ -2041,6 +2114,14 @@ function diferenciasEntre(viejo, nuevo, campos) {
     const b = String(viejo[campo] == null ? "" : viejo[campo]).trim();
     if (!a) continue; // vacío no corrige ni contradice nada
     if (mismoValorDeCampo(campo, a, b)) continue;
+    // 🔴 12-dic: una dirección o un color con más o menos detalle ("Conjunto
+    // Ejemplo II" vs "Carrera 1 # 2-3, casa 4, Conjunto Ejemplo II")
+    // no contradice nada: es la IA reemitiendo el pedido con menos datos.
+    if (campo === "direccion" || campo === "color") {
+      const pa = campo === "direccion" ? palabrasDeDireccion(a) : aplanarTexto(a).split(" ").filter(Boolean);
+      const pb = campo === "direccion" ? palabrasDeDireccion(b) : aplanarTexto(b).split(" ").filter(Boolean);
+      if (palabrasDentro(pa, pb) || palabrasDentro(pb, pa)) continue;
+    }
     fuera.push({ campo, viejo: b, nuevo: a });
   }
   return fuera;
