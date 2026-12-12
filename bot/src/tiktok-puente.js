@@ -32,8 +32,8 @@ const CODIGO_OK = /^TT-[A-Z0-9]{2,8}$/;
 // Lo que el cliente ve escrito en WhatsApp. El código va al final entre
 // corchetes: el bot lo quita antes de que lo lea la IA.
 const TEXTOS = {
-  V10: "¡Hola! Vi en TikTok el combo de 2 intercomunicadores V10 y quiero más información",
-  Q58: "¡Hola! Vi en TikTok el combo de 2 intercomunicadores Q58 con pantalla y quiero más información",
+  V10: "¡Hola! 👋 Vi en TikTok el combo de 2 intercomunicadores V10 🏍️ y quiero más información",
+  Q58: "¡Hola! 👋 Vi en TikTok el combo de 2 intercomunicadores Q58 con pantalla 🏍️ y quiero más información",
 };
 
 function normalizarCodigo(c) {
@@ -43,7 +43,7 @@ function normalizarCodigo(c) {
 
 function textoPara(codigo) {
   const ficha = tiktokAds.ANUNCIOS[codigo];
-  const base = (ficha && TEXTOS[ficha.producto]) || "¡Hola! Vi su anuncio en TikTok y quiero más información";
+  const base = (ficha && TEXTOS[ficha.producto]) || "¡Hola! 👋 Vi su anuncio en TikTok 🏍️ y quiero más información";
   return `${base} [${codigo}]`;
 }
 
@@ -120,9 +120,9 @@ function pagina(codigo, ua = "") {
   a.s{display:inline-block;margin-top:18px;color:#aebac1;font-size:14px}
 </style></head>
 <body><main>
-  <h1>Abriendo WhatsApp…</h1>
+  <h1>🏍️ Abriendo WhatsApp…</h1>
   <p>Combo de intercomunicadores BikerPro · pago contraentrega</p>
-  <a class="b" id="ir" href="${esc(directo)}">Abrir WhatsApp</a>
+  <a class="b" id="ir" href="${esc(directo)}">💬 Abrir WhatsApp</a>
   <a class="s" href="${esc(e.waMe)}">¿No abre? Toca aquí</a>
 </main>
 <script>setTimeout(function(){location.href=${JSON.stringify(directo)};},150);</script>
