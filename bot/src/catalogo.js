@@ -1598,6 +1598,22 @@ function unidadesPedidas(texto, productoId) {
   const t = aplanar(texto);
   if (!t.trim()) return null;
 
+  // 🎧 12-dic (Chigorodó): "y si necesito uno más" se leía como pedir UNO y el
+  // bot cotizó un solo Q58 cuando el cliente quería tres. "Uno más" suma al
+  // combo de 2 del anuncio: son 3. Y "los tres" / "los cuatro" dicen el total.
+  const ORDINAL = { tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10 };
+  const losN = [...t.matchAll(/\b(?:los|las)\s+(tres|cuatro|cinco|seis|siete|ocho|nueve|diez|[3-9]|10)\b(?=\s*(?:$|[?.,!¿]|y\b|que\b|cuant|interco|unidad|equipo|aparato|dispositivo|q58|v10|por\b|me\b|en\b|con\b|seria|valen|cuestan|salen|vale|cuesta|sale|porfa|pls|plis|hermano|amigo|parce))/g)];
+  if (losN.length) {
+    const x = losN[losN.length - 1][1];
+    return /^\d+$/.test(x) ? Number(x) : ORDINAL[x];
+  }
+  if (
+    /\b(?:uno|una|otro|otra|1)\s+mas\b(?!\s+(?:barat|econom|bajo|caro|sencill|pequen|grande|complet|bonit))/.test(t) &&
+    !/\b(?:solo|solamente|unicamente)\s+(?:uno|una|1)\b/.test(t)
+  ) {
+    return 3;
+  }
+
   // Primero lo que pide DOS, porque "solo uno" y "los dos" pueden convivir en la
   // misma frase ("no quiero los dos, solo uno") y gana la intención más precisa.
   const pideUna =

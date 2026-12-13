@@ -574,6 +574,11 @@ const nuevoTel = () => String(++tel); // un teléfono por caso: el store emparej
     chequear("  la línea de precio nombra los combos y el paquete único", /2 combos de 2/.test(cotizacion.lineaDePrecio(r4)) && /un solo paquete/.test(cotizacion.lineaDePrecio(r4)));
     chequear("  «dos combos» son 4 unidades", catalogo.unidadesPedidas("Déjame por favor dos combos", V) === 4);
     chequear("  «3 unds» son 3 unidades", catalogo.unidadesPedidas("Y del V10 cuanto valdrían 3 unds??", V) === 3);
+    // 12-dic (Chigorodó): "uno más" se leía como pedir uno solo.
+    chequear("  «necesito uno más» son 3 (combo + 1)", catalogo.unidadesPedidas("Y si necesito uno más cuánto costaría", V) === 3);
+    chequear("  «el total de los tres» son 3", catalogo.unidadesPedidas("Cuál sería el total de los tres y que incluyen?", V) === 3);
+    chequear("  «uno más barato» sigue siendo 1", catalogo.unidadesPedidas("quiero uno más barato", V) === 1);
+    chequear("  un barrio «Los Tres Puentes» no es cantidad", catalogo.unidadesPedidas("calle 5 barrio los tres puentes", V) === null);
     for (const n of [7, 10]) {
       const r = cotizacion.calcular("Bogota", `quiero ${n}`, { producto: V, cantidad: { uds: n } });
       chequear(`⛔ ${n} unidades NO se cotiza (mayoreo)`, !r.ok && r.motivo === "cantidad_sin_precio", r.motivo);
