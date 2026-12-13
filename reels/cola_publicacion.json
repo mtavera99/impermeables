@@ -110,9 +110,12 @@
   {
     "video": "renders/reel31_parrillero_v10_VEC.mp4",
     "caption": "renders/reel31_parrillero_v10_VEC_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-09 (vectorial, aperturas nuevas)",
-    "version": "vectorial"
+    "version": "vectorial",
+    "publicado_en": "2026-12-13T17:35:01.163Z",
+    "ig": "https://www.instagram.com/reel/Dg5bPr9zJMw/",
+    "fb": "https://www.facebook.com/reel/1240642495044009"
   },
   {
     "video": "renders/reel32_calentar_moto_VEC.mp4",
