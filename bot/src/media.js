@@ -392,8 +392,36 @@ function olvidarCache() {
   cacheArchivo.clear();
 }
 
+
+// ============================================================================
+// 🎬 "AQUÍ TENÉS EL VIDEO" SIN VIDEO — 13-dic
+//
+// De los intercomunicadores y los radios no hay video cargado. El modelo igual
+// escribía "Aquí tenés el video para que veas el equipo" y al cliente le llegaba
+// una foto, o nada (Santa Helena del Opón lo pidió tres veces). Si en este turno
+// no sale la clave "video", la frase que promete el video se ajusta: si va una
+// foto, dice "la foto"; si no va nada, se cambia por la verdad.
+// ============================================================================
+const RE_VIDEO = /\b(el|un|este|ese|nuestro|los|unos)\s+(v[ií]deos?|videitos?)\b/gi;
+const RE_ENTREGA = /\b(aqu[ií]|ac[aá]|ah[ií]|te\s+(?:comparto|env[ií]o|mando|dejo|paso|muestro|adjunto)|mir[aá]|mira|ve[aá]|ten[eé]s|tienes)\b/i;
+function corregirVideoPrometido(texto, clavesEnviadas) {
+  if (!texto || (clavesEnviadas || []).some((k) => MEDIA[k] && MEDIA[k].type === "video")) return texto;
+  const hayFoto = (clavesEnviadas || []).length > 0;
+  return texto.replace(/[^.!?\n]*[.!?\n]?/g, (frase) => {
+    RE_VIDEO.lastIndex = 0;
+    if (!RE_VIDEO.test(frase) || !RE_ENTREGA.test(frase)) return frase;
+    RE_VIDEO.lastIndex = 0;
+    if (hayFoto) {
+      return frase.replace(RE_VIDEO, (m, art) => (/^(un|unos)$/i.test(art) ? "una foto" : "la foto"));
+    }
+    const espacio = /^\s/.test(frase) ? " " : "";
+    return espacio + "Video no tengo a mano por acá 🙏" + (frase.endsWith("\n") ? "\n" : " ");
+  });
+}
+
 module.exports = {
   MEDIA,
+  corregirVideoPrometido,
   disponible,
   resolver,
   soloDisponibles,

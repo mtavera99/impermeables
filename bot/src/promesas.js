@@ -36,6 +36,34 @@ const aplanar = (s) =>
 // La ciudad donde SÍ está la bodega, confirmada por el dueño el 24-sep.
 const CIUDAD_BODEGA = "bogota";
 
+
+// ============================================================================
+// 📍 ¿EL BOT DIJO DESDE QUÉ CIUDAD DESPACHAMOS? — 13-dic
+//
+// Caso Bello: "Los despachamos desde nuestra bodega principal en Medellín". El
+// detector solo miraba "estamos en / la bodega está en", así que esa frase salió
+// tal cual. La bodega está en Bogotá y el cliente decide con eso (cree que le
+// llega más rápido, o va a buscarla a Medellín).
+// Devuelve la primera palabra de la ciudad afirmada, o null.
+// ============================================================================
+const NO_ES_CIUDAD = new Set(["manana", "hoy", "lunes", "martes", "miercoles",
+  "jueves", "viernes", "sabado", "domingo", "ahora", "aqui", "aca", "alli", "ahi", "nuestra", "nuestro",
+  "linea", "contacto", "camino", "proceso", "despacho", "bodega", "cuanto", "seguida"]);
+function ciudadAfirmada(plano) {
+  const patrones = [
+    /\b(?:estamos|quedamos|somos) (?:ubicados )?(?:en|de) ([a-z ]{3,22})\b/,
+    /\b(?:nuestra |la )?(?:bodega|sede|tienda)(?: principal)?(?: esta| queda)? en ([a-z ]{3,22})\b/,
+    /\b(?:despachamos|enviamos|mandamos|despacha|envia|salen|sale)(?: (?:los|las|lo|la|todo|todos|el pedido|tu pedido))? desde(?: (?:nuestra|la) (?:bodega|sede)(?: principal)?(?: (?:en|de))?)? ([a-z ]{3,22})\b/,
+  ];
+  for (const re of patrones) {
+    const m = plano.match(re);
+    if (!m) continue;
+    const dicha = aplanar(m[1]).split(/\s+/)[0];
+    if (dicha && dicha.length >= 4 && !NO_ES_CIUDAD.has(dicha)) return dicha;
+  }
+  return null;
+}
+
 const REGLAS = [
   {
     // 11-dic: "El equipo ya confirmó tu pago" a una clienta cuyo comprobante
@@ -205,19 +233,14 @@ function revisar(texto, contexto = {}) {
   }
 
   const bodega = aplanar(contexto.ciudadBodega || CIUDAD_BODEGA);
-  const afirmaCiudad = t.match(
-    /\b(estamos|quedamos|nuestra bodega esta|la bodega esta|somos) (en|de) ([a-z ]{3,22})\b/
-  );
-  if (afirmaCiudad) {
-    const dicha = aplanar(afirmaCiudad[3]).split(/\s+/)[0];
-    if (dicha && dicha.length >= 4 && !bodega.includes(dicha) && !dicha.includes(bodega)) {
-      hallazgos.push({
-        clave: "ubicacion_equivocada",
-        porQue: `dice que estamos en "${dicha}" y la bodega documentada está en ${bodega}.`,
-        queHacerEnLugar: `decir la ciudad real de la bodega, o no afirmar ninguna.`,
-        fragmento: afirmaCiudad[0].slice(0, 70),
-      });
-    }
+  const dicha = ciudadAfirmada(t);
+  if (dicha && !bodega.includes(dicha) && !dicha.includes(bodega)) {
+    hallazgos.push({
+      clave: "ubicacion_equivocada",
+      porQue: `dice que estamos en "${dicha}" y la bodega documentada está en ${bodega}.`,
+      queHacerEnLugar: `decir la ciudad real de la bodega, o no afirmar ninguna.`,
+      fragmento: dicha,
+    });
   }
 
   return { ok: hallazgos.length === 0, hallazgos };
@@ -434,12 +457,10 @@ function corregir(texto, contexto = {}) {
       };
     }
 
-    const afirma = plano.match(
-      /\b(estamos|quedamos|nuestra bodega esta|la bodega esta|somos) (en|de) ([a-z ]{3,22})\b/
-    );
-    if (afirma) {
-      const dicha = aplanar(afirma[3]).split(/\s+/)[0];
-      if (dicha && dicha.length >= 4 && !bodega.includes(dicha) && !dicha.includes(bodega)) {
+    const dicha = ciudadAfirmada(plano);
+    if (dicha) {
+      const bodega = aplanar(contexto.ciudadBodega || CIUDAD_BODEGA);
+      if (!bodega.includes(dicha) && !dicha.includes(bodega)) {
         return { clave: "ubicacion_equivocada", reemplazo: REEMPLAZOS.ubicacion_equivocada };
       }
     }
@@ -526,4 +547,4 @@ function resumir(resultado) {
   return resultado.hallazgos.map((h) => `${h.clave} ("${h.fragmento}")`).join(" · ");
 }
 
-module.exports = { revisar, corregir, resumir, enFrases, importesDe, fraseDeOficina, sedePrometidaEn, REGLAS, REEMPLAZOS, CIUDAD_BODEGA };
+module.exports = { ciudadAfirmada, revisar, corregir, resumir, enFrases, importesDe, fraseDeOficina, sedePrometidaEn, REGLAS, REEMPLAZOS, CIUDAD_BODEGA };

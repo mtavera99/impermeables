@@ -407,8 +407,9 @@ function detectMediaIntent(text, productoId) {
     if (quiereVer && delV10.length === 0) delV10.push(pref);
     // Si nombró el producto y quiere verlo, también la principal.
     if (quiereVer && has(["interco", "v10", "radio", "walkie"]) && !delV10.includes(pref)) delV10.push(pref);
-    // ⚠️ "video" es el del impermeable. A un cliente de radios no se le manda.
-    if (t.includes("video") && !catalogo.esRadio(productoId)) delV10.push("video");
+    // ⚠️ "video" es el del IMPERMEABLE: no se le manda a nadie de estos productos
+    // (13-dic: se colaba a clientes del Q58). Si piden video, va la foto principal.
+    if (/v[ií]deo/.test(t) && delV10.length === 0) delV10.push(pref);
     // 🔑 UNA SOLA FOTO POR MENSAJE. El dueño fue explícito con el tono: "no
     // bombardear con características", "mensajes relativamente cortos". Tres fotos
     // seguidas por una pregunta se leen como spam, no como un vendedor.
@@ -1358,6 +1359,9 @@ async function generateReply(phone, userText) {
   const media = mediaDisponible(
     Array.from(new Set([...mediaRes.keys, ...detectMediaIntent(userText, productoId)]))
   );
+  // 🎬 13-dic: "Aquí tenés el video" y llegaba una foto (o nada). Si no sale un
+  // video de verdad, la frase se ajusta a lo que sí se manda.
+  reply = mediaCatalogo.corregirVideoPrometido(reply, media);
 
   // ==========================================================================
   // 📊 LA CUENTA DE LO COMERCIAL — esto es lo que hace la mejora medible

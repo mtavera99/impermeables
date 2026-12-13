@@ -337,8 +337,9 @@ function seccionDeFotosRadio(ficha) {
   return (
     `Si piden ver el producto, agregá el marcador que corresponda al final del mensaje:\n` +
     hay.map((k) => `- ${marcadores[k]}`).join("\n") +
-    `\n- UNA sola foto por mensaje, y no repitas una que ya mandaste.\n` +
-    `⛔ Nunca mandes fotos de otros productos en esta conversación.`
+    `\n- UNA sola foto por mensaje, y no repitas una que ya mandaste.` +
+    `\n- ⛔ De este producto NO tenemos video. Si piden video, no digas "aquí tenés el video": decí que video no tenés a mano y mandá la foto que corresponda.` +
+    `\n⛔ Nunca mandes fotos de otros productos en esta conversación.`
   );
 }
 
@@ -905,8 +906,9 @@ function seccionDeFotosV10(ficha) {
   return (
     `Si piden ver el producto, agregá el marcador que corresponda al final del mensaje:\n` +
     hay.map((k) => `- ${marcadores[k]}`).join("\n") +
-    `\n- UNA sola foto por mensaje, y no repitas una que ya mandaste.\n` +
-    `⛔ Nunca mandes fotos del impermeable en esta conversación.`
+    `\n- UNA sola foto por mensaje, y no repitas una que ya mandaste.` +
+    `\n- ⛔ De este producto NO tenemos video. Si piden video, no digas "aquí tenés el video": decí que video no tenés a mano y mandá la foto que corresponda.` +
+    `\n⛔ Nunca mandes fotos del impermeable en esta conversación.`
   );
 }
 
