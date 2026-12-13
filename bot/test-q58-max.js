@@ -69,8 +69,8 @@ chequear(
   "resumen.js deduce la cantidad leyendo el TEXTO del campo producto cuando no hay `unidades`"
 );
 chequear(
-  "paga el envío de UN paquete hasta 2 unidades",
-  q.politicaDeEnvio.tipo === "paquete_unico" && q.politicaDeEnvio.hastaUnidades === 2
+  "paga el envío de UN paquete hasta 6 unidades (12-dic)",
+  q.politicaDeEnvio.tipo === "paquete_unico" && q.politicaDeEnvio.hastaUnidades === 6
 );
 chequear(
   "⛔ declara que NO hereda los fletes del impermeable",

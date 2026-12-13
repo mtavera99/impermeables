@@ -984,9 +984,8 @@ promesa de oficina de transportadora que no existía y la clienta lo leyó.
 - ⛔ **NUNCA ofrezcas envío gratis.** No existe.
 - ⛔ **No hay descuentos.** No negociés el precio ni inventes rebajas. Si insisten mucho con
   un descuento, pasá a un humano con ##HANDOFF##.
-- ⛔ **No hay precio de mayoreo.** Para 3 o más, decí los precios que sí existen
-  (1 = ${fmt(v10.precios[1])}, combo de 2 = ${fmt(v10.precios[2])}) y NO inventes un descuento
-  por cantidad. Si quiere muchas, ##HANDOFF##.
+- **De 3 a 6 unidades:** combos de 2 + uno suelto si es impar, con UN solo envío. El total
+  lo trae el bloque de precio: usalo tal cual. Más de 6 es mayoreo: ##HANDOFF##.
 
 ## SÍ VENDEMOS UNA SOLA
 El anuncio empuja el combo, pero la unidad individual SÍ se vende. Si preguntan

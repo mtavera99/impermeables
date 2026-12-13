@@ -458,7 +458,9 @@ const cualGuion = () => {
       const c2 = cotizacion.calcular(ciudad, "combo", { producto: V, cantidad: { uds: 2 } });
       chequear(`${ciudad}: 1ud $${total1} y combo $${total2} — sin cambios`, c1.total === total1 && c2.total === total2, `${c1.total} / ${c2.total}`);
     }
-    chequear("⛔ 3 unidades sigue sin precio inventado", cotizacion.calcular("Bogota", "quiero 3", { producto: V, cantidad: { uds: 3 } }).motivo === "cantidad_sin_precio");
+    // 12-dic: el dueño autorizó 3 a 6 (combos de 2 + uno suelto, un envío); 7+ sigue sin precio.
+    chequear("3 unidades = combo + 1 suelto + un envío", cotizacion.calcular("Bogota", "quiero 3", { producto: V, cantidad: { uds: 3 } }).total === 99900 + 59900 + 13100);
+    chequear("⛔ 7 unidades sigue sin precio inventado", cotizacion.calcular("Bogota", "quiero 7", { producto: V, cantidad: { uds: 7 } }).motivo === "cantidad_sin_precio");
     chequear("⛔ el V10 sigue sin descuentos", cotizacion.calcular("Bogota", "combo", { producto: V, cantidad: { uds: 2 } }).rescate === null);
     const gv = buildSystemPrompt(V);
     chequear("⛔ el guion sigue prohibiendo el 2x1", /NO es un "2x1"/.test(gv));

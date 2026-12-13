@@ -2329,6 +2329,15 @@ function lineaDePrecioV10(cot) {
       `, y pagás todo junto al recibir 📦`
     );
   }
+  if (cot.uds >= 3) {
+    const combos = Math.floor(cot.uds / 2);
+    const suelto = cot.uds % 2 ? " + 1 suelto" : "";
+    return (
+      `Los ${cot.uds} ${nombre} te quedan en ${fmt(cot.total)} en total: ${fmt(cot.producto)} ` +
+      `(${combos} ${combos === 1 ? "combo" : "combos"} de 2${suelto}) + ${fmt(cot.envio)} de envío a ` +
+      `${cot.ciudad}, todo en un solo paquete, y pagás al recibir 📦`
+    );
+  }
   return (
     `Te queda en ${fmt(cot.total)} en total: ${fmt(cot.producto)} el ${nombre} ` +
     `+ ${fmt(cot.envio)} de envío a ${cot.ciudad}, y pagás al recibir 📦`
@@ -2496,7 +2505,8 @@ function bloqueDeDatosV10(cot, contexto = {}) {
     );
   }
 
-  const cuantos = cot.uds === 2 ? `los dos ${ficha.nombreCorto}` : `un ${ficha.nombreCorto}`;
+  const cuantos =
+    cot.uds === 2 ? `los dos ${ficha.nombreCorto}` : cot.uds >= 3 ? `los ${cot.uds} ${ficha.nombreCorto}` : `un ${ficha.nombreCorto}`;
   return (
     notaDelTurnoV10({ ...contexto, productoId: ficha.id }) +
     `## PRECIO — YA CALCULADO, USALO TAL CUAL\n` +

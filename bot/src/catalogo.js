@@ -201,6 +201,9 @@ const PRODUCTOS = {
     // "2 intercomunicadores por $99.900". Decir 2x1 sería prometer que el
     // segundo es gratis, y no lo es.
     precios: { 1: 59900, 2: 99900 },
+    // 12-dic (dueño): de 3 a 6 unidades se cobran combos de 2 + uno suelto si es
+    // impar, con UN solo envío. Más de 6 es mayoreo y lo cotiza una persona.
+    preciosPorPares: { hasta: 6 },
 
     // Costo de compra por unidad. Sirve para el piso económico que defiende
     // `test-v10-intercomunicador.js`: si alguien bajara el precio de venta, la
@@ -241,7 +244,7 @@ const PRODUCTOS = {
     // ------------------------------------------------------------------------
     politicaDeEnvio: {
       tipo: "paquete_unico",
-      hastaUnidades: 2,
+      hastaUnidades: 6,
       provisional: true,
       porQue:
         "1 o 2 intercomunicadores caben en un solo paquete pequeño; no representan " +
@@ -480,6 +483,9 @@ const PRODUCTOS = {
     //
     // ⛔ Y NO ES UN "2x1": el combo son DOS unidades por $129.900, no una gratis.
     precios: { 1: 79900, 2: 129900 },
+    // 12-dic (dueño): de 3 a 6 unidades se cobran combos de 2 + uno suelto si es
+    // impar, con UN solo envío. Más de 6 es mayoreo y lo cotiza una persona.
+    preciosPorPares: { hasta: 6 },
 
     // Costo de compra por unidad. El dueño confirmó $45.000 el 15-oct y dijo que
     // iba a intentar bajarlo: lo logró. 💰 El proveedor lo dejó en $43.000 A
@@ -497,7 +503,7 @@ const PRODUCTOS = {
     // *"el envío es lo mismo que en el caso de los otros intercomunicadores"*.
     politicaDeEnvio: {
       tipo: "paquete_unico",
-      hastaUnidades: 2,
+      hastaUnidades: 6,
       provisional: true,
       porQue:
         "1 o 2 intercomunicadores caben en un solo paquete pequeño; el dueño pidió " +
@@ -1643,6 +1649,21 @@ function unidadesPedidas(texto, productoId) {
     return 1; // en la duda, la cantidad menor: nunca cobrarle de más
   }
 
+  // 🎧 12-dic: "2 combos" son 4 unidades y "3 unds" son 3. Antes "dos combos"
+  // se leía como el combo de 2 y "3 unds" no se entendía, y el bot se trababa.
+  const NUM = { dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10 };
+  const aNumero = (x) => (/^\d+$/.test(x) ? Number(x) : NUM[x] || 0);
+  const combos = [...t.matchAll(/\b(\d{1,2}|dos|tres|cuatro|cinco)\s+combos\b/g)];
+  if (combos.length) {
+    const n = aNumero(combos[combos.length - 1][1]) * 2;
+    if (n >= 2 && n <= 20) return n;
+  }
+  const varias = [...t.matchAll(/\b(\d{1,2}|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)\s+(?:unidades|unds?|intercomunicadores|intercos?|equipos|aparatos|dispositivos)\b/g)];
+  if (varias.length) {
+    const n = aNumero(varias[varias.length - 1][1]);
+    if (n >= 3 && n <= 20) return n;
+  }
+
   // Un número suelto grande: "quiero 3"
   const m = t.match(/\b(?:quiero|necesito|llevo|mandame|mande?me|son)\s+(\d{1,2})\b/);
   if (m) {
@@ -1818,6 +1839,18 @@ function precioDe(productoId, uds) {
       precio: p.precios[n],
       uds: n,
       esOfertaPrincipal: Boolean(p.ofertaPrincipal && p.ofertaPrincipal.unidades === n),
+    };
+  }
+  // 🎧 12-dic: el dueño autorizó cotizar 3 a 6 intercomunicadores como combos de
+  // 2 + uno suelto si es impar ("4" = 2 combos; "3" = combo + 1).
+  const pares = p.preciosPorPares;
+  if (pares && n >= 3 && n <= Number(pares.hasta || 0) && p.precios[1] != null && p.precios[2] != null) {
+    return {
+      precio: Math.floor(n / 2) * p.precios[2] + (n % 2) * p.precios[1],
+      uds: n,
+      combos: Math.floor(n / 2),
+      sueltos: n % 2,
+      esOfertaPrincipal: false,
     };
   }
   // ⛔ CANTIDAD FUERA DE TABLA: NO SE INVENTA UN PRECIO.

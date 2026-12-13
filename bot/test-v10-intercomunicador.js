@@ -563,20 +563,27 @@ const nuevoTel = () => String(++tel); // un teléfono por caso: el store emparej
   }
 
   // =========================================================================
-  console.log("\n── 22. Más de 2 unidades: NO se inventa un descuento ──");
+  console.log("\n── 22. 3 a 6 unidades: combos de 2 + uno suelto, un solo envío (12-dic) ──");
   // =========================================================================
   {
-    for (const n of [3, 4, 5, 10]) {
+    for (const [n, esperado] of [[3, 99900 + 59900], [4, 2 * 99900], [5, 2 * 99900 + 59900], [6, 3 * 99900]]) {
       const r = cotizacion.calcular("Bogota", `quiero ${n}`, { producto: V, cantidad: { uds: n } });
-      chequear(`⛔ ${n} unidades NO se cotiza con un precio inventado`, !r.ok && r.motivo === "cantidad_sin_precio", r.motivo);
+      chequear(`${n} unidades: producto ${esperado} + un envío`, r.ok && r.producto === esperado && r.envio === 13100 && r.total === esperado + 13100, JSON.stringify(r).slice(0, 160));
     }
-    const r3 = cotizacion.calcular("Bogota", "quiero 3", { producto: V, cantidad: { uds: 3 } });
-    chequear("  y el motivo informa los precios que SÍ existen", /59\.900/.test(r3.detalle || "") && /99\.900/.test(r3.detalle || ""), r3.detalle);
-    const bloque = cotizacion.bloqueDeDatos(r3, { producto: V });
+    const r4 = cotizacion.calcular("Bogota", "2 combos", { producto: V, cantidad: { uds: 4 } });
+    chequear("  la línea de precio nombra los combos y el paquete único", /2 combos de 2/.test(cotizacion.lineaDePrecio(r4)) && /un solo paquete/.test(cotizacion.lineaDePrecio(r4)));
+    chequear("  «dos combos» son 4 unidades", catalogo.unidadesPedidas("Déjame por favor dos combos", V) === 4);
+    chequear("  «3 unds» son 3 unidades", catalogo.unidadesPedidas("Y del V10 cuanto valdrían 3 unds??", V) === 3);
+    for (const n of [7, 10]) {
+      const r = cotizacion.calcular("Bogota", `quiero ${n}`, { producto: V, cantidad: { uds: n } });
+      chequear(`⛔ ${n} unidades NO se cotiza (mayoreo)`, !r.ok && r.motivo === "cantidad_sin_precio", r.motivo);
+    }
+    const r7 = cotizacion.calcular("Bogota", "quiero 7", { producto: V, cantidad: { uds: 7 } });
+    chequear("  y el motivo informa los precios que SÍ existen", /59\.900/.test(r7.detalle || "") && /99\.900/.test(r7.detalle || ""), r7.detalle);
+    const bloque = cotizacion.bloqueDeDatos(r7, { producto: V });
     chequear("  el bloque le prohíbe al modelo inventar el precio", /NO inventes un precio ni un descuento/i.test(bloque));
     chequear("  y le dice que lo pase a un humano", /HANDOFF/.test(bloque));
-    // El catálogo mismo no tiene precio para 3.
-    chequear("  el catálogo declara la cantidad como fuera de tabla", catalogo.precioDe(V, 3).fueraDeTabla === true);
+    chequear("  el catálogo declara 7 como fuera de tabla", catalogo.precioDe(V, 7).fueraDeTabla === true);
     chequear("  ⛔ y NO hay descuentos de rescate para el V10", cotizacion.calcular("Bogota", "el combo", { producto: V, cantidad: { uds: 2 } }).rescate === null);
   }
 
@@ -889,8 +896,8 @@ const nuevoTel = () => String(++tel); // un teléfono por caso: el store emparej
 
     // Por encima del tope declarado NO se estira la regla en silencio.
     chequear(
-      "⛔ por encima de 2 unidades no devuelve un envío inventado",
-      catalogo.envioDe(V, "A", 3) === null && catalogo.envioDe(V, "A", 8) === null
+      "⛔ por encima de 6 unidades no devuelve un envío inventado (hasta 6 es un paquete, 12-dic)",
+      catalogo.envioDe(V, "A", 6) === catalogo.envioDe(V, "A", 1) && catalogo.envioDe(V, "A", 7) === null && catalogo.envioDe(V, "A", 8) === null
     );
 
     // 🔒 Y EL CÓDIGO DE LA COTIZACIÓN DEL V10 NO NOMBRA ESAS CONSTANTES.
