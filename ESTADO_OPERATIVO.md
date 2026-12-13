@@ -31,6 +31,7 @@
 - **Ronda 66 (para el lunes 14-dic):** **ANULADO** Cartagena …6801 combo V10 $122.000 (lo cambió por Q58). Sale **solo** el de 2 Q58 $152.000 del 13-dic: no emitir los dos. Aprobado El Copey, Cesar …9657 (1 V10 $85.000, oficina Inter). Nuevo Bogotá …1042 (2 V10 $113.000): recibe jueves 17 o viernes 18, así que se emite el martes o miércoles. **RETENER** Manizales …7593 (2 V10 $122.000): escribió "para cancelar", esperar su respuesta. En REVISAR Quibdó …4887 (4 radios; falta el número de la dirección o que confirme oficina). Por el bot entraron en LISTO Pereira, Bogotá …8259 y …4431, Viani, Popayán …9273, Fortul (Arauca, PLUS), Fusagasugá y Madrid, Cundinamarca.
 - **Anticipado verificado por el dueño (13-dic):** Villavicencio …1301 (2 V10, $113.000), LISTO y SIN recaudo, BASIC.
 - **Regla de seguro (orden del dueño, 13-dic, comunicada por la sesión de Chats):** los pedidos con pago anticipado van **BASIC** aunque sean torre, apto, Meta o Costa. El PLUS queda solo para contraentrega en zonas de riesgo.
+- **Anticipado verificado por el dueño (13-dic):** Bello …2025 (2 Q58, $146.000), LISTO, SIN recaudo, BASIC; DANE de Bello.
 - **Ojo talla:** la guía 64532848190 (Medellín …8047) se imprimió con XXL, pero el cliente cambió a 3XL (el panel ya dice 3XL). Confirmar con bodega que el paquete salga en 3XL.
 - **Mensaje a 8 clientes** (`/responder`, 8/8 ok) pidiendo lo que falta:
   - Municipio: …7678 (¿Medellín? Despachar el 15-dic), …7407 (oficina de radios), …4545 (vereda Campo Gala), …7546 ("Llegar") y …1981 (vereda en Huila).
