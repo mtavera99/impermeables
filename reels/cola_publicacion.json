@@ -100,9 +100,12 @@
   {
     "video": "renders/reel30_ir_por_la_orilla_VEC.mp4",
     "caption": "renders/reel30_ir_por_la_orilla_VEC_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-09 (vectorial, aperturas nuevas)",
-    "version": "vectorial"
+    "version": "vectorial",
+    "publicado_en": "2026-12-13T11:34:59.688Z",
+    "ig": "https://www.instagram.com/reel/Dg4yDa2Ak2B/",
+    "fb": "https://www.facebook.com/reel/1234522859017912"
   },
   {
     "video": "renders/reel31_parrillero_v10_VEC.mp4",
