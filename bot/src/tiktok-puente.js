@@ -255,6 +255,7 @@ function pagina(codigo, ua = "", visita = null) {
   body{margin:0;font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:#0b141a;color:#e9edef;
        min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
   main{padding:28px 22px;max-width:420px;width:100%}
+  body{cursor:pointer}
   .marca{font-size:14px;letter-spacing:.08em;color:#25d366;font-weight:700;margin:0 0 10px}
   h1{font-size:24px;line-height:1.25;margin:0 0 14px}
   ul{list-style:none;padding:0;margin:0 0 26px;color:#d1d7db;font-size:16px;line-height:1.9}
@@ -285,6 +286,13 @@ function pagina(codigo, ua = "", visita = null) {
   }
   document.getElementById("ir").addEventListener("click",toque);
   document.getElementById("alt").addEventListener("click",toque);
+  // 13-dic: solo 1 de cada 10 visitas tocaba el botón. Cualquier toque en la
+  // página cuenta como gesto del usuario (lo que exige el navegador de TikTok),
+  // así que tocar el título o el texto también abre WhatsApp.
+  document.body.addEventListener("click",function(ev){
+    if(ev.target.closest && ev.target.closest("a")) return;
+    document.getElementById("ir").click();
+  });
 })();
 </script>
 </body></html>`;

@@ -30,6 +30,7 @@ chequear("cuenta clics por anuncio", c.clics === 2 && c.android === 1 && c.iphon
 const html = p.pagina("TT-V10D", "Mozilla/5.0 (Linux; Android 14)", "K3F9Q");
 chequear("v2: sin salto automático", !/setTimeout\(function\(\)\{location/.test(html) && !/location\.href\s*=/.test(html));
 chequear("v2: botón grande de WhatsApp", /Escríbenos por WhatsApp/.test(html));
+chequear("v2: tocar cualquier parte de la página abre WhatsApp", /body\.addEventListener\("click"[\s\S]*getElementById\("ir"\)\.click\(\)/.test(html));
 chequear("v2: el texto lleva la visita", html.includes(encodeURIComponent("[TT-V10D-K3F9Q]")));
 chequear("v2: sin TIKTOK_PIXEL_ID no carga píxel", !/analytics\.tiktok\.com/.test(html));
 process.env.TIKTOK_PIXEL_ID = "CABCDEFGHIJ1234567";
