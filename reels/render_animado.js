@@ -787,6 +787,8 @@ const SPECS = {
   },
 };
 Object.assign(SPECS, require("./specs_vectoriales.js")); // estilo vectorial aprobado (dic-2026)
+Object.assign(SPECS, require("./specs_ads.js"));
+Object.assign(SPECS, require("./specs_parrilla.js")); // parrilla 36–47 (escenas de pantalla completa)
 
 // Une palabras habladas en una sola palabra de subtítulo ("ochenta kilómetros por hora" → "80 km/h")
 function applyMerges(words, merges) {
@@ -958,6 +960,7 @@ function alinearGuion(texto, rec, dur) {
   return { words, score: matched / Math.max(1, n), extra: m - matched };
 }
 
+let SPEC_MAX_EXTRA = 0;
 async function generarAudioGemini(mp3Path, jsonPath, key, voice, texto, azureKey, azureRegion) {
   const prompt = "# PERFIL\nMotociclista joven de Medellín, Colombia. Acento paisa marcado.\n" +
     "# NOTAS DEL DIRECTOR\nEstilo: reel viral, energético, cercano, como un parcero contando un truco. Ritmo: rápido.\n" +
@@ -987,7 +990,7 @@ async function generarAudioGemini(mp3Path, jsonPath, key, voice, texto, azureKey
     const al = alinearGuion(texto, rec, dur);
     // Si leyó las notas del director en voz alta, se descarta sí o sí
     const fuga = rec.some((w) => /transcripci|director|perfil|acento|ritmo/.test(normW(w.w))) && !/transcripci|director|acento|ritmo/.test(normW(texto));
-    if (fuga || al.extra > 8) { console.log(`    Gemini intento ${intento}: ${dur.toFixed(1)}s · descartado (${fuga ? "leyó la instrucción" : "palabras de más " + al.extra})`); fs.unlinkSync(wav); continue; }
+    if (fuga || al.extra > (SPEC_MAX_EXTRA || 8)) { console.log(`    Gemini intento ${intento}: ${dur.toFixed(1)}s · descartado (${fuga ? "leyó la instrucción" : "palabras de más " + al.extra})`); fs.unlinkSync(wav); continue; }
     console.log(`    Gemini intento ${intento}: ${dur.toFixed(1)}s · casan ${(al.score * 100).toFixed(0)}% · palabras de más ${al.extra}`);
     if (!best || al.score - al.extra * 0.03 > best.score - best.extra * 0.03) { if (best) fs.unlinkSync(best.wav); best = { ...al, dur, wav }; }
     else fs.unlinkSync(wav);
@@ -1108,7 +1111,7 @@ function mixAudio(videoPath, voicePath, dur, events, outPath, bed) {
 
 async function main() {
   const specFlag = (process.argv.find((a) => a.startsWith("--spec=")) || "").split("=")[1] || "q58";
-  const SPEC = SPECS[specFlag] || SPECS.q58;
+  const SPEC = SPECS[specFlag] || SPECS.q58; SPEC_MAX_EXTRA = SPEC.maxExtra || 0;
   const voiceFlag = (process.argv.find((a) => a.startsWith("--voice=")) || "").split("=")[1] || "adam";
   const slugFlag = (process.argv.find((a) => a.startsWith("--slug=")) || "").split("=")[1];
   const slug = slugFlag || SPEC.slug;
@@ -1184,7 +1187,7 @@ async function main() {
     ? (await page.evaluate(({ dur, groups, spec }) => window.sceneMids(dur, groups, spec), { dur, groups, spec: SPEC }))
         .map(([lbl, t], i) => [String(i + 1).padStart(2, "0") + "_" + lbl, t / dur])
     : SPEC.previews;
-  for (const [lbl, frac] of previews) {
+  for (const [lbl, frac] of (process.argv.includes("--cover-only") ? [] : previews)) {
     const b64 = await page.evaluate(
       ({ t, dur, groups, spec }) => {
         window.renderAt(t, dur, groups, spec);
@@ -1204,7 +1207,7 @@ async function main() {
     console.log(`    Portada ✅ ${slug}_cover.jpg`);
   }
 
-  if (process.argv.includes("--previews-only")) {
+  if (process.argv.includes("--previews-only") || process.argv.includes("--cover-only")) {
     await browser.close();
     console.log(`PREVIEWS ✅ ${previews.length} PNG en ${RENDER_DIR} (${slug}_*.png)`);
     return;

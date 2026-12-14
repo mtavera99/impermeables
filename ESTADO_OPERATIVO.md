@@ -1,7 +1,13 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-14 mediodía (COT)
+**Última actualización:** 2026-12-14 tarde (COT)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
+
+## Reels: parrilla 36–47 (2026-12-14 tarde, Claude Code)
+- **Aprobados por el dueño y en cola** (`reels/cola_publicacion.json`, media subida a `reels-media`): 12 Reels, 3 ángulos por día (educativo · historia/ley/curiosidad · producto). El primero (36 gasolina extra) sale hoy 18:30 y el último (47 ruido del casco) el viernes 18-dic 12:30.
+- **Cambio de estilo:** cada video abre con una escena de pantalla completa distinta (`reels/escena_full.js`: bomba, patios, motero de espaldas, POV, año + barco, vista del carro con lluvia, hidrolavadora, semáforo, mapa, ventanilla de aceite, vitrina VS, medidor de dB) y cierra volviendo a ella. Guiones y escenas en `reels/specs_parrilla.js` + `reels/escenas_parrilla.js`; plan en `reels/parrillas/parrilla_2026-12-15.md`.
+- **Protocolo para cada parrilla nueva:** investigar IG/FB/TikTok, guiones virales, hooks, innovación visual y 3 ángulos por día (ver `reels/GUIA-ESTILO-REELS.md`). Ganadores: Reel 32 calentar moto (IG 99k) y Reel 24 contramanubrio (FB 69k).
+- **Banco:** se acaba el viernes 18-dic; preparar la parrilla 48+ el jueves 17.
 
 ## Novedades 99 Envíos (2026-12-14 mediodía, Claude Code)
 - **Barrido (API v2 desde Chrome):** `91` en Reclame en oficina + `26` con novedad. Hoy no se había mandado ningún aviso.
