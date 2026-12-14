@@ -140,9 +140,12 @@
   {
     "video": "renders/reel36_gasolina_extra.mp4",
     "caption": "renders/reel36_gasolina_extra_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-14 (parrilla 36–47, aperturas de pantalla completa)",
-    "version": "parrilla"
+    "version": "parrilla",
+    "publicado_en": "2026-12-14T23:34:02.381Z",
+    "ig": "https://www.instagram.com/reel/Dg8pIRtiwIq/",
+    "fb": "https://www.facebook.com/reel/1860412591844747"
   },
   {
     "video": "renders/reel37_patios_bogota.mp4",
