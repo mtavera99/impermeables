@@ -130,8 +130,11 @@
   {
     "video": "renders/reel33_testigo_llanta_VEC.mp4",
     "caption": "renders/reel33_testigo_llanta_VEC_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-09 (vectorial, aperturas nuevas)",
-    "version": "vectorial"
+    "version": "vectorial",
+    "publicado_en": "2026-12-14T11:37:48.609Z",
+    "ig": "https://www.instagram.com/reel/Dg7XKpUwOPe/",
+    "fb": "https://www.facebook.com/reel/1204345882043597"
   }
 ]
