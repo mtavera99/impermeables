@@ -15,7 +15,9 @@
   - Cancelados en el chat: Girón, Facatativá …9706 y Manizales …7593.
   - Con fecha: Itagüí …4325 (desde el 16-dic) y Bogotá …1042 (jue 17 o vie 18).
   - Oficina Coordinadora sin dirección: Villavicencio …9773 y Medellín …0570.
-- **Pendiente (requiere OK del dueño):** enviar las guías a los clientes y conciliar `/guias`, y agendar la recolección en 99. Los manifiestos del 11-dic tampoco se habían recogido.
+- **Clientes (OK del dueño):** 196/196 guías enviadas, 0 fallidas, `/guias` conciliado. El PDF de 196 hojas (12,6 MB) tumbó a Render (~25 min caído, con el bot de WhatsApp sin responder): se retomó en 5 partes de 40, en lotes de 5 y con pausas. **Para despachos grandes, mandar a los clientes por partes de ≤40 guías desde el principio.** Dos guías se asignaron a mano con `/guias/asignar`: 64532851676 (empate de nombres) y El Copey 240068472884 (etiqueta en imagen). En el panel, El Copey quedó con la guía `"null"` y no con el número: el bot guarda `String(null)` cuando la hoja no tiene número (bug pendiente).
+- **Después del despacho (sesión de Chats):** anulados Girón, Manizales …7593, Facatativá …9706 y, por más de 3 días sin respuesta, Campo Gala, Fonseca, "Llegar", Peque, "Exacto", "No especificada", vereda en Huila y Ciudad Bolívar …8533. Para el próximo despacho: Tocancipá …2403 (2 Q58 $143.000, bodega, PLUS); Itagüí …4325 y Bogotá …1042 esperan el OK del dueño para salir hoy. Villavicencio …9773 y Medellín …0570 esperan la dirección de la oficina de Coordinadora. Siguen en REVISAR: Armenia …3117, Popayán …9529 y Quibdó …4887.
+- **Pendiente (requiere OK del dueño):** agendar la recolección en 99. Los manifiestos del 11-dic tampoco se habían recogido.
 
 ## Reels: parrilla 36–47 (2026-12-14 tarde, Claude Code)
 - **Aprobados por el dueño y en cola** (`reels/cola_publicacion.json`, media subida a `reels-media`): 12 Reels, 3 ángulos por día (educativo · historia/ley/curiosidad · producto). El primero (36 gasolina extra) sale hoy 18:30 y el último (47 ruido del casco) el viernes 18-dic 12:30.
