@@ -1,7 +1,20 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-14 tarde (COT)
+**Última actualización:** 2026-12-14 16:15 (COT)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
+
+## Despacho 14-dic (2026-12-14 16:15, Claude Code)
+- **196/196 guías emitidas** por la API B2B, todas con el candado de destino. Por transportadora: Coordinadora 97, Interrapidísimo 91, Envía 8 (sin Servientrega ni TCC). Seguro: PLUS 101, BASIC 95. Recaudo COD: $24.891.800. Anticipados SIN recaudo y BASIC: 7 pedidos, $765.000 (todos Coordinadora).
+- **Manifiestos cerrados en 99:** Coordinadora `MAN-2026-1214-8FB2B3` (97), Interrapidísimo `MAN-2026-1214-33C8FB` (91), Envía `MAN-2026-1214-77837E` (8). El de Interrapidísimo se cerró por la API (`PUT /local-operations/manifests/{id}` con `status: cerrado`), porque el portal falla al abrir la vista de impresión (`cod_value` nulo). Los manifiestos de Envía e Interrapidísimo del PDF se armaron con los datos de la API, porque Chrome bloqueó las descargas.
+- **Impresión:** PDF de 102 hojas (guías + 3 manifiestos) enviado a los números de impresión con `send-doc`.
+- **Errores de 99 resueltos:** dos guías quedaron sin etiqueta (`LABEL_STORAGE_SAVE_ERROR`: Medellín Coordinadora y El Copey Interrapidísimo). Se bajaron con `GET /api/v2/shipping/guides/{uuid}/label`. Seis `DATABASE_ERROR` y tres `CARRIER_SHIPMENT_PENDING` se reintentaron sin duplicar, y se borraron 6 pre-envíos fallidos de "Pendientes de Impresión". Quibdó …8822: Interrapidísimo rechazó la dirección del hospital ("zona de difícil acceso") y salió a la **oficina principal Inter Quibdó**; hay que avisarle al cliente.
+- **Fallback de transportadora:** Bello, Bosa y Palmira pasaron de Coordinadora a Interrapidísimo.
+- **No salieron (18):**
+  - REVISAR sin respuesta (11): vereda Campo Gala, Fonseca y Peque (anticipados sin comprobante), "Llegar", "Exacto", "No especificada", vereda en Huila, Ciudad Bolívar, Armenia …3117 (anticipado sin comprobante), Popayán …9529 y Quibdó …4887.
+  - Cancelados en el chat: Girón, Facatativá …9706 y Manizales …7593.
+  - Con fecha: Itagüí …4325 (desde el 16-dic) y Bogotá …1042 (jue 17 o vie 18).
+  - Oficina Coordinadora sin dirección: Villavicencio …9773 y Medellín …0570.
+- **Pendiente (requiere OK del dueño):** enviar las guías a los clientes y conciliar `/guias`, y agendar la recolección en 99. Los manifiestos del 11-dic tampoco se habían recogido.
 
 ## Reels: parrilla 36–47 (2026-12-14 tarde, Claude Code)
 - **Aprobados por el dueño y en cola** (`reels/cola_publicacion.json`, media subida a `reels-media`): 12 Reels, 3 ángulos por día (educativo · historia/ley/curiosidad · producto). El primero (36 gasolina extra) sale hoy 18:30 y el último (47 ruido del casco) el viernes 18-dic 12:30.
