@@ -1,7 +1,15 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-12 tarde (COT)  
+**Última actualización:** 2026-12-14 mediodía (COT)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
+
+## Novedades 99 Envíos (2026-12-14 mediodía, Claude Code)
+- **Barrido (API v2 desde Chrome):** `91` en Reclame en oficina + `26` con novedad. Hoy no se había mandado ningún aviso.
+- **Avisos por el panel:** `107/107` enviados, `fallaron: 0` (planes `6vx73ezy` 103, `9gdl9i1l` 3, `sy61wgfg` 1). Son `83` Reclame en oficina, `2` puntos drop de Coordinadora (Villavicencio y Cali) y `22` intentos de entrega o telemercadeo. Plazos según la llegada: viernes 18 (13–14-dic), jueves 17 (12-dic), miércoles 16 (10–11), martes 15 (7–9) y "hoy lunes 14" las más viejas.
+- **Corrección:** Puerto Boyacá, Remedios y Puerto Gaitán **sí siguen en oficina**. El evento "en distribución" tiene la misma hora que el de oficina, así que es solo un empate en el orden (el 12-dic se excluyeron por error). Hoy se avisaron.
+- **Autogestión 99:** `9` intentos reprogramados para el martes 15-dic, todos en `PENDIENTE_GESTION`: San Martín, Córdoba (Quindío), Garzón, Puerto Boyacá, Chigorodó y Chinchiná (telemercadeo), más Guacarí con "llamar antes", y Medellín y Mistrató con dirección de oficina. Los reprogramados del 11–12-dic siguen en gestión.
+- **WhatsApp Web (línea alterna), 13:03–13:04:** se escribió a San Alberto …431411 (Envía, 5 visitas fallidas) para pedirle dirección, referencia y horario o que lo reclame en la oficina, y a Santa Marta …623735 (Envía; el cliente dice que nunca pasaron) para confirmar dirección y horario. Cartagena …553336 y Mutatá no han respondido; Tenjo no aparece en la línea alterna.
+- **No se avisaron:** ciudad errada (5 en oficina: Toledo, San Benito Abad ×2, La Primavera, Arauca …197408), Lejanías y Cartagena …596677 (cancelaron), Cartagena …553336 (obstrucción, ya se le escribió), Soledad …519606 (sigue en CREADO) e incautado.
 
 ## Novedades 99 Envíos (2026-12-12 tarde, Claude Code)
 - **Barrido (API v2 desde Chrome):** `88` en Reclame en oficina + `25` con novedad. Hoy no se había mandado ningún aviso.
