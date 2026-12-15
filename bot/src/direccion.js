@@ -97,9 +97,10 @@ function limpiar(s) {
 // real del export que la primera versión de este arreglo marcaba mal.
 const RE_VIA = new RegExp(
   "\\b(?:calle|carrera|avenida|diagonal|transversal|autopista|circunvalar|anillo|" +
-    "troncal|peatonal|pasaje|manzana|lote|kilometro|bloque|torre|apartamento|apto|interior)\\b" +
-    "|\\b(?:cll?e?|cra|crr?|kra|krr?|karr|kr|mz(?:na)?|lt|ave?|ak|ac|dg|diag|tv|transv|km)" +
-    "\\s*#?\\s*\\d"
+    "troncal|peatonal|pasaje|manzana|lote|kilometros?|bloque|torre|apartamento|apto|interior|av|avda)\\b" +
+    "|\\b(?:cll?e?|cra|crr?a?|carrara|kra|krr?|karr|kr|mz(?:na)?|lt|ave?|ak|ac|dg|diag|tvs?|transv|km|cs|c)" +
+    // 15-dic: "Cra. 61", "Mz-12", "Tvs 69A": el punto o el guion también separan.
+    "\\.?\\s*-?\\s*#?\\s*\\d"
 );
 const RE_NUMERO = /(#|n°|nro\.?|numero|no\.?\s*\d|\d+\s*-\s*\d+|\d{1,4})/;
 
@@ -109,13 +110,19 @@ const RE_NUMERO = /(#|n°|nro\.?|numero|no\.?\s*\d|\d+\s*-\s*\d+|\d{1,4})/;
 const RE_SOLO_AREA =
   /\b(barrio|bario|sector|etapa|vereda|corregimiento|urbanizacion|urbanizacion|conjunto|casa|apto|apartamento|bloque|torre|interior|finca|edificio|local|parque|centro)\b/;
 
+// 🏬 Centro comercial: "cc", "c.c.", "centro comercial", "c comercial".
+const RE_CENTRO_COMERCIAL = /(?:^|[^a-z])(?:c\.?\s?c\.?|centro comercial|c\.? comercial)(?:[^a-z]|$)/;
+const RE_LOCAL_CON_NUMERO =
+  /\b(?:local|loc|lc|almacen|tienda|stand|modulo|isla)\b\.?\s*(?:#|n°|no\.?|nro\.?)?\s*[a-z]?-?\d|\b(?:almacen|tienda|local)\s+[a-z0-9]{3,}/;
+
 // ── Señales de que el cliente quiere recibir en una oficina ────────────────
 const RE_OFICINA =
   /\b(oficina|oficinas|sucursal|agencia|agencias|punto de (?:entrega|pago|venta)|sede|cede|bodega|lo recojo|la recojo|recojo en|recoger en|reclamo en|reclamar en|retiro en|paso por el|paso a recoger)\b/;
 
 // ── Transportadoras que usamos o nombra el cliente ─────────────────────────
 const TRANSPORTADORAS = [
-  ["interrapidisimo", /\b(inter ?rapidisimo|interrapidisimo|inter ?rapido|\binter\b)/],
+  // 15-dic: también "Honterrapidicimo" e "Internet Rapidísimo", que llegan así.
+  ["interrapidisimo", /\b(inter ?rapidisimo|interrapidisimo|inter ?rapido|\binter\b)|rapidi[sc]imo/],
   ["envia", /\benv[ií]a\b/],
   ["coordinadora", /\bcoordinadora\b/],
   ["servientrega", /\bservientrega\b/],
@@ -207,7 +214,57 @@ function revisar(direccion) {
     };
   }
 
+  // ──────────────────────────────────────────────────────────────────────
+  // 🏬 CENTRO COMERCIAL (15-dic). "CC Plaza Central, Puente Aranda" llegó a
+  // LISTO: es un lugar enorme y sin el local el mensajero no encuentra a nadie.
+  // Con el número del local (o la calle con su número) sí se puede entregar.
+  // ──────────────────────────────────────────────────────────────────────
+  if (RE_CENTRO_COMERCIAL.test(t) && !(RE_VIA.test(t) && RE_NUMERO.test(t))) {
+    if (RE_LOCAL_CON_NUMERO.test(t)) {
+      return {
+        estado: "casa",
+        entrega: "casa",
+        transportadora: null,
+        despachable: true,
+        motivo: "entrega en un local de centro comercial",
+        queFalta: null,
+      };
+    }
+    return {
+      estado: "dudosa",
+      entrega: null,
+      transportadora: null,
+      despachable: false,
+      motivo: "es un centro comercial y no dice el local: el mensajero no sabe a quién entregarle",
+      queFalta:
+        "el número del local (o el nombre del almacén) dentro del centro comercial, o si prefiere " +
+        "recogerlo en la oficina de Interrapidísimo de su ciudad",
+    };
+  }
+
   // No habló de oficina: tiene que ser una dirección de casa con nomenclatura.
+  // 15-dic: "Cl. 42 C" (Quibdó) traía la calle pero no la casa. Una dirección
+  // de verdad tiene al menos dos números: la vía y la placa ("Calle 42C # 10-5",
+  // "Mz 28 casa 6", "Calle 2 #1041").
+  const numeros = (t.match(/\d+/g) || []).length;
+  const placaSinGuion =
+    /\b(?:casa|cs|lote|lt|apto|apartamento|interior|int|km|kilometros?)\s*#?\s*\d/.test(t) || /\b(?:manzana|mz)\.?\s*[a-z]\b/.test(t);
+  // Solo si ese único número es el de la vía ("Calle 12"): en "Calle el
+  // mercado 14178" la calle tiene nombre y el número es la placa.
+  const viaNumerada =
+    /\b(?:calle|carrera|avenida|diagonal|transversal|cll?e?|cra|crr?a?|kra|krr?|kr|av|avda|dg|diag|tvs?|c)\.?\s*-?\s*\d/.test(t);
+  if (RE_VIA.test(t) && RE_NUMERO.test(t) && numeros < 2 && !placaSinGuion && viaNumerada) {
+    return {
+      estado: "dudosa",
+      entrega: null,
+      transportadora: null,
+      despachable: false,
+      motivo: "tiene la calle o carrera pero no el número de la casa",
+      queFalta:
+        "el número completo de la dirección (ej: «Calle 42C # 10-25») y el barrio, o si prefiere " +
+        "recogerlo en la oficina de Interrapidísimo de su ciudad",
+    };
+  }
   if (RE_VIA.test(t) && RE_NUMERO.test(t)) {
     return {
       estado: "casa",
@@ -262,6 +319,23 @@ function revisarDireccionDePedido(order) {
     );
   }
   return marcado;
+}
+
+/**
+ * 15-dic: lo que se le pide AL CLIENTE (tuteo, una sola frase) cuando la
+ * dirección no alcanza. Lo usan la respuesta de posventa, el cierre del pedido
+ * y el recordatorio automático, para que los tres digan lo mismo.
+ */
+function loQueFaltaParaElCliente(direccionTexto) {
+  const r = revisar(direccionTexto);
+  const ofi = ", o si preferís lo recogés en la oficina de Interrapidísimo de tu ciudad";
+  if (/centro comercial/.test(r.motivo)) {
+    return "el número del local (o el nombre del almacén) dentro del centro comercial" + ofi;
+  }
+  if (/numero de la casa|número de la casa/.test(r.motivo)) {
+    return "el número completo de la dirección (ej: «Calle 42C # 10-25») y el barrio" + ofi;
+  }
+  return "tu dirección completa: la calle o carrera con el número (ej: «Calle 45 # 12-30») y el barrio" + ofi;
 }
 
 /** Aviso corto para el mensaje de WhatsApp al dueño. "" si está todo bien. */
@@ -497,6 +571,7 @@ module.exports = {
   estadoDeLaSede,
   revisar,
   revisarDireccionDePedido,
+  loQueFaltaParaElCliente,
   avisoParaElDueno,
   transportadoraDe,
   limpiar,

@@ -12,6 +12,7 @@ const { MEDIA, resolver: resolverMedia } = require("./media");
 const store = require("./store");
 const seguimiento = require("./seguimiento");
 const recordatorioEntrega = require("./recordatorio-entrega");
+const recordatorioDireccion = require("./recordatorio-direccion");
 const rescateCuadro = require("./rescate-cuadro");
 const dispararReels = require("./disparar-reels");
 const panel = require("./panel");
@@ -4066,6 +4067,22 @@ app.get("/reels/disparador", async (req, res) => {
 
 // 🚚 Recordatorio pre-entrega: qué haría, a quién le toca, y cómo van los riesgos.
 // No manda nada. Igual que /seguimiento, pide el token del panel.
+// 📍 15-dic: qué pedidos tienen la dirección incompleta y a quién le escribiría
+// el recordatorio AHORA (en seco: no manda nada).
+app.get("/recordatorio-direccion", async (req, res) => {
+  if (req.query.token !== PANEL_TOKEN) return res.sendStatus(403);
+  try {
+    res.json({
+      activo: recordatorioDireccion.ACTIVO,
+      maxVeces: recordatorioDireccion.MAX_VECES,
+      enHorario: recordatorioDireccion.enHorario(Date.now()),
+      seco: await recordatorioDireccion.correr({ seco: true, ignorarHorario: true }),
+    });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
 app.get("/recordatorio-entrega", (req, res) => {
   if (req.query.token !== PANEL_TOKEN) return res.sendStatus(403);
   res.json({
@@ -4155,6 +4172,7 @@ app.listen(PORT, () => {
   subscribeWaba();      // auto-suscribe la WABA al arrancar
   seguimiento.arrancar(); // reloj del seguimiento de 72h (solo si esta activo)
   recordatorioEntrega.arrancar(); // recordatorio pre-entrega 24-48h (solo si esta activo)
+  recordatorioDireccion.arrancar(); // 15-dic: pide la dirección faltante (máx. 2 veces)
   rescateCuadro.arrancar(); // rescate del cuadro sin responder a los 20 min (va con el seguimiento)
   dispararReels.arrancar(); // pide a GitHub publicar el Reel de cada franja (6:30, 12:30, 18:30)
   // 🔧 25-nov: repara los totales "[object Object]N" que dejó el bug de /pedido-manual.

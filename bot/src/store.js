@@ -7,6 +7,7 @@ const cotizacion = require("./cotizacion");
 // producto de la conversación, así no hay dos listas de palabras que se separen.
 // No hay ciclo: catalogo solo depende de fletes.
 const catalogo = require("./catalogo");
+const direccion = require("./direccion");
 
 // ============================================================================
 // 🔴 DÓNDE SE GUARDAN LOS DATOS — LO MÁS IMPORTANTE DE ESTE ARCHIVO
@@ -1138,6 +1139,20 @@ const MOTIVOS_REVISION = [
       "el municipio (si es vereda, corregimiento u oficina, el municipio donde queda)",
   },
   {
+    // 15-dic: "CC Plaza Central, Puente Aranda" (sin local) y "Toberín" (solo el
+    // barrio) quedaron en LISTO con la marca roja de "dirección sin confirmar":
+    // la marca se pintaba pero no frenaba nada. El dueño: *"que no deje pasar
+    // pedidos si una persona no ha tirado la dirección"*. Ahora frena.
+    // Se calcula en vivo sobre la dirección (no sobre `direccion_dudosa`, que
+    // solo se ponía al guardar), así que alcanza también a los pendientes de
+    // hoy. Lo que va a oficina no se toca: ahí basta la ciudad.
+    clave: "direccion_incompleta",
+    cuando: (o) => !o.guia && direccionIncompleta(o),
+    etiqueta: "la dirección está incompleta: el mensajero no llega con eso",
+    detalle: (o) =>
+      `dice "${String(o.direccion || "").slice(0, 60) || "(vacía)"}" — falta ${queFaltaDeLaDireccion(o)}`,
+  },
+  {
     clave: "sin_telefono",
     // 11-dic: también un celular de relleno ("0000000000") o demasiado corto.
     cuando: (o) => {
@@ -1243,6 +1258,22 @@ const MOTIVOS_REVISION = [
 // ✅ Motivos que el dueño ya revisó a mano (10-dic). El pago anticipado NO se
 // puede aprobar así: para eso está "la plata entró", que es mirar el banco.
 const MOTIVO_NO_APROBABLE = "pago_anticipado_sin_verificar";
+
+/** ¿La dirección de este pedido no alcanza para entregar? (oficina nunca) */
+function direccionIncompleta(o) {
+  if (!o || o.entrega === "oficina") return false;
+  return !direccion.revisar(o.direccion).despachable;
+}
+
+/** Lo que hay que pedirle al cliente para completar la dirección. */
+function queFaltaDeLaDireccion(o) {
+  const r = direccion.revisar(o && o.direccion);
+  return (
+    (o && o.direccion_falta) ||
+    r.queFalta ||
+    "la calle o carrera con el número (ej: «Calle 45 # 12-30»), o si prefiere recogerlo en la oficina de Interrapidísimo"
+  );
+}
 
 function motivosDeRevision(order) {
   if (!order) return [];
@@ -3150,6 +3181,47 @@ function reclamarRecordatorioEntrega(refPedido) {
   }
 }
 
+// ============================================================================
+// 📍 RECORDATORIO DE DIRECCIÓN (15-dic) — hasta 2 veces, con 4h entre una y otra.
+// Se reclama ANTES de mandar, para que dos pasadas cruzadas no le escriban doble.
+// ============================================================================
+function reclamarRecordatorioDireccion(refPedido, ahora = Date.now(), maxVeces = 2, separacionMs = 4 * 3600 * 1000) {
+  try {
+    ensure();
+    const orders = readJSON(ORDERS_FILE, []);
+    const i = indiceDePedido(orders, refPedido);
+    if (i === -1) return false;
+    const r = orders[i].recordatorio_direccion || { veces: 0 };
+    if ((r.veces || 0) >= maxVeces) return false;
+    if (r.ultimo && ahora - Date.parse(r.ultimo) < separacionMs) return false;
+    orders[i] = {
+      ...orders[i],
+      recordatorio_direccion: { veces: (r.veces || 0) + 1, ultimo: new Date(ahora).toISOString(), envios: r.envios || [] },
+    };
+    writeJSON(ORDERS_FILE, orders);
+    return true;
+  } catch (e) {
+    console.error(`🔴 No se pudo reclamar el recordatorio de dirección: ${e.message}`);
+    return false;
+  }
+}
+
+function anotarRecordatorioDireccion(refPedido, datos) {
+  try {
+    ensure();
+    const orders = readJSON(ORDERS_FILE, []);
+    const i = indiceDePedido(orders, refPedido);
+    if (i === -1) return null;
+    const r = orders[i].recordatorio_direccion || { veces: 0, envios: [] };
+    orders[i] = { ...orders[i], recordatorio_direccion: { ...r, envios: [...(r.envios || []), datos].slice(-5) } };
+    writeJSON(ORDERS_FILE, orders);
+    return orders[i];
+  } catch (e) {
+    console.error(`🔴 No se pudo anotar el recordatorio de dirección: ${e.message}`);
+    return null;
+  }
+}
+
 /** Anota cómo salió el recordatorio (vía, ok, error, messageId). */
 function anotarRecordatorioEntrega(refPedido, datos) {
   try {
@@ -3399,6 +3471,7 @@ module.exports = {
   reemplazarPedidos,
   todosLosPedidos,
   motivosDeRevision, requiereRevision, listoParaDespachar, textoDeRevision,
+  direccionIncompleta, queFaltaDeLaDireccion, reclamarRecordatorioDireccion, anotarRecordatorioDireccion,
   MOTIVOS_REVISION,
   pedidosAnulados,
   anularPedido,

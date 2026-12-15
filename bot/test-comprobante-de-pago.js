@@ -159,7 +159,7 @@ chequear(
 console.log("\n── 5. 🔑 UN PEDIDO ANTICIPADO NO SE DESPACHA SIN VERIFICAR LA PLATA ──");
 // El candado de fondo. Sin esto, todo lo demás es solo un aviso más.
 // ============================================================================
-const base = { nombre: "Prueba", celular: "3001112233", ciudad: "Bogotá", direccion: "cll 1", total: 85000 };
+const base = { nombre: "Prueba", celular: "3001112233", ciudad: "Bogotá", direccion: "Calle 1 # 2-3", total: 85000 };
 
 const anticipado = { ...base, pago: "anticipado" };
 chequear("un pedido anticipado requiere revisión", store.requiereRevision(anticipado) === true);

@@ -1660,7 +1660,20 @@ async function generateReply(phone, userText) {
         const soloFaltaMunicipio =
           claves.includes("ciudad_sin_municipio") &&
           claves.every((c) => c === "ciudad_sin_municipio" || c === "pago_anticipado_sin_verificar");
-        if (soloFaltaMunicipio) {
+        // 15-dic: lo mismo si lo único que falta es la dirección completa: se
+        // le pide al cliente y el bot sigue atendiendo, para tomar la respuesta.
+        const soloFaltaDireccion =
+          claves.includes("direccion_incompleta") &&
+          claves.every((c) =>
+            ["direccion_incompleta", "ciudad_sin_municipio", "pago_anticipado_sin_verificar"].includes(c)
+          );
+        if (soloFaltaDireccion) {
+          const nom = String(savedOrder.nombre || "").trim().split(/\s+/)[0];
+          reply =
+            `${nom ? `¡Gracias ${nom}! ` : "¡Gracias! "}Ya anoté tu pedido ✅ Para poder sacar la guía ` +
+            `me falta ${require("./direccion").loQueFaltaParaElCliente(savedOrder.direccion)} 🙌`;
+          revisionHumana = { motivo: "pedido_en_revision", detalle: motivos, sinPausa: true, silencioso: true };
+        } else if (soloFaltaMunicipio) {
           const nom = String(savedOrder.nombre || "").trim().split(/\s+/)[0];
           const dir = String(savedOrder.direccion || "").trim();
           const oficina = /oficina|interrapid/i.test(dir);

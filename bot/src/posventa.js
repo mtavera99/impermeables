@@ -41,6 +41,8 @@
 // tiene que poder existir como segundo pedido.
 // ============================================================================
 
+const direccion = require("./direccion");
+
 // Se compara sin tildes y en minúscula: así "cuándo" y "cuando" son lo mismo.
 const plano = (s) =>
   String(s == null ? "" : s)
@@ -493,6 +495,20 @@ function estadoDelPedido(order) {
       guia,
     };
   }
+  // 15-dic: si falta la dirección, el estado NO es "en fila": es que nos falta
+  // un dato del cliente. Se lo recordamos cada vez que escribe, en vez de
+  // decirle que todo va bien (CC Plaza Central recibió "en fila" dos veces).
+  if (order.entrega !== "oficina") {
+    const rd = direccion.revisar(order.direccion);
+    if (!rd.despachable) {
+      return {
+        clave: "falta_direccion",
+        frase: "está anotado, pero para sacar la guía nos falta un dato de la dirección",
+        guia: "",
+        falta: direccion.loQueFaltaParaElCliente(order.direccion),
+      };
+    }
+  }
   if (order.pendiente_revision || order.precio_no_cuadra || order.sin_confirmar) {
     return {
       clave: "en_revision",
@@ -528,6 +544,12 @@ function respuestaDeEstado(order) {
     return (
       `${hola}Tu pedido ${est.frase}. ` +
       `Con ese número podés seguirlo, y el pago es contraentrega cuando lo recibas 📦`
+    );
+  }
+  if (est.clave === "falta_direccion") {
+    return (
+      `${hola}Tu pedido ${est.frase} 📦 Pasame por favor ${est.falta}. ` +
+      `Apenas lo tenga, sale en el siguiente despacho y te mando la guía por acá 🏍️`
     );
   }
   if (est.clave === "en_revision") {
