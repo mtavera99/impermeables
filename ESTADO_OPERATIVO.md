@@ -1,6 +1,6 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-15 17:40 (COT)
+**Última actualización:** 2026-12-15 19:00 (COT)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
 ## Despacho 15-dic (2026-12-15 17:40, Claude Code)
@@ -21,6 +21,13 @@
 - Entraron 7 pedidos después del corte (16:52–17:24): Suba, Florencia, Corozal, Cartagena del Chairá, Tunja, San Roque y Medellín. Van al próximo despacho.
 - **Guías retenidas sin tocar (decide el dueño):** Campamento 240068475894, El Carmen de Viboral 240068474983, Bogotá Quirigua 64532851672 y Envigado 64532851721.
 - **Itagüí …4325 y Bogotá …1042** salieron hoy, con la fecha que pidió el cliente en las observaciones.
+
+## Protocolo de guías quietas (2026-12-15 noche, Claude Code)
+- **Radar mejorado** (`41c6057`): pestaña nueva **⏸️ Quietas** con los días **sin movimiento** (antes solo contaba los días desde la creación), acción sugerida, botón "🛠️ Pedida en 99" y pestaña "En gestión 99". Además `POST /radar/movimientos` carga la fecha del último evento real, y el radar se sincroniza solo cada 6 h (antes solo a mano). El protocolo está en `.agents/skills/bikerpro-novedades/SKILL.md`. Hacerlo los **lunes y jueves**.
+- **Primera pasada (15-dic):** se sincronizaron 2.056 guías y se midió el último movimiento de 369 activas. **33 solicitudes creadas en 99:** 29 `SOLICITUD_DEVOLUCION` (28 en oficina Inter de 6 a 18 días con el plazo vencido, más el punto drop de Coordinadora en Villavicencio) y 4 `OTRO_LOGISTICO` (Coordinadora de 7 a 9 días en terminal destino sin moverse: 3 en Bogotá/Medellín y 1 en Bucaramanga). Dabeiba ya tenía una PQR activa. Las 34 quedaron marcadas en el radar.
+- **No se pidieron:** Buenos Aires …596930 (el cliente dice que ya lo recogió, pero 99 sigue en oficina), La Primavera y Toledo (reexpedición por ciudad errada), el incautado, Guacarí (en gestión) y Envía Santa Marta/Soledad, que siguen en CREADO desde el 5-dic.
+- **59 guías en CREADO de 3 o más días (no recogidas):** la mayoría son del despacho del 11-dic (Inter, Envía y Coordinadora), más 6 del 6–9-nov. Hay que agendar la recolección o anularlas: **decide el dueño**.
+- **Llorente (15-dic):** guía Inter 240067821419 reprogramada para el 16-dic a la oficina Inter de Llorente. Fundación …3471 (Envía) ya figura DEVUELTA: reenviarla lo decide el dueño.
 
 ## Despacho 14-dic (2026-12-14 16:15, Claude Code)
 - **196/196 guías emitidas** por la API B2B, todas con el candado de destino. Por transportadora: Coordinadora 97, Interrapidísimo 91, Envía 8 (sin Servientrega ni TCC). Seguro: PLUS 101, BASIC 95. Recaudo COD: $24.891.800. Anticipados SIN recaudo y BASIC: 7 pedidos, $765.000 (todos Coordinadora).
