@@ -170,9 +170,12 @@
   {
     "video": "renders/reel39_embrague_medio.mp4",
     "caption": "renders/reel39_embrague_medio_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-14 (parrilla 36–47, aperturas de pantalla completa)",
-    "version": "parrilla"
+    "version": "parrilla",
+    "publicado_en": "2026-12-15T23:33:13.628Z",
+    "ig": "https://www.instagram.com/reel/Dg_N1CeisC_/",
+    "fb": "https://www.facebook.com/reel/40764438396532898"
   },
   {
     "video": "renders/reel40_historia_motos_colombia.mp4",
