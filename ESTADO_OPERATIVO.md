@@ -1,7 +1,26 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-14 16:15 (COT)
+**Última actualización:** 2026-12-15 17:40 (COT)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
+
+## Despacho 15-dic (2026-12-15 17:40, Claude Code)
+- **67/67 guías emitidas** por la API B2B, todas con el candado de destino: Coordinadora 31, Interrapidísimo 31 y Envía 5. Seguro: PLUS 34, BASIC 33. Todas son contraentrega (hoy no hubo anticipados); el recaudo total es $9.303.800. Bogotá …1676 pasó de Coordinadora a Interrapidísimo por el fallback. 99 tuvo 1 timeout y 3 `DATABASE_ERROR` (Palmira, Subachoque y Tierralta); se comprobó en `GET /shipments` que ninguna había quedado creada y se reintentaron sin duplicar.
+- **Manifiestos por API, sin el portal:** cada guía se empacó con `POST /api/v2/local-operations/guides/{id}/pack` (`{evidence_image_url:null}`), después se crearon los manifiestos con `POST /local-operations/manifests` (`{carrier_code, trackings}`) y se cerraron con `PUT` `status: cerrado`. Quedaron Coordinadora `MAN-2026-1215-A9EB9E` (31), Interrapidísimo `MAN-2026-1215-06502E` (31) y Envía `MAN-2026-1215-93AF73` (5).
+- **Impresión:** el PDF de 38 hojas (guías en hoja Carta + 3 manifiestos) se mandó con `send-doc`. Ojo: la etiqueta de Interrapidísimo ahora mide 396×612, así que el recorte de `armar.py` debe ser la página completa.
+- **Clientes:** se enviaron 67/67 guías en 2 partes (35 y 32) en lotes de 5, con 0 fallidas. `/guias` quedó conciliado ("Todo cuadra").
+- **Anulados en el panel (orden del dueño):** Cartagena …4882 (canceló), Riohacha …9380 (quería un casco) e Istmina …7527 (canceló a las 12:01 porque creía que traía casco; Chats lo había pasado a LISTO a las 11:53). Medellín …3811 se pasó de REVISAR a LISTO (era solo la forma de escribir la ciudad).
+- **No salieron, mensaje enviado por `/responder` (5/5 ok):**
+  - Quibdó …4887: falta el número de la dirección, o que elija la oficina Inter.
+  - Bogotá Toberín …1425: no hay dirección.
+  - Bogotá CC Plaza Central …1475: falta el local.
+  - Sincelejo …8981: debe confirmar la oficina Inter y dar un celular colombiano (dio uno +58).
+  - Bogotá …3716: se le ofreció Interrapidísimo con revisión antes de pagar; esperar su sí.
+- **Otros que no salieron:**
+  - Bogotá …0449 solo recibe el sábado (va a escribir el jueves).
+  - Medellín …0570 sigue sin sede de Coordinadora clara cerca de la estación Industriales; hay que elegir la sede o pasarlo a oficina Inter.
+- Entraron 7 pedidos después del corte (16:52–17:24): Suba, Florencia, Corozal, Cartagena del Chairá, Tunja, San Roque y Medellín. Van al próximo despacho.
+- **Guías retenidas sin tocar (decide el dueño):** Campamento 240068475894, El Carmen de Viboral 240068474983, Bogotá Quirigua 64532851672 y Envigado 64532851721.
+- **Itagüí …4325 y Bogotá …1042** salieron hoy, con la fecha que pidió el cliente en las observaciones.
 
 ## Despacho 14-dic (2026-12-14 16:15, Claude Code)
 - **196/196 guías emitidas** por la API B2B, todas con el candado de destino. Por transportadora: Coordinadora 97, Interrapidísimo 91, Envía 8 (sin Servientrega ni TCC). Seguro: PLUS 101, BASIC 95. Recaudo COD: $24.891.800. Anticipados SIN recaudo y BASIC: 7 pedidos, $765.000 (todos Coordinadora).
