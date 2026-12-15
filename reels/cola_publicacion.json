@@ -150,9 +150,12 @@
   {
     "video": "renders/reel37_patios_bogota.mp4",
     "caption": "renders/reel37_patios_bogota_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-14 (parrilla 36–47, aperturas de pantalla completa)",
-    "version": "parrilla"
+    "version": "parrilla",
+    "publicado_en": "2026-12-15T11:34:14.831Z",
+    "ig": "https://www.instagram.com/reel/Dg97jlfzcnd/",
+    "fb": "https://www.facebook.com/reel/2207203306544644"
   },
   {
     "video": "renders/reel38_senas_de_mano.mp4",
