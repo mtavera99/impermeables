@@ -700,6 +700,33 @@ app.post("/radar/guia", (req, res) => {
   }
 });
 
+// Carga el último movimiento real de cada guía (fecha del último evento del tracking v2),
+// para que la lista de "guías quietas" mida días sin moverse y no días desde la creación.
+app.post("/radar/movimientos", (req, res) => {
+  if (req.query.token !== PANEL_TOKEN) {
+    return res.status(403).json({ ok: false, error: "Token inválido" });
+  }
+  try {
+    const items = (req.body && req.body.items) || [];
+    res.json(radar99.registrarMovimientos(items));
+  } catch (e) {
+    console.error("🔴 /radar/movimientos:", e.message);
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
+// Sincronización automática del radar cada 6 h: sin ella, los cambios de estado
+// (y por tanto los días sin movimiento) solo se registraban cuando alguien abría el panel.
+const RADAR_SYNC_MS = 6 * 60 * 60 * 1000;
+const RELOJ_RADAR = setInterval(() => {
+  if (!radar99.credenciales99().configurado) return;
+  radar99
+    .sincronizarCon99Envios()
+    .then((r) => console.log(`📡 Radar sync automática: ${r.total} guías, ${r.actualizadas} cambios`))
+    .catch((e) => console.error("🔴 Radar sync automática:", e.message));
+}, RADAR_SYNC_MS);
+if (RELOJ_RADAR.unref) RELOJ_RADAR.unref();
+
 app.get("/novedades", (req, res) => {
   if (req.query.token !== PANEL_TOKEN) {
     return res.status(403).send("<h3>Falta el token.</h3><p>Usá /novedades?token=TU_PANEL_TOKEN</p>");

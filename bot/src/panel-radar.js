@@ -270,6 +270,11 @@ function render({ token }) {
 
   <!-- KPIS -->
   <div class="kpis">
+    <div class="kpi k-err" data-tab="quietas">
+      <div class="kpi-num" id="kQuietas">-</div>
+      <div class="kpi-lbl">⏸️ Quietas: mandar a recoger</div>
+      <div class="kpi-sub" id="kQuietasSub">-</div>
+    </div>
     <div class="kpi k-err" data-tab="devoluciones_sin_llegar">
       <div class="kpi-num" id="kDevSin">-</div>
       <div class="kpi-lbl">🔴 Devoluciones sin llegar</div>
@@ -300,7 +305,9 @@ function render({ token }) {
   <!-- TABS Y BUSCADOR -->
   <div class="tools-bar">
     <div class="tabs" id="tabsBar">
-      <button class="tab active" data-tab="devoluciones_sin_llegar">🔴 Dev. sin llegar</button>
+      <button class="tab active" data-tab="quietas">⏸️ Quietas</button>
+      <button class="tab" data-tab="en_gestion_99">🛠️ En gestión 99</button>
+      <button class="tab" data-tab="devoluciones_sin_llegar">🔴 Dev. sin llegar</button>
       <button class="tab" data-tab="zombies">🟠 Zombies (&ge;14d)</button>
       <button class="tab" data-tab="en_transito">🚚 En tránsito</button>
       <button class="tab" data-tab="entregados">✅ Entregados</button>
@@ -324,7 +331,7 @@ function render({ token }) {
   var TOKEN = ${JSON.stringify(tok)};
   var DATA = null;
   var MODO = "DEVOLUCION";
-  var TAB = "devoluciones_sin_llegar";
+  var TAB = "quietas";
   var SESION_COUNT = 0;
 
   function qs(id) { return document.getElementById(id); }
@@ -493,6 +500,8 @@ function render({ token }) {
       qs("syncInfo").textContent = corteTxt;
     }
 
+    qs("kQuietas").textContent = k.quietas;
+    qs("kQuietasSub").textContent = "COD: " + fmtPesos(k.cod_quietas) + " · " + k.en_gestion_99 + " en gestión 99";
     qs("kDevSin").textContent = k.devoluciones_sin_llegar;
     qs("kDevSinSub").textContent = "Riesgo merc.: ~" + fmtPesos(k.costo_mercancia_en_riesgo) + " (" + k.devoluciones_urgentes + " >12d)";
     qs("kZombies").textContent = k.zombies;
@@ -559,7 +568,7 @@ function render({ token }) {
     var slice = recortado ? arr.slice(0, maxFilas) : arr;
 
     var html = '<table><thead><tr>'
-      + '<th>Guía</th><th>Transportadora</th><th>Estado 99E</th><th>Días</th>'
+      + '<th>Guía</th><th>Transportadora</th><th>Estado 99E</th><th>Días</th><th>Sin moverse</th>'
       + '<th>Cliente / Ciudad</th><th>COD</th><th>Físico Bodega</th><th>Acciones</th>'
       + '</tr></thead><tbody>';
 
@@ -577,6 +586,7 @@ function render({ token }) {
         fisico.push('<span class="badge ' + bCls + '">📥 En bodega (' + escHtml(g.devolucion_estado || "OK") + ')</span>');
       }
       if (g.reclamado_at) fisico.push('<span class="badge b-warn">📢 Reclamada</span>');
+      if (g.gestion_99_at) fisico.push('<span class="badge b-info">🛠️ 99: ' + escHtml(g.gestion_99_tipo || "gestión") + ' ' + escHtml(fmtFechaCorta(g.gestion_99_at)) + '</span>');
       if (!fisico.length) fisico.push('<span style="color:var(--muted)">Sin escaneo</span>');
 
       var acciones = [];
@@ -585,6 +595,12 @@ function render({ token }) {
       }
       if (g.devolucion_recibida_at) {
         acciones.push('<button class="btn sm" data-act="deshacer_devolucion" data-trk="' + trk + '">↩️ Deshacer</button>');
+      }
+      if (TAB === "quietas") {
+        acciones.push('<button class="btn warn sm" data-act="marcar_gestion_99" data-trk="' + trk + '">🛠️ Pedida en 99</button>');
+      }
+      if (TAB === "en_gestion_99") {
+        acciones.push('<button class="btn sm" data-act="desmarcar_gestion_99" data-trk="' + trk + '">Quitar gestión</button>');
       }
       if (TAB === "zombies" || TAB === "devoluciones_sin_llegar") {
         if (!g.reclamado_at) {
@@ -599,6 +615,9 @@ function render({ token }) {
         + '<td>' + escHtml(g.carrier_name || "—") + '</td>'
         + '<td>' + badgeEstado(g.status) + '</td>'
         + '<td>' + diasBadge + '</td>'
+        + '<td>' + (g.dias_quieta != null ? '<span class="badge ' + (g.dias_quieta >= 7 ? 'b-err' : g.dias_quieta >= 4 ? 'b-warn' : 'b-muted') + '">' + g.dias_quieta + 'd</span>' : '—')
+        + (g.accion_sugerida ? '<div style="font-size:11px;color:#fde68a">' + escHtml(g.accion_sugerida) + '</div>' : '')
+        + (g.ultimo_movimiento_desc ? '<div style="font-size:11px;color:var(--muted)">' + escHtml(g.ultimo_movimiento_desc) + '</div>' : '') + '</td>'
         + '<td><b>' + escHtml(g.recipient_name || "—") + '</b><br><span style="color:var(--muted);font-size:11px">' + escHtml(g.recipient_city || "") + '</span></td>'
         + '<td>' + fmtPesos(g.cod_value) + '</td>'
         + '<td>' + fisico.join(" ") + (g.devolucion_nota ? '<div style="font-size:11px;color:#fde68a">' + escHtml(g.devolucion_nota) + '</div>' : '') + '</td>'

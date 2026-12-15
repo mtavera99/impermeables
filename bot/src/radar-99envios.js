@@ -62,6 +62,25 @@ function normalizarCodigo(raw) {
 
 const FECHA_CORTE_DEFAULT = "2026-12-03";
 
+// Protocolo de guías quietas: días sin movimiento (último evento de la transportadora,
+// o último cambio de estado visto por la sincronización) a partir de los cuales una
+// guía activa se marca para pedir la devolución / gestión en Autogestión de 99 Envíos.
+const UMBRALES_QUIETA = {
+  RECLAME_OFICINA: 6, // plazo de reclamo en oficina vencido
+  NOVEDAD: 5, // novedad sin resolver
+  EN_DISTRIBUCION: 7, // posible pérdida / estancada en terminal
+  CREADO: 3, // la transportadora no la ha recogido
+};
+// Una guía ya gestionada en 99 no vuelve a la lista hasta que pasen estos días.
+const DIAS_REVISAR_GESTION = 7;
+
+const ACCION_QUIETA = {
+  RECLAME_OFICINA: "Pedir devolución (Autogestión → Solicitud de devolución)",
+  NOVEDAD: "Gestionar novedad o pedir devolución",
+  EN_DISTRIBUCION: "Reclamo: ubicar y devolver (Autogestión → Otro / Posible pérdida)",
+  CREADO: "No recogida: agendar recolección o anular",
+};
+
 function estadoInicial() {
   return {
     version: 1,
@@ -260,6 +279,15 @@ async function sincronizarCon99Envios({ maxPaginas = 40, limit = 100, fetcher } 
           devolucion_nota: prev ? prev.devolucion_nota || "" : "",
           reclamado_at: prev ? prev.reclamado_at || null : null,
           reclamado_nota: prev ? prev.reclamado_nota || "" : "",
+          gestion_99_at: prev ? prev.gestion_99_at || null : null,
+          gestion_99_tipo: prev ? prev.gestion_99_tipo || "" : "",
+          gestion_99_nota: prev ? prev.gestion_99_nota || "" : "",
+          // Último movimiento real de la transportadora (lo carga /radar/movimientos desde el
+          // tracking v2). Si la sincronización ve un cambio de estado, ese momento cuenta.
+          ultimo_movimiento_at: cambioEstado
+            ? nowSyncIso
+            : (prev && prev.ultimo_movimiento_at) || null,
+          ultimo_movimiento_desc: cambioEstado ? "" : (prev && prev.ultimo_movimiento_desc) || "",
           estado_cambio_at: cambioEstado ? nowSyncIso : (prev && prev.estado_cambio_at) || null,
           // Campos actualizados desde 99 Envíos
           id: s.id || (prev && prev.id) || "",
@@ -530,6 +558,22 @@ function actualizarGuia({ tracking, accion, nota = "", estado: devEstado }) {
       guia.reclamado_at = null;
       guia.reclamado_nota = "";
       break;
+    case "marcar_gestion_99":
+      guia.gestion_99_at = nowIso;
+      guia.gestion_99_tipo = String(devEstado || "SOLICITUD_DEVOLUCION").slice(0, 40);
+      guia.gestion_99_nota = String(nota || "").slice(0, 250);
+      agregarEvento(st, {
+        tipo: "GESTION_99",
+        tracking: limpio,
+        resultado: "OK",
+        detalle: `Gestionada en Autogestión 99 (${guia.gestion_99_tipo})`,
+      });
+      break;
+    case "desmarcar_gestion_99":
+      guia.gestion_99_at = null;
+      guia.gestion_99_tipo = "";
+      guia.gestion_99_nota = "";
+      break;
     case "actualizar_devolucion":
       if (devEstado && ["OK", "INCOMPLETO", "DANADO"].includes(String(devEstado).toUpperCase())) {
         guia.devolucion_estado = String(devEstado).toUpperCase();
@@ -542,6 +586,36 @@ function actualizarGuia({ tracking, accion, nota = "", estado: devEstado }) {
 
   guardarEstado(st);
   return { ok: true, guia };
+}
+
+/**
+ * Carga el último movimiento real de cada guía (fecha del último evento del tracking v2 de
+ * 99 Envíos, que la API B2B no trae). items: [{ tracking, ultimo_movimiento_at, descripcion }]
+ */
+function registrarMovimientos(items) {
+  const st = leerEstado();
+  let actualizadas = 0;
+  let noEncontradas = 0;
+  for (const it of Array.isArray(items) ? items : []) {
+    const limpio = normalizarCodigo(it && it.tracking);
+    const fecha = it && it.ultimo_movimiento_at;
+    if (!limpio || !fecha || !Number.isFinite(new Date(fecha).getTime())) continue;
+    const g = st.guias[limpio];
+    if (!g) {
+      noEncontradas++;
+      continue;
+    }
+    g.ultimo_movimiento_at = new Date(fecha).toISOString();
+    g.ultimo_movimiento_desc = String((it && it.descripcion) || "").slice(0, 80);
+    actualizadas++;
+  }
+  if (actualizadas) guardarEstado(st);
+  return { ok: true, actualizadas, no_encontradas: noEncontradas };
+}
+
+/** Fecha desde la que la guía no se mueve: último evento conocido, cambio de estado o creación. */
+function fechaQuieta(g) {
+  return g.ultimo_movimiento_at || g.estado_cambio_at || g.created_at || null;
 }
 
 function diasDesde(isoDate, ahoraMs = Date.now()) {
@@ -626,6 +700,7 @@ function obtenerResumen({
   const todas = filtradas.map((g) => ({
     ...g,
     dias: diasDesde(g.created_at, ahoraMs),
+    dias_quieta: diasDesde(fechaQuieta(g), ahoraMs),
   }));
 
   // Ordenar por fecha de creación más reciente primero por defecto
@@ -637,6 +712,9 @@ function obtenerResumen({
   const entregados = [];
   const en_transito = [];
   const oficina = [];
+  const quietas = [];
+  const en_gestion_99 = [];
+  let cod_quietas = 0;
 
   let salidas_hoy = 0;
   let devoluciones_hoy = 0;
@@ -668,6 +746,15 @@ function obtenerResumen({
       }
     } else if (ESTADOS_ACTIVOS.has(g.status)) {
       if (g.status === "RECLAME_OFICINA") oficina.push(g);
+      const umbral = UMBRALES_QUIETA[g.status];
+      const gestionReciente =
+        g.gestion_99_at && diasDesde(g.gestion_99_at, ahoraMs) < DIAS_REVISAR_GESTION;
+      if (gestionReciente) {
+        en_gestion_99.push(g);
+      } else if (umbral != null && g.dias_quieta >= umbral) {
+        quietas.push({ ...g, accion_sugerida: ACCION_QUIETA[g.status] || "Revisar" });
+        cod_quietas += Number(g.cod_value || 0);
+      }
       if (g.dias >= diasZombie) {
         zombies.push(g);
         cod_zombies += Number(g.cod_value || 0);
@@ -680,6 +767,7 @@ function obtenerResumen({
 
   // En alertas críticas, ordenar de MÁS VIEJA a más nueva (lo más urgente arriba)
   zombies.sort((a, b) => b.dias - a.dias);
+  quietas.sort((a, b) => b.dias_quieta - a.dias_quieta);
   devoluciones_sin_llegar.sort((a, b) => b.dias - a.dias);
   devoluciones_recibidas.sort((a, b) =>
     String(b.devolucion_recibida_at || "").localeCompare(String(a.devolucion_recibida_at || ""))
@@ -705,6 +793,9 @@ function obtenerResumen({
       oficina: oficina.length,
       zombies: zombies.length,
       cod_zombies,
+      quietas: quietas.length,
+      cod_quietas,
+      en_gestion_99: en_gestion_99.length,
       devoluciones_total: totalDev,
       devoluciones_sin_llegar: devoluciones_sin_llegar.length,
       devoluciones_urgentes: devUrgentes.length,
@@ -716,7 +807,10 @@ function obtenerResumen({
       salidas_hoy,
       devoluciones_hoy,
     },
+    umbrales_quieta: UMBRALES_QUIETA,
     listas: {
+      quietas,
+      en_gestion_99,
       devoluciones_sin_llegar,
       zombies,
       en_transito,
@@ -746,7 +840,9 @@ module.exports = {
   sincronizarCon99Envios,
   registrarEscaneo,
   actualizarGuia,
+  registrarMovimientos,
   obtenerResumen,
+  UMBRALES_QUIETA,
   generarTextoSoporte,
   buscarGuiaPorCodigo,
 };

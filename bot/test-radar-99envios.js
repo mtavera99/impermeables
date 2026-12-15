@@ -187,6 +187,34 @@ async function run() {
   const html = panelRadar.render({ token: "tok_prueba" });
   check("renderiza HTML con input de escáner y botones de copiar", html.includes('id="scanInput"') && html.includes('id="btnCopyZombies"') && html.includes('id="btnCopyDevs"'));
 
+  console.log("\n── 8. Guías quietas (protocolo de recogida) ──");
+  {
+    const DIA = 86400000;
+    const ahora = Date.now();
+    const st = radar.leerEstado();
+    const base = { carrier_name: "Interrapidísimo", recipient_city: "X", cod_value: 100000, origen: "99ENVIOS" };
+    st.guias["Q1"] = { ...base, tracking_number: "Q1", status: "RECLAME_OFICINA", created_at: new Date(ahora - 20 * DIA).toISOString() };
+    st.guias["Q2"] = { ...base, tracking_number: "Q2", status: "RECLAME_OFICINA", created_at: new Date(ahora - 20 * DIA).toISOString() };
+    st.guias["Q3"] = { ...base, tracking_number: "Q3", status: "EN_DISTRIBUCION", created_at: new Date(ahora - 3 * DIA).toISOString() };
+    radar.guardarEstado(st);
+    // Q2 se movió ayer según el tracking v2: no debe salir como quieta.
+    const mov = radar.registrarMovimientos([
+      { tracking: "Q2", ultimo_movimiento_at: new Date(ahora - 1 * DIA).toISOString(), descripcion: "En oficina" },
+      { tracking: "NOEXISTE", ultimo_movimiento_at: new Date().toISOString() },
+    ]);
+    check("registrarMovimientos cuenta actualizadas y no encontradas", mov.actualizadas === 1 && mov.no_encontradas === 1, JSON.stringify(mov));
+    let r = radar.obtenerResumen({ incluirHistorico: true });
+    const q = r.listas.quietas.map((g) => g.tracking_number);
+    check("oficina quieta 20 días entra en quietas", q.includes("Q1"), q.join(","));
+    check("oficina con movimiento de ayer NO entra", !q.includes("Q2"));
+    check("en distribución de 3 días NO entra", !q.includes("Q3"));
+    check("quieta trae acción sugerida", /devolución/i.test(r.listas.quietas.find((g) => g.tracking_number === "Q1").accion_sugerida || ""));
+    radar.actualizarGuia({ tracking: "Q1", accion: "marcar_gestion_99", estado: "SOLICITUD_DEVOLUCION" });
+    r = radar.obtenerResumen({ incluirHistorico: true });
+    check("marcada en 99 sale de quietas y pasa a en gestión",
+      !r.listas.quietas.some((g) => g.tracking_number === "Q1") && r.listas.en_gestion_99.some((g) => g.tracking_number === "Q1"));
+  }
+
   console.log(`\nResultado: ${ok} ✅  /  ${mal} 🔴`);
   if (mal > 0) process.exit(1);
 }
