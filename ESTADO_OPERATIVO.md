@@ -43,6 +43,7 @@
   - Medellín …0570 y Bogotá …5954: esperan respuesta.
   - Pereira (anticipado): sin celular.
   - Sincelejo, Bogotá …3716, Toberín y CC Plaza Central: si no responden, se anulan el 18-dic.
+- **Para el próximo despacho:** Cali …1234 es anticipado verificado (2 Q58 Max, $145.000 pagados por Bre-B el 16-dic). Va SIN recaudo, con seguro NONE y la nota "NO cobrar". Ya está LISTO.
 - **Cliente de TikTok:** guía Coordinadora 64532842323, Bogotá. Está pagada por Nequi y la guía todavía tiene recaudo. El dueño reclama en el soporte en vivo de 99.
 - **⚠️ RECORDAR AL DUEÑO al arrancar el despacho del jueves 17-dic:** que entre al soporte en vivo de 99 y pida el link de pago de Coordinadora para pagar él mismo el recaudo de 2 guías anticipadas que salieron con cobro:
   - 64532855649, Bogotá Pinares …1947: el recaudo es $73.000. Pagó $68.000 por Nequi (verificado); los $5.000 de diferencia los asumimos nosotros.
