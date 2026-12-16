@@ -44,6 +44,10 @@
   - Pereira (anticipado): sin celular.
   - Sincelejo, Bogotá …3716, Toberín y CC Plaza Central: si no responden, se anulan el 18-dic.
 - **Cliente de TikTok:** guía Coordinadora 64532842323, Bogotá. Está pagada por Nequi y la guía todavía tiene recaudo. El dueño reclama en el soporte en vivo de 99.
+- **⚠️ RECORDAR AL DUEÑO al arrancar el despacho del jueves 17-dic:** que entre al soporte en vivo de 99 y pida el link de pago de Coordinadora para pagar él mismo el recaudo de 2 guías anticipadas que salieron con cobro:
+  - 64532855649, Bogotá Pinares …1947: el recaudo es $73.000. Pagó $68.000 por Nequi (verificado); los $5.000 de diferencia los asumimos nosotros.
+  - 64532842323, el cliente de TikTok en Bogotá: pagó por Nequi y el recaudo sigue activo.
+  - Que pregunte también si el pago por OnePay de Sabaneta (Coordinadora 64532853965, $122.000, 16-dic) es válido y quedó registrado.
 
 ## Despacho 15-dic (2026-12-15 17:40, Claude Code)
 - **67/67 guías emitidas** por la API B2B, todas con el candado de destino: Coordinadora 31, Interrapidísimo 31 y Envía 5. Seguro: PLUS 34, BASIC 33. Todas son contraentrega (hoy no hubo anticipados); el recaudo total es $9.303.800. Bogotá …1676 pasó de Coordinadora a Interrapidísimo por el fallback. 99 tuvo 1 timeout y 3 `DATABASE_ERROR` (Palmira, Subachoque y Tierralta); se comprobó en `GET /shipments` que ninguna había quedado creada y se reintentaron sin duplicar.

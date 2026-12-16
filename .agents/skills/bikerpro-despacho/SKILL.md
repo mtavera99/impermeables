@@ -38,6 +38,8 @@ description: >-
    - Radios `BF-777S`, **cualquier número de cajas** (1, 2, 3 o más): `1.0 kg`, `15x10x8`
    - Por qué: Interrapidísimo cobra por escalones de medio kilo arriba de 1 kg (3 cajas a Moniquirá: $46.422 en 2,2 kg vs $36.058 en 1 kg). Por debajo de 1 kg no hay ahorro.
 
+6. **Comprobantes de último minuto:** justo antes de emitir, revisar en los chats del lote si llegaron comprobantes nuevos. Si un pedido ya se pagó, va como anticipado: sin recaudo, con seguro NONE y la nota "NO cobrar". Motivo: el 16-dic el bot le ofreció el pago anticipado a una clienta un minuto después de enviarle la guía contraentrega. Ella pagó, pero la guía quedó con cobro.
+
 ## Flujo de Trabajo
 
 ### 1. Auditar pedidos pendientes (con historial completo y cruce de chat)
