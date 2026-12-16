@@ -1,6 +1,6 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-16 14:45 (COT)
+**Última actualización:** 2026-12-16 14:50 (COT)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
 ## Novedades 99 Envíos (2026-12-16 tarde, Claude Code)
@@ -11,6 +11,23 @@
 - **Ronda 90 de Chats (15-dic):** reclamo `CAMBIO_DIRECCION` para Popayán 64532851671 y `OTRO_LOGISTICO` ("llamar antes / portería") para Mosquera 64532848154. Medellín 64532851714 y Bosa 240068468246 (los clientes rechazan; siguen en CREADO): anularlas o no lo decide el dueño.
 - **Guía 64532842323 (anticipado con COD):** el reclamo del 11-dic sigue abierto; una tarea programada revisa si se movió.
 - 99 cerró la sesión de Chrome a mitad de la gestión; el dueño volvió a entrar.
+
+## Despacho 16-dic (2026-12-16 14:50, Claude Code)
+- **71/71 guías emitidas** por la API B2B, todas con el candado de destino: Coordinadora 38 (`MAN-2026-1216-18338A`), Interrapidísimo 31 (`MAN-2026-1216-525868`) y Envía 2 (`MAN-2026-1216-62D265`); los 3 manifiestos están cerrados. Seguro: PLUS 36, BASIC 33 y NONE 2. Las 2 sin seguro son los anticipados Medellín …4192 ($145.000) y Bogotá …5765 ($63.000 pagados), que van sin recaudo y con "NO cobrar". El recaudo COD es $9.058.900. 99 dio `DATABASE_ERROR` en 9 guías: se comprobó que ninguna había quedado creada y se reintentaron. Hubo 2 manifiestos duplicados por un timeout de Chrome y se borraron (DELETE 204).
+- **Impresión:** el PDF de 37 hojas se mandó con send-doc. **Clientes:** 71/71 enviadas (36 + 35), 0 fallidas. El panel quedó conciliado.
+- **Pesos nuevos (orden del dueño):** los radios van en 1 kg y 15x10x8 sin importar cuántas cajas, y los intercomunicadores en 0,5 kg sin importar la cantidad. Los impermeables siguen en 1 kg (×1) y 1,5 kg (×2). Quedó en el SKILL de despacho. Motivo: Inter sube el flete por cada medio kilo arriba de 1 kg (3 cajas a Moniquirá: $46.422 en 2,2 kg contra $36.058 en 1 kg). Hoy, las 9 guías reintentadas ya salieron con el peso nuevo.
+- **Fletes 9–15-dic (507 guías):** flete promedio $27.775 sobre una venta promedio de $133.451 (20,8 %). Coordinadora $24.458, Interrapidísimo $30.566 y Envía $34.946. Lo más caro en proporción: impermeable ×1 (29 %) y radios de 1 caja (27,8 %).
+- **Anulado por la regla de 3 días sin respuesta:** Quibdó …4887.
+- **No salieron:**
+  - Esperando datos pedidos el 15 y 16-dic: Sincelejo …8981, Bogotá …3716, Toberín …1425, CC Plaza Central …1475 y Cartagena …5013.
+  - Bogotá …0449 solo recibe el sábado.
+  - Bogotá …5954 quiere que le llegue en enero.
+  - Sin celular válido: Pereira (anticipado) y Marinilla …7109.
+  - Medellín …0570 no tiene sede de Coordinadora definida.
+  - Medellín Manzanillo …0305: confirmar si es Itagüí.
+- **Servientrega pausado:** Villa del Rosario …8932 y Armero …7856 pidieron Servientrega y salieron a la oficina principal de Interrapidísimo. Al de Villa del Rosario no se le ha avisado.
+- **⚠️ Avisos a bodega:** el texto a los números de impresión NO llega (Meta 131047). Los RETENER del 14 y 15-dic nunca llegaron, y las 4 guías de cancelados (Campamento, El Carmen de Viboral, Quirigua y Envigado) ya están EN_DISTRIBUCION. De ahora en adelante, todo aviso va como hoja PDF con send-doc. Medellín …2224 (64532851714) y Bosa …2399 (240068468246) también cancelaron: falta decidir si se manda un RETENER en PDF.
+- **Cliente de TikTok:** guía Coordinadora 64532842323, Bogotá. Está pagada por Nequi y la guía todavía tiene recaudo. El dueño reclama en el soporte en vivo de 99.
 
 ## Despacho 15-dic (2026-12-15 17:40, Claude Code)
 - **67/67 guías emitidas** por la API B2B, todas con el candado de destino: Coordinadora 31, Interrapidísimo 31 y Envía 5. Seguro: PLUS 34, BASIC 33. Todas son contraentrega (hoy no hubo anticipados); el recaudo total es $9.303.800. Bogotá …1676 pasó de Coordinadora a Interrapidísimo por el fallback. 99 tuvo 1 timeout y 3 `DATABASE_ERROR` (Palmira, Subachoque y Tierralta); se comprobó en `GET /shipments` que ninguna había quedado creada y se reintentaron sin duplicar.

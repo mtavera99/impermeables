@@ -32,10 +32,11 @@ description: >-
    - Si lanza `DestinoErrado`, **esa guía no se emite**: se revisa el chat. Si es un homónimo (Armenia, Rionegro, Florencia, Mosquera, San Martín, Toledo…) y el chat confirma el departamento, pasa `p["depto_confirmado"]`. Nunca adivinar "la ciudad más grande".
    - Antes de cada lote: `python3 scripts/n99_b2b.py --probar-destino` (debe decir `fallas: 0`).
 4. **Envía, Servientrega y TCC vienen en hoja Carta completa:** nunca las recortes a media hoja (el 9-dic Envía salió cortada). Solo Coordinadora (etiqueta pequeña) e Interrapidísimo se agrupan varias por hoja.
-5. **Pesos y dimensiones estándar:**
-   - Intercomunicadores (`V10 2X`, `Q58 Max`): `0.5 kg`, `10x10x10`
+5. **Pesos y dimensiones estándar (orden del dueño, 16-dic: siempre lo más barato en peso y medidas; el seguro y la transportadora se eligen por efectividad, no por precio):**
+   - Intercomunicadores (`V10 2X`, `Q58 Max`), **cualquier cantidad** (2, 3 o 4): `0.5 kg`, `10x10x10`
    - Impermeable x1: `1.0 kg`, `10x10x10` (x2: `1.5 kg`, `10x10x10`)
-   - Radios `BF-777S` x1 (2 radios): `0.8 kg`, `15x10x8` · x2 (4 radios): `1.5 kg`, `15x10x8`
+   - Radios `BF-777S`, **cualquier número de cajas** (1, 2, 3 o más): `1.0 kg`, `15x10x8`
+   - Por qué: Interrapidísimo cobra por escalones de medio kilo arriba de 1 kg (3 cajas a Moniquirá: $46.422 en 2,2 kg vs $36.058 en 1 kg). Por debajo de 1 kg no hay ahorro.
 
 ## Flujo de Trabajo
 
