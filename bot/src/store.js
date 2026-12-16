@@ -1507,6 +1507,25 @@ function pedidoAbiertoDe(phone) {
 }
 
 /**
+ * 📦 El último pedido de este chat que YA tiene guía contraentrega (de los
+ * últimos `dias`), si no hay otro pedido abierto después. Sirve para no
+ * ofrecerle pago anticipado a quien ya tiene la guía con recaudo (16-dic).
+ */
+function pedidoDespachadoContraentregaDe(phone, dias = 5, ahora = Date.now()) {
+  ensure();
+  if (pedidoAbiertoDe(phone)) return null; // está comprando otra cosa
+  const orders = readJSON(ORDERS_FILE, []);
+  const mios = orders.filter(
+    (o) => o && String(o.telefono_chat || "") === String(phone) && !o.anulado && o.guia
+  );
+  const o = mios[mios.length - 1];
+  if (!o || esPagoAnticipado(o) || o.pago_verificado === true) return null;
+  const cuando = new Date(o.fecha).getTime();
+  if (!Number.isFinite(cuando) || ahora - cuando > dias * 24 * 60 * 60 * 1000) return null;
+  return o;
+}
+
+/**
  * 💸 ENTRÓ UN COMPROBANTE DE PAGO. Queda anotado en el pedido.
  *
  * 🔑 Esto es lo único que crea TRAZABILIDAD, que es exactamente lo que faltaba:
@@ -3457,7 +3476,7 @@ module.exports = {
   marcarAtendido, desmarcarAtendido,
   guardarCotizacion, leerCotizacion, pedidoPendienteDeOferta, pedidoEnRevisionDe,
   // 💸 Pago anticipado: marcar el chat, anotar el comprobante y confirmar la plata.
-  esPagoAnticipado, pedidoAbiertoDe, marcarComprobanteRecibido, marcarPagoVerificado,
+  esPagoAnticipado, pedidoAbiertoDe, pedidoDespachadoContraentregaDe, marcarComprobanteRecibido, marcarPagoVerificado,
   pedidosConPagoPorVerificar, marcarPagoAnticipadoEsperado, marcarComprobanteEnChat, reetiquetarImagenNoComprobante, marcarQrPagoEnviado,
   debeAvisarPagoDeclarado,
   anotarFalloEntrega, fallosDeEntrega,

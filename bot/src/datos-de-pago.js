@@ -175,7 +175,40 @@ function corregir(texto, env = process.env) {
   };
 }
 
+// ============================================================================
+// 📦 NO SE OFRECE PAGO ANTICIPADO SOBRE UNA GUÍA CONTRAENTREGA YA HECHA (16-dic)
+//
+// EL CASO (Bogotá). A las 3:01 le llegó la guía contraentrega por
+// $73.000. A las 3:02 preguntó "¿Recibes Nequi?" y el bot le dio el descuento
+// anticipado ($68.000), la llave y el QR. A las 3:05 pagó. La guía ya estaba
+// recogida con recaudo y 99 no deja quitarlo: el dueño tuvo que pagar el
+// recaudo con el link de Coordinadora y asumir la diferencia.
+//
+// Una vez hay guía contraentrega, el pago ya no se puede pasar a anticipado.
+// Se quitan del texto las líneas de pago anticipado (descuento, llave, captura
+// del comprobante) y, si no queda nada útil, se contesta con la guía y el
+// valor a pagar al recibir. Sin datos de pago en el texto, el QR tampoco sale.
+// ============================================================================
+const RE_LINEA_ANTICIPADO =
+  /\b(nequi|daviplata|bre-?b|llave|qr|pagar antes|pagar de una vez|pago anticipado|pagos? por adelantado|pagar por adelantado|anticipad\w*|adelantad\w*|comprobante|captura|transferencia)\b/;
+
+function sinOfertaAnticipado(texto, pedido) {
+  const lineas = String(texto || "").split("\n");
+  const quedan = lineas.filter((l) => !RE_LINEA_ANTICIPADO.test(plano(l)));
+  if (quedan.length === lineas.length) return { texto: String(texto || ""), cambiado: false };
+  const resto = quedan.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  const total = Number(pedido && pedido.total) || 0;
+  const aviso =
+    `Tu pedido ya salió con la guía *${pedido && pedido.guia}* como contraentrega` +
+    (total ? `: pagás *$${total.toLocaleString("es-CO")}* en efectivo al recibir 📦` : " 📦") +
+    "\nComo la guía ya está hecha, el pago ya no se puede cambiar a anticipado 🙏";
+  // Si lo que queda es solo un saludo o una pregunta suelta, va el aviso solo.
+  const util = resto.replace(/[^\p{L}\p{N}]/gu, "");
+  return { texto: util.length >= 60 ? `${resto}\n\n${aviso}` : aviso, cambiado: true };
+}
+
 module.exports = {
+  sinOfertaAnticipado,
   mediosConfigurados,
   bloqueOficial,
   revisar,

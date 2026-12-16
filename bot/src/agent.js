@@ -1747,6 +1747,19 @@ async function generateReply(phone, userText) {
     }
   }
 
+  // 📦 Guía contraentrega ya hecha: no se ofrece pago anticipado (caso del
+  // 16-dic). Ver `sinOfertaAnticipado` en datos-de-pago.js.
+  if (!savedOrder) {
+    const despachado = store.pedidoDespachadoContraentregaDe(phone);
+    if (despachado) {
+      const r = datosDePago.sinOfertaAnticipado(reply, despachado);
+      if (r.cambiado) {
+        console.warn(`📦 ${phone} ya tiene guía ${despachado.guia} contraentrega: se quitó la oferta de pago anticipado.`);
+        reply = r.texto;
+      }
+    }
+  }
+
   // Un pedido en revisión o una promesa corregida mandan el chat a un humano igual
   // que un ##HANDOFF##: el dueño tiene que cerrar esa venta a mano.
   if (handoff || (revisionHumana && !revisionHumana.sinPausa)) store.setPaused(phone, true);
