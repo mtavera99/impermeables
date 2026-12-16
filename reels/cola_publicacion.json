@@ -200,9 +200,12 @@
   {
     "video": "renders/reel42_hidrolavadora.mp4",
     "caption": "renders/reel42_hidrolavadora_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-14 (parrilla 36–47, aperturas de pantalla completa)",
-    "version": "parrilla"
+    "version": "parrilla",
+    "publicado_en": "2026-12-16T23:35:03.583Z",
+    "ig": "https://www.instagram.com/reel/DhBy1-wPMBt/",
+    "fb": "https://www.facebook.com/reel/1487274802829118"
   },
   {
     "video": "renders/reel43_semaforo_amarillo.mp4",
