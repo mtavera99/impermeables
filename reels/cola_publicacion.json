@@ -190,9 +190,12 @@
   {
     "video": "renders/reel41_carro_noche_lluvia.mp4",
     "caption": "renders/reel41_carro_noche_lluvia_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-14 (parrilla 36–47, aperturas de pantalla completa)",
-    "version": "parrilla"
+    "version": "parrilla",
+    "publicado_en": "2026-12-16T17:34:09.779Z",
+    "ig": "https://www.instagram.com/reel/DhBJiYLhpWw/",
+    "fb": "https://www.facebook.com/reel/1139396769090098"
   },
   {
     "video": "renders/reel42_hidrolavadora.mp4",
