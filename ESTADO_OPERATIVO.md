@@ -1,7 +1,16 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-15 19:00 (COT)
+**Última actualización:** 2026-12-16 14:45 (COT)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
+
+## Novedades 99 Envíos (2026-12-16 tarde, Claude Code)
+- **Barrido (API v2 desde Chrome):** `72` en Reclame en oficina + `24` con novedad. Hoy no se había mandado ningún aviso (se revisaron los 79 chats).
+- **Avisos por el panel:** `79/79` enviados (plan `giha3ds7`, `fallaron: 0`). Son `69` Reclame en oficina (más el punto drop de Coordinadora en Cali) y `10` intentos de entrega o telemercadeo. Plazos: viernes 18 (llegaron 14–15-dic), jueves 17 (12–13) y "hoy miércoles 16" las más viejas. Ojo: el tipo "Telemercadeo" no tiene mensaje en el bot, así que se manda como intento de entrega.
+- **Autogestión 99:** `5` reprogramadas para el jueves 17-dic, todas en `PENDIENTE_GESTION`: Alcalá, El Santuario y Chinchiná ("llamar antes"), Inírida ("dejar en oficina y llamar") y Uribia. Garzón, Chigorodó y Guacarí ya estaban en gestión.
+- **No se avisaron:** ciudad errada (La Primavera, Toledo, San Benito Abad ×2), devolución regional o ya pedida (Retiro, Acevedo, Apartadó, Dabeiba, Villavicencio drop), Santa Marta (rehúsa para no pagar), Soledad (fijó fecha con Envía), Buenos Aires (ya lo recogió), Lejanías (acepta la devolución) e incautado.
+- **Ronda 90 de Chats (15-dic):** reclamo `CAMBIO_DIRECCION` para Popayán 64532851671 y `OTRO_LOGISTICO` ("llamar antes / portería") para Mosquera 64532848154. Medellín 64532851714 y Bosa 240068468246 (los clientes rechazan; siguen en CREADO): anularlas o no lo decide el dueño.
+- **Guía 64532842323 (anticipado con COD):** el reclamo del 11-dic sigue abierto; una tarea programada revisa si se movió.
+- 99 cerró la sesión de Chrome a mitad de la gestión; el dueño volvió a entrar.
 
 ## Despacho 15-dic (2026-12-15 17:40, Claude Code)
 - **67/67 guías emitidas** por la API B2B, todas con el candado de destino: Coordinadora 31, Interrapidísimo 31 y Envía 5. Seguro: PLUS 34, BASIC 33. Todas son contraentrega (hoy no hubo anticipados); el recaudo total es $9.303.800. Bogotá …1676 pasó de Coordinadora a Interrapidísimo por el fallback. 99 tuvo 1 timeout y 3 `DATABASE_ERROR` (Palmira, Subachoque y Tierralta); se comprobó en `GET /shipments` que ninguna había quedado creada y se reintentaron sin duplicar.
