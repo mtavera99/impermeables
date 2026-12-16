@@ -27,6 +27,22 @@
   - Medellín Manzanillo …0305: confirmar si es Itagüí.
 - **Servientrega pausado:** Villa del Rosario …8932 y Armero …7856 pidieron Servientrega y salieron a la oficina principal de Interrapidísimo. Al de Villa del Rosario no se le ha avisado.
 - **⚠️ Avisos a bodega:** el texto a los números de impresión NO llega (Meta 131047). Los RETENER del 14 y 15-dic nunca llegaron, y las 4 guías de cancelados (Campamento, El Carmen de Viboral, Quirigua y Envigado) ya están EN_DISTRIBUCION. De ahora en adelante, todo aviso va como hoja PDF con send-doc. Medellín …2224 (64532851714) y Bosa …2399 (240068468246) también cancelaron: falta decidir si se manda un RETENER en PDF.
+- **Lote 2 (15:05):** 8 guías más, todas con PLUS menos el impermeable de Bogotá Pinares, que va con BASIC. Recaudo COD $1.153.000. Manifiestos cerrados: Coordinadora `MAN-2026-1216-278661` (1), Interrapidísimo `MAN-2026-1216-2C4375` (6) y Envía `MAN-2026-1216-E841FB` (1). La impresión llegó a los 3 números y las guías a los 8 clientes; el panel quedó conciliado. Salieron:
+  - Marinilla …7109 (dio el celular).
+  - Medellín Manzanillo …0305: sector Altavista, pasó a Inter por el fallback.
+  - Cartagena …5013 (Envía).
+  - Riosucio, Caldas: pidió Servientrega y va a la oficina principal de Inter; ya se le avisó.
+  - Paz de Ariporo, a oficina.
+  - Currulao: DANE de Turbo, a la oficina Inter de Currulao.
+  - Bogotá Pinares.
+  - Cumaral, a oficina.
+- **Anulado:** el duplicado de Hotel Olaya …5498 ($155.000), porque el bot volvió a abrir el pedido que ya tenía la guía 64532855420.
+- **Mensajes enviados:** Medellín …0570 (que elija entre la oficina principal de Inter y el domicilio) y Bogotá …5954 (si lo despachamos ya o en enero).
+- **Quedan 8 en Despachar, todos esperando algo:**
+  - Bogotá …0449: se emite el jueves 17 con "entregar sábado 19".
+  - Medellín …0570 y Bogotá …5954: esperan respuesta.
+  - Pereira (anticipado): sin celular.
+  - Sincelejo, Bogotá …3716, Toberín y CC Plaza Central: si no responden, se anulan el 18-dic.
 - **Cliente de TikTok:** guía Coordinadora 64532842323, Bogotá. Está pagada por Nequi y la guía todavía tiene recaudo. El dueño reclama en el soporte en vivo de 99.
 
 ## Despacho 15-dic (2026-12-15 17:40, Claude Code)
