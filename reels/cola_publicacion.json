@@ -180,9 +180,12 @@
   {
     "video": "renders/reel40_historia_motos_colombia.mp4",
     "caption": "renders/reel40_historia_motos_colombia_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-14 (parrilla 36–47, aperturas de pantalla completa)",
-    "version": "parrilla"
+    "version": "parrilla",
+    "publicado_en": "2026-12-16T11:33:15.179Z",
+    "ig": "https://www.instagram.com/reel/DhAgPZ6xazy/",
+    "fb": "https://www.facebook.com/reel/1189340030196899"
   },
   {
     "video": "renders/reel41_carro_noche_lluvia.mp4",
