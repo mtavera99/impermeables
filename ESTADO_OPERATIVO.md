@@ -1,6 +1,6 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-16 14:50 (COT)
+**Última actualización:** 2026-12-17 13:30 (COT)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
 ## Novedades 99 Envíos (2026-12-16 tarde, Claude Code)
@@ -11,6 +11,28 @@
 - **Ronda 90 de Chats (15-dic):** reclamo `CAMBIO_DIRECCION` para Popayán 64532851671 y `OTRO_LOGISTICO` ("llamar antes / portería") para Mosquera 64532848154. Medellín 64532851714 y Bosa 240068468246 (los clientes rechazan; siguen en CREADO): anularlas o no lo decide el dueño.
 - **Guía 64532842323 (anticipado con COD):** el reclamo del 11-dic sigue abierto; una tarea programada revisa si se movió.
 - 99 cerró la sesión de Chrome a mitad de la gestión; el dueño volvió a entrar.
+
+## Novedades 99 Envíos (2026-12-17, Claude Code)
+- **Barrido (API v2 desde Chrome):** hay `61` guías en Reclame en oficina y `29` con novedad. Ojo: ahora `/dashboard/shipments` exige que `start_date` y `end_date` lleven zona horaria (`-05:00`); si no, responde 422. Hoy no se había mandado ningún aviso (se revisaron los 65 chats).
+- **Avisos por el panel:** `65/65` enviados, `fallaron: 0` (plan `6q2mmld4`):
+  - `57` Reclame en oficina de Interrapidísimo. Plazo según la llegada: lunes 21 (llegaron hoy), viernes 18 (14–15-dic) y "hoy jueves 17" (13-dic o antes).
+  - `1` punto drop de Coordinadora en Cali.
+  - `5` intentos o telemercadeo: Bogotá, Rionegro, Chigorodó, Caimito y San Onofre.
+  - `2` de Envía sin dirección encontrada: Tierralta ("la dirección no marca en el municipio") y Valledupar (fuera del perímetro urbano).
+- **Autogestión 99:** `3` reprogramadas para el viernes 18-dic con "llamar antes", todas en `PENDIENTE_GESTION`: Bogotá, Caimito y San Onofre. Rionegro, Chigorodó e Inírida ya estaban en gestión.
+- **Devolución regional de Inter (no se avisaron):** Santander de Quilichao, Florida, San José del Fragua, Segovia, Chinchiná, El Tambo, Andes y Dabeiba. Tampoco se avisaron:
+  - Ya entregadas hoy: Viani y Cartagena (drop).
+  - San Benito Abad: devolución ratificada.
+  - La Primavera: ciudad errada.
+  - Puerto Boyacá …8858: volvió a la bodega de origen.
+  - Envía: Santa Marta y Soledad …9606 rehúsan, Soledad …2498 fijó el sábado y Aguachica no muestra interés. San Alberto y Cartagena …3336 los está gestionando Chats.
+  - Buenos Aires (ya lo recogió), Lejanías, Guacarí (en gestión), Villavicencio (drop) y el incautado.
+- **16-dic tarde (no anotado antes):**
+  - `6` devoluciones pedidas en 99 (`SOLICITUD_DEVOLUCION`, con OK del dueño) de los pedidos cancelados que bodega despachó porque los RETENER en texto no llegaron: Medellín, Bosa, Campamento, El Carmen de Viboral, Quirigua y Envigado.
+  - 3 novedades nuevas avisadas (plan `gikp14oj`): Cartagena (drop), Rionegro y Puerto Boyacá, las dos últimas reprogramadas.
+- **Cobro previo de Coordinadora:** el enlace de pago antes de la entrega es real (lo verificó el dueño). Si un cliente dice que pagó, que revise que el pago fue a Coordinadora y espere el paquete. Ese dinero no entra a BikerPro, y en 99 la guía sigue mostrando el recaudo.
+- **Saldo 99 (17-dic):** disponible para retiro $9.757.653; congelado $17.403.000.
+- **Guías en CREADO sin recoger:** ya hay clientes reclamando (San Alberto …0492, del 14-dic). Agendar la recolección lo decide el dueño.
 
 ## Despacho 16-dic (2026-12-16 14:50, Claude Code)
 - **71/71 guías emitidas** por la API B2B, todas con el candado de destino: Coordinadora 38 (`MAN-2026-1216-18338A`), Interrapidísimo 31 (`MAN-2026-1216-525868`) y Envía 2 (`MAN-2026-1216-62D265`); los 3 manifiestos están cerrados. Seguro: PLUS 36, BASIC 33 y NONE 2. Las 2 sin seguro son los anticipados Medellín …4192 ($145.000) y Bogotá …5765 ($63.000 pagados), que van sin recaudo y con "NO cobrar". El recaudo COD es $9.058.900. 99 dio `DATABASE_ERROR` en 9 guías: se comprobó que ninguna había quedado creada y se reintentaron. Hubo 2 manifiestos duplicados por un timeout de Chrome y se borraron (DELETE 204).
