@@ -1,6 +1,6 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-17 13:30 (COT)
+**Última actualización:** 2026-12-17 16:30 (COT)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
 ## Novedades 99 Envíos (2026-12-16 tarde, Claude Code)
@@ -33,6 +33,34 @@
 - **Cobro previo de Coordinadora:** el enlace de pago antes de la entrega es real (lo verificó el dueño). Si un cliente dice que pagó, que revise que el pago fue a Coordinadora y espere el paquete. Ese dinero no entra a BikerPro, y en 99 la guía sigue mostrando el recaudo.
 - **Saldo 99 (17-dic):** disponible para retiro $9.757.653; congelado $17.403.000.
 - **Guías en CREADO sin recoger:** ya hay clientes reclamando (San Alberto …0492, del 14-dic). Agendar la recolección lo decide el dueño.
+
+## Despacho 17-dic (2026-12-17 16:30, Claude Code)
+- **81 guías emitidas** por la API B2B, todas con el candado de destino:
+  - Coordinadora 43: `MAN-2026-1217-D8AE21` (42) y `MAN-2026-1217-529E08` (1, Medellín …6351, que entró después del corte).
+  - Interrapidísimo 33: `MAN-2026-1217-273A0B`.
+  - Envía 5: `MAN-2026-1217-9A0F8D`.
+  - Los 4 manifiestos se empacaron y cerraron por la API.
+- **Seguro:** PLUS 50, BASIC 30 y NONE 1 (el anticipado de Cali …1234, $145.000, sin recaudo y con "NO cobrar"). Recaudo COD: $11.100.800.
+- **Pesos:** se aplicaron los mínimos (radios 1 kg, intercomunicadores 0,5 kg).
+- **Errores de 99:** dio 503 en Ayapel y San Luis de Gaceno. Se comprobó que no habían quedado creadas y se reintentaron.
+- **Impresión:** el PDF de 43 hojas más el de la guía extra se mandaron con send-doc a los 3 números (ok). **Clientes:** 81/81, 0 fallidas. El panel quedó conciliado ("Todo cuadra").
+- **Casos especiales:**
+  - Bogotá …0449 salió con "ENTREGAR SOLO EL SÁBADO 19" y ya se le avisó al cliente.
+  - Itagüí …1742: llamar antes y entregar antes del 22-dic.
+  - La Ceja …1143: llamar al llegar y teléfono alterno en las observaciones.
+  - Villa del Rosario …2272: impermeable L más 2 Q58 en un solo recaudo de $214.900, con PLUS.
+  - Jamundí …4862: 4 V10 a $221.900. El duplicado de $122.000 que armó el bot se anuló.
+  - Turbo …1306: va al punto Inter Jesús Mora.
+- **Sesión de 99:** se cerró a mitad del despacho y el dueño volvió a entrar con el código.
+- **Quedan 12 en Despachar:**
+  - Neiva …2530: Inter exige apellido y el cliente solo dio "Bladimir". Se le pidió el nombre completo a las 15:48. Ojo: el bot le dijo que su pedido "ya salió de bodega", y no era cierto.
+  - Medellín …0570 (¿oficina Inter o domicilio?) y Bogotá …5954 (¿ya o enero?).
+  - Pereira anticipado: sin celular (escribe por Messenger).
+  - Popayán …1560: esperando el sí a la oficina Inter.
+  - …8886: ¿Bogotá o Cali?
+  - La Unión …4818: ¿1 o 2 impermeables?
+  - Palmira …4373: sin celular.
+  - Sincelejo, Bogotá …3716, Toberín y CC Plaza Central: se anulan el 18-dic si no responden.
 
 ## Despacho 16-dic (2026-12-16 14:50, Claude Code)
 - **71/71 guías emitidas** por la API B2B, todas con el candado de destino: Coordinadora 38 (`MAN-2026-1216-18338A`), Interrapidísimo 31 (`MAN-2026-1216-525868`) y Envía 2 (`MAN-2026-1216-62D265`); los 3 manifiestos están cerrados. Seguro: PLUS 36, BASIC 33 y NONE 2. Las 2 sin seguro son los anticipados Medellín …4192 ($145.000) y Bogotá …5765 ($63.000 pagados), que van sin recaudo y con "NO cobrar". El recaudo COD es $9.058.900. 99 dio `DATABASE_ERROR` en 9 guías: se comprobó que ninguna había quedado creada y se reintentaron. Hubo 2 manifiestos duplicados por un timeout de Chrome y se borraron (DELETE 204).
