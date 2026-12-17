@@ -210,9 +210,12 @@
   {
     "video": "renders/reel43_semaforo_amarillo.mp4",
     "caption": "renders/reel43_semaforo_amarillo_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-14 (parrilla 36–47, aperturas de pantalla completa)",
-    "version": "parrilla"
+    "version": "parrilla",
+    "publicado_en": "2026-12-17T11:34:49.524Z",
+    "ig": "https://www.instagram.com/reel/DhDFM8BIMxT/",
+    "fb": "https://www.facebook.com/reel/30289120130776505"
   },
   {
     "video": "renders/reel44_viaje_diciembre.mp4",
