@@ -1,7 +1,14 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-17 16:30 (COT)
+**Última actualización:** 2026-12-17 18:40 (COT)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
+
+## Limpieza del panel (2026-12-17 18:40, Claude Code)
+- **Anulados (5):** Sincelejo, Bogotá …3716, Toberín y CC Plaza Central (sin respuesta desde el 15-dic, 3 recordatorios) y el duplicado de Mariquita (2 V10 $125.000; vale el de 3 V10 $184.900).
+- **Quedan 14 en el panel:**
+  - Esperan dato del cliente (anular el 19-dic si no responden): Medellín …0570, Bogotá …5954 (¿ya o enero?), Neiva …2530 (apellido), Popayán …1560, …8886 (¿Bogotá o Cali?), La Unión …4818 (¿1 o 2?) y Palmira (celular).
+  - Pereira (anticipado, ya pagó $77.000): no se anula; falta el celular.
+  - Entraron después del corte: Medellín …5712 (anticipado, falta dirección), Mariquita (3 V10 $184.900), Guasca (radios, oficina Inter), Manizales (falta celular: dio la cédula), Cali …6624 y Granada, Cundinamarca.
 
 ## Novedades 99 Envíos (2026-12-16 tarde, Claude Code)
 - **Barrido (API v2 desde Chrome):** `72` en Reclame en oficina + `24` con novedad. Hoy no se había mandado ningún aviso (se revisaron los 79 chats).
