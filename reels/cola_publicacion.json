@@ -220,9 +220,12 @@
   {
     "video": "renders/reel44_viaje_diciembre.mp4",
     "caption": "renders/reel44_viaje_diciembre_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-14 (parrilla 36–47, aperturas de pantalla completa)",
-    "version": "parrilla"
+    "version": "parrilla",
+    "publicado_en": "2026-12-17T17:35:21.233Z",
+    "ig": "https://www.instagram.com/reel/DhDudKuot3D/",
+    "fb": "https://www.facebook.com/reel/1680048023855330"
   },
   {
     "video": "renders/reel45_aceite_pata_lateral.mp4",
