@@ -8,6 +8,9 @@
 - **Quedan 14 en el panel:**
   - Esperan dato del cliente (anular el 19-dic si no responden): Medellín …0570, Bogotá …5954 (¿ya o enero?), Neiva …2530 (apellido), Popayán …1560, …8886 (¿Bogotá o Cali?), La Unión …4818 (¿1 o 2?) y Palmira (celular).
   - Pereira (anticipado, ya pagó $77.000): no se anula; falta el celular.
+  - Neiva …2530: va como "Bladimir Bladimir" (regla del dueño: un solo nombre se repite como apellido). 99 falló 3 veces a las 18:40 (DATABASE_TIMEOUT e ISSUANCE_PERSISTENCE_ERROR) y la guía NO quedó creada: emitir en el próximo despacho.
+  - Chía, Inter 240068232832: el cliente quería cancelar por la demora. Ya está en el centro de Inter en Chía (17-dic); se le escribió para que espere.
+  - Santa Marta/Taganga, Envía 014166923216: sigue en CREADO desde el 14-dic y el cliente canceló. Anularla lo decide el dueño.
   - Entraron después del corte: Medellín …5712 (anticipado, falta dirección), Mariquita (3 V10 $184.900), Guasca (radios, oficina Inter), Manizales (falta celular: dio la cédula), Cali …6624 y Granada, Cundinamarca.
 
 ## Novedades 99 Envíos (2026-12-16 tarde, Claude Code)
