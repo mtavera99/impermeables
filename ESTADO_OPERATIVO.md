@@ -40,7 +40,7 @@
   - Interrapidísimo 33: `MAN-2026-1217-273A0B`.
   - Envía 5: `MAN-2026-1217-9A0F8D`.
   - Los 4 manifiestos se empacaron y cerraron por la API.
-- **Seguro:** PLUS 50, BASIC 30 y NONE 1 (el anticipado de Cali …1234, $145.000, sin recaudo y con "NO cobrar"). Recaudo COD: $11.100.800.
+- **Seguro:** PLUS 49, BASIC 31 y NONE 1 (el anticipado de Cali …1234, $145.000, sin recaudo y con "NO cobrar"). Recaudo COD: $10.978.800.
 - **Pesos:** se aplicaron los mínimos (radios 1 kg, intercomunicadores 0,5 kg).
 - **Errores de 99:** dio 503 en Ayapel y San Luis de Gaceno. Se comprobó que no habían quedado creadas y se reintentaron.
 - **Impresión:** el PDF de 43 hojas más el de la guía extra se mandaron con send-doc a los 3 números (ok). **Clientes:** 81/81, 0 fallidas. El panel quedó conciliado ("Todo cuadra").

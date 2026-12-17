@@ -227,7 +227,11 @@
    "tipo": "portada",
    "icon": "estrella",
    "title": "Opiniones",
-   "sub": "Lo que dicen nuestros clientes"
+   "sub": "Lo que dicen nuestros clientes",
+   "fb": {
+    "title": "Lo que dicen <br>nuestros clientes",
+    "sub": "Pantallazos reales de WhatsApp · Desliza ➜"
+   }
   },
   {
    "id": "o1",
