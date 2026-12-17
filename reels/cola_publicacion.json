@@ -230,9 +230,12 @@
   {
     "video": "renders/reel45_aceite_pata_lateral.mp4",
     "caption": "renders/reel45_aceite_pata_lateral_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-14 (parrilla 36–47, aperturas de pantalla completa)",
-    "version": "parrilla"
+    "version": "parrilla",
+    "publicado_en": "2026-12-17T23:35:25.765Z",
+    "ig": "https://www.instagram.com/reel/DhEXq_nsAwO/",
+    "fb": "https://www.facebook.com/reel/2309287250009539"
   },
   {
     "video": "renders/reel46_pulsar_duke_mismo_dueno.mp4",
