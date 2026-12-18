@@ -59,6 +59,8 @@
   - Se respondió a `10` interesados en comprar que nadie había contestado, con la lista de precios.
   - Cambio pendiente que decide el dueño: impermeable XL con franja azul, el cliente pide 3XL con franja blanca.
 
+- **Instagram → bot (18-dic, orden del dueño):** en Cuenta profesional se activó "Mostrar información de contacto". El botón de WhatsApp del perfil ya apuntaba a la línea del bot (322 754 5695) y ahora se ve. El sitio web de la bio (`wa.link/b54u06`) sigue llevando a la línea alterna (313 861 5813), y ese enlace solo se puede cambiar desde la app del celular. Hay que reemplazarlo por `https://wa.me/573227545695?text=Hola%2C%20vi%20su%20Instagram%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n`. Lo hace el dueño desde el celular.
+
 ## Novedades 99 Envíos (2026-12-16 tarde, Claude Code)
 - **Barrido (API v2 desde Chrome):** `72` en Reclame en oficina + `24` con novedad. Hoy no se había mandado ningún aviso (se revisaron los 79 chats).
 - **Avisos por el panel:** `79/79` enviados (plan `giha3ds7`, `fallaron: 0`). Son `69` Reclame en oficina (más el punto drop de Coordinadora en Cali) y `10` intentos de entrega o telemercadeo. Plazos: viernes 18 (llegaron 14–15-dic), jueves 17 (12–13) y "hoy miércoles 16" las más viejas. Ojo: el tipo "Telemercadeo" no tiene mensaje en el bot, así que se manda como intento de entrega.
