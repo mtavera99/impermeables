@@ -82,7 +82,7 @@
   - Turbo …1306: va al punto Inter Jesús Mora.
 - **Sesión de 99:** se cerró a mitad del despacho y el dueño volvió a entrar con el código.
 - **Quedan 12 en Despachar:**
-  - Neiva …2530: Inter exige apellido y el cliente solo dio "Bladimir". Se le pidió el nombre completo a las 15:48. Ojo: el bot le dijo que su pedido "ya salió de bodega", y no era cierto.
+  - Neiva …2530: Inter exige apellido y el cliente solo dio un nombre; ahora se repite como apellido. Ojo: el bot le dijo que su pedido "ya salió de bodega", y no era cierto.
   - Medellín …0570 (¿oficina Inter o domicilio?) y Bogotá …5954 (¿ya o enero?).
   - Pereira anticipado: sin celular (escribe por Messenger).
   - Popayán …1560: esperando el sí a la oficina Inter.
