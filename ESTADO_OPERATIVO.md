@@ -1,6 +1,6 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-18 14:00 (COT)
+**Última actualización:** 2026-12-18 16:40 (COT)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
 ## Reels: parrilla 48–59 en caricatura, aprobada y en cola (2026-12-17 noche, Claude Code)
@@ -18,6 +18,21 @@
 - **Reel 47 (ruido del casco)** rehecho en el formato nuevo (`reel47_ruido_casco_IMG.mp4`). Sale por GitHub en la franja del viernes 18 a las 6:30, y la media ya está en `reels-media`.
 - **Banco:** el 47 es el último de la cola. La parrilla 48+ va en el formato nuevo, con un gancho visible desde el cuadro 0 y un golpe antes de 0,5 s.
 - La API no deja leer las estadísticas de los Reels de IG (los tokens no tienen ese permiso).
+
+## Despacho 18-dic (2026-12-18 16:40, Claude Code)
+- **73 guías emitidas** por la API B2B, todas con el candado de destino: Coordinadora 35 (`MAN-2026-1218-0408DA`), Interrapidísimo 35 (`MAN-2026-1218-AC8FFE`) y Envía 3 (`MAN-2026-1218-8DE935`). Todas empacadas y los 3 manifiestos cerrados por la API. Seguro: PLUS 44, BASIC 26, NONE 3 (anticipados Bogotá …1689, …9943 y Suba). Recaudo COD $9.493.600. Envigado …8851 pasó de Coordinadora a Inter por el fallback.
+- **Errores de 99:** `ISSUANCE_PERSISTENCE_ERROR` y `DATABASE_ERROR` en Granada, Madrid y Guarne. Se comprobó en `GET /shipments` que no quedaron creadas y se reintentaron. La API estuvo lenta (~25 min para emitir).
+- **Impresión:** PDF de 39 hojas con send-doc (4 ok). Nota a bodega: Paipa lleva 2 Q58 + 2 impermeables S franja roja en un paquete; Mariquita 3 V10; Barranquilla 4 Q58; Fonseca 3 cajas.
+- **Clientes:** 73/73 (40 + 33; un timeout del panel cortó la parte 2 tras 5 envíos y se retomó sin duplicar). Panel conciliado: "Todo cuadra".
+- **Neiva …2530** salió con el nombre repetido como apellido.
+- **Anulados (5):** Medellín …0570 (pedido del 14-dic, sin respuesta desde el 16), duplicado de Necoclí, y 3 cancelados por el cliente: Cali …6957, Venecia y Villavicencio …7615.
+- **Quedan 12 en Despachar:**
+  - Esperan dato desde el 16-dic (anular el 19-dic si no responden): Bogotá …5954 (¿enero?), Popayán …1560, …8886 (¿Bogotá o Cali?), La Unión …4818 y Palmira (celular).
+  - Pereira anticipado ($77.000): sin celular desde el 16-dic. El dueño debe confirmar que el pago entró.
+  - Medellín …5712 (anticipado): falta dirección.
+  - Bogotá radios …0790: el cliente está decidiendo si suma intercomunicadores; no se emitió para no mandar dos paquetes.
+  - Quibdó 4 radios (falta manzana) y Yalí (dirección incompleta).
+  - Entraron después del corte: 2 de Quibdó (radios, uno a la oficina principal Inter).
 
 ## Limpieza del panel (2026-12-17 18:40, Claude Code)
 - **Anulados (5):** Sincelejo, Bogotá …3716, Toberín y CC Plaza Central (sin respuesta desde el 15-dic, 3 recordatorios) y el duplicado de Mariquita (2 V10 $125.000; vale el de 3 V10 $184.900).
