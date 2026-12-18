@@ -103,3 +103,19 @@ Qué tienen en común:
 2. **Tres ángulos por día:** educativo (mito o hábito), historia, curiosidad o ley de Colombia, y uno ligado al producto sin venta directa.
 3. **Loop:** la última imagen vuelve a la primera, sin cierre largo. El CTA de envíos va como "mándaselo al parcero que…". El de guardados, como "guárdalo para…".
 4. **Comparativas:** la moto debe ser reconocible por su forma (tanque, farola, colín), sin logos ni la gráfica de fábrica. El modelo se nombra en la voz o el texto.
+
+## v6 — Estilo "caricatura animada" (17-dic-2026, referencia: @lacasadelmoterocol)
+Revisé sus 16 reels animados cuadro a cuadro (el resto de su cuenta son videos de producto con persona). Los que más pegan: rebasar camión 453k, moto al sol 402k, curva en 4 pasos 190k, lluvia 163k, primera moto de Colombia 149k.
+
+**Lo que hace que se vea así:**
+1. **Todo es ilustración vectorial plana**, colores limpios, cielo azul con nubes y sol con halo, montañas en capas, calle con casas de colores. Nada de fotos reales encima del dibujo.
+2. **Un personaje fijo (la mascota):** la misma moto roja con el motero de casco negro y cuerpo de silueta oscura, en todos los videos. Se reconoce al instante.
+3. **La pantalla completa ES la escena.** No hay tarjetas tapando el mundo: la información son etiquetas pequeñas (píldoras), flechas, medidas, círculos que se dibujan, señales de tránsito, papelitos tipo comparendo.
+4. **Cambian de cámara dentro del mismo mundo, cada 2–4 s:** vista lateral, desde atrás (tercera persona, carriles que corren en perspectiva), desde arriba (mapa con la vía), desde el manubrio (POV con espejos), primer plano de una pieza (llanta, disco, tanque, casco) y corte transversal (asfalto, tela).
+5. **Dentro de cada toma todo se mueve sin parar y suave:** líneas de la vía que corren, la moto que se balancea, llantas que giran, carros que se acercan, el sol que baja, la noche que llega, colores que cambian poco a poco (la llanta se calienta hasta ponerse naranja, el tanque se destiñe), cosas que se deforman (la llanta se desinfla, el balón rebota con aplastamiento). Nunca un cuadro quieto.
+6. **Cuando hace falta algo que no se puede dibujar** (una moto real de una marca, una foto histórica), la generan en Gemini y la ponen **dentro del mismo mundo**: sobre un podio, bajo un foco, con sombra, con tinte del ambiente (sepia en lo histórico). No cambian el resto del estilo.
+7. **Recursos que repiten:** contador que sube (días, km, pesos), anillo cronómetro, balanza que se inclina, comparación arriba/abajo (pantalla partida), cortina antes/después, calendario que pasa hojas, sello de goma al final ("LA CURVA SE GANA ANTES", "NUNCA POR LA DERECHA"), botón "Compártelo", pausa a mitad con el logo y "+ SEGUIR".
+8. **Subtítulos:** blancos, pequeños, arriba (y≈330 de 1920); la palabra dicha aparece, la clave va en recuadro naranja con puntitos de selección.
+9. **Duración:** 50–140 s. Explican de verdad (física, datos con fuente), en pasos numerados.
+
+**Qué NO hacer (lo que el dueño rechazó):** foto real recortada del motero sobre un fondo, tarjetas blancas grandes que tapan todo, cuadros quietos.

@@ -49,3 +49,20 @@ module.exports.ed_ruido = {
     { cue: "Mándaselo", shot: "ruta", wind: false, cta: true, from: -350, speed: 1, sfx: [["viento", 0, 0.35], ["cash", 0.6, 0.25]] },
   ],
 };
+
+// Estilo CARICATURA (ref. @lacasadelmoterocol, 17-dic noche): todo dibujado, cámaras que cambian dentro del mismo mundo
+module.exports.toon_ruido = {
+  html: "escena_toon.html", slug: "reel47_ruido_casco_TOON", audioFrom: "reel47_ruido_casco", tempo: 1.05, previews: "auto",
+  merge: [], maxExtra: 20,
+  hl: ["noventa", "licuadora", "dañar.", "pito", "tapones", "bajo."],
+  cover: { title: ["El viento en tu casco", "TE DEJA SORDO"], scene: 0, at: 0.75 },
+  scenes: [
+    { shot: "atras", sfx: [["pop", 0.05, 0.35], ["viento", "viento", 0.4], ["whoosh", "casco", 0.3], ["sube", "noventa", 0.3], ["bajo", "decibeles.", 0.5]] },
+    { cue: "Es", shot: "licuadora", sfx: [["pop2", "licuadora", 0.4], ["licuadora", "prendida", 0.35], ["whip", "pegada", 0.3]] },
+    { cue: "Y", shot: "horas", sfx: [["tick", "cinco", 0.4], ["pop3", "horas,", 0.35], ["tick", 1.0, 0.25], ["tick", 1.5, 0.25], ["tick", 2.0, 0.25], ["boom", "dañar.", 0.45]] },
+    { cue: "eso,", shot: "noche", stopAt: 0.4, sfx: [["skid", 0.5, 0.2], ["pito", "pito", 0.2]] },
+    { cue: "Usa", shot: "tapones", sfx: [["whoosh2", 0.3, 0.3], ["pop", 1.2, 0.45], ["ding", "ruido", 0.3], ["pop2", "oír", 0.35]] },
+    { cue: "Y", shot: "intercom", speed: 1, sfx: [["click", 0.6, 0.5], ["tick", "mantenlo", 0.3], ["pop3", "bajo.", 0.35]] },
+    { cue: "Mándaselo", shot: "final", sfx: [["impact", 0.3, 0.5], ["pop", 0.95, 0.3]] },
+  ],
+};
