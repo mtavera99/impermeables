@@ -248,10 +248,10 @@
     "fb": "https://www.facebook.com/reel/2738453253274096"
   },
   {
-    "video": "renders/reel47_ruido_casco_ED.mp4",
-    "caption": "renders/reel47_ruido_casco_ED_caption.txt",
+    "video": "renders/reel47_ruido_casco_TOON.mp4",
+    "caption": "renders/reel47_ruido_casco_TOON_caption.txt",
     "estado": "aprobado",
-    "aprobado_por": "dueño 2026-12-17 (formato editorial según referencia de La Casa del Motero)",
-    "version": "editorial"
+    "aprobado_por": "dueño 2026-12-17 (estilo caricatura tipo La Casa del Motero)",
+    "version": "caricatura"
   }
 ]
