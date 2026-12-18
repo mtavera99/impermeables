@@ -127,8 +127,9 @@ window.coverTime = (dur, groups, spec) => { const c = spec.cover || {}; const sc
 window.scenePlan = (dur, groups, spec) => {
   const ev = [];
   plan(spec, groups, dur).forEach((sc, i) => {
-    if (i > 0) ev.push(["whoosh", Math.max(0, sc.s - 0.12), 0.3]);
-    if (sc.pill) ev.push(["pop", sc.s + (sc.pillAt || 0.35), 0.35]);
+    const tr = sc.tr || ["zoom", "barrido", "blur", "giro"][(i - 1) % 4];
+    if (i > 0) ev.push([{ zoom: "whoosh", barrido: "whip", blur: "whoosh3", giro: "whoosh2" }[tr], Math.max(0, sc.s - 0.12), 0.35]);
+    if (sc.pill) ev.push([["pop", "pop2", "pop3"][i % 3], sc.s + (sc.pillAt || 0.35), 0.35]);
     (sc.sfx || []).forEach(([n, o, g]) => ev.push([n, typeof o === "string" ? wt(o, sc.s) : sc.s + (o || 0), g === undefined ? 0.6 : g]));
   });
   return ev.filter((e) => e[1] < dur);
@@ -245,22 +246,25 @@ function gauge(x, y, r, v, s = 1) { // medidor de decibeles 40–110 dB
   ctx.font = `900 ${r * 0.42}px ${FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = v >= 90 ? RED : v >= 80 ? YEL : GRN; ctx.fillText(Math.round(v) + " dB", 0, 40 + 0);
   ctx.restore();
 }
-function roadBg(t, o = {}) { bg(t, Object.assign({ img: ROAD, z: 1.12 + 0.04 * Math.sin(t * 8) * (o.vib || 0) }, o)); }
+function roadBg(t, o = {}) { // el mundo sigue andando detrás: carretera lateral en movimiento, desenfocada y oscura
+  ctx.save(); ctx.filter = `blur(${o.blur === undefined ? 10 : o.blur}px)`; roadSide(t, o.speed || 0.8); ctx.restore();
+  ctx.fillStyle = `rgba(5,8,18,${o.dark === undefined ? 0.5 : o.dark})`; ctx.fillRect(0, 0, W, H); dust(t, 30);
+}
+function waves(x, y, t, o = {}) { // ondas de sonido que viajan (dir 1 = a la derecha, -1 = a la izquierda)
+  const n = o.n || 5, len = o.len || 420, dir = o.dir || 1, col = o.col || "255,90,95";
+  ctx.save(); ctx.lineCap = "round";
+  for (let i = 0; i < n; i++) { const k = ((t * (o.spd || 1.3)) + i / n) % 1, d = k * len, a = (o.cut !== undefined && d > o.cut) ? 0 : (1 - k);
+    ctx.strokeStyle = `rgba(${col},${a})`; ctx.lineWidth = 12 - 6 * k; const r = 60 + d * 0.6;
+    ctx.beginPath(); ctx.arc(x + dir * d - dir * r, y, r, dir > 0 ? -0.6 : Math.PI - 0.6, dir > 0 ? 0.6 : Math.PI + 0.6); ctx.stroke(); }
+  ctx.restore();
+}
 let NOW = 0;
-SHOTS.viento = (t, lt, sc) => {
-  roadBg(t, { dark: 0.2, vib: 0.4 }); speedLines(t, 0.8);
-  const vx = Math.sin(t * 40) * 3, x = lerp(-200, 520, easeOut(clamp(lt / 0.4)));
-  pic("motero.png", x + vx, 1170 + Math.sin(t * 31) * 4, 820);
-  const tn = wt("noventa", sc.s) - sc.s, v = lt < tn ? lerp(50, 80, easeOut(clamp(lt / 1.2))) : lerp(80, 92, easeOut(clamp((lt - tn) / 0.4)));
-  gauge(540, 1730, 180, v, backOut(clamp(lt / 0.3)));
-  bigText("EL VIENTO EN TU CASCO", 540, 520, 96, "#fff", backOut(clamp(lt / 0.12 + 0.35)));
-  block("TE ESTÁ DEJANDO SORDO", 540, 665, 92, RED, "#fff", backOut(clamp((lt - 0.25) / 0.2)), -0.03);
-};
 SHOTS.licuadora = (t, lt, sc) => {
   roadBg(t, { dark: 0.6, blur: 10 });
   const kb = clamp(lt / 0.35), sh = Math.sin(t * 70) * 7;
   pic("casco_intercom.png", lerp(-300, 300, easeOut(kb)), 1150, 480);
   bigText("=", 560, 1150, 160, "#fff", backOut(clamp((lt - 0.25) / 0.25)));
+  if (lt > 0.5) waves(700, 1150, t, { dir: -1, len: 320, col: "255,120,90" });
   const kl = clamp((lt - 0.2) / 0.35); glow(800, 1150, 380, "rgba(255,80,60,0.45)", kl);
   pic("licuadora.png", lerp(1400, 800 + sh, easeOut(kl)), 1150 + Math.cos(t * 63) * 5, 330, { rot: Math.sin(t * 50) * 0.03 });
   bigText("95 dB", 540, 700, 210, RED, backOut(clamp((lt - 0.4) / 0.3)) * (1 + 0.03 * Math.sin(t * 40)));
@@ -268,28 +272,36 @@ SHOTS.licuadora = (t, lt, sc) => {
 SHOTS.oreja = (t, lt, sc) => {
   roadBg(t, { dark: 0.7, blur: 14 });
   const pulse = 0.5 + 0.5 * Math.sin(lt * 8); glow(540, 1150, 620, "rgba(255,40,40,0.55)", 0.5 + 0.5 * pulse);
-  pic("oreja.png", 540, 1150, 620 * (1 + 0.03 * pulse), { rot: Math.sin(lt * 3) * 0.04 });
+  const hitK = ((t * 1.3) % 1), jig = hitK > 0.8 ? Math.sin((hitK - 0.8) * 60) * 10 : 0;
+  waves(60, 1150, t, { dir: 1, len: 360, col: "255,90,95" });
+  pic("oreja.png", 560 + jig, 1150, 620 * (1 + 0.03 * pulse), { rot: Math.sin(lt * 3) * 0.04 + jig * 0.002 });
   block("+85 dB", 300, 690, 100, RED, "#fff", backOut(clamp(lt / 0.3)), -0.05);
   const th = wt("horas,", sc.s) - sc.s; block("× HORAS", 790, 690, 90, YEL, INK, backOut(clamp((lt - th) / 0.3)), 0.04);
   const td = wt("dañar.", sc.s) - sc.s; if (lt > td - 0.1) bigText("= DAÑO", 540, 1700, 150, RED, backOut(clamp((lt - td + 0.1) / 0.3)), { rot: -0.04 });
 };
 SHOTS.pito = (t, lt, sc) => {
   roadBg(t, { dark: 0.65, blur: 12 });
-  pic("oreja.png", 420, 1180, 480, { rot: Math.sin(t * 25) * 0.02 });
+  const rv = 0.25 + 0.25 * Math.sin(lt * 10); ctx.save(); ctx.fillStyle = `rgba(255,30,30,${rv * 0.25})`; ctx.fillRect(0, 0, W, H); ctx.restore();
+  pic("oreja.png", 420 + Math.sin(t * 60) * 4, 1180, 480, { rot: Math.sin(t * 25) * 0.02 });
   ctx.save(); for (let i = 0; i < 4; i++) { const k = ((lt * 1.2) + i / 4) % 1; ctx.strokeStyle = `rgba(255,210,63,${1 - k})`; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(560, 1150, 80 + k * 420, -0.7, 0.7); ctx.stroke(); } ctx.restore();
   const tp = wt("pito", sc.s) - sc.s; if (lt > tp - 0.15) bigText("PIIIIII", 760 + Math.sin(t * 70) * 6, 760, 170, YEL, backOut(clamp((lt - tp + 0.15) / 0.25)), { rot: -0.08 });
 };
 SHOTS.tapones = (t, lt, sc) => {
   roadBg(t, { dark: 0.55, blur: 8 });
   glow(540, 1150, 560, "rgba(62,224,122,0.45)");
-  const k = clamp((lt - 0.15) / 0.5); pic("tapones.png", 540, lerp(-300, 1150, bounce(k)), 760, { rot: (1 - k) * 0.4 });
+  const k = clamp((lt - 0.15) / 0.5);
+  if (k >= 1) waves(40, 1150, t, { dir: 1, len: 520, cut: 300, col: "255,90,95" }); // el ruido llega y se frena en los tapones
+  ctx.save(); ctx.translate(540, lerp(-300, 1150, bounce(k))); ctx.scale(1 - 0.08 * (1 + Math.sin(lt * 2.2)) / 2, 1); pic("tapones.png", 0, Math.sin(lt * 2) * 12, 760, { rot: (1 - k) * 0.4 + Math.sin(lt * 1.5) * 0.03 }); ctx.restore();
   block("✓ BAJAN EL RUIDO", 540, 700, 84, GRN, INK, backOut(clamp((lt - wt("ruido", sc.s) + sc.s) / 0.3)), -0.03);
   const td = wt("dejan", sc.s) - sc.s; block("✓ OYES LA VÍA", 540, 1720, 84, "#fff", INK, backOut(clamp((lt - td) / 0.3)), 0.03);
 };
 SHOTS.intercom = (t, lt, sc) => {
   roadBg(t, { dark: 0.55, blur: 8 });
   glow(560, 1100, 520, "rgba(74,168,255,0.45)", 0.6 + 0.4 * Math.sin(lt * 6));
-  pic("casco_intercom.png", lerp(1400, 540, easeOut(clamp(lt / 0.4))), 1100, 820);
+  const hx = lerp(1400, 540, easeOut(clamp(lt / 0.4)));
+  pic("casco_intercom.png", hx, 1100 + Math.sin(lt * 1.8) * 14, 820, { rot: Math.sin(lt * 1.2) * 0.03 });
+  const tb0 = wt("volumen", sc.s) - sc.s, vv = lerp(1, 0.3, easeInOut(clamp((lt - tb0) / 0.6)));
+  if (lt > 0.4) waves(hx - 80, 1330, t, { dir: -1, len: 260 * vv + 60, n: 4, col: vv > 0.6 ? "255,90,95" : "62,224,122" });
   const tb = wt("volumen", sc.s) - sc.s, v = lerp(1, 0.3, easeInOut(clamp((lt - tb) / 0.6)));
   ctx.save(); ctx.translate(540, 1700); ctx.fillStyle = "rgba(10,14,24,0.9)"; rr(-420, -70, 840, 140, 40); ctx.fill();
   ctx.font = `900 60px ${FONT}`; ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.font = `900 44px ${FONT}`; ctx.fillText("VOL", -395, 4);
@@ -297,13 +309,6 @@ SHOTS.intercom = (t, lt, sc) => {
   ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(-280 + 640 * v, 0, 34, 0, Math.PI * 2); ctx.fill(); ctx.restore();
   if (lt > tb + 0.3) block("VOLUMEN BAJO", 540, 690, 96, GRN, INK, backOut(clamp((lt - tb - 0.3) / 0.3)), -0.03);
 };
-SHOTS.mandalo = (t, lt, sc) => {
-  roadBg(t, { dark: 0.2, vib: 0.4 }); speedLines(t, 0.8);
-  pic("motero.png", lerp(1500, 560, easeOut(clamp(lt / 0.4))) + Math.sin(t * 40) * 3, 1230 + Math.sin(t * 31) * 4, 860);
-  bigText("MÁNDASELO", 540, 540, 130, "#fff", backOut(clamp(lt / 0.25)));
-  block("AL QUE LLEGA SORDO", 540, 700, 92, YEL, INK, backOut(clamp((lt - 0.3) / 0.25)), -0.03);
-};
-
 
 // ───── Moto andando por la carretera (vista lateral): fondo en paralaje con barrido, llantas girando, sombra y luz ─────
 const OFF = document.createElement("canvas"), OX = OFF.getContext("2d");
@@ -314,12 +319,13 @@ function scrollLayer(c, im, off, sc) { // imagen repetida en espejo para que no 
   for (let k = 0, x = x0; x < W; k++, x += w) { c.save(); if (k % 2) { c.translate(x + w, 0); c.scale(-1, 1); c.drawImage(im, 0, 0, w, h); } else c.drawImage(im, x, 0, w, h); c.restore(); }
 }
 function roadSide(t, speed = 1) {
+  const fb = ctx.filter;
   const im = I("fondo_lateral.jpg"); if (!im) return; const sc = H / im.naturalHeight;
   scrollLayer(ctx, im, t * 260 * speed, sc); // montañas: lentas
   OFF2.width = W; OFF2.height = H; OX2.clearRect(0, 0, W, H);
   for (let i = 0; i < 5; i++) { OX2.globalAlpha = i ? 0.3 : 1; scrollLayer(OX2, im, t * 2300 * speed + i * 38 * speed, sc); } // asfalto y baranda: rápidos con barrido
   OX2.globalAlpha = 1; OX2.globalCompositeOperation = "destination-in"; const g = OX2.createLinearGradient(0, 1180, 0, 1300); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,1)"); OX2.fillStyle = g; OX2.fillRect(0, 0, W, H); OX2.globalCompositeOperation = "source-over";
-  ctx.drawImage(OFF2, 0, 0);
+  ctx.filter = fb; ctx.drawImage(OFF2, 0, 0); ctx.filter = "none";
   ctx.fillStyle = "rgba(5,8,18,0.18)"; ctx.fillRect(0, 0, W, H);
 }
 function riderOnRoad(t, x, groundY, w) {
@@ -364,14 +370,19 @@ window.renderAt = function (t, dur, groups, spec, opts) {
   const sc = scenes[idx], lt = t - sc.s, k = clamp(lt / Math.max(0.5, sc.e - sc.s));
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = "none"; ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
   // cámara: golpe de zoom al entrar a cada toma + deriva lenta + temblor en los impactos
-  const z = (idx === 0 && !cover ? 1 : 1 + 0.14 * (1 - easeOut(lt / 0.35))) + 0.04 * k;
+  const TR = sc.tr || ["zoom", "barrido", "blur", "giro"][(idx - 1) % 4], tk = idx === 0 || cover ? 1 : easeOut(clamp(lt / 0.3));
+  const z = (idx === 0 || cover ? 1 : TR === "blur" ? lerp(1.5, 1, tk) : TR === "giro" ? lerp(1.25, 1, tk) : TR === "zoom" ? 1 + 0.14 * (1 - easeOut(lt / 0.35)) : 1) + 0.04 * k;
+  const tx = TR === "barrido" && tk < 1 ? lerp(W * 0.9, 0, tk) : 0, rot = TR === "giro" && tk < 1 ? lerp(0.18, 0, tk) : 0;
+  ctx.filter = (TR === "blur" || TR === "barrido") && tk < 1 ? `blur(${(1 - tk) * 14}px)` : "none";
   let sh = 0; (sc.shake || []).forEach((w) => { const d = t - (typeof w === "string" ? wt(w, sc.s) : sc.s + w); if (d > 0 && d < 0.4) sh += Math.sin(d * 90) * 22 * (1 - d / 0.4); });
-  ctx.save(); ctx.translate(540 + sh, 960 + sh * 0.6); ctx.scale(z, z); ctx.translate(-540, -960);
+  ctx.save(); ctx.translate(540 + sh + tx + Math.sin(t * 0.6) * 10, 960 + sh * 0.6); ctx.rotate(rot); ctx.scale(z, z); ctx.translate(-540, -960);
   (SHOTS[sc.shot] || SHOTS.final)(t, lt, sc);
   dust(t);
   ctx.restore();
   const vg = ctx.createRadialGradient(540, 960, 520, 540, 960, 1250); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,0.6)"); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
-  if (idx > 0 && lt < 0.1 && !cover) { ctx.fillStyle = `rgba(255,255,255,${0.5 * (1 - lt / 0.1)})`; ctx.fillRect(0, 0, W, H); } // destello en el corte
+  ctx.filter = "none";
+  if (TR === "barrido" && tk < 1 && !cover) speedLines(t, 1 - tk);
+  if (TR === "zoom" && idx > 0 && lt < 0.1 && !cover) { ctx.fillStyle = `rgba(255,255,255,${0.5 * (1 - lt / 0.1)})`; ctx.fillRect(0, 0, W, H); } // destello en el corte
   if (cover) { drawCover(spec); return; }
   if (sc.pill) pill(Math.max(0, lt - (sc.pillAt || 0.35)), sc.pill.text, sc.pill.color || YEL, sc.pill.y || 1760);
   drawSubs(t, groups);
