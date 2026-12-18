@@ -260,9 +260,12 @@
   {
     "video": "renders/reel48_de_que_pais_es_tu_moto.mp4",
     "caption": "renders/reel48_de_que_pais_es_tu_moto_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-17 (parrilla 48–59, estilo caricatura)",
-    "version": "caricatura"
+    "version": "caricatura",
+    "publicado_en": "2026-12-18T17:36:44.017Z",
+    "ig": "https://www.instagram.com/reel/DhGTbVBuOgm/",
+    "fb": "https://www.facebook.com/reel/1030321120147644"
   },
   {
     "video": "renders/reel49_frio_mojado.mp4",
