@@ -42,10 +42,12 @@ const VISITA_DIAS = 8; // el ttclid vale 7 días; se guarda uno más de margen
 const TEXTOS = {
   V10: "¡Hola! 👋 Vi en TikTok el combo de 2 intercomunicadores V10 🏍️ y quiero más información",
   Q58: "¡Hola! 👋 Vi en TikTok el combo de 2 intercomunicadores Q58 con pantalla 🏍️ y quiero más información",
+  "TT-PERFIL": "¡Hola! 👋 Vi su perfil de TikTok 🏍️ y quiero más información",
 };
 const TITULOS = {
   V10: "Combo 2 intercomunicadores V10",
   Q58: "Combo 2 intercomunicadores Q58 con pantalla",
+  "TT-PERFIL": "Accesorios para motociclistas",
 };
 
 function normalizarCodigo(c) {
@@ -64,7 +66,7 @@ function productoDe(codigo) {
 }
 
 function textoPara(codigo, visita = null) {
-  const base = TEXTOS[productoDe(codigo)] || "¡Hola! 👋 Vi su anuncio en TikTok 🏍️ y quiero más información";
+  const base = TEXTOS[codigo] || TEXTOS[productoDe(codigo)] || "¡Hola! 👋 Vi su anuncio en TikTok 🏍️ y quiero más información";
   const v = normalizarVisita(visita);
   return `${base} [${codigo}${v ? `-${v}` : ""}]`;
 }
@@ -243,7 +245,7 @@ function pagina(codigo, ua = "", visita = null) {
   const e = enlaces(codigo, visita);
   const android = /android/i.test(ua);
   const directo = android ? e.intent : e.esquema;
-  const titulo = TITULOS[productoDe(codigo)] || "Intercomunicadores BikerPro";
+  const titulo = TITULOS[codigo] || TITULOS[productoDe(codigo)] || "Intercomunicadores BikerPro";
   const v = normalizarVisita(visita);
   const pid = pixelId();
   return `<!DOCTYPE html>

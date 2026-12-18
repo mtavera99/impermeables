@@ -35,6 +35,8 @@ const ANUNCIOS = {
   "TT-V10G": { titulo: "TikTok · V10 2X · la ruta (puente)", producto: "V10" },
   "TT-V10H": { titulo: "TikTok · V10 2X · $100K vs $800K (puente)", producto: "V10" },
   "TT-Q58C": { titulo: "TikTok · Q58 Max · son dos (puente)", producto: "Q58" },
+  // Enlace de la bio del perfil de TikTok (orgánico, 18-dic): /tt/TT-PERFIL.
+  "TT-PERFIL": { titulo: "TikTok · perfil (bio)", producto: null },
 };
 
 // `[TT-V10A]`, `[tt-v10a]`, `[ TT-V10A ]`. Exige los corchetes para no
