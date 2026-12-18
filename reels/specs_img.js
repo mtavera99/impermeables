@@ -32,3 +32,19 @@ module.exports.img_ruido = {
     { cue: "Mándaselo", shot: "mandalo", sfx: [["viento", 0, 0.4], ["bajo", 0.2, 0.6], ["cash", 0.6, 0.25]] },
   ],
 };
+// Estilo EDITORIAL (referencia del dueño 17-dic): mundo vectorial que se mueve + foto real + tarjetas de datos
+module.exports.ed_ruido = {
+  html: "escena_editorial.html", slug: "reel47_ruido_casco_ED", audioFrom: "reel47_ruido_casco", tempo: 1.05, previews: "auto",
+  merge: [], maxExtra: 20,
+  hl: ["noventa", "licuadora", "dañar.", "pito", "tapones", "bajo.", "sordo"],
+  cover: { title: ["El viento en tu casco", "te está dejando sordo"], scene: 0, at: 0.6 },
+  scenes: [
+    { img: "img_gemini/fondo_vector_carretera.jpg", shot: "ruta", ring: true, from: 200, sfx: [["viento", 0, 0.45], ["sube", "noventa", 0.3], ["bajo", "decibeles.", 0.5]] },
+    { cue: "licuadora", shot: "licuadora", dim: 0.55, speed: 0.35, sfx: [["licuadora", 0.6, 0.4], ["pop2", 0.35, 0.35]] },
+    { cue: "ochenta#2", shot: "limite", dim: 0.6, speed: 0.3, sfx: [["pop3", 0.1, 0.35], ["tick", "horas,", 0.4], ["boom", "dañar.", 0.5]] },
+    { cue: "pito", shot: "pito", dim: 0.6, speed: 0.3, sfx: [["pito", 0.05, 0.22]] },
+    { cue: "tapones", shot: "tapones", dim: 0.55, speed: 0.35, sfx: [["pop", 0.3, 0.35], ["ding", "ruido", 0.3], ["pop2", "dejan", 0.35]] },
+    { cue: "intercomunicador,", shot: "intercom", dim: 0.55, speed: 0.35, sfx: [["click", "volumen", 0.5], ["pop3", "bajo.", 0.35]] },
+    { cue: "Mándaselo", shot: "ruta", cta: true, from: -300, sfx: [["viento", 0, 0.35], ["cash", 0.5, 0.25]] },
+  ],
+};

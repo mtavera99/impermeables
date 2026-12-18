@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/*
+ * Escena EDITORIAL con IMÁGENES (dic-2026): fondos y PNG recortados generados con Gemini (reels/img_gemini/),
+ * animados con cámara, golpes, destellos, reflejos en el piso y textos grandes.
+ * Misma API que escena_vector.html: preloadImgs, sceneMids, coverTime, scenePlan, renderAt.
+ * Cada escena del spec: { cue, shot: "<nombre en SHOTS>", ...parámetros, pill, sfx }.
+ */
+const C = document.getElementById("c"), ctx = C.getContext("2d"), W = 1080, H = 1920;
+const FONT = '"Avenir Next","Helvetica Neue",Arial,sans-serif';
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = (k) => 1 - Math.pow(1 - clamp(k), 3);
+const easeIn = (k) => Math.pow(clamp(k), 3);
+const easeInOut = (k) => { k = clamp(k); return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+const backOut = (k) => { k = clamp(k); const c = 2.2; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const bounce = (k) => { k = clamp(k); const n = 7.5625, d = 2.75; if (k < 1 / d) return n * k * k; if (k < 2 / d) return n * (k -= 1.5 / d) * k + 0.75; if (k < 2.5 / d) return n * (k -= 2.25 / d) * k + 0.9375; return n * (k -= 2.625 / d) * k + 0.984375; };
+const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
+const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+const YEL = "#ffd23f", ORG = "#ff8a3d", GRN = "#3ee07a", RED = "#ff5a5f", INK = "#101624";
+
+// ───────── Imágenes ─────────
+const IMGS = {}, DIR = "img_gemini/";
+const ASSETS = ["fondo_showroom.jpg", "ns200.png", "duke200.png", "bandera_india.png", "bandera_austria.png", "corona.png", "mapa_colombia.png", "caballo.png",
+  "fondo_carretera.jpg", "fondo_lateral.jpg", "fondo_vector_carretera.jpg", "motero.png", "licuadora.png", "oreja.png", "tapones.png", "casco_intercom.png"];
+const load = (src) => new Promise((res) => { if (IMGS[src]) return res(); const im = new Image(); im.onload = im.onerror = () => res(); im.src = src; IMGS[src] = im; });
+window.preloadImgs = (list) => Promise.all([...list, ...ASSETS.map((n) => DIR + n)].map(load));
+const I = (n) => { const im = IMGS[DIR + n]; return im && im.naturalWidth ? im : null; };
+// dibuja una imagen centrada en (x, y) con ancho w; o = { rot, a, flip, shadow, refl (y del piso) }
+function pic(n, x, y, w, o = {}) {
+  const im = I(n); if (!im || w <= 1) return; const h = im.naturalHeight * w / im.naturalWidth;
+  ctx.save(); ctx.globalAlpha *= o.a === undefined ? 1 : o.a; ctx.translate(x, y); if (o.rot) ctx.rotate(o.rot); if (o.flip) ctx.scale(-1, 1);
+  if (o.shadow !== false) { ctx.shadowColor = "rgba(0,0,0,0.6)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 25; }
+  ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore();
+  if (o.refl !== undefined) { // reflejo en el piso mojado
+    ctx.save(); ctx.globalAlpha *= 0.22 * (o.a === undefined ? 1 : o.a); ctx.translate(x, o.refl + (o.refl - (y + h / 2))); ctx.scale(o.flip ? -1 : 1, -1);
+    ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore();
+    const g = ctx.createRadialGradient(x, o.refl, 10, x, o.refl, w * 0.55); g.addColorStop(0, "rgba(0,0,0,0.55)"); g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.save(); ctx.fillStyle = g; ctx.translate(x, o.refl); ctx.scale(1, 0.12); ctx.beginPath(); ctx.arc(0, 0, w * 0.55, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+}
+// bandera ondeando: la imagen se corta en tiras verticales con desplazamiento senoidal (el mástil queda quieto)
+function flag(n, x, y, w, t, o = {}) {
+  const im = I(n); if (!im) return; const h = im.naturalHeight * w / im.naturalWidth, iw = im.naturalWidth, ih = im.naturalHeight, N = 60, pole = 0.09;
+  ctx.save(); ctx.globalAlpha *= o.a === undefined ? 1 : o.a; ctx.translate(x - w / 2, y - h / 2);
+  ctx.shadowColor = "rgba(0,0,0,0.5)"; ctx.shadowBlur = 40; ctx.shadowOffsetY = 20;
+  for (let i = 0; i < N; i++) { const u = i / N, amp = u < pole ? 0 : (u - pole) * 38, dy = Math.sin(t * 5 - u * 9) * amp;
+    const sx = u * iw, sw = iw / N + 1; ctx.drawImage(im, sx, 0, sw, ih, u * w, dy, w / N + 1, h); }
+  ctx.restore();
+}
+function bg(t, o = {}) { // fondo de showroom con zoom lento + oscurecido
+  const im = I(o.img || "fondo_showroom.jpg"); if (!im) { ctx.fillStyle = "#0b0f1a"; ctx.fillRect(0, 0, W, H); return; }
+  const z = (o.z || 1.08) + 0.03 * Math.sin(t * 0.3), w = W * z, h = H * z;
+  ctx.save(); if (o.blur) ctx.filter = `blur(${o.blur}px)`; ctx.drawImage(im, (W - w) / 2 + Math.sin(t * 0.25) * 14, (H - h) / 2 + (o.dy || 0), w, h); ctx.restore();
+  ctx.fillStyle = `rgba(5,8,18,${o.dark === undefined ? 0.25 : o.dark})`; ctx.fillRect(0, 0, W, H);
+}
+function dust(t, n = 50) { ctx.save(); for (let i = 0; i < n; i++) { const x = (rnd(i) * W + Math.sin(t * 0.4 + i) * 40), y = ((rnd(i + 9) * H - t * (20 + rnd(i + 3) * 40)) % H + H) % H, r = 1.5 + rnd(i + 5) * 3.5;
+  ctx.fillStyle = `rgba(255,230,180,${0.15 + 0.35 * rnd(i + 7)})`; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); } ctx.restore(); }
+function glow(x, y, r, col, a = 1) { const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.save(); ctx.globalAlpha *= a; ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.restore(); }
+function sparks(x, y, k, n = 26, col = "255,210,90") { if (k <= 0 || k >= 1) return; ctx.save(); ctx.globalCompositeOperation = "lighter";
+  for (let i = 0; i < n; i++) { const a = rnd(i) * Math.PI * 2, sp = 300 + rnd(i + 1) * 700, d = sp * easeOut(k) * 0.9, px = x + Math.cos(a) * d, py = y + Math.sin(a) * d + 400 * k * k;
+    ctx.strokeStyle = `rgba(${col},${1 - k})`; ctx.lineWidth = 6 * (1 - k) + 1; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - Math.cos(a) * 40 * (1 - k), py - Math.sin(a) * 40 * (1 - k)); ctx.stroke(); }
+  ctx.restore(); }
+function speedLines(t, a = 1) { ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = "rgba(255,255,255,0.5)"; ctx.lineCap = "round";
+  for (let i = 0; i < 26; i++) { const y = rnd(i) * H, l = 200 + rnd(i + 1) * 400, x = W - ((t * 2600 + rnd(i + 2) * 3000) % (W + 1400)); ctx.lineWidth = 2 + rnd(i + 4) * 6; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + l, y); ctx.stroke(); }
+  ctx.restore(); }
+
+// ───────── Línea de tiempo ─────────
+let WORDS = [];
+let _plan = null, _planKey = "";
+function plan(spec, groups, dur) {
+  const key = spec.slug + dur; if (_plan && _planKey === key) return _plan;
+  WORDS = groups.flatMap((g) => g.words); let idx = 0; const out = [];
+  spec.scenes.forEach((sc, i) => {
+    let s = 0;
+    if (i > 0) { const [cw, nth] = (sc.cue || "").split("#"), cue = norm(cw); let j = idx, left = parseInt(nth || "1", 10);
+      for (; j < WORDS.length; j++) if (norm(WORDS[j].w) === cue && --left === 0) break;
+      if (j < WORDS.length) { s = Math.max(0, WORDS[j].s - 0.08); idx = j + 1; } else s = out[i - 1].s + 1.5; }
+    out.push(Object.assign({}, sc, { s }));
+  });
+  out.forEach((o, i) => (o.e = i < out.length - 1 ? out[i + 1].s : dur + 0.5));
+  _plan = out; _planKey = key; return out;
+}
+// tiempo de la primera palabra `w` a partir de t0 (para golpes dentro de la escena)
+function wt(w, t0) { const n = norm(w); const x = WORDS.find((q) => q.s >= t0 - 0.1 && norm(q.w) === n); return x ? x.s : 1e9; }
+window.sceneMids = (dur, groups, spec) => plan(spec, groups, dur).map((s, i) => ["v" + i + "_" + Math.round(s.s), Math.min(dur - 0.1, s.s + (s.e - s.s) * 0.7)]);
+window.coverTime = (dur, groups, spec) => { const c = spec.cover || {}; const sc = plan(spec, groups, dur)[c.scene || 0]; return Math.min(dur - 0.1, sc.s + (sc.e - sc.s) * (c.at === undefined ? 0.6 : c.at)); };
+window.scenePlan = (dur, groups, spec) => {
+  const ev = [];
+  plan(spec, groups, dur).forEach((sc, i) => {
+    const tr = sc.tr || ["zoom", "barrido", "blur", "giro"][(i - 1) % 4];
+    if (i > 0) ev.push([{ zoom: "whoosh", barrido: "whip", blur: "whoosh3", giro: "whoosh2" }[tr], Math.max(0, sc.s - 0.12), 0.35]);
+    if (sc.pill) ev.push([["pop", "pop2", "pop3"][i % 3], sc.s + (sc.pillAt || 0.35), 0.35]);
+    (sc.sfx || []).forEach(([n, o, g]) => ev.push([n, typeof o === "string" ? wt(o, sc.s) : sc.s + (o || 0), g === undefined ? 0.6 : g]));
+  });
+  return ev.filter((e) => e[1] < dur);
+};
+
+let NOW = 0, COVER = false;
+// ═════════ Estilo EDITORIAL (referencia del dueño: reel de La Casa del Motero, 17-dic) ═════════
+// Un solo mundo ilustrado (vector) que siempre se mueve + foto real recortada encima + tarjetas blancas de datos con fuente,
+// un anillo que se repite (motivo), globos de llamada y subtítulos tranquilos con la palabra clave en recuadro naranja.
+const NAVY = "#1c1b33", GRAY = "#8a8fa3", ORANGE = "#ff8a1f";
+const OFF = document.createElement("canvas"), OX = OFF.getContext("2d");
+const MOTERO = { w: 1400, h: 1164, wheels: [[230, 950, 205], [1190, 960, 195]] };
+let WORLD = { img: "fondo_vector_carretera.jpg", split: 0.775, front: 0.885 }; // fracciones de alto: montañas | carretera | baranda delantera
+function scrollLayer(c, im, off, sc, y0, y1) { // franja [y0,y1) de la imagen, repetida en espejo
+  const w = im.naturalWidth * sc, ih = im.naturalHeight; let x = -(((off % (2 * w)) + 2 * w) % (2 * w));
+  c.save(); c.beginPath(); c.rect(0, y0 * H, W, (y1 - y0) * H + 1); c.clip();
+  for (let k = 0; x < W; k++, x += w) { c.save(); if (k % 2) { c.translate(x + w, 0); c.scale(-1, 1); c.drawImage(im, 0, 0, w, ih * sc); } else c.drawImage(im, x, 0, w, ih * sc); c.restore(); }
+  c.restore();
+}
+let SPEED = 1, DIM = 0;
+function worldBack(t) { const im = I(WORLD.img); if (!im) { ctx.fillStyle = "#101833"; ctx.fillRect(0, 0, W, H); return; } const sc = H / im.naturalHeight;
+  scrollLayer(ctx, im, t * 90 * SPEED, sc, 0, WORLD.split + 0.002); scrollLayer(ctx, im, t * 1500 * SPEED, sc, WORLD.split, WORLD.front); }
+function worldFront(t) { const im = I(WORLD.img); if (!im) return; const sc = H / im.naturalHeight; scrollLayer(ctx, im, t * 1500 * SPEED, sc, WORLD.front, 1); }
+function dim(a) { if (a <= 0) return; ctx.fillStyle = `rgba(8,10,30,${a})`; ctx.fillRect(0, 0, W, H); }
+function rider(t, x, groundY, w, a = 1) {
+  const im = I("motero.png"); if (!im || a <= 0) return; const s = w / MOTERO.w, h = MOTERO.h * s;
+  OFF.width = MOTERO.w; OFF.height = MOTERO.h; OX.clearRect(0, 0, OFF.width, OFF.height); OX.drawImage(im, 0, 0);
+  MOTERO.wheels.forEach(([cx, cy, r]) => { OX.save(); OX.beginPath(); OX.arc(cx, cy, r * 0.8, 0, Math.PI * 2); OX.arc(cx, cy, r * 0.22, 0, Math.PI * 2, true); OX.clip();
+    for (let i = 0; i < 6; i++) { OX.save(); OX.globalAlpha = 0.28; OX.translate(cx, cy); OX.rotate(t * 25 * SPEED + i * 0.12); OX.translate(-cx, -cy); OX.drawImage(im, 0, 0); OX.restore(); } OX.restore(); });
+  OX.save(); OX.globalCompositeOperation = "source-atop"; const g = OX.createLinearGradient(0, 0, OFF.width, 0); // noche: frío, con luz cálida de los postes
+  g.addColorStop(0, "rgba(60,80,160,0.22)"); g.addColorStop(0.5 + 0.35 * Math.sin(t * 2.1), "rgba(255,190,120,0.10)"); g.addColorStop(1, "rgba(60,80,160,0.22)"); OX.fillStyle = g; OX.fillRect(0, 0, OFF.width, OFF.height); OX.restore();
+  const bob = Math.sin(t * 31) * 2.5 + Math.sin(t * 13) * 2, top = groundY - h + bob;
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(x, groundY + 4); ctx.scale(1, 0.08); const sg = ctx.createRadialGradient(0, 0, 10, 0, 0, w * 0.55); sg.addColorStop(0, "rgba(0,0,10,0.7)"); sg.addColorStop(1, "rgba(0,0,10,0)"); ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(0, 0, w * 0.55, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(OFF, x - w / 2, top, w, h); ctx.restore();
+}
+// ───── UI editorial ─────
+function card(x, y, w, h, k, draw) { // tarjeta blanca que sube y aparece
+  if (k <= 0) return; const e = easeOut(k); ctx.save(); ctx.globalAlpha = e; ctx.translate(x, y + (1 - e) * 60);
+  ctx.shadowColor = "rgba(0,0,20,0.45)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18; ctx.fillStyle = "rgba(250,250,255,0.97)"; rr(-w / 2, -h / 2, w, h, 44); ctx.fill(); ctx.shadowColor = "transparent";
+  draw(w, h); ctx.restore();
+}
+function txt(s, x, y, size, col, weight = 800, align = "center") { ctx.font = `${weight} ${size}px ${FONT}`; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = "middle"; ctx.fillText(s, x, y); }
+function fitTxt(s, x, y, size, col, maxW, weight = 800) { ctx.font = `${weight} ${size}px ${FONT}`; while (ctx.measureText(s).width > maxW && size > 20) { size -= 3; ctx.font = `${weight} ${size}px ${FONT}`; } txt(s, x, y, size, col, weight); }
+function ring(x, y, r, frac, label, col = ORANGE, k = 1) { // motivo que se repite: anillo de progreso (como el cronómetro de la referencia)
+  if (k <= 0) return; const s = easeOut(k); ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = "rgba(14,16,34,0.88)"; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.18)"; ctx.lineWidth = r * 0.12; ctx.beginPath(); ctx.arc(0, 0, r * 0.84, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = col; ctx.lineCap = "round"; ctx.beginPath(); ctx.arc(0, 0, r * 0.84, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * clamp(frac)); ctx.stroke();
+  fitTxt(label, 0, 2, r * 0.46, "#fff", r * 1.4, 800); ctx.restore();
+}
+function callout(x, y, text, k, o = {}) { // globo blanco con texto oscuro (y punto/línea hacia el objeto)
+  if (k <= 0) return; const s = backOut(clamp(k)); ctx.save(); ctx.font = `700 ${o.size || 46}px ${FONT}`; const w = ctx.measureText(text).width + 80, h = (o.size || 46) * 1.9;
+  if (o.to) { ctx.strokeStyle = "rgba(255,255,255,0.85)"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(o.to[0], o.to[1]); ctx.stroke(); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(o.to[0], o.to[1], 12, 0, Math.PI * 2); ctx.fill(); }
+  ctx.translate(x, y); ctx.scale(s, s); ctx.shadowColor = "rgba(0,0,20,0.4)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
+  ctx.fillStyle = o.bg || "rgba(250,250,255,0.97)"; rr(-w / 2, -h / 2, w, h, h / 2.6); ctx.fill(); ctx.shadowColor = "transparent";
+  txt(text, 0, 2, o.size || 46, o.col || NAVY, 700); ctx.restore();
+}
+function iconBubble(x, y, r, k, glyph) { if (k <= 0) return; const s = backOut(clamp(k)); ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.shadowColor = "rgba(0,0,20,0.4)"; ctx.shadowBlur = 30; ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill(); ctx.shadowColor = "transparent"; glyph(r); ctx.restore(); }
+function waves(x, y, t, o = {}) { const n = o.n || 4, len = o.len || 380, dir = o.dir || 1, col = o.col || "255,255,255";
+  ctx.save(); ctx.lineCap = "round"; for (let i = 0; i < n; i++) { const kk = ((t * (o.spd || 1.2)) + i / n) % 1, d = kk * len, a = (o.cut !== undefined && d > o.cut) ? 0 : (1 - kk) * (o.a || 0.9);
+    ctx.strokeStyle = `rgba(${col},${a})`; ctx.lineWidth = 9 - 5 * kk; const r = 50 + d * 0.5; ctx.beginPath(); ctx.arc(x + dir * d - dir * r, y, r, dir > 0 ? -0.55 : Math.PI - 0.55, dir > 0 ? 0.55 : Math.PI + 0.55); ctx.stroke(); } ctx.restore(); }
+// subtítulos editoriales: minúscula, 2 líneas, palabras dichas en blanco, por decir en gris, palabra clave en recuadro naranja
+function drawSubs(t, groups, spec) {
+  let g = null; for (let i = 0; i < groups.length; i++) { const nx = groups[i + 1]; if (t >= groups[i].s - 0.05 && (!nx || t < nx.s - 0.05)) { g = groups[i]; break; } }
+  if (!g || t > g.e + 0.5) return; const HL = (spec.hl || []).map(norm), size = 62, gap = 16, maxW = 820;
+  ctx.font = `800 ${size}px ${FONT}`; const ws = g.words.map((w) => ctx.measureText(w.w).width);
+  const lines = [[]]; let lw = 0; g.words.forEach((w, i) => { if (lw + ws[i] > maxW && lines.at(-1).length) { lines.push([]); lw = 0; } lines.at(-1).push(i); lw += ws[i] + gap; });
+  const y0 = 330 - (lines.length - 1) * 38;
+  lines.forEach((ln, li) => { const tw = ln.reduce((a, i) => a + ws[i] + gap, -gap); let x = 540 - tw / 2;
+    ln.forEach((i) => { const w = g.words[i], said = t >= w.s - 0.03, hl = HL.includes(norm(w.w)), y = y0 + li * 78;
+      if (hl && said) { const p = easeOut((t - w.s) / 0.15); ctx.save(); ctx.fillStyle = ORANGE; ctx.globalAlpha = p; rr(x - 10, y - 40, ws[i] + 20, 80, 12); ctx.fill(); ctx.restore(); }
+      ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = 18; txt(w.w, x, y, size, hl && said ? "#fff" : said ? "#fff" : "rgba(220,224,240,0.55)", 800, "left"); ctx.restore(); x += ws[i] + gap; }); });
+}
+// ═════════ Tomas del Reel 47 (ruido del casco) ═════════
+const SH = {};
+SH.ruta = (t, lt, sc, a) => { // motero andando + anillo de dB que sube
+  rider(t, lerp(sc.from || 300, 560, easeOut(clamp(lt / 0.8))), 1700, 860, a);
+  if (sc.ring && !COVER) { const tn = wt("noventa", sc.s) - sc.s, v = lt < tn ? lerp(40, 80, easeOut(clamp(lt / 1.4))) : lerp(80, 92, easeOut(clamp((lt - tn) / 0.5)));
+    ctx.globalAlpha = a; ring(540, 700, 150, v / 110, Math.round(v) + " dB", v >= 85 ? "#ff4d4d" : ORANGE, clamp(lt / 0.3)); callout(540, 900, "A 80 km/h", clamp((lt - 0.4) / 0.3) * a, { size: 40 }); ctx.globalAlpha = 1; }
+  if (sc.cta) { ctx.globalAlpha = a; card(540, 760, 860, 300, clamp(lt / 0.4), (w, h) => { txt("Mándaselo al que", 0, -50, 58, NAVY, 800); ctx.fillStyle = ORANGE; rr(-250, 0, 500, 90, 18); ctx.fill(); txt("llega sordo", 0, 46, 62, "#fff", 800); }); ctx.globalAlpha = 1; }
+};
+SH.licuadora = (t, lt, sc, a) => {
+  ctx.globalAlpha = a;
+  card(540, 760, 880, 400, clamp(lt / 0.35), (w, h) => { txt("Ruido dentro del casco", 0, -120, 44, GRAY, 700); txt("≈ 95 dB", 0, 0, 150, NAVY, 800); txt("como una licuadora pegada al oído", 0, 120, 36, GRAY, 600); });
+  const k1 = clamp((lt - 0.35) / 0.4), k2 = clamp((lt - 0.6) / 0.4), sh = Math.sin(t * 70) * 4;
+  pic("casco_intercom.png", 300, 1330 - (1 - easeOut(k1)) * 80, 400, { a: easeOut(k1) * a });
+  txt("=", 540, 1330, 120, "#fff", 800);
+  pic("licuadora.png", 790 + sh, 1330 - (1 - easeOut(k2)) * 80, 290, { a: easeOut(k2) * a, rot: Math.sin(t * 50) * 0.02 });
+  if (k2 >= 1) waves(700, 1330, t, { dir: -1, len: 250, col: "255,170,90" });
+  callout(300, 1600, "Casco a 80 km/h", clamp((lt - 0.6) / 0.3), { size: 36 }); callout(790, 1600, "Licuadora", clamp((lt - 0.8) / 0.3), { size: 36 });
+  ctx.globalAlpha = 1;
+};
+SH.limite = (t, lt, sc, a) => {
+  ctx.globalAlpha = a;
+  card(540, 740, 880, 440, clamp(lt / 0.35), (w, h) => {
+    txt("Límite para el oído", 0, -150, 44, GRAY, 700); txt("85 dB", 0, -40, 150, NAVY, 800);
+    const th = wt("horas,", sc.s) - sc.s, hrs = ["1 h", "2 h", "4 h", "6 h", "8 h"]; // fichas que se llenan como los meses de la referencia
+    hrs.forEach((hh, i) => { const on = lt > th + i * 0.12; ctx.fillStyle = on ? ORANGE : "#e6e8f0"; rr(-370 + i * 152, 50, 132, 60, 14); ctx.fill(); txt(hh, -304 + i * 152, 81, 32, on ? "#fff" : GRAY, 700); });
+    txt("Por horas seguidas, el daño se acumula · NIOSH", 0, 165, 30, GRAY, 600);
+  });
+  const ke = clamp((lt - 0.5) / 0.4), td = wt("dañar.", sc.s) - sc.s, hurt = lt > td ? 0.5 + 0.5 * Math.sin(lt * 8) : 0;
+  if (hurt) glow(540, 1400, 360, "rgba(255,60,60,0.55)", hurt);
+  pic("oreja.png", 540 + (lt > td ? Math.sin(t * 50) * 4 : 0), 1420, 420, { a: easeOut(ke) * a });
+  waves(150, 1420, t, { dir: 1, len: 260, col: "255,255,255", a: 0.6 * ke });
+  if (lt > td) callout(540, 1700, "El oído se empieza a dañar", clamp((lt - td) / 0.3), { size: 40, bg: "#ff4d4d", col: "#fff" });
+  ctx.globalAlpha = 1;
+};
+SH.pito = (t, lt, sc, a) => {
+  ctx.globalAlpha = a;
+  pic("oreja.png", 470 + Math.sin(t * 55) * 3, 1100, 560, { a });
+  ctx.save(); for (let i = 0; i < 4; i++) { const k = ((lt * 1.1) + i / 4) % 1; ctx.strokeStyle = `rgba(255,200,90,${(1 - k) * a})`; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(600, 1080, 70 + k * 360, -0.6, 0.6); ctx.stroke(); } ctx.restore();
+  const tp = wt("pito", sc.s) - sc.s; callout(540, 1560, "Pitido en los oídos", clamp((lt - tp) / 0.3)); ring(820, 720, 110, 92 / 110, "92 dB", "#ff4d4d", clamp(lt / 0.3));
+  ctx.globalAlpha = 1;
+};
+SH.tapones = (t, lt, sc, a) => {
+  ctx.globalAlpha = a;
+  const k = clamp(lt / 0.5); glow(540, 1150, 420, "rgba(90,220,140,0.35)", k);
+  waves(60, 1150, t, { dir: 1, len: 480, cut: 260, col: "255,255,255", a: 0.7 });
+  ctx.save(); ctx.translate(560, 1150 + (1 - easeOut(k)) * 120 + Math.sin(lt * 2) * 10); ctx.scale(1 - 0.05 * (1 + Math.sin(lt * 2.2)) / 2, 1); pic("tapones.png", 0, 0, 640, { a: easeOut(k) * a, rot: Math.sin(lt * 1.5) * 0.03 }); ctx.restore();
+  const tr = wt("ruido", sc.s) - sc.s, tv = wt("vía.", sc.s) - sc.s, v = lerp(92, 75, easeInOut(clamp((lt - tr) / 0.8)));
+  ring(540, 700, 130, v / 110, Math.round(v) + " dB", v > 85 ? "#ff4d4d" : "#3ccf7a", clamp(lt / 0.3));
+  callout(540, 1500, "✓  Bajan el ruido", clamp((lt - tr) / 0.3), { size: 42 }); callout(540, 1640, "✓  Te dejan oír la vía", clamp((lt - wt("dejan", sc.s) + sc.s) / 0.3), { size: 42 });
+  ctx.globalAlpha = 1;
+};
+SH.intercom = (t, lt, sc, a) => {
+  ctx.globalAlpha = a;
+  const k = clamp(lt / 0.5), hx = 560, hy = 1120 + Math.sin(lt * 1.8) * 10;
+  pic("casco_intercom.png", hx + (1 - easeOut(k)) * 200, hy, 860, { a: easeOut(k) * a, rot: Math.sin(lt * 1.2) * 0.02 });
+  const tb = wt("volumen", sc.s) - sc.s, vv = lerp(1, 0.3, easeInOut(clamp((lt - tb) / 0.6)));
+  waves(hx - 120, 1360, t, { dir: -1, len: 120 + 200 * vv, col: vv > 0.6 ? "255,90,90" : "90,220,140" });
+  card(540, 1640, 760, 170, clamp((lt - 0.3) / 0.4), (w, h) => { txt("Volumen", -260, 0, 40, GRAY, 700); ctx.fillStyle = "#e6e8f0"; rr(-140, -16, 420, 32, 16); ctx.fill(); ctx.fillStyle = vv > 0.6 ? "#ff4d4d" : "#3ccf7a"; rr(-140, -16, 420 * vv, 32, 16); ctx.fill(); ctx.fillStyle = NAVY; ctx.beginPath(); ctx.arc(-140 + 420 * vv, 0, 26, 0, Math.PI * 2); ctx.fill(); });
+  callout(540, 700, "Intercomunicador a volumen bajo", clamp((lt - tb - 0.2) / 0.3), { size: 42 });
+  ctx.globalAlpha = 1;
+};
+function drawCover(spec) { const c = spec.cover; if (!c || c.skip) return; }
+window.renderAt = function (t, dur, groups, spec, opts) {
+  NOW = t; const cover = opts && opts.cover; COVER = !!cover; const scenes = plan(spec, groups, dur);
+  let idx = 0; for (let i = 0; i < scenes.length; i++) if (t >= scenes[i].s) idx = i;
+  const sc = scenes[idx], lt = t - sc.s, prev = idx > 0 ? scenes[idx - 1] : null, X = 0.35, tk = !prev || cover ? 1 : easeInOut(clamp(lt / X));
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = "none";
+  // velocidad y oscurecido del mundo: suaves entre tomas
+  const sp = (s) => (s.speed === undefined ? 1 : s.speed), dm = (s) => (s.dim === undefined ? 0 : s.dim);
+  SPEED = prev ? lerp(sp(prev), sp(sc), tk) : sp(sc); DIM = prev ? lerp(dm(prev), dm(sc), tk) : dm(sc);
+  const z = 1 + 0.03 * Math.sin(t * 0.35); ctx.save(); ctx.translate(540, 960); ctx.scale(z, z); ctx.translate(-540, -960);
+  worldBack(t);
+  const usesRider = (s) => s && s.shot === "ruta";
+  if (usesRider(sc) || (prev && usesRider(prev) && tk < 1)) { /* la moto va sobre la carretera, antes de la baranda delantera */ }
+  if (prev && tk < 1 && usesRider(prev)) SH.ruta(t, t - prev.s, prev, 1 - tk);
+  if (usesRider(sc)) SH.ruta(t, lt, sc, tk);
+  worldFront(t); dust(t, 25);
+  ctx.restore();
+  dim(DIM);
+  if (prev && tk < 1 && !usesRider(prev)) (SH[prev.shot] || (() => {}))(t, t - prev.s, prev, 1 - tk);
+  if (!usesRider(sc)) (SH[sc.shot] || (() => {}))(t, lt, sc, tk);
+  const vg = ctx.createRadialGradient(540, 960, 600, 540, 960, 1300); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,10,0.5)"); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  if (cover) { if (spec.cover && spec.cover.title) { card(540, 560, 900, 330, 1, () => { txt(spec.cover.title[0], 0, -60, 64, NAVY, 800); ctx.fillStyle = ORANGE; rr(-380, 0, 760, 100, 20); ctx.fill(); fitTxt(spec.cover.title[1], 0, 52, 66, "#fff", 720, 800); }); } return; }
+  drawSubs(t, groups, spec);
+  ctx.font = `600 28px ${FONT}`; ctx.textAlign = "center"; ctx.fillStyle = "rgba(255,255,255,0.5)"; ctx.fillText("@bikerproco", 540, 1885);
+};
+</script>
+</body>
+</html>
