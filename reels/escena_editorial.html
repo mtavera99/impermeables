@@ -160,102 +160,131 @@ function iconBubble(x, y, r, k, glyph) { if (k <= 0) return; const s = backOut(c
 function waves(x, y, t, o = {}) { const n = o.n || 4, len = o.len || 380, dir = o.dir || 1, col = o.col || "255,255,255";
   ctx.save(); ctx.lineCap = "round"; for (let i = 0; i < n; i++) { const kk = ((t * (o.spd || 1.2)) + i / n) % 1, d = kk * len, a = (o.cut !== undefined && d > o.cut) ? 0 : (1 - kk) * (o.a || 0.9);
     ctx.strokeStyle = `rgba(${col},${a})`; ctx.lineWidth = 9 - 5 * kk; const r = 50 + d * 0.5; ctx.beginPath(); ctx.arc(x + dir * d - dir * r, y, r, dir > 0 ? -0.55 : Math.PI - 0.55, dir > 0 ? 0.55 : Math.PI + 0.55); ctx.stroke(); } ctx.restore(); }
-// subtítulos editoriales: minúscula, 2 líneas, palabras dichas en blanco, por decir en gris, palabra clave en recuadro naranja
+function drawCover(spec) {}
+// ═════════ Movimiento "de historia" (como la referencia): la animación actúa lo que dice la voz ═════════
+let SCN = [], DIST = 0;
+const spd = (s) => (s.speed === undefined ? 1 : s.speed);
+function speedAt(t) { // velocidad del mundo: la moto acelera, frena y se para según la escena
+  let i = 0; for (let j = 0; j < SCN.length; j++) if (t >= SCN[j].s) i = j; const sc = SCN[i], lt = t - sc.s, pv = i ? spd(SCN[i - 1]) : spd(sc);
+  if (sc.stop) return lerp(pv, 0, easeOut(clamp(lt / 1.4)));
+  return lerp(pv, spd(sc), easeInOut(clamp(lt / 0.5)));
+}
+function distAt(t) { let d = 0; const dt = 1 / 30; for (let x = 0; x < t; x += dt) d += speedAt(x) * Math.min(dt, t - x); return d; }
+function worldBack2(o = {}) { const im = I(WORLD.img); if (!im) return; const sc = H / im.naturalHeight; scrollLayer(ctx, im, DIST * 90, sc, 0, WORLD.split + 0.002); scrollLayer(ctx, im, DIST * 1500, sc, WORLD.split, WORLD.front); }
+function worldFront2() { const im = I(WORLD.img); if (!im) return; const sc = H / im.naturalHeight; scrollLayer(ctx, im, DIST * 1500, sc, WORLD.front, 1); }
+function helmetPos(x, groundY, w) { const s = w / MOTERO.w; return [x - w / 2 + 700 * s, groundY - MOTERO.h * s + 130 * s]; }
+function rider2(t, x, groundY, w, a = 1) {
+  const im = I("motero.png"); if (!im || a <= 0) return; const s = w / MOTERO.w, h = MOTERO.h * s, v = speedAt(t);
+  OFF.width = MOTERO.w; OFF.height = MOTERO.h; OX.clearRect(0, 0, OFF.width, OFF.height); OX.drawImage(im, 0, 0);
+  if (v > 0.05) MOTERO.wheels.forEach(([cx, cy, r]) => { OX.save(); OX.beginPath(); OX.arc(cx, cy, r * 0.8, 0, Math.PI * 2); OX.arc(cx, cy, r * 0.22, 0, Math.PI * 2, true); OX.clip();
+    for (let i = 0; i < 6; i++) { OX.save(); OX.globalAlpha = 0.28 * clamp(v); OX.translate(cx, cy); OX.rotate(DIST * 22 + i * 0.12 * v); OX.translate(-cx, -cy); OX.drawImage(im, 0, 0); OX.restore(); } OX.restore(); });
+  OX.save(); OX.globalCompositeOperation = "source-atop"; OX.fillStyle = "rgba(60,80,160,0.2)"; OX.fillRect(0, 0, OFF.width, OFF.height); OX.restore();
+  const bob = (Math.sin(t * 31) * 2.5 + Math.sin(t * 13) * 2) * clamp(v), top = groundY - h + bob;
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(x, groundY + 4); ctx.scale(1, 0.08); const sg = ctx.createRadialGradient(0, 0, 10, 0, 0, w * 0.55); sg.addColorStop(0, "rgba(0,0,10,0.7)"); sg.addColorStop(1, "rgba(0,0,10,0)"); ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(0, 0, w * 0.55, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(OFF, x - w / 2, top, w, h); ctx.restore();
+}
+function windInto(hx, hy, t, a) { // corrientes de viento que llegan al casco
+  ctx.save(); ctx.lineCap = "round";
+  for (let i = 0; i < 9; i++) { const k = ((t * 1.6) + i / 9) % 1, y0 = hy - 120 + rnd(i) * 240, x0 = W + 60 - k * (W + 60 - hx + 40), len = 160 + rnd(i + 3) * 160;
+    ctx.strokeStyle = `rgba(230,240,255,${a * (k < 0.85 ? 0.75 : (1 - k) * 5)})`; ctx.lineWidth = 4 + rnd(i + 5) * 4;
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.bezierCurveTo(x0 + len * 0.3, y0 - 18, x0 + len * 0.6, y0 + 18, x0 + len, y0); ctx.stroke(); }
+  ctx.restore();
+}
+function spotlight(x, a) { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; const g = ctx.createLinearGradient(0, 900, 0, 1750); g.addColorStop(0, "rgba(255,214,150,0.38)"); g.addColorStop(1, "rgba(255,214,150,0.05)");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x + 260, 880); ctx.lineTo(x + 330, 880); ctx.lineTo(x + 560, 1730); ctx.lineTo(x - 540, 1730); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "rgba(255,214,150,0.22)"; ctx.beginPath(); ctx.ellipse(x, 1715, 560, 60, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+// lista de chequeo que se va armando (como Candado / Guaya / Pijama)
+function checklist(t, spec) { const L = (spec.checklist || []).map(([txt0, w]) => [txt0, wt(w, 0)]).filter(([, tt]) => t >= tt); if (!L.length) return;
+  L.forEach(([tx0, tt], i) => { const k = easeOut((t - tt) / 0.3), y = 560 + i * 78; ctx.save(); ctx.globalAlpha = k; ctx.translate((1 - k) * -40, 0); ctx.font = `700 38px ${FONT}`; const w = ctx.measureText(tx0).width + 110;
+    ctx.fillStyle = "rgba(14,16,34,0.82)"; rr(40, y - 32, w, 64, 20); ctx.fill(); ctx.fillStyle = ORANGE; ctx.beginPath(); ctx.arc(80, y, 20, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(70, y); ctx.lineTo(78, y + 8); ctx.lineTo(91, y - 8); ctx.stroke(); txt(tx0, 112, y + 2, 38, "#fff", 700, "left"); ctx.restore(); }); }
+// subtítulos: cada palabra aparece con desenfoque al decirse; la clave va en recuadro naranja con esquinas de selección
 function drawSubs(t, groups, spec) {
   let g = null; for (let i = 0; i < groups.length; i++) { const nx = groups[i + 1]; if (t >= groups[i].s - 0.05 && (!nx || t < nx.s - 0.05)) { g = groups[i]; break; } }
-  if (!g || t > g.e + 0.5) return; const HL = (spec.hl || []).map(norm), size = 62, gap = 16, maxW = 820;
+  if (!g || t > g.e + 0.5) return; const HL = (spec.hl || []).map(norm), size = 64, gap = 16, maxW = 820;
   ctx.font = `800 ${size}px ${FONT}`; const ws = g.words.map((w) => ctx.measureText(w.w).width);
   const lines = [[]]; let lw = 0; g.words.forEach((w, i) => { if (lw + ws[i] > maxW && lines.at(-1).length) { lines.push([]); lw = 0; } lines.at(-1).push(i); lw += ws[i] + gap; });
-  const y0 = 330 - (lines.length - 1) * 38;
+  const y0 = 330 - (lines.length - 1) * 40;
   lines.forEach((ln, li) => { const tw = ln.reduce((a, i) => a + ws[i] + gap, -gap); let x = 540 - tw / 2;
-    ln.forEach((i) => { const w = g.words[i], said = t >= w.s - 0.03, hl = HL.includes(norm(w.w)), y = y0 + li * 78;
-      if (hl && said) { const p = easeOut((t - w.s) / 0.15); ctx.save(); ctx.fillStyle = ORANGE; ctx.globalAlpha = p; rr(x - 10, y - 40, ws[i] + 20, 80, 12); ctx.fill(); ctx.restore(); }
-      ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = 18; txt(w.w, x, y, size, hl && said ? "#fff" : said ? "#fff" : "rgba(220,224,240,0.55)", 800, "left"); ctx.restore(); x += ws[i] + gap; }); });
+    ln.forEach((i) => { const w = g.words[i], k = clamp((t - w.s + 0.04) / 0.2), hl = HL.includes(norm(w.w)), y = y0 + li * 82;
+      if (k > 0) { ctx.save(); ctx.globalAlpha = k; ctx.filter = k < 1 ? `blur(${(1 - k) * 8}px)` : "none";
+        if (hl) { const p = easeOut(k); ctx.fillStyle = ORANGE; rr(x - 10, y - 42, ws[i] + 20, 84, 10); ctx.fill(); ctx.strokeStyle = "#ffd9b0"; ctx.lineWidth = 3; ctx.stroke();
+          ctx.fillStyle = "#fff"; [[x - 10, y - 42], [x + ws[i] + 10, y - 42], [x - 10, y + 42], [x + ws[i] + 10, y + 42]].forEach(([hx, hy]) => { ctx.beginPath(); ctx.arc(hx, hy, 7 * p, 0, Math.PI * 2); ctx.fill(); }); }
+        ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = 18; txt(w.w, x, y + (1 - k) * 12, size, "#fff", 800, "left"); ctx.restore(); }
+      x += ws[i] + gap; }); });
 }
-// ═════════ Tomas del Reel 47 (ruido del casco) ═════════
-const SH = {};
-SH.ruta = (t, lt, sc, a) => { // motero andando + anillo de dB que sube
-  rider(t, lerp(sc.from || 300, 560, easeOut(clamp(lt / 0.8))), 1700, 860, a);
-  if (sc.ring && !COVER) { const tn = wt("noventa", sc.s) - sc.s, v = lt < tn ? lerp(40, 80, easeOut(clamp(lt / 1.4))) : lerp(80, 92, easeOut(clamp((lt - tn) / 0.5)));
-    ctx.globalAlpha = a; ring(540, 700, 150, v / 110, Math.round(v) + " dB", v >= 85 ? "#ff4d4d" : ORANGE, clamp(lt / 0.3)); callout(540, 900, "A 80 km/h", clamp((lt - 0.4) / 0.3) * a, { size: 40 }); ctx.globalAlpha = 1; }
-  if (sc.cta) { ctx.globalAlpha = a; card(540, 760, 860, 300, clamp(lt / 0.4), (w, h) => { txt("Mándaselo al que", 0, -50, 58, NAVY, 800); ctx.fillStyle = ORANGE; rr(-250, 0, 500, 90, 18); ctx.fill(); txt("llega sordo", 0, 46, 62, "#fff", 800); }); ctx.globalAlpha = 1; }
+// gráfica de barras en tarjeta
+function bars(lt, items, k0) { items.forEach(([lbl, v, col, img], i) => { const k = easeOut(clamp((lt - k0 - i * 0.22) / 0.4)), bx = -330 + i * 220, bh = 360 * (v - 40) / 60 * k;
+  ctx.fillStyle = col; rr(bx - 70, 190 - bh, 140, Math.max(1, bh), 18); ctx.fill(); if (k > 0) { txt(Math.round(40 + (v - 40) * k) + " dB", bx, 150 - bh, 40, NAVY, 800); if (img && k > 0.6) pic(img, bx, 70 - bh, 90, { a: clamp((k - 0.6) / 0.4), shadow: false }); }
+  ctx.save(); ctx.font = `700 30px ${FONT}`; ctx.fillStyle = GRAY; ctx.textAlign = "center"; lbl.split("\n").forEach((l, j) => ctx.fillText(l, bx, 232 + j * 34)); ctx.restore(); }); }
+// ═════════ Tomas del Reel 47 ═════════
+const SH2 = {};
+SH2.ruta = (t, lt, sc) => { // abierta: la moto anda, el viento le entra al casco y el anillo sube
+  const x = sc.from !== undefined ? lerp(sc.from, 560, easeOut(clamp(lt / 0.9))) : 560;
+  worldBack2(); rider2(t, x, 1700, 860); const [hx, hy] = helmetPos(x, 1700, 860); worldFront2();
+  if (sc.wind) windInto(hx + 40, hy, t, clamp(lt / 0.5));
+  if (sc.ring && !COVER) { const tn = wt("noventa", sc.s) - sc.s, v = lt < tn ? lerp(40, 80, easeOut(clamp(lt / 1.6))) : lerp(80, 92, easeOut(clamp((lt - tn) / 0.5)));
+    ring(540, 700, 140, v / 110, Math.round(v) + " dB", v >= 85 ? "#ff4d4d" : ORANGE, clamp(lt / 0.3)); callout(hx + 10, hy - 150, "A 80 km/h", clamp((lt - 0.5) / 0.3), { size: 36, to: [hx + 30, hy - 40] }); }
+  if (sc.cta) card(540, 900, 860, 280, clamp((lt - 0.3) / 0.4), () => { txt("Mándaselo al que", 0, -50, 56, NAVY, 800); ctx.fillStyle = ORANGE; rr(-240, 2, 480, 88, 16); ctx.fill(); txt("llega sordo", 0, 47, 60, "#fff", 800); });
 };
-SH.licuadora = (t, lt, sc, a) => {
-  ctx.globalAlpha = a;
-  card(540, 760, 880, 400, clamp(lt / 0.35), (w, h) => { txt("Ruido dentro del casco", 0, -120, 44, GRAY, 700); txt("≈ 95 dB", 0, 0, 150, NAVY, 800); txt("como una licuadora pegada al oído", 0, 120, 36, GRAY, 600); });
-  const k1 = clamp((lt - 0.35) / 0.4), k2 = clamp((lt - 0.6) / 0.4), sh = Math.sin(t * 70) * 4;
-  pic("casco_intercom.png", 300, 1330 - (1 - easeOut(k1)) * 80, 400, { a: easeOut(k1) * a });
-  txt("=", 540, 1330, 120, "#fff", 800);
-  pic("licuadora.png", 790 + sh, 1330 - (1 - easeOut(k2)) * 80, 290, { a: easeOut(k2) * a, rot: Math.sin(t * 50) * 0.02 });
-  if (k2 >= 1) waves(700, 1330, t, { dir: -1, len: 250, col: "255,170,90" });
-  callout(300, 1600, "Casco a 80 km/h", clamp((lt - 0.6) / 0.3), { size: 36 }); callout(790, 1600, "Licuadora", clamp((lt - 0.8) / 0.3), { size: 36 });
-  ctx.globalAlpha = 1;
+SH2.parada = (t, lt, sc) => { // después del viaje largo la moto frena y se para bajo la luz; pitido
+  worldBack2();  rider2(t, 560, 1700, 860); worldFront2();
+  const [hx, hy] = helmetPos(560, 1700, 860), tp = wt("pito", sc.s) - sc.s;
+  ring(540, 700, 130, clamp(lt / 1.2), Math.round(4 * easeOut(clamp(lt / 1.2))) + " h", ORANGE, clamp(lt / 0.3)); callout(540, 880, "de viaje", clamp((lt - 0.3) / 0.3), { size: 34 });
+  if (lt > tp - 0.1) { const kk = clamp((lt - tp + 0.1) / 0.3); ctx.save(); for (let i = 0; i < 4; i++) { const q = ((lt * 1.4) + i / 4) % 1; ctx.strokeStyle = `rgba(255,200,90,${(1 - q) * kk})`; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(hx, hy, 70 + q * 170, 0, Math.PI * 2); ctx.stroke(); } ctx.restore();
+    callout(hx + 200, hy + 230, "Pitido en los oídos", kk, { size: 40, to: [hx + 30, hy + 30] }); }
 };
-SH.limite = (t, lt, sc, a) => {
-  ctx.globalAlpha = a;
-  card(540, 740, 880, 440, clamp(lt / 0.35), (w, h) => {
-    txt("Límite para el oído", 0, -150, 44, GRAY, 700); txt("85 dB", 0, -40, 150, NAVY, 800);
-    const th = wt("horas,", sc.s) - sc.s, hrs = ["1 h", "2 h", "4 h", "6 h", "8 h"]; // fichas que se llenan como los meses de la referencia
-    hrs.forEach((hh, i) => { const on = lt > th + i * 0.12; ctx.fillStyle = on ? ORANGE : "#e6e8f0"; rr(-370 + i * 152, 50, 132, 60, 14); ctx.fill(); txt(hh, -304 + i * 152, 81, 32, on ? "#fff" : GRAY, 700); });
-    txt("Por horas seguidas, el daño se acumula · NIOSH", 0, 165, 30, GRAY, 600);
-  });
-  const ke = clamp((lt - 0.5) / 0.4), td = wt("dañar.", sc.s) - sc.s, hurt = lt > td ? 0.5 + 0.5 * Math.sin(lt * 8) : 0;
-  if (hurt) glow(540, 1400, 360, "rgba(255,60,60,0.55)", hurt);
-  pic("oreja.png", 540 + (lt > td ? Math.sin(t * 50) * 4 : 0), 1420, 420, { a: easeOut(ke) * a });
-  waves(150, 1420, t, { dir: 1, len: 260, col: "255,255,255", a: 0.6 * ke });
-  if (lt > td) callout(540, 1700, "El oído se empieza a dañar", clamp((lt - td) / 0.3), { size: 40, bg: "#ff4d4d", col: "#fff" });
-  ctx.globalAlpha = 1;
+SH2.barras = (t, lt, sc) => { // tarjeta de barras: ¿qué tan fuerte suena?
+  worldBack2(); rider2(t, 560, 1700, 860); worldFront2(); dim(0.55 * clamp(lt / 0.3));
+  card(540, 1050, 920, 780, clamp(lt / 0.35), () => { txt("¿Qué tan fuerte suena?", 0, -300, 50, NAVY, 800);
+    bars(lt, [["Conversación", 60, "#d5d9e4"], ["Tráfico\nde ciudad", 80, "#d5d9e4"], ["Viento en\nel casco", 90, ORANGE], ["Licuadora", 95, "#ff4d4d", "licuadora.png"]], 0.25);
+    txt("Valores aproximados", 0, 330, 28, GRAY, 600); });
 };
-SH.pito = (t, lt, sc, a) => {
-  ctx.globalAlpha = a;
-  pic("oreja.png", 470 + Math.sin(t * 55) * 3, 1100, 560, { a });
-  ctx.save(); for (let i = 0; i < 4; i++) { const k = ((lt * 1.1) + i / 4) % 1; ctx.strokeStyle = `rgba(255,200,90,${(1 - k) * a})`; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(600, 1080, 70 + k * 360, -0.6, 0.6); ctx.stroke(); } ctx.restore();
-  const tp = wt("pito", sc.s) - sc.s; callout(540, 1560, "Pitido en los oídos", clamp((lt - tp) / 0.3)); ring(820, 720, 110, 92 / 110, "92 dB", "#ff4d4d", clamp(lt / 0.3));
-  ctx.globalAlpha = 1;
+SH2.horas = (t, lt, sc) => {
+  worldBack2(); rider2(t, 560, 1700, 860); worldFront2(); dim(0.6);
+  card(540, 760, 880, 440, clamp(lt / 0.35), () => { txt("Límite para el oído", 0, -150, 44, GRAY, 700); txt("85 dB", 0, -40, 150, NAVY, 800);
+    const th = wt("horas,", sc.s) - sc.s; ["1 h", "2 h", "4 h", "6 h", "8 h"].forEach((hh, i) => { const on = lt > th + i * 0.14; ctx.fillStyle = on ? ORANGE : "#e6e8f0"; rr(-370 + i * 152, 50, 132, 60, 14); ctx.fill(); txt(hh, -304 + i * 152, 81, 32, on ? "#fff" : GRAY, 700); });
+    txt("Por horas seguidas, el daño se acumula · NIOSH", 0, 165, 30, GRAY, 600); });
+  const td = wt("dañar.", sc.s) - sc.s, ke = clamp((lt - 0.5) / 0.4), hurt = lt > td ? 0.5 + 0.5 * Math.sin(lt * 8) : 0;
+  if (hurt) glow(540, 1400, 340, "rgba(255,60,60,0.5)", hurt);
+  pic("oreja.png", 540 + (lt > td ? Math.sin(t * 50) * 4 : 0), 1400, 380, { a: easeOut(ke) });
+  if (lt > td) callout(540, 1680, "El oído se empieza a dañar", clamp((lt - td) / 0.3), { size: 40, bg: "#ff4d4d", col: "#fff" });
 };
-SH.tapones = (t, lt, sc, a) => {
-  ctx.globalAlpha = a;
-  const k = clamp(lt / 0.5); glow(540, 1150, 420, "rgba(90,220,140,0.35)", k);
-  waves(60, 1150, t, { dir: 1, len: 480, cut: 260, col: "255,255,255", a: 0.7 });
-  ctx.save(); ctx.translate(560, 1150 + (1 - easeOut(k)) * 120 + Math.sin(lt * 2) * 10); ctx.scale(1 - 0.05 * (1 + Math.sin(lt * 2.2)) / 2, 1); pic("tapones.png", 0, 0, 640, { a: easeOut(k) * a, rot: Math.sin(lt * 1.5) * 0.03 }); ctx.restore();
-  const tr = wt("ruido", sc.s) - sc.s, tv = wt("vía.", sc.s) - sc.s, v = lerp(92, 75, easeInOut(clamp((lt - tr) / 0.8)));
-  ring(540, 700, 130, v / 110, Math.round(v) + " dB", v > 85 ? "#ff4d4d" : "#3ccf7a", clamp(lt / 0.3));
-  callout(540, 1500, "✓  Bajan el ruido", clamp((lt - tr) / 0.3), { size: 42 }); callout(540, 1640, "✓  Te dejan oír la vía", clamp((lt - wt("dejan", sc.s) + sc.s) / 0.3), { size: 42 });
-  ctx.globalAlpha = 1;
+function closeBg(t, zoom) { ctx.save(); ctx.filter = "blur(12px)"; ctx.translate(540, 1300); ctx.scale(zoom, zoom); ctx.translate(-540, -1300); worldBack2(); worldFront2(); ctx.restore(); ctx.filter = "none"; dim(0.35); }
+SH2.tapones = (t, lt, sc) => { // plano cercano del casco: los tapones entran y el medidor baja
+  closeBg(t, 1.7); const k = easeOut(clamp(lt / 0.5)), cx = 470, cy = 1180;
+  pic("casco_intercom.png", cx - (1 - k) * 200, cy + Math.sin(lt * 1.6) * 8, 820, { a: k });
+  const kp = clamp((lt - 0.3) / 0.9), px = lerp(1150, 520, easeInOut(kp)), py = lerp(980, 1150, easeInOut(kp)) - Math.sin(kp * Math.PI) * 120;
+  pic("tapones.png", px, py, lerp(420, 230, kp), { rot: (1 - kp) * 0.6 });
+  if (kp >= 1) { const q = clamp((lt - 1.2) / 0.5); ctx.save(); ctx.strokeStyle = `rgba(90,220,140,${1 - q})`; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(520, 1150, 60 + q * 160, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
+  waves(-20, 1150, t, { dir: 1, len: 520, cut: 330, col: "255,255,255", a: 0.6 });
+  const tr = wt("ruido", sc.s) - sc.s, v = lerp(92, 75, easeInOut(clamp((lt - tr) / 0.8)));
+  ring(860, 760, 120, v / 110, Math.round(v) + " dB", v > 85 ? "#ff4d4d" : "#3ccf7a", clamp(lt / 0.3));
+  callout(540, 1560, "✓  Bajan el ruido", clamp((lt - tr) / 0.3), { size: 40 }); callout(540, 1690, "✓  Te dejan oír la vía", clamp((lt - wt("dejan", sc.s) + sc.s) / 0.3), { size: 40 });
 };
-SH.intercom = (t, lt, sc, a) => {
-  ctx.globalAlpha = a;
-  const k = clamp(lt / 0.5), hx = 560, hy = 1120 + Math.sin(lt * 1.8) * 10;
-  pic("casco_intercom.png", hx + (1 - easeOut(k)) * 200, hy, 860, { a: easeOut(k) * a, rot: Math.sin(lt * 1.2) * 0.02 });
-  const tb = wt("volumen", sc.s) - sc.s, vv = lerp(1, 0.3, easeInOut(clamp((lt - tb) / 0.6)));
-  waves(hx - 120, 1360, t, { dir: -1, len: 120 + 200 * vv, col: vv > 0.6 ? "255,90,90" : "90,220,140" });
-  card(540, 1640, 760, 170, clamp((lt - 0.3) / 0.4), (w, h) => { txt("Volumen", -260, 0, 40, GRAY, 700); ctx.fillStyle = "#e6e8f0"; rr(-140, -16, 420, 32, 16); ctx.fill(); ctx.fillStyle = vv > 0.6 ? "#ff4d4d" : "#3ccf7a"; rr(-140, -16, 420 * vv, 32, 16); ctx.fill(); ctx.fillStyle = NAVY; ctx.beginPath(); ctx.arc(-140 + 420 * vv, 0, 26, 0, Math.PI * 2); ctx.fill(); });
-  callout(540, 700, "Intercomunicador a volumen bajo", clamp((lt - tb - 0.2) / 0.3), { size: 42 });
-  ctx.globalAlpha = 1;
+SH2.intercom = (t, lt, sc) => { // misma toma: la cámara se acerca al intercomunicador
+  closeBg(t, 1.7); const z = lerp(1, 1.45, easeInOut(clamp(lt / 1.2))), dx = 200, dy = 1330; // punto del intercom en pantalla
+  ctx.save(); ctx.translate(dx, dy); ctx.scale(z, z); ctx.translate(-dx, -dy); pic("casco_intercom.png", 470, 1180 + Math.sin(lt * 1.6) * 8, 820); ctx.restore();
+  const tb = wt("mantenlo", sc.s) - sc.s + 0.3, vv = lerp(1, 0.3, easeInOut(clamp((lt - tb) / 0.6)));
+  waves(dx + 40, dy, t, { dir: -1, len: 80 + 200 * vv, col: vv > 0.6 ? "255,90,90" : "90,220,140" });
+  iconBubble(dx + 250, dy - 230, 70, clamp((lt - 0.4) / 0.3), (r) => { ctx.fillStyle = NAVY; ctx.beginPath(); ctx.moveTo(-30, -14); ctx.lineTo(-10, -14); ctx.lineTo(12, -34); ctx.lineTo(12, 34); ctx.lineTo(-10, 14); ctx.lineTo(-30, 14); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = NAVY; ctx.lineWidth = 6; ctx.lineCap = "round"; for (let i = 0; i < (vv > 0.6 ? 2 : 1); i++) { ctx.beginPath(); ctx.arc(14, 0, 22 + i * 16, -0.7, 0.7); ctx.stroke(); } });
+  callout(dx + 250, dy - 110, "Volumen bajo", clamp((lt - tb) / 0.3), { size: 40 });
+  card(540, 1690, 760, 150, clamp((lt - 0.3) / 0.4), () => { txt("Volumen", -260, 0, 38, GRAY, 700); ctx.fillStyle = "#e6e8f0"; rr(-140, -15, 420, 30, 15); ctx.fill(); ctx.fillStyle = vv > 0.6 ? "#ff4d4d" : "#3ccf7a"; rr(-140, -15, 420 * vv, 30, 15); ctx.fill(); ctx.fillStyle = NAVY; ctx.beginPath(); ctx.arc(-140 + 420 * vv, 0, 24, 0, Math.PI * 2); ctx.fill(); });
 };
-function drawCover(spec) { const c = spec.cover; if (!c || c.skip) return; }
 window.renderAt = function (t, dur, groups, spec, opts) {
-  NOW = t; const cover = opts && opts.cover; COVER = !!cover; const scenes = plan(spec, groups, dur);
+  NOW = t; const cover = opts && opts.cover; COVER = !!cover; const scenes = plan(spec, groups, dur); SCN = scenes; DIST = distAt(t);
   let idx = 0; for (let i = 0; i < scenes.length; i++) if (t >= scenes[i].s) idx = i;
-  const sc = scenes[idx], lt = t - sc.s, prev = idx > 0 ? scenes[idx - 1] : null, X = 0.35, tk = !prev || cover ? 1 : easeInOut(clamp(lt / X));
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = "none";
-  // velocidad y oscurecido del mundo: suaves entre tomas
-  const sp = (s) => (s.speed === undefined ? 1 : s.speed), dm = (s) => (s.dim === undefined ? 0 : s.dim);
-  SPEED = prev ? lerp(sp(prev), sp(sc), tk) : sp(sc); DIM = prev ? lerp(dm(prev), dm(sc), tk) : dm(sc);
-  const z = 1 + 0.03 * Math.sin(t * 0.35); ctx.save(); ctx.translate(540, 960); ctx.scale(z, z); ctx.translate(-540, -960);
-  worldBack(t);
-  const usesRider = (s) => s && s.shot === "ruta";
-  if (usesRider(sc) || (prev && usesRider(prev) && tk < 1)) { /* la moto va sobre la carretera, antes de la baranda delantera */ }
-  if (prev && tk < 1 && usesRider(prev)) SH.ruta(t, t - prev.s, prev, 1 - tk);
-  if (usesRider(sc)) SH.ruta(t, lt, sc, tk);
-  worldFront(t); dust(t, 25);
-  ctx.restore();
-  dim(DIM);
-  if (prev && tk < 1 && !usesRider(prev)) (SH[prev.shot] || (() => {}))(t, t - prev.s, prev, 1 - tk);
-  if (!usesRider(sc)) (SH[sc.shot] || (() => {}))(t, lt, sc, tk);
+  const sc = scenes[idx], lt = t - sc.s, prev = idx > 0 ? scenes[idx - 1] : null;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = "none"; ctx.fillStyle = "#0b0f22"; ctx.fillRect(0, 0, W, H);
+  // corte: plano cercano entra con un empujón de cámara y desenfoque; el resto con fundido corto
+  const cut = prev && !cover && lt < 0.3 && !sc.cont, ck = easeOut(clamp(lt / 0.3));
+  ctx.save(); if (cut) { const z = sc.close ? lerp(1.25, 1, ck) : lerp(0.92, 1, ck); ctx.translate(540, 960); ctx.scale(z, z); ctx.translate(-540, -960); ctx.filter = `blur(${(1 - ck) * 10}px)`; }
+  (SH2[sc.shot] || (() => {}))(t, lt, sc); ctx.restore(); ctx.filter = "none";
+  if (cut) { ctx.fillStyle = `rgba(11,15,34,${(1 - ck) * 0.6})`; ctx.fillRect(0, 0, W, H); }
   const vg = ctx.createRadialGradient(540, 960, 600, 540, 960, 1300); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,10,0.5)"); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
-  if (cover) { if (spec.cover && spec.cover.title) { card(540, 560, 900, 330, 1, () => { txt(spec.cover.title[0], 0, -60, 64, NAVY, 800); ctx.fillStyle = ORANGE; rr(-380, 0, 760, 100, 20); ctx.fill(); fitTxt(spec.cover.title[1], 0, 52, 66, "#fff", 720, 800); }); } return; }
-  drawSubs(t, groups, spec);
+  if (cover) { if (spec.cover && spec.cover.title) card(540, 560, 900, 330, 1, () => { txt(spec.cover.title[0], 0, -60, 64, NAVY, 800); ctx.fillStyle = ORANGE; rr(-380, 0, 760, 100, 20); ctx.fill(); fitTxt(spec.cover.title[1], 0, 52, 66, "#fff", 720, 800); }); return; }
+  checklist(t, spec); drawSubs(t, groups, spec);
   ctx.font = `600 28px ${FONT}`; ctx.textAlign = "center"; ctx.fillStyle = "rgba(255,255,255,0.5)"; ctx.fillText("@bikerproco", 540, 1885);
 };
 </script>
