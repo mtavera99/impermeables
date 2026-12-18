@@ -34,6 +34,7 @@
   - Medellín …5712 (anticipado): falta dirección.
   - Bogotá radios …0790: el cliente está decidiendo si suma intercomunicadores; no se emitió para no mandar dos paquetes.
   - Quibdó 4 radios (falta manzana) y Yalí (dirección incompleta).
+  - Para el próximo despacho (orden del dueño): anticipado Medellín El Poblado (2 V10, $117.000 verificado, NONE, sin recaudo), Riohacha (impermeable 2XL roja $85.000, Envía PLUS), La Calera y Bogotá radios …0790 (solo radios).
   - Entraron después del corte: 2 de Quibdó (radios, uno a la oficina principal Inter).
 
 ## Limpieza del panel (2026-12-17 18:40, Claude Code)
