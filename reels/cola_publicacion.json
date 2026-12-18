@@ -253,5 +253,89 @@
     "estado": "aprobado",
     "aprobado_por": "dueño 2026-12-17 (estilo caricatura tipo La Casa del Motero)",
     "version": "caricatura"
+  },
+  {
+    "video": "renders/reel48_de_que_pais_es_tu_moto.mp4",
+    "caption": "renders/reel48_de_que_pais_es_tu_moto_caption.txt",
+    "estado": "aprobado",
+    "aprobado_por": "dueño 2026-12-17 (parrilla 48–59, estilo caricatura)",
+    "version": "caricatura"
+  },
+  {
+    "video": "renders/reel49_frio_mojado.mp4",
+    "caption": "renders/reel49_frio_mojado_caption.txt",
+    "estado": "aprobado",
+    "aprobado_por": "dueño 2026-12-17 (parrilla 48–59, estilo caricatura)",
+    "version": "caricatura"
+  },
+  {
+    "video": "renders/reel50_velocimetro_miente.mp4",
+    "caption": "renders/reel50_velocimetro_miente_caption.txt",
+    "estado": "aprobado",
+    "aprobado_por": "dueño 2026-12-17 (parrilla 48–59, estilo caricatura)",
+    "version": "caricatura"
+  },
+  {
+    "video": "renders/reel51_por_que_existe_el_casco.mp4",
+    "caption": "renders/reel51_por_que_existe_el_casco_caption.txt",
+    "estado": "aprobado",
+    "aprobado_por": "dueño 2026-12-17 (parrilla 48–59, estilo caricatura)",
+    "version": "caricatura"
+  },
+  {
+    "video": "renders/reel52_celular_33_metros.mp4",
+    "caption": "renders/reel52_celular_33_metros_caption.txt",
+    "estado": "aprobado",
+    "aprobado_por": "dueño 2026-12-17 (parrilla 48–59, estilo caricatura)",
+    "version": "caricatura"
+  },
+  {
+    "video": "renders/reel53_reserva.mp4",
+    "caption": "renders/reel53_reserva_caption.txt",
+    "estado": "aprobado",
+    "aprobado_por": "dueño 2026-12-17 (parrilla 48–59, estilo caricatura)",
+    "version": "caricatura"
+  },
+  {
+    "video": "renders/reel54_peaje_motos.mp4",
+    "caption": "renders/reel54_peaje_motos_caption.txt",
+    "estado": "aprobado",
+    "aprobado_por": "dueño 2026-12-17 (parrilla 48–59, estilo caricatura)",
+    "version": "caricatura"
+  },
+  {
+    "video": "renders/reel55_radios_sin_senal.mp4",
+    "caption": "renders/reel55_radios_sin_senal_caption.txt",
+    "estado": "aprobado",
+    "aprobado_por": "dueño 2026-12-17 (parrilla 48–59, estilo caricatura)",
+    "version": "caricatura"
+  },
+  {
+    "video": "renders/reel56_fecha_llanta.mp4",
+    "caption": "renders/reel56_fecha_llanta_caption.txt",
+    "estado": "aprobado",
+    "aprobado_por": "dueño 2026-12-17 (parrilla 48–59, estilo caricatura)",
+    "version": "caricatura"
+  },
+  {
+    "video": "renders/reel57_moto_400kmh.mp4",
+    "caption": "renders/reel57_moto_400kmh_caption.txt",
+    "estado": "aprobado",
+    "aprobado_por": "dueño 2026-12-17 (parrilla 48–59, estilo caricatura)",
+    "version": "caricatura"
+  },
+  {
+    "video": "renders/reel58_aguacero_carretera.mp4",
+    "caption": "renders/reel58_aguacero_carretera_caption.txt",
+    "estado": "aprobado",
+    "aprobado_por": "dueño 2026-12-17 (parrilla 48–59, estilo caricatura)",
+    "version": "caricatura"
+  },
+  {
+    "video": "renders/reel59_parquear_en_loma.mp4",
+    "caption": "renders/reel59_parquear_en_loma_caption.txt",
+    "estado": "aprobado",
+    "aprobado_por": "dueño 2026-12-17 (parrilla 48–59, estilo caricatura)",
+    "version": "caricatura"
   }
 ]

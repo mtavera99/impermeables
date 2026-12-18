@@ -1,7 +1,16 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-17 20:10 (COT)
+**Última actualización:** 2026-12-17 22:30 (COT)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
+
+## Reels: parrilla 48–59 en caricatura, aprobada y en cola (2026-12-17 noche, Claude Code)
+- **El dueño aprobó los 12** ("muy chimba, buenos guiones"). Regla: el estilo caricatura queda fijo y solo se mejora con detalles pequeños, sin salirse de él.
+- **Cómo está armado:**
+  - Motor `reels/escena_toon.html`: cada Reel tiene su `reels/toon/rNN.js`, y sus cortes y SFX van en `reels/escenas_toon.js`.
+  - Los textos de voz están en `reels/specs_toon.js`; se renderiza con `--spec=t_<clave>`.
+  - Ojo: los nombres de escena `SH.*` no se pueden repetir entre archivos.
+- **Cola:** los 12 van detrás del 47 a 3 por día; se publican desde el viernes 18 a las 12:30 hasta el lunes 21. La media ya está en `reels-media`.
+- **Banco:** se acaba el lunes 21. La parrilla 60+ se prepara el domingo 20 (investigar redes primero).
 
 ## Reels: formato nuevo con imágenes de Gemini (2026-12-17 noche, Claude Code)
 - **Aprobado por el dueño:** los Reels dejan las figuras planas y pasan a usar imágenes generadas en **Gemini web con la cuenta mtavera99 en Chrome** (no por la API). Motor: `reels/escena_img.html` + `reels/specs_img.js`; imágenes en `reels/img_gemini/`; recorte de fondo magenta o verde con `node reels/img_gemini/recortar.js entrada.png salida.png`. La voz se reusa (`audioFrom` + `--reuse-audio`).
