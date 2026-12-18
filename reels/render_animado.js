@@ -790,6 +790,7 @@ Object.assign(SPECS, require("./specs_vectoriales.js")); // estilo vectorial apr
 Object.assign(SPECS, require("./specs_ads.js"));
 Object.assign(SPECS, require("./specs_parrilla.js")); // parrilla 36–47 (escenas de pantalla completa)
 Object.assign(SPECS, require("./specs_img.js")); // reels con imágenes de Gemini (dic-2026)
+Object.assign(SPECS, require("./specs_toon.js")); // parrilla 48–59 estilo caricatura (dic-2026)
 
 // Une palabras habladas en una sola palabra de subtítulo ("ochenta kilómetros por hora" → "80 km/h")
 function applyMerges(words, merges) {
@@ -1188,6 +1189,8 @@ async function main() {
     ? (await page.evaluate(({ dur, groups, spec }) => window.sceneMids(dur, groups, spec), { dur, groups, spec: SPEC }))
         .map(([lbl, t], i) => [String(i + 1).padStart(2, "0") + "_" + lbl, t / dur])
     : SPEC.previews;
+  const gridN = parseInt((process.argv.find((a) => a.startsWith("--grid=")) || "").split("=")[1] || "0", 10);
+  if (gridN) { previews.length = 0; for (let i = 0; i < gridN; i++) previews.push(["g" + String(i).padStart(2, "0"), (i + 0.5) / gridN]); }
   for (const [lbl, frac] of (process.argv.includes("--cover-only") ? [] : previews)) {
     const b64 = await page.evaluate(
       ({ t, dur, groups, spec }) => {
