@@ -26,6 +26,7 @@
 - **Clientes:** 73/73 (40 + 33; un timeout del panel cortó la parte 2 tras 5 envíos y se retomó sin duplicar). Panel conciliado: "Todo cuadra".
 - **Neiva …2530** salió con el nombre repetido como apellido.
 - **Pereira anticipado ($77.000, pago confirmado por el dueño):** salió aparte, Coordinadora 64532859521, NONE y sin recaudo, manifiesto `MAN-2026-1218-8A226C`. La clienta no dio celular: va con el teléfono del remitente y la nota de entregar en portería. Impresión y guía a la clienta ok.
+- **Reposición por error de bodega (18-dic):** Envigado …0550 pidió 6 Q58 (guía 64532853940, $411.800 pagados) y bodega mandó 2. Se emitió la guía Coordinadora 64532859713 con las 4 faltantes, SIN recaudo y NONE (flete a cargo de BikerPro), manifiesto `MAN-2026-1218-B8C50B`. Impresión 4 ok y aviso a la clienta por Instagram.
 - **Recordatorios 18-dic 4:31 p. m.** a los 9 que esperan dato (regla: se anula a los 3 días desde nuestro primer mensaje pidiendo el dato).
 - **Anulados (5):** Medellín …0570 (pedido del 14-dic, sin respuesta desde el 16), duplicado de Necoclí, y 3 cancelados por el cliente: Cali …6957, Venecia y Villavicencio …7615.
 - **Quedan 12 en Despachar:**
