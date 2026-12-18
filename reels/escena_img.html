@@ -30,7 +30,7 @@ const YEL = "#ffd23f", ORG = "#ff8a3d", GRN = "#3ee07a", RED = "#ff5a5f", INK = 
 // ───────── Imágenes ─────────
 const IMGS = {}, DIR = "img_gemini/";
 const ASSETS = ["fondo_showroom.jpg", "ns200.png", "duke200.png", "bandera_india.png", "bandera_austria.png", "corona.png", "mapa_colombia.png", "caballo.png",
-  "fondo_carretera.jpg", "motero.png", "licuadora.png", "oreja.png", "tapones.png", "casco_intercom.png"];
+  "fondo_carretera.jpg", "fondo_lateral.jpg", "motero.png", "licuadora.png", "oreja.png", "tapones.png", "casco_intercom.png"];
 const load = (src) => new Promise((res) => { if (IMGS[src]) return res(); const im = new Image(); im.onload = im.onerror = () => res(); im.src = src; IMGS[src] = im; });
 window.preloadImgs = (list) => Promise.all([...list, ...ASSETS.map((n) => DIR + n)].map(load));
 const I = (n) => { const im = IMGS[DIR + n]; return im && im.naturalWidth ? im : null; };
@@ -304,8 +304,58 @@ SHOTS.mandalo = (t, lt, sc) => {
   block("AL QUE LLEGA SORDO", 540, 700, 92, YEL, INK, backOut(clamp((lt - 0.3) / 0.25)), -0.03);
 };
 
+
+// ───── Moto andando por la carretera (vista lateral): fondo en paralaje con barrido, llantas girando, sombra y luz ─────
+const OFF = document.createElement("canvas"), OX = OFF.getContext("2d");
+const OFF2 = document.createElement("canvas"), OX2 = OFF2.getContext("2d");
+const MOTERO = { w: 1400, h: 1164, wheels: [[230, 950, 205], [1190, 960, 195]] };
+function scrollLayer(c, im, off, sc) { // imagen repetida en espejo para que no se note la unión
+  const w = im.naturalWidth * sc, h = im.naturalHeight * sc; let x0 = -(((off % (2 * w)) + 2 * w) % (2 * w));
+  for (let k = 0, x = x0; x < W; k++, x += w) { c.save(); if (k % 2) { c.translate(x + w, 0); c.scale(-1, 1); c.drawImage(im, 0, 0, w, h); } else c.drawImage(im, x, 0, w, h); c.restore(); }
+}
+function roadSide(t, speed = 1) {
+  const im = I("fondo_lateral.jpg"); if (!im) return; const sc = H / im.naturalHeight;
+  scrollLayer(ctx, im, t * 260 * speed, sc); // montañas: lentas
+  OFF2.width = W; OFF2.height = H; OX2.clearRect(0, 0, W, H);
+  for (let i = 0; i < 5; i++) { OX2.globalAlpha = i ? 0.3 : 1; scrollLayer(OX2, im, t * 2300 * speed + i * 38 * speed, sc); } // asfalto y baranda: rápidos con barrido
+  OX2.globalAlpha = 1; OX2.globalCompositeOperation = "destination-in"; const g = OX2.createLinearGradient(0, 1180, 0, 1300); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,1)"); OX2.fillStyle = g; OX2.fillRect(0, 0, W, H); OX2.globalCompositeOperation = "source-over";
+  ctx.drawImage(OFF2, 0, 0);
+  ctx.fillStyle = "rgba(5,8,18,0.18)"; ctx.fillRect(0, 0, W, H);
+}
+function riderOnRoad(t, x, groundY, w) {
+  const im = I("motero.png"); if (!im) return; const s = w / MOTERO.w, h = MOTERO.h * s;
+  OFF.width = MOTERO.w; OFF.height = MOTERO.h; OX.clearRect(0, 0, OFF.width, OFF.height); OX.drawImage(im, 0, 0);
+  // llantas girando: copias rotadas en la zona de los rayos
+  MOTERO.wheels.forEach(([cx, cy, r]) => { OX.save(); OX.beginPath(); OX.arc(cx, cy, r * 0.8, 0, Math.PI * 2); OX.arc(cx, cy, r * 0.22, 0, Math.PI * 2, true); OX.clip();
+    for (let i = 0; i < 6; i++) { OX.save(); OX.globalAlpha = 0.28; OX.translate(cx, cy); OX.rotate(t * 25 + i * 0.12); OX.translate(-cx, -cy); OX.drawImage(im, 0, 0); OX.restore(); } OX.restore(); });
+  // luz del atardecer: contraluz cálido arriba a la izquierda y sombra abajo
+  OX.save(); OX.globalCompositeOperation = "source-atop"; const g = OX.createLinearGradient(0, 0, OFF.width * 0.6, OFF.height);
+  g.addColorStop(0, "rgba(255,150,60,0.28)"); g.addColorStop(0.5, "rgba(255,120,40,0.06)"); g.addColorStop(1, "rgba(10,10,30,0.25)"); OX.fillStyle = g; OX.fillRect(0, 0, OFF.width, OFF.height); OX.restore();
+  const bob = Math.sin(t * 31) * 3 + Math.sin(t * 13) * 2, top = groundY - h + bob;
+  // sombra de contacto en el asfalto
+  ctx.save(); ctx.translate(x, groundY + 6); ctx.scale(1, 0.09); const sg = ctx.createRadialGradient(0, 0, 10, 0, 0, w * 0.55); sg.addColorStop(0, "rgba(0,0,0,0.75)"); sg.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(0, 0, w * 0.55, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.translate(x, top + h / 2); ctx.rotate(Math.sin(t * 7) * 0.004); ctx.drawImage(OFF, -w / 2, -h / 2, w, h); ctx.restore();
+  // viento y polvo que salen de las llantas
+  ctx.save(); ctx.strokeStyle = "rgba(255,240,220,0.35)"; ctx.lineCap = "round"; for (let i = 0; i < 10; i++) { const yy = groundY - 20 - rnd(i) * 60, len = 80 + rnd(i + 2) * 160, xx = x - w / 2 - ((t * 1800 + rnd(i + 1) * 900) % 900); ctx.lineWidth = 3 + rnd(i + 3) * 4; ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx - len, yy); ctx.stroke(); } ctx.restore();
+}
+SHOTS.viento = (t, lt, sc) => {
+  roadSide(t);
+  const x = lerp(250, 560, easeOut(clamp(lt / 0.6)));
+  riderOnRoad(t, x, 1700, 900);
+  const tn = wt("noventa", sc.s) - sc.s, v = lt < tn ? lerp(50, 80, easeOut(clamp(lt / 1.2))) : lerp(80, 92, easeOut(clamp((lt - tn) / 0.4)));
+  gauge(840, 1010, 130, v, backOut(clamp(lt / 0.3)));
+  bigText("EL VIENTO EN TU CASCO", 540, 470, 96, "#fff", backOut(clamp(lt / 0.12 + 0.35)));
+  block("TE ESTÁ DEJANDO SORDO", 540, 610, 92, RED, "#fff", backOut(clamp((lt - 0.25) / 0.2)), -0.03);
+};
+SHOTS.mandalo = (t, lt, sc) => {
+  roadSide(t);
+  riderOnRoad(t, lerp(-300, 540, easeOut(clamp(lt / 0.5))), 1700, 900);
+  bigText("MÁNDASELO", 540, 520, 130, "#fff", backOut(clamp(lt / 0.25)));
+  block("AL QUE LLEGA SORDO", 540, 680, 92, YEL, INK, backOut(clamp((lt - 0.3) / 0.25)), -0.03);
+};
+
 function drawCover(spec) {
-  const c = spec.cover; if (!c) return;
+  const c = spec.cover; if (!c || c.skip) return;
   bigText(c.top, 540, (c.y || 640) - 120, 110, "#fff"); block(c.bottom, 540, (c.y || 640) + 40, 120, c.color || ORG, c.fg || INK, 1, -0.03);
 }
 window.renderAt = function (t, dur, groups, spec, opts) {

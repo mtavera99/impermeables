@@ -21,9 +21,9 @@ module.exports = {
 module.exports.img_ruido = {
   html: "escena_img.html", slug: "reel47_ruido_casco_IMG", audioFrom: "reel47_ruido_casco", tempo: 1.05, previews: "auto",
   merge: [], maxExtra: 20,
-  cover: { top: "EL VIENTO EN TU CASCO", bottom: "TE ESTÁ DEJANDO SORDO", color: "#ff5a5f", fg: "#fff", y: 640, scene: 0, at: 0.8 },
+  cover: { skip: true, scene: 0, at: 0.8 },
   scenes: [
-    { img: "img_gemini/fondo_carretera.jpg", shot: "viento", shake: ["decibeles."], sfx: [["whoosh", 0, 0.5], ["impact", "noventa", 0.7], ["buzz", "noventa", 0.25]] },
+    { img: "img_gemini/fondo_lateral.jpg", shot: "viento", shake: ["decibeles."], sfx: [["whoosh", 0, 0.5], ["impact", "noventa", 0.7], ["buzz", "noventa", 0.25]] },
     { cue: "licuadora", shot: "licuadora", shake: [0.45], sfx: [["buzz", 0.2, 0.35], ["impact", 0.4, 0.6]] },
     { cue: "ochenta#2", shot: "oreja", shake: ["dañar."], sfx: [["impact", 0.05, 0.5], ["pop", "horas,", 0.4], ["impact", "dañar.", 0.6]] },
     { cue: "pito", shot: "pito", sfx: [["ding", 0.1, 0.5]] },
