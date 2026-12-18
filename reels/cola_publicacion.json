@@ -250,9 +250,12 @@
   {
     "video": "renders/reel47_ruido_casco_TOON.mp4",
     "caption": "renders/reel47_ruido_casco_TOON_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-17 (estilo caricatura tipo La Casa del Motero)",
-    "version": "caricatura"
+    "version": "caricatura",
+    "publicado_en": "2026-12-18T11:36:20.028Z",
+    "ig": "https://www.instagram.com/reel/DhFqLJ2xZ_v/",
+    "fb": "https://www.facebook.com/reel/1200383129188514"
   },
   {
     "video": "renders/reel48_de_que_pais_es_tu_moto.mp4",
