@@ -59,7 +59,11 @@
   - Se respondió a `10` interesados en comprar que nadie había contestado, con la lista de precios.
   - Cambio pendiente que decide el dueño: impermeable XL con franja azul, el cliente pide 3XL con franja blanca.
 
-- **Instagram → bot (18-dic, orden del dueño):** en Cuenta profesional se activó "Mostrar información de contacto". El botón de WhatsApp del perfil ya apuntaba a la línea del bot (322 754 5695) y ahora se ve. El sitio web de la bio (`wa.link/b54u06`) sigue llevando a la línea alterna (313 861 5813), y ese enlace solo se puede cambiar desde la app del celular. Hay que reemplazarlo por `https://wa.me/573227545695?text=Hola%2C%20vi%20su%20Instagram%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n`. Lo hace el dueño desde el celular.
+- **Instagram → bot (18-dic, orden del dueño):**
+  - En Cuenta profesional se activó "Mostrar información de contacto", así que el botón de WhatsApp del perfil, que va al bot, ya se ve.
+  - El enlace de la bio no puede ser un wa.me con texto: Instagram vuelve a codificar los `%` y al bot llegaba "Hola%2C%20vi…".
+  - Solución (commit `441bbbe`): la bio lleva `https://bikerpro-bot.onrender.com/ig`, que cuenta el clic y redirige a WhatsApp con "¡Hola! Vi su Instagram y quiero más información". Los clics por día se ven en `/ig-clics?token=`.
+  - El dueño pone el enlace en la bio desde la app del celular.
 
 ## Novedades 99 Envíos (2026-12-16 tarde, Claude Code)
 - **Barrido (API v2 desde Chrome):** `72` en Reclame en oficina + `24` con novedad. Hoy no se había mandado ningún aviso (se revisaron los 79 chats).
