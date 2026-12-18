@@ -119,3 +119,5 @@ Revisé sus 16 reels animados cuadro a cuadro (el resto de su cuenta son videos 
 9. **Duración:** 50–140 s. Explican de verdad (física, datos con fuente), en pasos numerados.
 
 **Qué NO hacer (lo que el dueño rechazó):** foto real recortada del motero sobre un fondo, tarjetas blancas grandes que tapan todo, cuadros quietos.
+
+**⚠️ Regla del dueño (17-dic): mismo estilo, videos distintos.** No repetir el mismo esqueleto de tomas cambiando solo textos u objetos. Cada Reel lleva su propio mundo (ciudad, lluvia, noche, taller, bomba, pista, mapa desde arriba, POV, corte transversal, historia en sepia…), su propio recurso central (contador, balanza, antes/después, calendario, física con flechas, podio/top, pasos numerados…), su propio gancho y su propio cierre. Antes de animar una parrilla, comparar todos los guiones gráficos lado a lado: si dos comparten la secuencia, rehacer uno.
