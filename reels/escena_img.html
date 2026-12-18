@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/*
+ * Escena con IMÁGENES (dic-2026): fondos y PNG recortados generados con Gemini (reels/img_gemini/),
+ * animados con cámara, golpes, destellos, reflejos en el piso y textos grandes.
+ * Misma API que escena_vector.html: preloadImgs, sceneMids, coverTime, scenePlan, renderAt.
+ * Cada escena del spec: { cue, shot: "<nombre en SHOTS>", ...parámetros, pill, sfx }.
+ */
+const C = document.getElementById("c"), ctx = C.getContext("2d"), W = 1080, H = 1920;
+const FONT = '"Avenir Next","Helvetica Neue",Arial,sans-serif';
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = (k) => 1 - Math.pow(1 - clamp(k), 3);
+const easeIn = (k) => Math.pow(clamp(k), 3);
+const easeInOut = (k) => { k = clamp(k); return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+const backOut = (k) => { k = clamp(k); const c = 2.2; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const bounce = (k) => { k = clamp(k); const n = 7.5625, d = 2.75; if (k < 1 / d) return n * k * k; if (k < 2 / d) return n * (k -= 1.5 / d) * k + 0.75; if (k < 2.5 / d) return n * (k -= 2.25 / d) * k + 0.9375; return n * (k -= 2.625 / d) * k + 0.984375; };
+const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
+const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+const YEL = "#ffd23f", ORG = "#ff8a3d", GRN = "#3ee07a", RED = "#ff5a5f", INK = "#101624";
+
+// ───────── Imágenes ─────────
+const IMGS = {}, DIR = "img_gemini/";
+const ASSETS = ["fondo_showroom.jpg", "ns200.png", "duke200.png", "bandera_india.png", "bandera_austria.png", "corona.png", "mapa_colombia.png", "caballo.png",
+  "fondo_carretera.jpg", "motero.png", "licuadora.png", "oreja.png", "tapones.png", "casco_intercom.png"];
+const load = (src) => new Promise((res) => { if (IMGS[src]) return res(); const im = new Image(); im.onload = im.onerror = () => res(); im.src = src; IMGS[src] = im; });
+window.preloadImgs = (list) => Promise.all([...list, ...ASSETS.map((n) => DIR + n)].map(load));
+const I = (n) => { const im = IMGS[DIR + n]; return im && im.naturalWidth ? im : null; };
+// dibuja una imagen centrada en (x, y) con ancho w; o = { rot, a, flip, shadow, refl (y del piso) }
+function pic(n, x, y, w, o = {}) {
+  const im = I(n); if (!im || w <= 1) return; const h = im.naturalHeight * w / im.naturalWidth;
+  ctx.save(); ctx.globalAlpha *= o.a === undefined ? 1 : o.a; ctx.translate(x, y); if (o.rot) ctx.rotate(o.rot); if (o.flip) ctx.scale(-1, 1);
+  if (o.shadow !== false) { ctx.shadowColor = "rgba(0,0,0,0.6)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 25; }
+  ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore();
+  if (o.refl !== undefined) { // reflejo en el piso mojado
+    ctx.save(); ctx.globalAlpha *= 0.22 * (o.a === undefined ? 1 : o.a); ctx.translate(x, o.refl + (o.refl - (y + h / 2))); ctx.scale(o.flip ? -1 : 1, -1);
+    ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore();
+    const g = ctx.createRadialGradient(x, o.refl, 10, x, o.refl, w * 0.55); g.addColorStop(0, "rgba(0,0,0,0.55)"); g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.save(); ctx.fillStyle = g; ctx.translate(x, o.refl); ctx.scale(1, 0.12); ctx.beginPath(); ctx.arc(0, 0, w * 0.55, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+}
+// bandera ondeando: la imagen se corta en tiras verticales con desplazamiento senoidal (el mástil queda quieto)
+function flag(n, x, y, w, t, o = {}) {
+  const im = I(n); if (!im) return; const h = im.naturalHeight * w / im.naturalWidth, iw = im.naturalWidth, ih = im.naturalHeight, N = 60, pole = 0.09;
+  ctx.save(); ctx.globalAlpha *= o.a === undefined ? 1 : o.a; ctx.translate(x - w / 2, y - h / 2);
+  ctx.shadowColor = "rgba(0,0,0,0.5)"; ctx.shadowBlur = 40; ctx.shadowOffsetY = 20;
+  for (let i = 0; i < N; i++) { const u = i / N, amp = u < pole ? 0 : (u - pole) * 38, dy = Math.sin(t * 5 - u * 9) * amp;
+    const sx = u * iw, sw = iw / N + 1; ctx.drawImage(im, sx, 0, sw, ih, u * w, dy, w / N + 1, h); }
+  ctx.restore();
+}
+function bg(t, o = {}) { // fondo de showroom con zoom lento + oscurecido
+  const im = I(o.img || "fondo_showroom.jpg"); if (!im) { ctx.fillStyle = "#0b0f1a"; ctx.fillRect(0, 0, W, H); return; }
+  const z = (o.z || 1.08) + 0.03 * Math.sin(t * 0.3), w = W * z, h = H * z;
+  ctx.save(); if (o.blur) ctx.filter = `blur(${o.blur}px)`; ctx.drawImage(im, (W - w) / 2 + Math.sin(t * 0.25) * 14, (H - h) / 2 + (o.dy || 0), w, h); ctx.restore();
+  ctx.fillStyle = `rgba(5,8,18,${o.dark === undefined ? 0.25 : o.dark})`; ctx.fillRect(0, 0, W, H);
+}
+function dust(t, n = 50) { ctx.save(); for (let i = 0; i < n; i++) { const x = (rnd(i) * W + Math.sin(t * 0.4 + i) * 40), y = ((rnd(i + 9) * H - t * (20 + rnd(i + 3) * 40)) % H + H) % H, r = 1.5 + rnd(i + 5) * 3.5;
+  ctx.fillStyle = `rgba(255,230,180,${0.15 + 0.35 * rnd(i + 7)})`; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); } ctx.restore(); }
+function glow(x, y, r, col, a = 1) { const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.save(); ctx.globalAlpha *= a; ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.restore(); }
+function sparks(x, y, k, n = 26, col = "255,210,90") { if (k <= 0 || k >= 1) return; ctx.save(); ctx.globalCompositeOperation = "lighter";
+  for (let i = 0; i < n; i++) { const a = rnd(i) * Math.PI * 2, sp = 300 + rnd(i + 1) * 700, d = sp * easeOut(k) * 0.9, px = x + Math.cos(a) * d, py = y + Math.sin(a) * d + 400 * k * k;
+    ctx.strokeStyle = `rgba(${col},${1 - k})`; ctx.lineWidth = 6 * (1 - k) + 1; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - Math.cos(a) * 40 * (1 - k), py - Math.sin(a) * 40 * (1 - k)); ctx.stroke(); }
+  ctx.restore(); }
+function speedLines(t, a = 1) { ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = "rgba(255,255,255,0.5)"; ctx.lineCap = "round";
+  for (let i = 0; i < 26; i++) { const y = rnd(i) * H, l = 200 + rnd(i + 1) * 400, x = W - ((t * 2600 + rnd(i + 2) * 3000) % (W + 1400)); ctx.lineWidth = 2 + rnd(i + 4) * 6; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + l, y); ctx.stroke(); }
+  ctx.restore(); }
+
+// ───────── Textos ─────────
+function fitFont(text, size, maxW, weight = 900) { ctx.font = `${weight} ${size}px ${FONT}`; while (ctx.measureText(text).width > maxW && size > 30) { size -= 4; ctx.font = `${weight} ${size}px ${FONT}`; } return size; }
+function bigText(text, x, y, size, col, s = 1, o = {}) { // texto grande con contorno grueso
+  if (s <= 0.01) return; ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot || 0); ctx.scale(s, s); fitFont(text, size, o.maxW || 980);
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+  ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10; ctx.lineWidth = size * 0.16; ctx.strokeStyle = o.stroke || "#0a0d16"; ctx.strokeText(text, 0, 0);
+  ctx.shadowColor = "transparent"; ctx.fillStyle = col; ctx.fillText(text, 0, 0); ctx.restore();
+}
+function block(text, x, y, size, bgc, fg, s = 1, rot = 0) { // texto sobre bloque de color
+  if (s <= 0.01) return; ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); fitFont(text, size, 900);
+  const w = ctx.measureText(text).width + size * 0.8, h = size * 1.35; ctx.shadowColor = "rgba(0,0,0,0.5)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12;
+  ctx.fillStyle = bgc; rr(-w / 2, -h / 2, w, h, size * 0.28); ctx.fill(); ctx.shadowColor = "transparent";
+  ctx.fillStyle = fg; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(text, 0, size * 0.05); ctx.restore();
+}
+function pill(p, text, col, y) {
+  if (!text || p <= 0) return; ctx.save(); let fs = fitFont(text, 60, 900); const w = ctx.measureText(text).width + 70, h = 104;
+  ctx.translate(540, y); const s = backOut(clamp(p / 0.25)); ctx.scale(s, s); ctx.globalAlpha = clamp(p / 0.1);
+  ctx.fillStyle = "rgba(12,16,28,0.9)"; rr(-w / 2, -h / 2, w, h, 28); ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 6; ctx.stroke();
+  ctx.fillStyle = col; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(text, 0, 4); ctx.restore();
+}
+function drawSubs(t, groups) { // subtítulos grandes con la palabra activa en amarillo
+  let g = null; for (let i = 0; i < groups.length; i++) { const nx = groups[i + 1]; if (t >= groups[i].s - 0.05 && (!nx || t < nx.s - 0.05)) { g = groups[i]; break; } }
+  if (!g || t > g.e + 0.5) return; let active = 0; g.words.forEach((w, i) => { if (t >= w.s - 0.03) active = i; });
+  let size = 70, gap = 20, ws, total; for (;;) { ctx.font = `900 ${size}px ${FONT}`; ws = g.words.map((w) => ctx.measureText(w.w.toUpperCase()).width); total = ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1); if (total < 960 || size < 40) break; size -= 4; }
+  let x = 540 - total / 2; const y = 300; ctx.save(); ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+  g.words.forEach((w, i) => { const on = i === active, pop = on ? 1 + 0.1 * (1 - clamp((t - w.s) / 0.15)) : 1, tx = w.w.toUpperCase();
+    ctx.save(); ctx.translate(x + ws[i] / 2, y); ctx.scale(pop, pop); ctx.textAlign = "center"; ctx.font = `900 ${size}px ${FONT}`;
+    ctx.lineWidth = size * 0.2; ctx.strokeStyle = "#05070d"; ctx.strokeText(tx, 0, 0); ctx.fillStyle = on ? YEL : "#fff"; ctx.fillText(tx, 0, 0); ctx.restore(); x += ws[i] + gap; });
+  ctx.restore();
+}
+
+// ───────── Línea de tiempo ─────────
+let WORDS = [];
+let _plan = null, _planKey = "";
+function plan(spec, groups, dur) {
+  const key = spec.slug + dur; if (_plan && _planKey === key) return _plan;
+  WORDS = groups.flatMap((g) => g.words); let idx = 0; const out = [];
+  spec.scenes.forEach((sc, i) => {
+    let s = 0;
+    if (i > 0) { const [cw, nth] = (sc.cue || "").split("#"), cue = norm(cw); let j = idx, left = parseInt(nth || "1", 10);
+      for (; j < WORDS.length; j++) if (norm(WORDS[j].w) === cue && --left === 0) break;
+      if (j < WORDS.length) { s = Math.max(0, WORDS[j].s - 0.08); idx = j + 1; } else s = out[i - 1].s + 1.5; }
+    out.push(Object.assign({}, sc, { s }));
+  });
+  out.forEach((o, i) => (o.e = i < out.length - 1 ? out[i + 1].s : dur + 0.5));
+  _plan = out; _planKey = key; return out;
+}
+// tiempo de la primera palabra `w` a partir de t0 (para golpes dentro de la escena)
+function wt(w, t0) { const n = norm(w); const x = WORDS.find((q) => q.s >= t0 - 0.1 && norm(q.w) === n); return x ? x.s : 1e9; }
+window.sceneMids = (dur, groups, spec) => plan(spec, groups, dur).map((s, i) => ["v" + i + "_" + Math.round(s.s), Math.min(dur - 0.1, s.s + (s.e - s.s) * 0.7)]);
+window.coverTime = (dur, groups, spec) => { const c = spec.cover || {}; const sc = plan(spec, groups, dur)[c.scene || 0]; return Math.min(dur - 0.1, sc.s + (sc.e - sc.s) * (c.at === undefined ? 0.6 : c.at)); };
+window.scenePlan = (dur, groups, spec) => {
+  const ev = [];
+  plan(spec, groups, dur).forEach((sc, i) => {
+    if (i > 0) ev.push(["whoosh", Math.max(0, sc.s - 0.12), 0.3]);
+    if (sc.pill) ev.push(["pop", sc.s + (sc.pillAt || 0.35), 0.35]);
+    (sc.sfx || []).forEach(([n, o, g]) => ev.push([n, typeof o === "string" ? wt(o, sc.s) : sc.s + (o || 0), g === undefined ? 0.6 : g]));
+  });
+  return ev.filter((e) => e[1] < dur);
+};
+
+// ───────── Tomas ─────────
+const FLOOR = 1500;
+const SHOTS = {};
+// 0) Gancho: las dos motos chocan de frente → destello, chispas, corona cae entre las dos
+SHOTS.choque = (t, lt, sc) => {
+  bg(t, { dark: 0.15 });
+  const k = easeIn(clamp(lt / 0.32)), hit = lt - 0.32, rec = hit > 0 ? Math.sin(clamp(hit / 0.5) * Math.PI) * 50 * Math.exp(-hit * 2) : 0;
+  const xa = lerp(-120, 272, k) - rec, xb = lerp(1200, 808, k) + rec;
+  glow(540, 1180, 700, "rgba(255,190,90,0.35)");
+  pic("ns200.png", xa, 1270, 545, { refl: FLOOR });
+  pic("duke200.png", xb, 1265, 545, { refl: FLOOR });
+  if (hit > 0 && hit < 0.12) { ctx.fillStyle = `rgba(255,255,255,${1 - hit / 0.12})`; ctx.fillRect(0, 0, W, H); }
+  sparks(540, 1150, hit / 0.8, 34);
+  // corona cae en "mismo"
+  const tc = wt("mismo", sc.s) - sc.s, kc = (lt - tc) / 0.45;
+  if (kc > 0) { const y = lerp(-300, 900, bounce(kc)); glow(540, y, 320, "rgba(255,210,80,0.6)", clamp(kc)); pic("corona.png", 540, y, 300, { rot: Math.sin(lt * 2) * 0.05 }); if (kc > 0.35) sparks(540, 960, (kc - 0.35) / 0.9, 20); }
+  // texto del gancho
+  const p = backOut(clamp(lt / 0.12 + 0.35));
+  bigText("PULSAR Y DUKE", 540, 520, 110, "#fff", p);
+  block("MISMO DUEÑO", 540, 670, 120, sc.color || ORG, INK, backOut(clamp((lt - 0.32) / 0.2)) * (1 + (lt > 0.32 && lt < 0.6 ? 0.12 * Math.sin((lt - 0.32) * 35) * (1 - (lt - 0.32) / 0.28) : 0)), -0.03);
+};
+// 1) Año: número gigante que rueda hasta 2025 con la corona girando detrás
+SHOTS.year = (t, lt, sc) => {
+  bg(t, { dark: 0.55, blur: 8 });
+  glow(540, 1000, 650, "rgba(255,200,80,0.45)");
+  pic("corona.png", 540, 1000 + Math.sin(lt * 2) * 15, 700, { a: 0.35, rot: Math.sin(lt) * 0.08, shadow: false });
+  const k = easeOut(clamp(lt / 0.9)), y = Math.round(lerp(sc.from || 2000, sc.year, k));
+  bigText("NOV", 540, 760, 120, YEL, backOut(clamp(lt / 0.25)));
+  bigText(String(y), 540, 1000, 300, "#fff", 1 + 0.04 * Math.sin(lt * 10), { maxW: 1000 });
+  if (sc.sub) block(sc.sub, 540, 1260, 64, RED, "#fff", backOut(clamp((lt - 0.9) / 0.3)), 0.02);
+};
+// 2) Bandera ondeando + moto que entra con impacto
+SHOTS.bandera = (t, lt, sc) => {
+  bg(t, { dark: 0.35 });
+  const kf = backOut(clamp(lt / 0.4));
+  flag(sc.flag, lerp(-400, 360, easeOut(clamp(lt / 0.4))), 830, 560, t);
+  if (sc.label) block(sc.label, 720, 1010, 62, "#fff", INK, backOut(clamp((lt - 0.4) / 0.3)), -0.02);
+  const tm = sc.motoAt ? wt(sc.motoAt, sc.s) - sc.s : 0.25, km = clamp((lt - tm) / 0.35);
+  if (km > 0) { const x = lerp(1500, sc.motoX || 650, easeOut(km)); glow(x, 1250, 500, "rgba(255,180,90,0.3)"); pic(sc.moto, x, 1280, sc.motoW || 680, { refl: FLOOR + 40 }); }
+};
+// 3) Control: la corona baja sobre la Duke + bandera de Austria + sello
+SHOTS.control = (t, lt, sc) => {
+  bg(t, { dark: 0.3 });
+  glow(540, 1200, 600, "rgba(255,140,40,0.35)");
+  pic("duke200.png", 560, 1260, 760, { refl: FLOOR + 30 });
+  const tc = wt("control", sc.s) - sc.s, kc = (lt - tc) / 0.5;
+  if (kc > -1) { const y = lerp(-250, 930, bounce(kc)); if (kc > 0) glow(560, y, 300, "rgba(255,210,80,0.6)"); pic("corona.png", 560, kc > 0 ? y : -400, 300); if (kc > 0.35) sparks(560, 1000, (kc - 0.35) / 0.9, 22); }
+  if (kc > 0.4) block("CONTROL: BAJAJ", 540, 680, 92, YEL, INK, backOut(clamp((kc - 0.4) / 0.4)), -0.04);
+  const ta = wt("austriaca", sc.s) - sc.s, ka = clamp((lt - ta) / 0.35);
+  if (ka > 0) { flag("bandera_austria.png", lerp(-300, 230, easeOut(ka)), 1650, 300, t); bigText("KTM · AUSTRIA", 690, 1640, 64, "#fff", backOut(clamp((lt - ta - 0.15) / 0.3))); }
+};
+// 4) Mapa de Colombia 3D que cae con rebote + pin que late + motos pequeñas
+SHOTS.mapa = (t, lt, sc) => {
+  bg(t, { dark: 0.55, blur: 6 });
+  const km = clamp(lt / 0.55), y = lerp(-700, 980, bounce(km));
+  glow(540, 1000, 700, "rgba(60,200,120,0.35)");
+  pic("mapa_colombia.png", 540, y, 820, { rot: (1 - km) * 0.2 });
+  if (km >= 1) { const pk = (lt * 1.4) % 1; ctx.save(); ctx.strokeStyle = `rgba(255,90,95,${1 - pk})`; ctx.lineWidth = 8; ctx.beginPath(); ctx.ellipse(sc.pin[0], sc.pin[1], 30 + pk * 120, (30 + pk * 120) * 0.45, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
+  const td = wt(sc.motosAt || "dos", sc.s) - sc.s, kd = clamp((lt - td) / 0.35);
+  if (kd > 0) { pic("ns200.png", lerp(-300, 290, easeOut(kd)), 1560, 470); pic("duke200.png", lerp(1380, 790, easeOut(kd)), 1560, 470); }
+  const ta = wt("Auteco.", sc.s) - sc.s; if (lt > ta) block("AUTECO", 540, 640, 110, GRN, INK, backOut(clamp((lt - ta) / 0.3)), -0.03);
+};
+// 5) Comparación: Pulsar arriba, Duke abajo, cifra de potencia que cuenta + barra
+SHOTS.compara = (t, lt, sc) => {
+  bg(t, { dark: 0.5 });
+  const rows = [["ns200.png", "PULSAR NS 200", 24.5, sc.atA, "#cfd6e4", 660], ["duke200.png", "DUKE 200", 25, sc.atB, ORG, 1320]];
+  rows.forEach(([img, name, v, at, col, y], i) => {
+    const ti = i === 0 ? 0.1 : wt("La", sc.s + 3) - sc.s, ke = clamp((lt - ti) / 0.35); if (ke <= 0) return;
+    const x = lerp(i ? 1500 : -400, 300, easeOut(ke)); glow(x, y, 380, i ? "rgba(255,140,40,0.35)" : "rgba(170,190,255,0.3)");
+    pic(img, x, y, 540, { flip: i === 1 });
+    bigText(name, 300, y + 215, 50, "#fff", ke);
+    const tn = wt(at, sc.s) - sc.s, kn = clamp((lt - tn) / 0.7);
+    if (kn > 0) { const n = lerp(0, v, easeOut(kn)); bigText(n.toFixed(1).replace(".", ","), 810, y - 50, 150, i ? ORG : YEL, 1 + (kn < 1 ? 0.06 * Math.sin(lt * 30) : 0), { maxW: 380 }); bigText("CABALLOS", 810, y + 50, 50, "#fff", 1);
+      ctx.fillStyle = "rgba(255,255,255,0.15)"; rr(640, y + 100, 340, 30, 15); ctx.fill(); ctx.fillStyle = i ? ORG : YEL; rr(640, y + 100, 340 * (n / 25), 30, 15); ctx.fill(); }
+  });
+  block("VS", 540, 990, 90, YEL, INK, backOut(clamp((lt - 0.3) / 0.3)), 0.05);
+};
+// 6) Un caballo atraviesa la pantalla: "menos de 1 caballo"
+SHOTS.caballo = (t, lt, sc) => {
+  bg(t, { dark: 0.45, blur: 4 });
+  speedLines(t, 0.7);
+  const tc = wt("caballo", sc.s) - sc.s, kx = (lt - tc + 0.45) / 0.6, x = lerp(-500, 540, easeOut(kx)), y = 1240 - Math.abs(Math.sin(lt * 9)) * 50;
+  if (kx > 0) pic("caballo.png", x, y, 620, { rot: Math.sin(lt * 9) * 0.05, refl: 1560 });
+  bigText("-1", 540, 820, 330, RED, backOut(clamp((lt - 0.05) / 0.3)), { rot: -0.06 });
+  block("CABALLO DE DIFERENCIA", 540, 1700, 70, YEL, INK, backOut(clamp((lt - 0.6) / 0.3)));
+};
+// 7) Cierre: las dos motos de frente, el reflector alterna entre una y otra
+SHOTS.final = (t, lt, sc) => {
+  bg(t, { dark: 0.25 });
+  const side = Math.floor(lt / 0.45) % 2, a = 0.55 + 0.45 * Math.abs(Math.sin(lt * Math.PI / 0.45));
+  glow(side ? 808 : 272, 1180, 520, side ? "rgba(255,140,40,0.55)" : "rgba(160,190,255,0.5)", a);
+  pic("ns200.png", 272, 1270, 545, { refl: FLOOR, a: side ? 0.6 : 1 });
+  pic("duke200.png", 808, 1265, 545, { refl: FLOOR, a: side ? 1 : 0.6 });
+  bigText("¿CUÁL TE LLEVAS?", 540, 640, 110, "#fff", backOut(clamp(lt / 0.3)));
+  const tc = wt("comentarios.", sc.s) - sc.s; if (lt > tc - 0.6) block("COMENTA ABAJO", 540, 1750, 80, GRN, INK, backOut(clamp((lt - tc + 0.6) / 0.3)) * (1 + 0.05 * Math.sin(lt * 8)));
+};
+
+
+// ═════════ Reel 47: ruido del viento en el casco ═════════
+const ROAD = "fondo_carretera.jpg";
+function gauge(x, y, r, v, s = 1) { // medidor de decibeles 40–110 dB
+  if (s <= 0.01) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.shadowColor = "rgba(0,0,0,0.6)"; ctx.shadowBlur = 40; ctx.fillStyle = "rgba(10,14,24,0.92)"; ctx.beginPath(); ctx.arc(0, 0, r + 40, Math.PI, 0); ctx.lineTo(r + 40, 70); ctx.lineTo(-r - 40, 70); ctx.closePath(); ctx.fill(); ctx.shadowColor = "transparent";
+  const A = (d) => Math.PI + clamp((d - 40) / 70) * Math.PI;
+  [[40, 80, GRN], [80, 90, YEL], [90, 110, RED]].forEach(([a, b, c]) => { ctx.strokeStyle = c; ctx.lineWidth = 34; ctx.beginPath(); ctx.arc(0, 0, r, A(a), A(b)); ctx.stroke(); });
+  ctx.strokeStyle = "#fff"; ctx.lineWidth = 4; for (let d = 40; d <= 110; d += 10) { const a = A(d); ctx.beginPath(); ctx.moveTo(Math.cos(a) * (r - 30), Math.sin(a) * (r - 30)); ctx.lineTo(Math.cos(a) * (r - 55), Math.sin(a) * (r - 55)); ctx.stroke(); }
+  const a = A(v) + (v > 88 ? Math.sin(NOW * 60) * 0.02 : 0); ctx.strokeStyle = "#fff"; ctx.lineWidth = 12; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * (r - 20), Math.sin(a) * (r - 20)); ctx.stroke();
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill();
+  ctx.font = `900 ${r * 0.42}px ${FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = v >= 90 ? RED : v >= 80 ? YEL : GRN; ctx.fillText(Math.round(v) + " dB", 0, 40 + 0);
+  ctx.restore();
+}
+function roadBg(t, o = {}) { bg(t, Object.assign({ img: ROAD, z: 1.12 + 0.04 * Math.sin(t * 8) * (o.vib || 0) }, o)); }
+let NOW = 0;
+SHOTS.viento = (t, lt, sc) => {
+  roadBg(t, { dark: 0.2, vib: 0.4 }); speedLines(t, 0.8);
+  const vx = Math.sin(t * 40) * 3, x = lerp(-200, 520, easeOut(clamp(lt / 0.4)));
+  pic("motero.png", x + vx, 1170 + Math.sin(t * 31) * 4, 820);
+  const tn = wt("noventa", sc.s) - sc.s, v = lt < tn ? lerp(50, 80, easeOut(clamp(lt / 1.2))) : lerp(80, 92, easeOut(clamp((lt - tn) / 0.4)));
+  gauge(540, 1730, 180, v, backOut(clamp(lt / 0.3)));
+  bigText("EL VIENTO EN TU CASCO", 540, 520, 96, "#fff", backOut(clamp(lt / 0.12 + 0.35)));
+  block("TE ESTÁ DEJANDO SORDO", 540, 665, 92, RED, "#fff", backOut(clamp((lt - 0.25) / 0.2)), -0.03);
+};
+SHOTS.licuadora = (t, lt, sc) => {
+  roadBg(t, { dark: 0.6, blur: 10 });
+  const kb = clamp(lt / 0.35), sh = Math.sin(t * 70) * 7;
+  pic("casco_intercom.png", lerp(-300, 300, easeOut(kb)), 1150, 480);
+  bigText("=", 560, 1150, 160, "#fff", backOut(clamp((lt - 0.25) / 0.25)));
+  const kl = clamp((lt - 0.2) / 0.35); glow(800, 1150, 380, "rgba(255,80,60,0.45)", kl);
+  pic("licuadora.png", lerp(1400, 800 + sh, easeOut(kl)), 1150 + Math.cos(t * 63) * 5, 330, { rot: Math.sin(t * 50) * 0.03 });
+  bigText("95 dB", 540, 700, 210, RED, backOut(clamp((lt - 0.4) / 0.3)) * (1 + 0.03 * Math.sin(t * 40)));
+};
+SHOTS.oreja = (t, lt, sc) => {
+  roadBg(t, { dark: 0.7, blur: 14 });
+  const pulse = 0.5 + 0.5 * Math.sin(lt * 8); glow(540, 1150, 620, "rgba(255,40,40,0.55)", 0.5 + 0.5 * pulse);
+  pic("oreja.png", 540, 1150, 620 * (1 + 0.03 * pulse), { rot: Math.sin(lt * 3) * 0.04 });
+  block("+85 dB", 300, 690, 100, RED, "#fff", backOut(clamp(lt / 0.3)), -0.05);
+  const th = wt("horas,", sc.s) - sc.s; block("× HORAS", 790, 690, 90, YEL, INK, backOut(clamp((lt - th) / 0.3)), 0.04);
+  const td = wt("dañar.", sc.s) - sc.s; if (lt > td - 0.1) bigText("= DAÑO", 540, 1700, 150, RED, backOut(clamp((lt - td + 0.1) / 0.3)), { rot: -0.04 });
+};
+SHOTS.pito = (t, lt, sc) => {
+  roadBg(t, { dark: 0.65, blur: 12 });
+  pic("oreja.png", 420, 1180, 480, { rot: Math.sin(t * 25) * 0.02 });
+  ctx.save(); for (let i = 0; i < 4; i++) { const k = ((lt * 1.2) + i / 4) % 1; ctx.strokeStyle = `rgba(255,210,63,${1 - k})`; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(560, 1150, 80 + k * 420, -0.7, 0.7); ctx.stroke(); } ctx.restore();
+  const tp = wt("pito", sc.s) - sc.s; if (lt > tp - 0.15) bigText("PIIIIII", 760 + Math.sin(t * 70) * 6, 760, 170, YEL, backOut(clamp((lt - tp + 0.15) / 0.25)), { rot: -0.08 });
+};
+SHOTS.tapones = (t, lt, sc) => {
+  roadBg(t, { dark: 0.55, blur: 8 });
+  glow(540, 1150, 560, "rgba(62,224,122,0.45)");
+  const k = clamp((lt - 0.15) / 0.5); pic("tapones.png", 540, lerp(-300, 1150, bounce(k)), 760, { rot: (1 - k) * 0.4 });
+  block("✓ BAJAN EL RUIDO", 540, 700, 84, GRN, INK, backOut(clamp((lt - wt("ruido", sc.s) + sc.s) / 0.3)), -0.03);
+  const td = wt("dejan", sc.s) - sc.s; block("✓ OYES LA VÍA", 540, 1720, 84, "#fff", INK, backOut(clamp((lt - td) / 0.3)), 0.03);
+};
+SHOTS.intercom = (t, lt, sc) => {
+  roadBg(t, { dark: 0.55, blur: 8 });
+  glow(560, 1100, 520, "rgba(74,168,255,0.45)", 0.6 + 0.4 * Math.sin(lt * 6));
+  pic("casco_intercom.png", lerp(1400, 540, easeOut(clamp(lt / 0.4))), 1100, 820);
+  const tb = wt("volumen", sc.s) - sc.s, v = lerp(1, 0.3, easeInOut(clamp((lt - tb) / 0.6)));
+  ctx.save(); ctx.translate(540, 1700); ctx.fillStyle = "rgba(10,14,24,0.9)"; rr(-420, -70, 840, 140, 40); ctx.fill();
+  ctx.font = `900 60px ${FONT}`; ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.font = `900 44px ${FONT}`; ctx.fillText("VOL", -395, 4);
+  ctx.fillStyle = "rgba(255,255,255,0.2)"; rr(-280, -18, 640, 36, 18); ctx.fill(); ctx.fillStyle = v > 0.6 ? RED : GRN; rr(-280, -18, 640 * v, 36, 18); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(-280 + 640 * v, 0, 34, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  if (lt > tb + 0.3) block("VOLUMEN BAJO", 540, 690, 96, GRN, INK, backOut(clamp((lt - tb - 0.3) / 0.3)), -0.03);
+};
+SHOTS.mandalo = (t, lt, sc) => {
+  roadBg(t, { dark: 0.2, vib: 0.4 }); speedLines(t, 0.8);
+  pic("motero.png", lerp(1500, 560, easeOut(clamp(lt / 0.4))) + Math.sin(t * 40) * 3, 1230 + Math.sin(t * 31) * 4, 860);
+  bigText("MÁNDASELO", 540, 540, 130, "#fff", backOut(clamp(lt / 0.25)));
+  block("AL QUE LLEGA SORDO", 540, 700, 92, YEL, INK, backOut(clamp((lt - 0.3) / 0.25)), -0.03);
+};
+
+function drawCover(spec) {
+  const c = spec.cover; if (!c) return;
+  bigText(c.top, 540, (c.y || 640) - 120, 110, "#fff"); block(c.bottom, 540, (c.y || 640) + 40, 120, c.color || ORG, c.fg || INK, 1, -0.03);
+}
+window.renderAt = function (t, dur, groups, spec, opts) {
+  NOW = t; const cover = opts && opts.cover; const scenes = plan(spec, groups, dur);
+  let idx = 0; for (let i = 0; i < scenes.length; i++) if (t >= scenes[i].s) idx = i;
+  const sc = scenes[idx], lt = t - sc.s, k = clamp(lt / Math.max(0.5, sc.e - sc.s));
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = "none"; ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
+  // cámara: golpe de zoom al entrar a cada toma + deriva lenta + temblor en los impactos
+  const z = (idx === 0 && !cover ? 1 : 1 + 0.14 * (1 - easeOut(lt / 0.35))) + 0.04 * k;
+  let sh = 0; (sc.shake || []).forEach((w) => { const d = t - (typeof w === "string" ? wt(w, sc.s) : sc.s + w); if (d > 0 && d < 0.4) sh += Math.sin(d * 90) * 22 * (1 - d / 0.4); });
+  ctx.save(); ctx.translate(540 + sh, 960 + sh * 0.6); ctx.scale(z, z); ctx.translate(-540, -960);
+  (SHOTS[sc.shot] || SHOTS.final)(t, lt, sc);
+  dust(t);
+  ctx.restore();
+  const vg = ctx.createRadialGradient(540, 960, 520, 540, 960, 1250); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,0.6)"); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  if (idx > 0 && lt < 0.1 && !cover) { ctx.fillStyle = `rgba(255,255,255,${0.5 * (1 - lt / 0.1)})`; ctx.fillRect(0, 0, W, H); } // destello en el corte
+  if (cover) { drawCover(spec); return; }
+  if (sc.pill) pill(Math.max(0, lt - (sc.pillAt || 0.35)), sc.pill.text, sc.pill.color || YEL, sc.pill.y || 1760);
+  drawSubs(t, groups);
+  ctx.font = `700 30px ${FONT}`; ctx.textAlign = "center"; ctx.fillStyle = "rgba(255,255,255,0.55)"; ctx.fillText("@bikerproco", 540, 1885);
+};
+</script>
+</body>
+</html>

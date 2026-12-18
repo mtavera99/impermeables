@@ -789,6 +789,7 @@ const SPECS = {
 Object.assign(SPECS, require("./specs_vectoriales.js")); // estilo vectorial aprobado (dic-2026)
 Object.assign(SPECS, require("./specs_ads.js"));
 Object.assign(SPECS, require("./specs_parrilla.js")); // parrilla 36–47 (escenas de pantalla completa)
+Object.assign(SPECS, require("./specs_img.js")); // reels con imágenes de Gemini (dic-2026)
 
 // Une palabras habladas en una sola palabra de subtítulo ("ochenta kilómetros por hora" → "80 km/h")
 function applyMerges(words, merges) {

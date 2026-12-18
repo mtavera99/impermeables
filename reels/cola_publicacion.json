@@ -238,17 +238,20 @@
     "fb": "https://www.facebook.com/reel/2309287250009539"
   },
   {
-    "video": "renders/reel46_pulsar_duke_mismo_dueno.mp4",
-    "caption": "renders/reel46_pulsar_duke_mismo_dueno_caption.txt",
-    "estado": "aprobado",
-    "aprobado_por": "dueño 2026-12-14 (parrilla 36–47, aperturas de pantalla completa)",
-    "version": "parrilla"
+    "video": "renders/reel46_pulsar_duke_IMG.mp4",
+    "caption": "renders/reel46_pulsar_duke_IMG_caption.txt",
+    "estado": "publicado",
+    "aprobado_por": "dueño 2026-12-17 (formato con imágenes de Gemini; publicado a mano por pedido del dueño)",
+    "version": "img_gemini",
+    "publicado_en": "2026-12-18T01:02:23.604Z",
+    "ig": "https://www.instagram.com/reel/DhEhmxOMczc/",
+    "fb": "https://www.facebook.com/reel/2738453253274096"
   },
   {
-    "video": "renders/reel47_ruido_casco.mp4",
-    "caption": "renders/reel47_ruido_casco_caption.txt",
+    "video": "renders/reel47_ruido_casco_IMG.mp4",
+    "caption": "renders/reel47_ruido_casco_IMG_caption.txt",
     "estado": "aprobado",
-    "aprobado_por": "dueño 2026-12-14 (parrilla 36–47, aperturas de pantalla completa)",
-    "version": "parrilla"
+    "aprobado_por": "dueño 2026-12-17 (pasar la cola al formato con imágenes de Gemini)",
+    "version": "img_gemini"
   }
 ]

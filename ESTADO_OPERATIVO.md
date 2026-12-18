@@ -1,7 +1,14 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-17 18:40 (COT)
+**Última actualización:** 2026-12-17 20:10 (COT)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
+
+## Reels: formato nuevo con imágenes de Gemini (2026-12-17 noche, Claude Code)
+- **Aprobado por el dueño:** los Reels dejan las figuras planas y pasan a usar imágenes generadas en **Gemini web con la cuenta mtavera99 en Chrome** (no por la API). Motor: `reels/escena_img.html` + `reels/specs_img.js`; imágenes en `reels/img_gemini/`; recorte de fondo magenta o verde con `node reels/img_gemini/recortar.js entrada.png salida.png`. La voz se reusa (`audioFrom` + `--reuse-audio`).
+- **Reel 46 (Pulsar vs Duke)** rehecho y **publicado a mano a las 19:56** por pedido del dueño: IG `DhEhmxOMczc`, FB `2738453253274096`. En la cola quedó como publicado.
+- **Reel 47 (ruido del casco)** rehecho en el formato nuevo (`reel47_ruido_casco_IMG.mp4`). Sale por GitHub en la franja del viernes 18 a las 6:30, y la media ya está en `reels-media`.
+- **Banco:** el 47 es el último de la cola. La parrilla 48+ va en el formato nuevo, con un gancho visible desde el cuadro 0 y un golpe antes de 0,5 s.
+- La API no deja leer las estadísticas de los Reels de IG (los tokens no tienen ese permiso).
 
 ## Limpieza del panel (2026-12-17 18:40, Claude Code)
 - **Anulados (5):** Sincelejo, Bogotá …3716, Toberín y CC Plaza Central (sin respuesta desde el 15-dic, 3 recordatorios) y el duplicado de Mariquita (2 V10 $125.000; vale el de 3 V10 $184.900).
