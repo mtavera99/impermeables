@@ -25,10 +25,11 @@
 - **Impresión:** PDF de 39 hojas con send-doc (4 ok). Nota a bodega: Paipa lleva 2 Q58 + 2 impermeables S franja roja en un paquete; Mariquita 3 V10; Barranquilla 4 Q58; Fonseca 3 cajas.
 - **Clientes:** 73/73 (40 + 33; un timeout del panel cortó la parte 2 tras 5 envíos y se retomó sin duplicar). Panel conciliado: "Todo cuadra".
 - **Neiva …2530** salió con el nombre repetido como apellido.
+- **Pereira anticipado ($77.000, pago confirmado por el dueño):** salió aparte, Coordinadora 64532859521, NONE y sin recaudo, manifiesto `MAN-2026-1218-8A226C`. La clienta no dio celular: va con el teléfono del remitente y la nota de entregar en portería. Impresión y guía a la clienta ok.
+- **Recordatorios 18-dic 4:31 p. m.** a los 9 que esperan dato (regla: se anula a los 3 días desde nuestro primer mensaje pidiendo el dato).
 - **Anulados (5):** Medellín …0570 (pedido del 14-dic, sin respuesta desde el 16), duplicado de Necoclí, y 3 cancelados por el cliente: Cali …6957, Venecia y Villavicencio …7615.
 - **Quedan 12 en Despachar:**
   - Esperan dato desde el 16-dic (anular el 19-dic si no responden): Bogotá …5954 (¿enero?), Popayán …1560, …8886 (¿Bogotá o Cali?), La Unión …4818 y Palmira (celular).
-  - Pereira anticipado ($77.000): sin celular desde el 16-dic. El dueño debe confirmar que el pago entró.
   - Medellín …5712 (anticipado): falta dirección.
   - Bogotá radios …0790: el cliente está decidiendo si suma intercomunicadores; no se emitió para no mandar dos paquetes.
   - Quibdó 4 radios (falta manzana) y Yalí (dirección incompleta).
