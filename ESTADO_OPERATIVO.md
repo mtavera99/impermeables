@@ -27,6 +27,7 @@
   - Neiva …2530: va como "Bladimir Bladimir" (regla del dueño: un solo nombre se repite como apellido). 99 falló 3 veces a las 18:40 (DATABASE_TIMEOUT e ISSUANCE_PERSISTENCE_ERROR) y la guía NO quedó creada: emitir en el próximo despacho.
   - Chía, Inter 240068232832: el cliente quería cancelar por la demora. Ya está en el centro de Inter en Chía (17-dic); se le escribió para que espere.
   - Santa Marta/Taganga, Envía 014166923216: sigue en CREADO desde el 14-dic. Decisión del dueño: NO se anula (ni Chía); se retienen y Novedades pide priorizarlas.
+  - **Ronda 106 de Chats (para el próximo despacho):** nuevos LISTO Envigado (Alto de las Palmas, Casa Gaia, PLUS), Manizales …8527 (ya dio celular), Venecia y San Pedro de los Milagros (oficina principal Inter) y Bogotá Puente Aranda …3627. **NO emitir** (ya tienen guía aunque sigan en REVISAR): Tocancipá 240068808293, Cali 64532857617 y Jamundí 64532857609. En REVISAR: Caldas (¿Antioquia? y apellido) y Medellín …5712.
   - Entraron después del corte: Medellín …5712 (anticipado, falta dirección), Mariquita (3 V10 $184.900), Guasca (radios, oficina Inter), Manizales (falta celular: dio la cédula), Cali …6624 y Granada, Cundinamarca.
 
 ## Novedades 99 Envíos (2026-12-16 tarde, Claude Code)
