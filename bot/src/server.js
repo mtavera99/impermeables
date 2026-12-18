@@ -3168,6 +3168,33 @@ app.get("/tt-clics", (req, res) => {
   res.json({ dias: tiktokPuente.clics(Number(req.query.dias) || 7) });
 });
 
+// 📸 Enlace de la bio de Instagram (18-dic). Instagram vuelve a codificar los
+// `%` de un wa.me con texto y al bot le llegaba "Hola%2C%20vi%20su...". Por
+// eso la bio lleva este enlace limpio (/ig) y aquí se arma el wa.me bien
+// codificado. De paso se cuentan los clics por día: `/ig-clics?token=`.
+const igFs = require("fs");
+const igPath = require("path");
+const IG_TEXTO = "¡Hola! Vi su Instagram y quiero más información";
+const IG_ARCHIVO = igPath.join(process.env.DATA_DIR || igPath.join(__dirname, "..", "data"), "ig-clics.json");
+app.get("/ig", (req, res) => {
+  try {
+    let d = {};
+    try { d = JSON.parse(igFs.readFileSync(IG_ARCHIVO, "utf8")); } catch {}
+    const dia = new Date(Date.now() - 5 * 3600 * 1000).toISOString().slice(0, 10);
+    d[dia] = (d[dia] || 0) + 1;
+    igFs.mkdirSync(igPath.dirname(IG_ARCHIVO), { recursive: true });
+    igFs.writeFileSync(IG_ARCHIVO, JSON.stringify(d));
+  } catch (e) {
+    console.warn(`⚠️ /ig: no se pudo contar el clic: ${e.message}`);
+  }
+  const numero = String(process.env.TIKTOK_WA_NUMERO || "573227545695").replace(/\D/g, "");
+  res.set("Cache-Control", "no-store").redirect(302, `https://wa.me/${numero}?text=${encodeURIComponent(IG_TEXTO)}`);
+});
+app.get("/ig-clics", (req, res) => {
+  if (req.query.token !== PANEL_TOKEN) return res.sendStatus(403);
+  try { res.json(JSON.parse(igFs.readFileSync(IG_ARCHIVO, "utf8"))); } catch { res.json({}); }
+});
+
 app.get("/eventos", (req, res) => {
   if (req.query.token !== PANEL_TOKEN) return res.sendStatus(403);
   res.json({
