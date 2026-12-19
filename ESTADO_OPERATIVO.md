@@ -95,6 +95,8 @@
   - Bogotá 64532857546 (priorizar y llamar antes): 30f66bfa.
 - **Dosquebradas Coordinadora 64532859384 (canceló):** ya está en terminal origen. La devolución espera el OK del dueño en el chat.
 - **WhatsApp Web:** hoy no escribió nadie nuevo a la línea alterna.
+- **Devoluciones pedidas (con OK del dueño):** Dosquebradas 64532859384 (ce8075b0) y Cali 64532857617 (29b5f584), porque los clientes cancelaron. Lorica Envía: reclamo 88096d0e (priorizar entrega). Maicao Envía: espera respuesta del cliente; si no contesta, devolución con el OK del dueño.
+- **⚠️ PENDIENTE LUNES 21-dic: guía TikTok, Coordinadora 64532842323.** El recaudo ya se pagó el 18-dic por el enlace de Coordinadora. Bogotá Pinares 64532855649 ya se entregó el 18-dic. La guía TikTok sigue quieta en terminal destino Bogotá desde el 18-dic sin tercer intento. No se puede abrir reclamo porque el del 11-dic (1f05044c) sigue abierto y dice por error que el cliente ya tenía el paquete. Si el lunes no se ha entregado: el dueño pide en el soporte en vivo de 99 cerrar el 1f05044c y abrir un nuevo intento de entrega sin cobro. Hay una tarea programada para el lunes a las 8:30.
 
 ## Novedades 99 Envíos (2026-12-18, Claude Code)
 - **Barrido (API v2 desde Chrome):** `84` en Reclame en oficina y `25` con novedad. En Autogestión hay `24` novedades activas: 3 de ellas no salían en el barrido (Santa Marta Envía, telemercadeo de Pereira y Barrancabermeja) y también se avisaron. Hoy no se había mandado ningún aviso.
