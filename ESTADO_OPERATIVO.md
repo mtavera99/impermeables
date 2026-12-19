@@ -1,7 +1,27 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-18 16:40 (COT)
+**Última actualización:** 2026-12-18 20:00 (COT)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
+
+## TikTok orgánico (2026-12-18 noche, Claude Code)
+- **12 Reels programados en TikTok Studio** (@bikerpro.co), elegidos por las vistas en FB, de los que nunca habían salido en TikTok (allá iban hasta el Reel 23):
+  - 18-dic 20:30: 32 calentar moto (600k vistas en FB).
+  - 19-dic: 24 contramanubrio (12:00) y 33 testigo de la llanta (19:00).
+  - 20-dic: 27 bajar en neutro y 36 gasolina extra.
+  - 21-dic: 30 ir por la orilla y 25 huecos.
+  - 22-dic: 47 ruido del casco y 42 hidrolavadora.
+  - 23-dic: 29 cadena y 39 embrague a medias.
+  - 24-dic 12:00: 45 aceite en la pata lateral.
+  - El texto es el mismo caption de IG/FB. Los videos de más de 10 MB se recomprimieron (a ~8 MB) para poder subirlos.
+- **Enlace del perfil → bot (commit `2fbdf84`, ya desplegado):** `https://bikerpro-bot.onrender.com/tt/TT-PERFIL`.
+  - Es la página puente con botón: el navegador de TikTok bloquea el salto directo a WhatsApp.
+  - Abre el bot (322 754 5695) con "Vi su perfil de TikTok". Los clics se cuentan en `/tt-clics?token=`.
+- **Bio pendiente (lo hace el dueño desde la app del celular):**
+  - La bio actual tiene como texto `wa.me/573138615813`, que es el número viejo del dueño y no el bot, y además no se puede tocar.
+  - Desde la web solo se puede editar la descripción (80 caracteres, sin campo de sitio web), y al guardar TikTok cerró la sesión en Chrome, así que no se cambió.
+  - En la app: Editar perfil → Sitio web = el enlace `/tt/TT-PERFIL`, si la cuenta (de empresa) lo permite.
+  - Descripción propuesta: "Accesorios para moteros 🏍️ Pagas al recibir 📦 / WhatsApp ventas 👉 322 754 5695".
+  - Para Chrome hay que volver a iniciar sesión en TikTok. Ojo: ahí aparece un aviso de términos nuevos.
 
 ## Reels: parrilla 48–59 en caricatura, aprobada y en cola (2026-12-17 noche, Claude Code)
 - **El dueño aprobó los 12** ("muy chimba, buenos guiones"). Regla: el estilo caricatura queda fijo y solo se mejora con detalles pequeños, sin salirse de él.
