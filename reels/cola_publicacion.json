@@ -300,9 +300,12 @@
   {
     "video": "renders/reel52_celular_33_metros.mp4",
     "caption": "renders/reel52_celular_33_metros_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-17 (parrilla 48–59, estilo caricatura)",
-    "version": "caricatura"
+    "version": "caricatura",
+    "publicado_en": "2026-12-19T23:36:37.153Z",
+    "ig": "https://www.instagram.com/reel/DhJhZggIUXW/",
+    "fb": "https://www.facebook.com/reel/2020449422261708"
   },
   {
     "video": "renders/reel53_reserva.mp4",
