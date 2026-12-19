@@ -45,6 +45,7 @@ Esto descarga `/panel` y agrupa las conversaciones en:
      "close_only": ["573...", "CO...."]
    }
    ```
+   - **Radios BF-777S:** en `unidades` va el número de **CAJAS**, no de radios (1 caja = 2 radios; 2 cajas = $169.000). Ejemplo: 4 radios = `unidades: 2`.
 4. Si el panel mostraba tope de 60 chats, vuelve a correr `fetch` hasta que solo queden los `manuales`.
 
 ### 3. Regla de oro (qué NO cerrar nunca)

@@ -40,6 +40,8 @@ description: >-
 
 6. **Comprobantes de último minuto:** justo antes de emitir, revisar en los chats del lote si llegaron comprobantes nuevos. Si un pedido ya se pagó, va como anticipado: sin recaudo, con seguro NONE y la nota "NO cobrar". Motivo: el 16-dic el bot le ofreció el pago anticipado a una clienta un minuto después de enviarle la guía contraentrega. Ella pagó, pero la guía quedó con cobro.
 
+7. **Radios: las cajas salen del precio, no del campo `unidades`.** Tarifa: $99.000 = 1 caja (2 radios), $169.000 = 2 cajas (4), $229.000 = 3 cajas (6), $328.000 = 4 cajas (8). La descripción de la guía se arma con esa tabla. Si `unidades` dice otra cosa, el pedido se frena y se revisa en el chat. Motivo: el 17-dic, en Turbo (guía 240068807757), el pedido se registró a mano con `unidades: 4` (que eran radios, no cajas), así que la guía salió "4 cajas (8 radios)" con un cobro de $169.000. Lo acordado eran 2 cajas y bodega mandó 2.
+
 ## Flujo de Trabajo
 
 ### 1. Auditar pedidos pendientes (con historial completo y cruce de chat)
