@@ -1,6 +1,6 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-18 20:00 (COT)
+**Última actualización:** 2026-12-19 14:30 (COT)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
 ## TikTok orgánico (2026-12-18 noche, Claude Code)
@@ -71,6 +71,30 @@
   - **Ronda 108 de Chats (18-dic, próximo despacho):** LISTO Bello …apto (PLUS), Fonseca (3 cajas radios, Costa, PLUS, celular = el de WhatsApp), Barranquilla (4 Q58, PLUS), **Paipa** (2 Q58 + 2 impermeables S franja ROJA en UN paquete, $267.800: ambos productos en observaciones, 1,5 kg), Caldas, Antioquia (oficina Inter), Villeta (oficina Inter; nombre repetido como apellido), Quibdó impermeable XL morada, Bogotá Cra 11 # 92-10. Villagorgona (DANE Candelaria): solo si Inter lo acepta; si no, oficina. **NO emitir:** Yalí (dirección incompleta), Quibdó 4 radios (falta manzana), Suba anticipado sin verificar.
   - **Anticipados verificados por el dueño (18-dic):** Suba (2 V10, $113.000) y Bogotá (2 V10, $108.000): SIN recaudo, NONE, "NO cobrar". **Leticia (Amazonas) no se despacha en diciembre** (orden del dueño).
   - Entraron después del corte: Medellín …5712 (anticipado, falta dirección), Mariquita (3 V10 $184.900), Guasca (radios, oficina Inter), Manizales (falta celular: dio la cédula), Cali …6624 y Granada, Cundinamarca.
+
+## Novedades 99 Envíos (2026-12-19, Claude Code)
+- **Barrido (API v2 desde Chrome):** `102` en Reclame en oficina y `33` con novedad; en Autogestión hay `32` activas.
+- **Avisos por el panel:** `109/109` enviados, `fallaron: 0` (plan `ws1728vu`):
+  - `90` Reclame en oficina Inter, más el punto drop de Coordinadora en Cali. Plazo según la llegada: miércoles 23 (llegaron el 19), martes 22 (17–18), lunes 21 (15–16) y "hoy sábado 19" (14-dic o antes).
+  - `15` intentos de entrega o telemercadeo de Inter.
+  - `3` de Envía: Tierralta y Valledupar (dirección) y Cartagena 014166982687 (obstrucción en la vía: se le pide una referencia o reclamar en la oficina).
+- **Autogestión 99:** `11` reprogramadas para el lunes 21-dic. A domicilio: Arauquita, Florida, Puerto Gaitán, Filandia, Moniquirá, Chita, Medellín y Villamaría, con "llamar antes". En oficina: Nemocón, Leticia y Cáceres, con "dejar en oficina y llamar".
+- **No se avisaron:**
+  - Entregadas hoy: Suaza, Abejorral, San Pedro de Urabá y El Colegio.
+  - Devolución regional o ratificada: Suárez …3739, Supía, Palestina, Carepa, Risaralda …7700 y Barrancabermeja.
+  - Devolución ya pedida: El Carmen de Viboral, Bosa, Río de Oro y Villavicencio (punto drop).
+  - Marmato …1876: la devolución está pendiente del reclamo e8ebc629.
+  - Buenos Aires, Lejanías y San Onofre (los ve Chats).
+  - Envía: Santa Marta, Soledad y Aguachica, más Cartagena …3336 y San Alberto, que los ve Chats.
+  - Maicao 014166814250 (rehúsa) y Lorica 014166982823 (restricción de tránsito de Envía): se le pasaron a Chats.
+  - El incautado.
+- **Reclamos `OTRO_LOGISTICO` del 18–19-dic, pedidos por Chats:**
+  - Itagüí 64532857615 (dejar en oficina Coordinadora): 73e0a0ac.
+  - Bogotá ferretería 64532857582 (sábado en la mañana): 0e47f788.
+  - Cali 64532859356 (antes de las 4 p. m.): 3bdfd364.
+  - Bogotá 64532857546 (priorizar y llamar antes): 30f66bfa.
+- **Dosquebradas Coordinadora 64532859384 (canceló):** ya está en terminal origen. La devolución espera el OK del dueño en el chat.
+- **WhatsApp Web:** hoy no escribió nadie nuevo a la línea alterna.
 
 ## Novedades 99 Envíos (2026-12-18, Claude Code)
 - **Barrido (API v2 desde Chrome):** `84` en Reclame en oficina y `25` con novedad. En Autogestión hay `24` novedades activas: 3 de ellas no salían en el barrido (Santa Marta Envía, telemercadeo de Pereira y Barrancabermeja) y también se avisaron. Hoy no se había mandado ningún aviso.
