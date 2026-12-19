@@ -55,6 +55,8 @@
   - Bogotá radios …0790: el cliente está decidiendo si suma intercomunicadores; no se emitió para no mandar dos paquetes.
   - Quibdó 4 radios (falta manzana) y Yalí (dirección incompleta).
   - Para el próximo despacho (orden del dueño): anticipado Medellín El Poblado (2 V10, $117.000 verificado, NONE, sin recaudo), Riohacha (impermeable 2XL roja $85.000, Envía PLUS), La Calera y Bogotá radios …0790 (solo radios).
+  - Rondas 115–116 de Chats (próximo despacho): Altamira (2 V10), Túquerres (2 impermeables, oficina Inter, PLUS), Piendamó (3XL, oficina Inter), Segovia (2 Q58, oficina principal Inter, PLUS), Yopal (2 V10), Cerrito (impermeable L), Medellín recompra (nombre repetido como apellido) y el anticipado de Bogotá Portal de la Fontana (2 V10, $108.000, NONE, sin recaudo). NO emitir: Cáceres, Quibdó 4 radios, Corozal, Cartagena (color de franja) ni Bello 4 V10. Popayán quedó anulado, sin guía.
+  - Dosquebradas, Coordinadora 64532859384 (el cliente canceló después de que salió la guía): está EN_DISTRIBUCION y ya no se puede anular. El dueño decide si se pide la devolución y si se manda el RETENER en PDF.
   - Entraron después del corte: 2 de Quibdó (radios, uno a la oficina principal Inter).
 
 ## Limpieza del panel (2026-12-17 18:40, Claude Code)
