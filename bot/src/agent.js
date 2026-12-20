@@ -194,7 +194,7 @@ function conModeloDePrueba(modelo, fn) {
   return pruebaDeModelo.run({ modelo }, fn);
 }
 
-async function callClaude(systemPrompt, messages, modelo = ANTHROPIC_MODEL) {
+async function callClaude(systemPrompt, messages, modelo = ANTHROPIC_MODEL, effort = ANTHROPIC_EFFORT) {
   // La API exige que el primer mensaje sea del cliente y que se alternen; se
   // juntan los consecutivos del mismo rol por si el historial trae dos seguidos.
   const msgs = [];
@@ -214,7 +214,7 @@ async function callClaude(systemPrompt, messages, modelo = ANTHROPIC_MODEL) {
     model: modelo,
     max_tokens: 4096,
     system: bloquesDeSistema(systemPrompt),
-    output_config: { effort: ANTHROPIC_EFFORT },
+    output_config: { effort },
     messages: msgs,
   });
   if (res.stop_reason === "refusal") throw new Error("Claude: rechazó la respuesta (refusal)");
@@ -232,7 +232,8 @@ async function callIA(systemPrompt, messages) {
   const prueba = pruebaDeModelo.getStore();
   if (prueba && prueba.modelo) {
     if (!ANTHROPIC_KEY) throw new Error("no hay ANTHROPIC_API_KEY para probar " + prueba.modelo);
-    return callClaude(systemPrompt, hist, prueba.modelo); // sin respaldo: se quiere ver el error
+    const [mod, eff] = String(prueba.modelo).split("@");
+    return callClaude(systemPrompt, hist, mod, eff || ANTHROPIC_EFFORT); // sin respaldo: se quiere ver el error
   }
   if (PROVIDER === "claude") {
     if (ANTHROPIC_KEY) {
@@ -623,7 +624,21 @@ function conAclaracionDeCascos(reply, productoId, uds) {
   return `${reply}\n\n${texto}`;
 }
 
+// 20-dic: qué tuvo que corregir el código en el último turno de cada chat
+// (respuesta rechazada, depurada, reemplazada…). Solo lo lee /probar, para
+// comparar modelos con datos y no a ojo.
+const intervenciones = new Map();
+function marcar(phone, que) {
+  const l = intervenciones.get(phone);
+  if (l) l.push(que);
+}
+function intervencionesDe(phone) {
+  return (intervenciones.get(phone) || []).slice();
+}
+
 async function generateReply(phone, userText) {
+  intervenciones.set(phone, []);
+  if (intervenciones.size > 500) intervenciones.delete(intervenciones.keys().next().value);
   store.pushMsg(phone, "user", userText);
   const conv = store.getConv(phone);
 
@@ -936,6 +951,7 @@ async function generateReply(phone, userText) {
         candidata = await callIA(guion, conv.messages);
       } catch (e) {
         console.error("Error IA:", e.message);
+        marcar(phone, "error_ia");
         reply =
           "Perdón, se me cruzó la señal un momento 🙏 ¿Me repites lo último, por favor? Con gusto sigo con tu pedido 🏍️";
         validacion = null;
@@ -946,6 +962,7 @@ async function generateReply(phone, userText) {
       validacion = cotizacion.validarRespuesta(soloTexto, cot, contextoPrecio);
       reply = candidata;
       if (validacion.ok) break;
+      marcar(phone, `intento${intento}_rechazado`);
 
       console.warn(
         `⚠️  Respuesta con importes no validados (intento ${intento}/${MAX_INTENTOS}) para ${phone}: ` +
@@ -1073,6 +1090,7 @@ async function generateReply(phone, userText) {
             "Dejame revisarlo bien para no darte un dato equivocado 🙏 Te escribo en unos minutos con " +
             "la confirmación.";
           console.warn(`🔁 BUCLE CORTADO (cuadro) para ${phone}: la línea de precio ya había salido.`);
+          marcar(phone, "bucle");
           revisionHumana = {
             motivo: "bucle_de_precio",
             detalle:
@@ -1089,6 +1107,7 @@ async function generateReply(phone, userText) {
         }
       } else if (seSalva) {
         reply = esperaUnPrecio ? `${depurado.texto}\n\n${lineaCalculada}` : depurado.texto;
+        marcar(phone, "depurada");
         console.log(
           `✂️  RESPUESTA DEPURADA para ${phone}: se quitó ${JSON.stringify(depurado.quitadas)} y se ` +
             "conservó el resto. No se escala: la conversación sigue."
@@ -1118,17 +1137,20 @@ async function generateReply(phone, userText) {
             .join(" ");
           reply = `¿${nombre} de ${deptosPosibles.slice(0, -1).join(", ")} o de ${deptosPosibles[deptosPosibles.length - 1]}? Así te doy el total exacto 📦`;
           console.log(`📍 Municipio homónimo para ${phone}: se PREGUNTA el departamento en vez de escalar.`);
+          marcar(phone, "pregunta_departamento");
         } else if (soloFaltaLaCiudad) {
           reply =
             cot.motivo === "varios_destinos"
               ? "Para darte el total exacto, ¿a cuál de esas ciudades sería el envío? 📦"
               : "¡Con gusto! 🙌 Para darte el total exacto, ¿para qué ciudad sería el envío? 📦";
+        marcar(phone, "pregunta_ciudad");
           console.log(
             `📍 Sin destino para ${phone} (${cot.motivo}): se PREGUNTA la ciudad en vez de escalar.`
           );
         } else {
           reply = "Dejame confirmarte bien el valor del envío a tu ciudad y te escribo en un momento 📦";
           console.warn(`🔧 Sin cotización válida para ${phone} (${cot.motivo}): se escala.`);
+          marcar(phone, "escala_sin_cotizacion");
           revisionHumana = { motivo: "sin_cotizacion", detalle: String(cot.motivo || "") };
         }
       } else if (yaSalioEstaLinea) {
@@ -1136,6 +1158,7 @@ async function generateReply(phone, userText) {
         reply =
           "Dejame revisarlo bien para no darte un dato equivocado 🙏 Te escribo en unos minutos con " +
           "la confirmación.";
+        marcar(phone, "bucle");
         console.warn(
           `🔁 BUCLE CORTADO para ${phone}: la línea de precio ya había salido en el turno anterior. ` +
             "Se escala a un humano en vez de repetirla."
@@ -1149,6 +1172,7 @@ async function generateReply(phone, userText) {
       } else if (esperaUnPrecio) {
         reply = lineaCalculada;
         console.warn(`🔧 Se reemplazó la respuesta por la línea de precio calculada para ${phone}.`);
+          marcar(phone, "linea_calculada");
       } else {
         // 🔑 Preguntó otra cosa: no se le contesta con un precio.
         // 🔴 10-dic: antes era "Dame un momento para revisarlo y te escribo
@@ -1158,6 +1182,7 @@ async function generateReply(phone, userText) {
         reply =
           "Perdón, se me enredó la respuesta 🙏 ¿Me confirmás qué necesitás (cuántas unidades y " +
           "para qué ciudad) y te doy el total exacto?";
+        marcar(phone, "enredo");
         console.warn(
           `🔧 Respuesta no validada para ${phone} y el cliente NO preguntó por precio: ` +
             "se le pide que precise y se avisa al dueño, SIN pausar el chat."
@@ -1923,6 +1948,7 @@ function revisarTelefono(order, chatId) {
 // ni escribirle nada al cliente.
 module.exports = {
   conModeloDePrueba,
+  intervencionesDe,
   conAclaracionDeCascos,
   ACLARACION_CASCOS,
   generateReply, pidioUnaCorreccion, revisarTelefono, celularValido, extractOrder,
