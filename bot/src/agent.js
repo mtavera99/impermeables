@@ -14,6 +14,8 @@ const datosDePago = require("./datos-de-pago");
 const posventa = require("./posventa");
 const catalogo = require("./catalogo");
 const mediaCatalogo = require("./media");
+const sombra = require("./sombra");
+const reparador = require("./reparador");
 
 // ============================================================================
 // PROVEEDOR DE IA — configurable, para no quedar amarrado a uno
@@ -1024,6 +1026,9 @@ async function generateReply(phone, userText) {
 
   let reply;
   let validacion = null;
+  // 🌗 Prueba en sombra (sombra.js): lo que vio la IA en este turno, para que
+  // Sonnet conteste lo mismo DESPUÉS de mandarle la respuesta al cliente.
+  let paraLaSombra = null;
   // ==========================================================================
   // 🙋 UN SOLO CAMINO PARA MANDAR UN CHAT A UN HUMANO
   //
@@ -1101,6 +1106,9 @@ async function generateReply(phone, userText) {
       );
     }
     const guion = conNota.prompt;
+    const limpiarVisible = (t) => extractMedia(extractOrder(String(t || "").replace(/##HANDOFF##/g, "")).clean).clean;
+    const validarVisible = (t) => cotizacion.validarRespuesta(t, cot, contextoPrecio);
+    paraLaSombra = { phone, guion, mensajes: recortarHistorial(conv.messages.slice()), limpiar: limpiarVisible, validar: validarVisible, rechazosGemini: 0 };
 
     const MAX_INTENTOS = 2;
     let correccion = "";
@@ -1122,6 +1130,7 @@ async function generateReply(phone, userText) {
       reply = candidata;
       if (validacion.ok) break;
       marcar(phone, `intento${intento}_rechazado`);
+      paraLaSombra.rechazosGemini = intento;
       // 20-dic: el segundo intento iba con el MISMO guion, sin decirle qué estuvo
       // mal, así que el modelo solía repetir el error.
       correccion = notaDeCorreccion(candidata, validacion, cot, confirmoElCuadro(conv.messages));
@@ -1150,6 +1159,25 @@ async function generateReply(phone, userText) {
     //   · si la misma línea ya salió en el turno anterior → NO se repite: se
     //     escala a un humano, porque el bot está en un bucle que no va a resolver
     // ========================================================================
+    // 🛠️ Antes de recortar: Sonnet reescribe la respuesta completa. Solo se usa si
+    // pasa el MISMO validador de precios; si no, todo sigue como antes (reparador.js).
+    if (validacion && !validacion.ok && reparador.activo()) {
+      const rep = await reparador.reparar({
+        guion,
+        correccion: notaDeCorreccion(reply, validacion, cot, confirmoElCuadro(conv.messages)),
+        mensajes: recortarHistorial(conv.messages),
+        limpiar: limpiarVisible,
+        validar: validarVisible,
+      });
+      if (rep) {
+        console.log(`🛠️ Respuesta reparada por Sonnet para ${phone} (US$${rep.costo.toFixed(4)}).`);
+        marcar(phone, "reparada_sonnet");
+        reply = rep.texto;
+        validacion = rep.validacion;
+        paraLaSombra = null; // ya no es una respuesta de Gemini: no se compara
+      }
+    }
+
     if (validacion && !validacion.ok) {
       const ultimaDelBot =
         [...conv.messages].reverse().find((m) => m && m.role === "assistant")?.content || "";
@@ -1996,6 +2024,13 @@ async function generateReply(phone, userText) {
   reply = conAclaracionDeCascos(reply, productoId, cot && cot.uds);
 
   store.pushMsg(phone, "assistant", reply);
+  if (paraLaSombra && !handoff) {
+    try {
+      sombra.programar({ ...paraLaSombra, respuestaGemini: String(reply || "") });
+    } catch (e) {
+      console.error("🌗 No pude programar la sombra:", e.message);
+    }
+  }
   // 🛟 `posventaSoporte` sale para que server.js pueda avisarle al dueño. NO entra
   // en la condición de `setPaused` de arriba: marcar el caso es seguro, callar al
   // bot en medio de un reclamo es una decisión del dueño.

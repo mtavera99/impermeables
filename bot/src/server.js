@@ -4180,6 +4180,39 @@ app.get("/recordatorio-entrega/correr", async (req, res) => {
 // algo falló, y tiene que estar después de todas las rutas para verlas.
 // ============================================================================
 // eslint-disable-next-line no-unused-vars
+// ============================================================================
+// 💳 CRÉDITOS DE LA API DE CLAUDE (20-dic): prueba en sombra, reparador y
+// vigilante. Ver sombra.js, reparador.js, vigilante.js y claude-api.js.
+// ============================================================================
+const sombra = require("./sombra");
+const vigilante = require("./vigilante");
+const claudeApi = require("./claude-api");
+vigilante.iniciar({ store, sendText, owner: OWNER });
+
+app.get("/sombra", (req, res) => {
+  if (req.query.token !== PANEL_TOKEN) return res.sendStatus(403);
+  res.json({
+    activa: sombra.activa(),
+    muestreo: sombra.muestreo(),
+    gastoDeHoy: claudeApi.gastoDeHoy(),
+    ...sombra.resumen({ dias: Number(req.query.dias) || 14, ejemplos: Math.min(50, Number(req.query.ejemplos) || 10) }),
+  });
+});
+
+app.get("/vigilante", async (req, res) => {
+  if (req.query.token !== PANEL_TOKEN) return res.sendStatus(403);
+  // ?ahora=1 corre una vuelta en el momento (para probarlo sin esperar 20 min).
+  if (req.query.ahora === "1") {
+    try {
+      const r = await vigilante.vuelta({ store, sendText, owner: OWNER });
+      return res.json({ ok: true, marcados: r.marcados, analizados: r.analizados, avisados: r.hallazgos.length, gastoDeHoy: claudeApi.gastoDeHoy() });
+    } catch (e) {
+      return res.status(500).json({ ok: false, error: e.message });
+    }
+  }
+  res.json({ activo: vigilante.activo(), enHorario: vigilante.enHorario(), gastoDeHoy: claudeApi.gastoDeHoy(), ...vigilante.ultimasAlertas() });
+});
+
 app.use((err, req, res, next) => {
   if (!err) return next();
   const codigo = Number(err.status || err.statusCode) || 500;
