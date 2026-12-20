@@ -136,10 +136,12 @@ const PROMPT_COMPROBANTE =
   "Bancolombia, Bre-B, transferencia, consignación o recibo) y extraé los datos.\n\n" +
   "Respondé SOLO un JSON, sin explicar nada y sin ```:\n" +
   '{"es_comprobante": true|false, "banco": "", "monto": "", "fecha": "", "referencia": "", ' +
-  '"destino": "", "remitente": "", "estado": "", "que_es": ""}\n\n' +
+  '"destino": "", "llave": "", "banco_destino": "", "remitente": "", "estado": "", "que_es": ""}\n\n' +
   "Reglas:\n" +
-  '- "monto": solo los dígitos, sin puntos ni $ (ejemplo: 85000).\n' +
-  '- "destino": a qué número o cuenta se le pagó, si aparece.\n' +
+  '- "monto": solo los dígitos, sin puntos ni $ y SIN los centavos (ejemplo: "$85.000,00" es 85000).\n' +
+  '- "destino": a QUIÉN se le pagó: nombre y número o cuenta, tal como aparece (aunque tenga asteriscos).\n' +
+  '- "llave": la llave Bre-B o el convenio de destino, si aparece (ejemplo: @algo123).\n' +
+  '- "banco_destino": el banco de destino, si aparece.\n' +
   '- "remitente": quién pagó, si aparece.\n' +
   '- "estado": si dice si fue exitoso, pendiente o rechazado.\n' +
   '- "que_es": si NO es un comprobante, describí en pocas palabras qué se ve ' +
@@ -173,6 +175,16 @@ function montoANumero(valor) {
   return Number.isFinite(n) && n > 0 ? n : null;
 }
 
+/**
+ * 20-dic: Nequi escribe "$113.000,00" y se leía $11.300.000, así que el aviso
+ * decía "EL MONTO NO CUADRA" con un pago correcto. Ningún pedido llega a un
+ * millón: si al quitar dos ceros queda un monto normal, eran los centavos.
+ */
+function sinCentavos(valor) {
+  const n = montoANumero(String(valor == null ? "" : valor).replace(/[.,]\d{2}\s*$/, ""));
+  return n && n >= 1000000 && n % 100 === 0 && n / 100 <= 1000000 ? n / 100 : n;
+}
+
 /** Deja los datos del comprobante en una forma estable y sin sorpresas. */
 function normalizar(crudo) {
   const d = crudo && typeof crudo === "object" ? crudo : {};
@@ -180,10 +192,12 @@ function normalizar(crudo) {
   return {
     esComprobante: d.es_comprobante === true,
     banco: texto(d.banco),
-    monto: montoANumero(d.monto),
+    monto: sinCentavos(d.monto),
     fecha: texto(d.fecha),
     referencia: texto(d.referencia),
     destino: texto(d.destino),
+    llave: texto(d.llave),
+    bancoDestino: texto(d.banco_destino),
     remitente: texto(d.remitente),
     estado: texto(d.estado),
     queEs: texto(d.que_es),
@@ -258,6 +272,71 @@ async function leerDeMedia(mediaId, mimeDeclarado) {
   return leerImagen(media.buffer, mime);
 }
 
+// ============================================================================
+// 🚚 ¿A QUIÉN LE PAGÓ? — 20-dic
+//
+// Coordinadora le manda al cliente un enlace para pagar el contraentrega ANTES de
+// la entrega. El cliente paga bien y, por costumbre, manda el comprobante acá. Esa
+// plata no entra a la cuenta de BikerPro (la liquida la transportadora), pero el
+// bot le decía al dueño "PAGO ANTICIPADO · REVISA EL BANCO" y lo ponía a buscar un
+// pago que nunca iba a encontrar. El destino ya se leía; nadie lo comparaba.
+// ============================================================================
+const RE_TRANSPORTADORA =
+  /\b(coordinadora|coordina(?=\d)|interrapidisimo|inter\s?rapidisimo|servientrega|tcc|colvanes|99\s?envios|onepay)\b|@?coordina\d/;
+
+const sinTildes = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+/**
+ * "nosotros" | "transportadora" | "otra_cuenta" | "no_se_sabe"
+ *
+ * ⚠️ Ante la duda es "no_se_sabe", que avisa como siempre: callar un pago de
+ * verdad cuesta un cliente; un aviso de más solo molesta.
+ */
+function aQuienLePago(datos) {
+  if (!datos || !datos.esComprobante) return "no_se_sabe";
+  const { digitosPermitidos, titularConfigurado } = require("./datos-de-pago");
+  const texto = sinTildes([datos.destino, datos.llave].join(" "));
+  const digitos = texto.replace(/(\d)[\s.\-]+(?=\d)/g, "$1");
+  const nuestras = [...digitosPermitidos()];
+  if (nuestras.some((n) => n.length >= 7 && digitos.includes(n))) return "nosotros";
+  const titular = sinTildes(titularConfigurado()).split(/\s+/).filter((p) => p.length >= 4);
+  if (titular.length && titular.filter((p) => texto.includes(p)).length >= Math.min(2, titular.length)) return "nosotros";
+  if (RE_TRANSPORTADORA.test(`${texto} ${sinTildes(datos.bancoDestino)}`)) return "transportadora";
+  // Un celular escrito completo que no es ninguno de los nuestros.
+  if (nuestras.length && /(?<!\d)(?:57)?3\d{9}(?!\d)/.test(digitos)) return "otra_cuenta";
+  return "no_se_sabe";
+}
+
+/** Nombre de la transportadora, sacado del comprobante o de la guía del pedido. */
+function nombreDeTransportadora(datos, pedido) {
+  const t = sinTildes(datos && [datos.destino, datos.llave, datos.bancoDestino].join(" "));
+  if (/coordina/.test(t)) return "Coordinadora";
+  if (/rapidisimo/.test(t)) return "Interrapidísimo";
+  const deLaGuia = pedido && pedido.guia && require("./posventa").transportadoraDeGuia(pedido.guia);
+  return deLaGuia || "la transportadora";
+}
+
+/** Al que pagó el contraentrega por el enlace: está bien, y no nos debe nada. */
+function respuestaPagoATransportadora(datos, pedido) {
+  const quien = nombreDeTransportadora(datos, pedido);
+  const monto = datos && datos.monto ? ` de $${datos.monto.toLocaleString("es-CO")}` : "";
+  return (
+    `¡Gracias! 🙌 Ese pago${monto} le entró a ${quien}, que es quien recauda tu contraentrega. ` +
+    `Guardá el comprobante: al entregarte el paquete no te tienen que cobrar otra vez` +
+    (pedido && pedido.guia ? `. Tu guía es la *${pedido.guia}* 📦` : " 📦")
+  );
+}
+
+/** "Ya pagué" sin comprobante, cuando la guía contraentrega ya salió. */
+function respuestaYaPagoContraentrega(pedido) {
+  const quien = nombreDeTransportadora(null, pedido);
+  return (
+    `¡Gracias por avisar! 🙌 Si pagaste por el enlace que te mandó ${quien}, ya quedó: al entregarte ` +
+    `el paquete no te tienen que cobrar otra vez (guía *${pedido.guia}*). ` +
+    `Si el pago fue a nuestro Nequi o llave, mandame el comprobante por acá para revisarlo 📦`
+  );
+}
+
 /**
  * Las líneas con los datos del comprobante, para pegarlas en el aviso al dueño.
  * Solo salen los campos que de verdad se leyeron: una línea "Monto: " vacía
@@ -271,6 +350,7 @@ function lineasDeDatos(datos) {
   if (datos.fecha) fuera.push(`Fecha en el comprobante: ${datos.fecha}`);
   if (datos.referencia) fuera.push(`Referencia: ${datos.referencia}`);
   if (datos.destino) fuera.push(`Pagó a: ${datos.destino}`);
+  if (datos.llave) fuera.push(`Llave: ${datos.llave}`);
   if (datos.remitente) fuera.push(`De: ${datos.remitente}`);
   if (datos.estado) fuera.push(`Estado: ${datos.estado}`);
   return fuera;
@@ -294,11 +374,14 @@ function lineasDeDatos(datos) {
 function avisoParaDueno({ de, datos, error, pedido, panel } = {}) {
   const partes = [];
   const dudoso = datos && !datos.esComprobante;
+  const otraCuenta = aQuienLePago(datos) === "otra_cuenta";
 
   partes.push(
     dudoso
       ? `📎 IMAGEN EN UN CHAT CON PAGO ANTICIPADO: ${de}`
-      : `💸 PAGO ANTICIPADO · REVISA EL BANCO\nChat: ${de}`
+      : otraCuenta
+        ? `⚠️ COMPROBANTE DE UN PAGO A OTRA CUENTA (no es la tuya)\nChat: ${de}`
+        : `💸 PAGO ANTICIPADO · REVISA EL BANCO\nChat: ${de}`
   );
   partes.push("");
 
@@ -345,6 +428,11 @@ function avisoParaDueno({ de, datos, error, pedido, panel } = {}) {
   }
 
   partes.push("");
+  if (otraCuenta) {
+    partes.push(`Esa plata NO la vas a ver en tu banco. Mirá el chat: puede ser un pago equivocado.`);
+    if (panel) partes.push(panel);
+    return partes.join("\n");
+  }
   partes.push(`⛔ NO SE DESPACHA hasta que confirmes que la plata entró.`);
   partes.push(`Revisá la cuenta y, si entró, tocá «La plata entró» en el panel: el pedido pasa a anticipado y no se recauda en la entrega.`);
   if (panel) partes.push(panel);
@@ -370,6 +458,9 @@ function respuestaAlCliente(datos) {
 }
 
 module.exports = {
+  aQuienLePago,
+  respuestaPagoATransportadora,
+  respuestaYaPagoContraentrega,
   eligePagoAnticipado,
   declaraPagoHecho,
   puedeSerComprobante,

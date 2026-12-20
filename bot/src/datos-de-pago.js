@@ -221,6 +221,7 @@ function sinOfertaAnticipado(texto, pedido) {
 module.exports = {
   sinOfertaAnticipado,
   mediosConfigurados,
+  titularConfigurado,
   bloqueOficial,
   revisar,
   corregir,

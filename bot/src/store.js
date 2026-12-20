@@ -1731,7 +1731,7 @@ function marcarComprobanteEnChat(phone, datos) {
  * etiqueta provisional se pone antes de leer la imagen (para que nunca se
  * pierda el mensaje); si la lectura dice que no es un pago, se corrige acá.
  */
-function reetiquetarImagenNoComprobante(phone, mediaId, queEs) {
+function reetiquetarImagenNoComprobante(phone, mediaId, queEs, textoExacto) {
   try {
     ensure();
     const all = readJSON(CONV_FILE, {});
@@ -1741,7 +1741,8 @@ function reetiquetarImagenNoComprobante(phone, mediaId, queEs) {
       const m = c.messages[i];
       if (m && m.role === "user" && m.comprobante === true && (!mediaId || m.mediaId === mediaId)) {
         const que = String(queEs || "").trim();
-        m.content = `[el cliente mandó una imagen${que ? ` (se ve: ${que})` : ""}; NO es un comprobante de pago]`;
+        m.content =
+          textoExacto || `[el cliente mandó una imagen${que ? ` (se ve: ${que})` : ""}; NO es un comprobante de pago]`;
         m.comprobante = false;
         writeJSON(CONV_FILE, all);
         return true;
@@ -2293,6 +2294,24 @@ function saveOrder(order, contexto = {}) {
     }
   } catch (e) {
     console.error(`⚠️  No se pudo atribuir la venta al seguimiento: ${e.message}`);
+  }
+
+  // 💸 20-dic: el cliente manda el comprobante y DESPUÉS sus datos. El pedido nacía
+  // sin la marca, así que el bot le pedía otra vez un comprobante que ya tenía y el
+  // panel decía "todavía no lo mandó". Si llegó en las últimas 24 h, se hereda.
+  try {
+    const conv = getConv(record.telefono_chat);
+    const llego = Number((conv && conv.comprobanteRecibidoEl) || 0);
+    if (record.comprobante_recibido === undefined && esPagoAnticipado(record) && llego > Date.now() - 24 * 60 * 60 * 1000) {
+      const d = conv.comprobanteDatos || {};
+      record.comprobante_recibido = true;
+      record.comprobante_recibido_el = new Date(llego).toISOString();
+      record.comprobante_monto = Number(d.monto) > 0 ? Number(d.monto) : null;
+      record.comprobante_banco = String(d.banco || "") || null;
+      record.comprobante_referencia = String(d.referencia || "") || null;
+    }
+  } catch (e) {
+    console.error(`⚠️  No se pudo heredar el comprobante del chat: ${e.message}`);
   }
 
   // 🛟 RED DE SEGURIDAD — ESTO VA PRIMERO, ANTES DE TOCAR EL DISCO.

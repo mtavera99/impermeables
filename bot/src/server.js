@@ -3643,6 +3643,24 @@ async function handleWebhook(body) {
             await sendText(from, comprobante.respuestaAlCliente(datos));
             return;
           }
+          // 🚚 20-dic: pagó el contraentrega por el enlace de Coordinadora. Está bien
+          // pagado, pero no es plata que entre a la cuenta: ni aviso ni marca de pago.
+          if (comprobante.aQuienLePago(datos) === "transportadora") {
+            const conGuia = store.pedidoDespachadoContraentregaDe(from, 30);
+            const rta = comprobante.respuestaPagoATransportadora(datos, conGuia);
+            store.reetiquetarImagenNoComprobante(
+              from,
+              mediaId,
+              "",
+              `[el cliente mandó el comprobante de su pago${datos.monto ? ` de $${datos.monto.toLocaleString("es-CO")}` : ""} ` +
+                "a la TRANSPORTADORA: es el recaudo de su contraentrega, no un pago anticipado a BikerPro]"
+            );
+            anotarEvento({ tipo: "comprobante-transportadora", de: from, monto: datos.monto || null });
+            console.log(`🚚 Comprobante de ${from} a la transportadora: no se avisa al dueño.`);
+            await sendText(from, rta);
+            store.pushMsg(from, "assistant", rta);
+            return;
+          }
           // Mismo comprobante reenviado (o dos capturas seguidas): una sola alerta.
           const convAntes = store.getConv(from);
           const repetido =
@@ -3801,7 +3819,21 @@ async function handleWebhook(body) {
             // alcanza: no se manda otro por el "ya pagué".
             const comprobanteReciente =
               Number(store.getConv(from).comprobanteRecibidoEl || 0) > Date.now() - 2 * 60 * 60 * 1000;
-            if (!comprobanteReciente && store.debeAvisarPagoDeclarado(from)) {
+            // 🚚 20-dic: con la guía contraentrega ya afuera, "ya pagué" es casi
+            // siempre el enlace de la transportadora. No se manda al dueño a buscar
+            // esa plata; si fue a nuestra cuenta, el comprobante sí le avisa.
+            const yaSalio = comprobanteReciente ? null : store.pedidoDespachadoContraentregaDe(from, 30);
+            if (yaSalio) {
+              console.log(`🚚 ${from} dice que pagó y su guía contraentrega ya salió: no se avisa al dueño.`);
+              // Un mensaje largo o con pregunta trae algo más: lo contesta la IA.
+              if (!store.isPaused(from) && text.length <= 45 && !text.includes("?")) {
+                const rta = comprobante.respuestaYaPagoContraentrega(yaSalio);
+                store.pushMsg(from, "user", text);
+                await sendText(from, rta);
+                store.pushMsg(from, "assistant", rta);
+                return;
+              }
+            } else if (!comprobanteReciente && store.debeAvisarPagoDeclarado(from)) {
               const pedidoDicho = store.pedidoAbiertoDe(from);
               if (OWNER) {
                 await sendText(

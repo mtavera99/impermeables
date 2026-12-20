@@ -676,6 +676,13 @@ function loQueFaltaDelPedido(pedido) {
       " para poder sacar la guía 📦"
     );
   }
+  // 20-dic: el comprobante ya llegó; solo falta que el dueño vea la plata.
+  if (pedido.comprobante_recibido && claves.length && claves.every((c) => c === "pago_anticipado_sin_verificar")) {
+    return (
+      `${gracias}Ya tengo tus datos y tu comprobante ✅ El equipo está verificando que el pago haya entrado; ` +
+      "apenas quede, tu pedido sale en el próximo despacho y te mando la guía por acá 📦"
+    );
+  }
   // 10-dic (Q58 a Medellín): pago anticipado que todavía no llega → el comprobante.
   if (!pedido.comprobante_recibido && claves.length && claves.every((c) => c === "pago_anticipado_sin_verificar")) {
     const tot = Number(pedido.total) > 0 ? ` de $${Number(pedido.total).toLocaleString("es-CO")}` : "";
