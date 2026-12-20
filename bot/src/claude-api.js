@@ -11,10 +11,10 @@
 // nada de esto puede dejar al cliente sin respuesta ni frenar la venta.
 //
 // Variables (todas opcionales):
-//   CLAUDE_TOPE_USD_DIA        tope global del día (por defecto 10)
-//   SOMBRA_TOPE_USD_DIA        tope de la prueba en sombra (por defecto 6)
-//   REPARADOR_TOPE_USD_DIA     tope del reparador (por defecto 3)
-//   VIGILANTE_TOPE_USD_DIA     tope del vigilante (por defecto 3)
+//   CLAUDE_TOPE_USD_DIA        tope global del día (por defecto 6)
+//   SOMBRA_TOPE_USD_DIA        tope de la prueba en sombra (por defecto 4)
+//   REPARADOR_TOPE_USD_DIA     tope del reparador (por defecto 2)
+//   VIGILANTE_TOPE_USD_DIA     tope del vigilante (por defecto 2)
 // ============================================================================
 const fs = require("fs");
 const path = require("path");
@@ -25,7 +25,7 @@ const PRECIOS = {
   "claude-sonnet-5-5": { in: 2, out: 10, cacheRead: 0.1 },
   "claude-opus-5-5": { in: 4, out: 20, cacheRead: 0.2 },
 };
-const TOPES_POR_DEFECTO = { sombra: 6, reparador: 3, vigilante: 3 };
+const TOPES_POR_DEFECTO = { sombra: 4, reparador: 2, vigilante: 2 };
 
 function dataDir() {
   return process.env.DATA_DIR || path.join(__dirname, "..", "data");
@@ -70,7 +70,7 @@ function topeDe(etiqueta) {
 }
 function topeGlobal() {
   const v = Number(process.env.CLAUDE_TOPE_USD_DIA);
-  return Number.isFinite(v) && v >= 0 ? v : 10;
+  return Number.isFinite(v) && v >= 0 ? v : 6;
 }
 
 /** ¿Queda presupuesto hoy para esta tarea? */

@@ -223,6 +223,8 @@ async function vuelta(dep) {
     if (!api.hayPresupuesto("vigilante")) break;
     const v = await analizar(caso, convs[caso.tel], pedidos);
     analizados++;
+    // Si Claude falló (null), el caso NO se da por visto: se reintenta en la próxima vuelta.
+    if (!v) continue;
     estado.vistos[caso.clave] = ahora;
     if (v && v.importante) {
       hallazgos.push({ tel: caso.tel, motivos: caso.motivos, que_paso: v.que_paso || "", que_hacer: v.que_hacer || "", mensaje_para_cliente: v.mensaje_para_cliente || "", at: ahora });
