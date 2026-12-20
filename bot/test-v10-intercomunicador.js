@@ -274,7 +274,11 @@ const nuevoTel = () => String(++tel); // un teléfono por caso: el store emparej
     }
     // Y el guion se lo dice con nombre y apellido.
     const g = buildSystemPrompt(V);
-    chequear("🔑 el guion lista lo que NO se puede inventar", /alcance en metros/.test(g) && /autonomía u horas de batería/.test(g));
+    // 20-dic: alcance y batería están en la ficha → NO van en la lista de no confirmados.
+    chequear(
+      "🔑 el guion lista lo que NO se puede inventar (sin lo que la ficha ya responde)",
+      /potencia del parlante/.test(g) && !/alcance en metros/.test(g) && !/autonomía u horas de batería/.test(g)
+    );
     chequear("  y da la salida correcta: confirmarlo", /prefiero confirmártelo/i.test(g));
     // ⛔ Lo que sí sabemos no debe caer en la lista.
     chequear(

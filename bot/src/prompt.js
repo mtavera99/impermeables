@@ -91,6 +91,29 @@ persona mirando la cuenta. Tampoco le prometas una hora exacta de despacho.`;
 // ningún pedido… lo que decidas está bien" y lo soltó. Estas reglas le dicen
 // cuándo la prudencia sobra y cómo sostener el cierre sin presionar.
 // ============================================================================
+// 20-dic: el guion decía "NO tenemos confirmado alcance, autonomía, Bluetooth…"
+// justo debajo de los DATOS CONFIRMADOS que traen esos mismos números. Gemini se
+// quedaba con el dato; Haiku obedece "la regla más importante" y contestaba
+// "prefiero confirmártelo" a "¿cuánto dura la batería?". Ahora la lista de lo no
+// confirmado se arma quitando lo que la ficha del catálogo ya responde.
+function datosNoConfirmados(prod) {
+  const d = (prod && prod.datosConfirmados) || {};
+  const temas = [
+    ["alcance", "alcance en metros"],
+    ["bateria", "autonomía u horas de batería"],
+    ["bluetooth", "versión de Bluetooth"],
+    ["grupo", "cuántos equipos se conectan a la vez (más allá de los 2 del combo, que hablan entre sí)"],
+  ];
+  const lista = temas.filter(([k]) => !d[k]).map(([, t]) => t);
+  lista.push(
+    d.agua && /ipx?\d/i.test(d.agua.respuesta)
+      ? "si es SUMERGIBLE: resiste lluvia y salpicaduras, pero sumergirlo nadie lo verificó"
+      : "si es SUMERGIBLE o su certificación IP: que resista la lluvia SÍ está confirmado; sumergirlo, nadie lo verificó"
+  );
+  lista.push("compatibilidad con intercomunicadores de otras marcas", "potencia del parlante");
+  return lista.map((t) => `- ${t}`).join("\n");
+}
+
 function reglasDeCierre({ corto = false } = {}) {
   // El guion del impermeable ya trae tiempos de entrega y reglas de cierre, y
   // vive pegado al techo de 9.000 tokens: lleva solo lo que le faltaba.
@@ -999,18 +1022,15 @@ ${Object.values(v10.datosConfirmados || {})
   .map((d) => `- ${d.respuesta}`)
   .join("\n")}
 
-## ⛔ LO QUE NO SABÉS, Y NO SE INVENTA — LA REGLA MÁS IMPORTANTE DE ESTE GUION
-NO tenemos confirmado ninguno de estos datos:
-alcance en metros · autonomía u horas de batería · versión de Bluetooth · si es
-SUMERGIBLE o su certificación IP · cuántos dispositivos se conectan a la vez ·
-compatibilidades con otras marcas · potencia del parlante.
+## ⛔ LO QUE NO SABÉS, Y NO SE INVENTA
+🔑 Todo lo que está en DATOS CONFIRMADOS (arriba) SÍ lo decís, con el número tal cual: si
+preguntan cuánto dura la batería, qué alcance tiene o qué Bluetooth trae y el dato está
+arriba, contestalo directo. ⛔ Nunca digas "prefiero confirmártelo" sobre algo que está arriba.
 
-⚠️ **Ojo con la diferencia del agua:** que resista la lluvia SÍ está confirmado y lo podés
-decir. Que se pueda SUMERGIR, o que tenga una certificación IP67 o parecida, NO: eso es un
-número medido en laboratorio y nadie lo verificó. Si preguntan por sumergirlo o por la
-certificación, va por la regla de abajo.
+Lo que NO tenemos confirmado de este modelo:
+${datosNoConfirmados(v10)}
 
-Si preguntan CUALQUIERA de esos datos, NO des un número ni una estimación. Respondé algo como:
+Si preguntan algo de ESTA última lista, NO des un número ni una estimación. Respondé algo como:
 *"Ese dato específico prefiero confirmártelo para no darte información incorrecta 🙌 ¿Querés que
 te lo confirme y te escribo?"* y seguí con la venta.
 
