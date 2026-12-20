@@ -111,6 +111,10 @@
   - Ayapel 240067968235: ampliar el plazo en oficina, 44edbe82.
   - Envigado 64532859319: entregar el lunes 21 y no el martes, 4cc1da06. Sigue en CREADO.
   - Pereira 240068233413: ya estaba pedido "dejar en oficina" desde el 18-dic; falta que figure en Reclame en oficina.
+- **Ronda 120 de Chats (20-dic):**
+  - Bogotá 64532859373: OTRO_LOGISTICO 713043bd (priorizar y llamar antes). Sigue en CREADO.
+  - Bogotá 64532857546: en reparto el 20-dic. No admite otro reclamo mientras 30f66bfa siga abierto.
+  - Dosquebradas 64532859323: cambio de dirección SIN pedir; falta que el cliente confirme la ciudad (¿Pereira?).
 - **⚠️ PENDIENTE LUNES 21-dic: guía TikTok, Coordinadora 64532842323.** El recaudo ya se pagó el 18-dic por el enlace de Coordinadora. Bogotá Pinares 64532855649 ya se entregó el 18-dic. La guía TikTok sigue quieta en terminal destino Bogotá desde el 18-dic sin tercer intento. No se puede abrir reclamo porque el del 11-dic (1f05044c) sigue abierto y dice por error que el cliente ya tenía el paquete. Si el lunes no se ha entregado: el dueño pide en el soporte en vivo de 99 cerrar el 1f05044c y abrir un nuevo intento de entrega sin cobro. Hay una tarea programada para el lunes a las 8:30.
 
 ## Novedades 99 Envíos (2026-12-18, Claude Code)
