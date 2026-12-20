@@ -310,9 +310,12 @@
   {
     "video": "renders/reel53_reserva.mp4",
     "caption": "renders/reel53_reserva_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-17 (parrilla 48–59, estilo caricatura)",
-    "version": "caricatura"
+    "version": "caricatura",
+    "publicado_en": "2026-12-20T11:34:40.669Z",
+    "ig": "https://www.instagram.com/reel/DhKzlItp5Jh/",
+    "fb": "https://www.facebook.com/reel/1856338102319131"
   },
   {
     "video": "renders/reel54_peaje_motos.mp4",
