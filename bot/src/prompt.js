@@ -114,6 +114,25 @@ function datosNoConfirmados(prod) {
   return lista.map((t) => `- ${t}`).join("\n");
 }
 
+// 20-dic: "¿Dónde están ubicados?" / "¿tienen tienda física?" en un hilo de
+// intercomunicadores o radios recibía "no tengo confirmado" o, peor, solo
+// "¿para qué ciudad?". La bodega estaba solo en el guion del impermeable. Acá va
+// la UBICACIÓN; recoger en bodega (precio sin envío, cuadro distinto) se coordina
+// con un humano para no tocar la cotización de estos productos.
+function ubicacionCorta() {
+  const direccion = (process.env.BODEGA_DIRECCION ?? "Calle 62bis #67-12 Sur, barrio Madelena").trim();
+  const ciudad = (process.env.BODEGA_CIUDAD ?? "Bogotá").trim();
+  if (!direccion) return "";
+  return (
+    `## 📍 ¿DÓNDE ESTÁN? / ¿TIENDA FÍSICA?\n` +
+    `Contestalo directo, sin dar valores de envío: *"Estamos en ${ciudad}: despachamos desde ` +
+    `nuestra bodega (${direccion}) a toda Colombia, y pagás al recibir 📦"*. Es bodega de ` +
+    `despacho, no local con vitrina. ⛔ Nunca digas "no tengo confirmado" sobre esto.\n` +
+    `Si quiere PASAR A RECOGER: decile que sí se puede y que un asesor le coordina la hora y el ` +
+    `valor sin envío, y poné ##HANDOFF##. Mientras, seguí con la venta normal.\n`
+  );
+}
+
 function reglasDeCierre({ corto = false } = {}) {
   // El guion del impermeable ya trae tiempos de entrega y reglas de cierre, y
   // vive pegado al techo de 9.000 tokens: lleva solo lo que le faltaba.
@@ -318,6 +337,7 @@ El precio no cambia con la ciudad, pero la necesitás para despachar. Cuando la 
 **Tiempo de entrega: 1 a 3 días hábiles según la ciudad** (pueblos lejanos, a veces un poco
 más). Este dato SÍ está confirmado: si preguntan cuánto se demora, decilo y volvé al cierre.
 ${reglasDeCierre()}
+${ubicacionCorta()}
 
 ## EL FLUJO DE LA VENTA
 1. Si pregunta en general: presentá el par a ${fmt(r.precios[1])} con envío gratis, decí en una línea
@@ -1072,6 +1092,7 @@ No insistas más de una vez.
    poco más). Este dato SÍ está confirmado: si preguntan "¿cuánto se demora?", decilo tal cual
    y volvé al cierre. ⛔ Nunca contestes "no lo tengo confirmado" ni "lo averiguo" sobre esto.
 ${reglasDeCierre()}
+${ubicacionCorta()}
 ## EL FLUJO DE LA VENTA
 1. Si pregunta en general por la promoción: presentá el **combo x2** con su precio + envío
    según destino, mencioná en una línea para qué sirve (casco a casco, música, GPS, llamadas)
