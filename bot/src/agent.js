@@ -1398,9 +1398,21 @@ async function generateReply(phone, userText) {
         // enseguida" + chat en pausa, y nadie volvía a escribir. Ahora el bot NO se
         // pausa: le pide al cliente que precise y sigue atendiendo. Al dueño le
         // llega el aviso igual.
-        reply =
-          "Perdón, se me enredó la respuesta 🙏 ¿Me confirmás qué necesitás (cuántas unidades y " +
-          "para qué ciudad) y te doy el total exacto?";
+        // 20-dic (Marinilla): con el total ya cotizado dijo "Sí, me interesa" y el bot
+        // le volvió a preguntar la ciudad. Si está aceptando y hay cotización, se
+        // sigue con la venta: total y datos.
+        const acepta =
+          cot.ok &&
+          /^\W*(?:(?:hola|bueno|listo|dale|ok|okey|si|sí|claro|perfecto|me|la|lo|los|las)\W+)*(?:interesa\w*|quiero|llevo|sirve|si|sí|dale|listo|ok|perfecto)\W*$/i.test(
+            String(userText || "")
+          );
+        const esImpermeable = !productoId || productoId === "impermeable";
+        reply = acepta
+          ? `¡Qué bueno! 🙌 ${lineaCalculada}\n\nPara despacharlo pasame tu nombre completo, celular y ` +
+            `dirección con barrio (o si lo recogés en la oficina de Interrapidísimo)` +
+            `${esImpermeable ? ", y la talla y el color de la franja" : ""} 📦`
+          : "Perdón, se me enredó la respuesta 🙏 ¿Me confirmás qué necesitás (cuántas unidades y " +
+            "para qué ciudad) y te doy el total exacto?";
         marcar(phone, "enredo");
         console.warn(
           `🔧 Respuesta no validada para ${phone} y el cliente NO preguntó por precio: ` +

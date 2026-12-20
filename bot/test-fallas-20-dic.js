@@ -167,6 +167,18 @@ const pedidosDe = (tel) => store.todosLosPedidos().filter((p) => p.telefono_chat
     ok("no repite el total", r2.reply.split("$122.000").length === 2 && !r2.reply.includes("70.000"), r2.reply);
   }
 
+  console.log("\n— «Sí, me interesa» sigue la venta aunque el modelo falle —");
+  {
+    const tel = "573000000311";
+    await decir(tel, V10);
+    await decir(tel, "Cali", "Listo, ¿te sirve?");
+    store.pushMsg(tel, "assistant", "¿Alguna duda?");
+    const r = await decir(tel, "Si, me interesa", "Son $70.000", "Son $70.000");
+    ok("da el total y pide los datos", r.reply.includes("$122.000") && /nombre completo/.test(r.reply) && !/enred/.test(r.reply), r.reply);
+    const r2 = await decir(tel, "Tienen tienda física?", "Son $70.000", "Son $70.000");
+    ok("una pregunta no se contesta con el precio", !r2.reply.includes("$122.000"), r2.reply);
+  }
+
   console.log("\n— Textos —");
   {
     const tel = "573000000307";
