@@ -2697,7 +2697,11 @@ app.get("/probar", async (req, res) => {
   try {
     if (req.query.reset === "1") store.borrarConversacion(phone);
     const t0 = Date.now();
-    const { reply, order, handoff, media } = await generateReply(phone, msg);
+    // ?modelo=claude-sonnet-5-5 → prueba ese modelo solo en esta llamada.
+    const modeloPrueba = /^claude-[a-z0-9-]{3,40}$/.test(String(req.query.modelo || "")) ? String(req.query.modelo) : "";
+    const { reply, order, handoff, media } = modeloPrueba
+      ? await require("./agent").conModeloDePrueba(modeloPrueba, () => generateReply(phone, msg))
+      : await generateReply(phone, msg);
     res.json({
       pregunta: msg,
       respuesta: reply,
@@ -2705,7 +2709,7 @@ app.get("/probar", async (req, res) => {
       pasarAHumano: handoff,
       medios: media || [],
       ms: Date.now() - t0,
-      modelo: process.env.AI_PROVIDER === "openai-compat"
+      modelo: modeloPrueba ? `${modeloPrueba} (prueba)` : process.env.AI_PROVIDER === "openai-compat"
         ? (process.env.AI_MODEL || "deepseek-chat")
         : process.env.AI_PROVIDER === "claude"
           ? (process.env.ANTHROPIC_MODEL || "claude-opus-5-5")

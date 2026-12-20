@@ -185,7 +185,16 @@ function bloquesDeSistema(systemPrompt) {
   ];
 }
 
-async function callClaude(systemPrompt, messages) {
+// 20-dic: /probar?modelo=claude-… prueba OTRO modelo de Claude con casos reales
+// sin tocar a los clientes. Solo vale dentro de esa llamada (AsyncLocalStorage),
+// así un mensaje real que entre al mismo tiempo sigue con el modelo de Render.
+const { AsyncLocalStorage } = require("async_hooks");
+const pruebaDeModelo = new AsyncLocalStorage();
+function conModeloDePrueba(modelo, fn) {
+  return pruebaDeModelo.run({ modelo }, fn);
+}
+
+async function callClaude(systemPrompt, messages, modelo = ANTHROPIC_MODEL) {
   // La API exige que el primer mensaje sea del cliente y que se alternen; se
   // juntan los consecutivos del mismo rol por si el historial trae dos seguidos.
   const msgs = [];
@@ -202,7 +211,7 @@ async function callClaude(systemPrompt, messages) {
   if (!msgs.length) throw new Error("Claude: historial vacío");
 
   const res = await clienteClaude().messages.create({
-    model: ANTHROPIC_MODEL,
+    model: modelo,
     max_tokens: 4096,
     system: bloquesDeSistema(systemPrompt),
     output_config: { effort: ANTHROPIC_EFFORT },
@@ -213,13 +222,18 @@ async function callClaude(systemPrompt, messages) {
   if (!text) throw new Error(`Claude: respuesta vacía (stop_reason=${res.stop_reason})`);
   if (res.stop_reason === "max_tokens") console.log("⚠️ Claude llegó al tope de tokens; puede faltar el ##ORDER##");
   const u = res.usage || {};
-  console.log(`🤖 Claude ${ANTHROPIC_MODEL}: in ${u.input_tokens} · cache ${u.cache_read_input_tokens || 0} · out ${u.output_tokens}`);
+  console.log(`🤖 Claude ${modelo}: in ${u.input_tokens} · cache ${u.cache_read_input_tokens || 0} · out ${u.output_tokens}`);
   return text;
 }
 
 // Punto único de entrada: enruta según el proveedor configurado
 async function callIA(systemPrompt, messages) {
   const hist = recortarHistorial(messages);
+  const prueba = pruebaDeModelo.getStore();
+  if (prueba && prueba.modelo) {
+    if (!ANTHROPIC_KEY) throw new Error("no hay ANTHROPIC_API_KEY para probar " + prueba.modelo);
+    return callClaude(systemPrompt, hist, prueba.modelo); // sin respaldo: se quiere ver el error
+  }
   if (PROVIDER === "claude") {
     if (ANTHROPIC_KEY) {
       try {
@@ -1901,6 +1915,7 @@ function revisarTelefono(order, chatId) {
 // necesita hacerle UNA pregunta corta al modelo sin pasar por el guion de ventas
 // ni escribirle nada al cliente.
 module.exports = {
+  conModeloDePrueba,
   conAclaracionDeCascos,
   ACLARACION_CASCOS,
   generateReply, pidioUnaCorreccion, revisarTelefono, celularValido, extractOrder,
