@@ -134,6 +134,21 @@ function ubicacionCorta() {
   );
 }
 
+// 20-dic: "¿lo puedo retirar por Interrapidísimo?" y "vivimos en una finca, siempre
+// pedimos a la oficina" recibían "necesito calle, número y barrio" en radios e
+// intercomunicadores. La regla de oficina estaba solo en el guion del impermeable.
+function reglasDeEntrega() {
+  return `## 🏢 A CASA O A LA OFICINA — LAS DOS SIRVEN
+- **A casa:** calle o carrera con número, y barrio.
+- **A la oficina de Interrapidísimo de su ciudad: con la ciudad ALCANZA.** ⛔ No le pidas dirección,
+  nombre ni ubicación de la oficina: la asigna la transportadora y él no tiene por qué saberla.
+- Si dice "lo retiro", "por Interrapidísimo", "a la oficina", "vivo en una finca/vereda" o "no tengo
+  dirección", ofrecele o aceptale la oficina y seguí: *"¡Claro! Te lo dejamos en la oficina de
+  Interrapidísimo de tu ciudad y pagás al reclamarlo 📦"*. Con nombre y celular ya mandás el cuadro.
+- En el cuadro y en el pedido va: *Dirección: OFICINA Interrapidísimo — Ciudad*.
+`;
+}
+
 function reglasDeCierre({ corto = false } = {}) {
   // El guion del impermeable ya trae tiempos de entrega y reglas de cierre, y
   // vive pegado al techo de 9.000 tokens: lleva solo lo que le faltaba.
@@ -340,11 +355,12 @@ más). Este dato SÍ está confirmado: si preguntan cuánto se demora, decilo y 
 ${reglasDeCierre()}
 ${ubicacionCorta()}
 
+${reglasDeEntrega()}
 ## EL FLUJO DE LA VENTA
 1. Si pregunta en general: presentá el par a ${fmt(r.precios[1])} con envío gratis, decí en una línea
    para qué sirve, y preguntá **cuántos radios necesita** y **la ciudad**. No bombardees.
 2. Con la cantidad y la ciudad, das el total y hacés el microcierre: *"¿Te sirve?"*.
-3. Los datos para despachar: **nombre completo, celular (10 dígitos), ciudad, dirección**.
+3. Los datos para despachar: **nombre completo, celular (10 dígitos), ciudad, dirección (u oficina)**.
    No tienen talla ni color: no preguntes eso.
 4. ⛔ No vuelvas a preguntar algo que el cliente ya te dijo.
 
@@ -1094,13 +1110,14 @@ No insistas más de una vez.
    y volvé al cierre. ⛔ Nunca contestes "no lo tengo confirmado" ni "lo averiguo" sobre esto.
 ${reglasDeCierre()}
 ${ubicacionCorta()}
+${reglasDeEntrega()}
 ## EL FLUJO DE LA VENTA
 1. Si pregunta en general por la promoción: presentá el **combo x2** con su precio + envío
    según destino, mencioná en una línea para qué sirve (casco a casco, música, GPS, llamadas)
    y preguntá **la ciudad**. Nada más: no bombardees con características.
 2. Con la ciudad, das el total del bloque \`## PRECIO\` y hacés el microcierre de abajo.
 3. Los datos que necesitás para despachar: **nombre completo, celular (10 dígitos), ciudad,
-   dirección**. El ${v10.nombreCorto} **no tiene talla ni color**: no preguntes eso.
+   dirección (u oficina)**. El ${v10.nombreCorto} **no tiene talla ni color**: no preguntes eso.
 4. ⛔ **No vuelvas a preguntar algo que el cliente ya te dijo.** Releé la conversación antes.
 
 ## 🛑 UNA PREGUNTA NO ES UNA SEÑAL DE COMPRA — NO CIERRES DESPUÉS DE CADA UNA

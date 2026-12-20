@@ -111,7 +111,7 @@ const RE_SOLO_AREA =
   /\b(barrio|bario|sector|etapa|vereda|corregimiento|urbanizacion|urbanizacion|conjunto|casa|apto|apartamento|bloque|torre|interior|finca|edificio|local|parque|centro)\b/;
 
 // 🏬 Centro comercial: "cc", "c.c.", "centro comercial", "c comercial".
-const RE_CENTRO_COMERCIAL = /(?:^|[^a-z])(?:c\.?\s?c\.?|centro comercial|c\.? comercial)(?:[^a-z]|$)/;
+const RE_CENTRO_COMERCIAL = /(?:^|[^a-z])(?:c\.?\s?c\.?|centro comercial|mall|c\.? comercial)(?:[^a-z]|$)/;
 const RE_LOCAL_CON_NUMERO =
   /\b(?:local|loc|lc|almacen|tienda|stand|modulo|isla)\b\.?\s*(?:#|n°|no\.?|nro\.?)?\s*[a-z]?-?\d|\b(?:almacen|tienda|local)\s+[a-z0-9]{3,}/;
 

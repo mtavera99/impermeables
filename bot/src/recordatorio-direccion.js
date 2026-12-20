@@ -111,6 +111,15 @@ async function correr(opciones = {}) {
       r.detalle.push({ tel: `…${fin4}`, motivo: "escribio_hace_poco" });
       continue;
     }
+    // 20-dic: a dos clientes una persona ya les había dicho "no nos falta ningún
+    // dato" y a la mañana siguiente este recordatorio les volvió a pedir la
+    // dirección. Si alguien del equipo escribió después del pedido, lo lleva él.
+    const desde = Date.parse(p.fecha || 0);
+    if (((conv && conv.messages) || []).some((m) => m && m.por === "humano" && Number(m.at) > desde)) {
+      r.saltados++;
+      r.detalle.push({ tel: `…${fin4}`, motivo: "lo_atiende_una_persona" });
+      continue;
+    }
     const texto = textoDelRecordatorio(p);
     if (seco) {
       r.detalle.push({ tel: `…${fin4}`, motivo: "mandaria", texto });

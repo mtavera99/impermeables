@@ -63,6 +63,8 @@ const RE_PREGUNTA_ESTADO = new RegExp(
     // guía / rastreo
     "\\b(tiene|hay|tienen|tienes|me das|me pasas|cual es)\\b.{0,16}\\b(guia|numero de guia|rastreo|seguimiento)\\b",
     "\\b(guia|rastreo)\\b",
+    // 20-dic: "me mandan la gia"
+    "\\b(la|mi|numero de)\\s+gia\\b",
     // ¿dónde va?
     "\\bdonde\\s+(va|esta|anda|quedo)\\b",
     "\\b(va|viene)\\s+en camino\\b",

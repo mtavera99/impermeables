@@ -636,6 +636,163 @@ function intervencionesDe(phone) {
   return (intervenciones.get(phone) || []).slice();
 }
 
+// ============================================================================
+// 20-dic: AYUDAS DEL TURNO. Salen de las fallas reales del 19 y 20-dic.
+// ============================================================================
+
+/** ¿La revisión es por el precio? Solo ahí se habla de "confirmar el valor". */
+function esPorPrecio(pedido) {
+  return Boolean(pedido && (pedido.precio_no_cuadra === true || !(Number(pedido.total) > 0)));
+}
+
+/**
+ * Lo que se le pide al cliente cuando al pedido solo le falta algo que ÉL puede
+ * dar (dirección, municipio o comprobante). "" si tiene que mirarlo una persona.
+ */
+function loQueFaltaDelPedido(pedido) {
+  const claves = store.motivosDeRevision(pedido).map((m) => m.clave);
+  const solo = (principal, permitidas) =>
+    claves.includes(principal) && claves.every((c) => c === principal || permitidas.includes(c));
+  const nom = String(pedido.nombre || "").trim().split(/\s+/)[0];
+  const gracias = nom ? `¡Gracias ${nom}! ` : "¡Gracias! ";
+
+  // 15-dic: si solo falta la dirección completa, se pide y el bot sigue atendiendo.
+  if (solo("direccion_incompleta", ["ciudad_sin_municipio", "pago_anticipado_sin_verificar"])) {
+    return (
+      `${gracias}Ya anoté tu pedido ✅ Para poder sacar la guía ` +
+      `me falta ${require("./direccion").loQueFaltaParaElCliente(pedido.direccion)} 🙌`
+    );
+  }
+  // 11-dic: lo mismo con el municipio.
+  if (solo("ciudad_sin_municipio", ["pago_anticipado_sin_verificar"])) {
+    const dir = String(pedido.direccion || "").trim();
+    return (
+      `${gracias}Ya tengo tus datos anotados ✅ ` +
+      (/oficina|interrapid/i.test(dir)
+        ? "Solo me falta saber en qué ciudad o municipio queda la oficina de Interrapidísimo donde lo vas a reclamar"
+        : `Solo me falta confirmar en qué ciudad o municipio queda ${dir ? `la dirección «${dir.slice(0, 80)}»` : "la dirección"}`) +
+      " para poder sacar la guía 📦"
+    );
+  }
+  // 10-dic (Q58 a Medellín): pago anticipado que todavía no llega → el comprobante.
+  if (!pedido.comprobante_recibido && claves.length && claves.every((c) => c === "pago_anticipado_sin_verificar")) {
+    const tot = Number(pedido.total) > 0 ? ` de $${Number(pedido.total).toLocaleString("es-CO")}` : "";
+    return (
+      `${gracias}Ya tengo tus datos anotados ✅ ` +
+      `Apenas me mandes por acá el comprobante del pago${tot}, lo verificamos y queda listo para despacho 📦`
+    );
+  }
+  return "";
+}
+
+/**
+ * El guion no sabía que el cliente ya tenía un pedido (sobre todo si lo registró
+ * una persona) y le volvía a pedir nombre y celular.
+ */
+function notaDePedidoRegistrado(phone) {
+  const QUINCE_DIAS = 15 * 24 * 60 * 60 * 1000;
+  // `todosLosPedidos` viene del más nuevo al más viejo y sin los anulados.
+  const p = store
+    .todosLosPedidos()
+    .find((x) => x && String(x.telefono_chat || "") === String(phone) && Date.now() - Date.parse(x.fecha) < QUINCE_DIAS);
+  if (!p) return "";
+  const falta = !p.guia && store.requiereRevision(p);
+  const total = Number(p.total) > 0 ? `$${Number(p.total).toLocaleString("es-CO")}` : "por confirmar";
+  return (
+    "\n\n## 📦 ESTE CLIENTE YA TIENE UN PEDIDO REGISTRADO\n" +
+    `${p.producto_nombre || p.producto || "Pedido"} para ${p.ciudad || "su ciudad"}, total ${total}. ` +
+    (p.guia ? `Ya salió con la guía ${p.guia}.` : "Todavía no tiene guía: cuando salga se le manda por acá.") +
+    "\n⛔ No le vuelvas a pedir nombre, celular ni dirección, ni le armes otro cuadro" +
+    (falta ? ", salvo el dato que falte para completarlo." : ".") +
+    " Solo si pide OTRA compra o corregir un dato, seguí el flujo normal.\n"
+  );
+}
+
+/** Lo que se le agrega al guion en el segundo intento: qué estuvo mal. */
+function notaDeCorreccion(candidata, validacion, cot, confirmo) {
+  const problemas = ((validacion && validacion.problemas) || []).map((p) => `- ${p.detalle}`).join("\n");
+  return (
+    "\n\n## 🔴 TU RESPUESTA ANTERIOR NO SE ENVIÓ: ESCRIBILA DE NUEVO\n" +
+    `Habías escrito: «${String(candidata || "").slice(0, 600)}»\nNo se envió porque:\n${problemas}\n` +
+    (cot && cot.ok
+      ? `Los montos correctos son estos, copialos tal cual: ${cotizacion.lineaDePrecio(cot)}\n`
+      : "Todavía no hay total: no des ninguno. Contestá lo que preguntó y pedile la ciudad.\n") +
+    (confirmo
+      ? "El cliente YA CONFIRMÓ el cuadro: no le pidas confirmar otra vez. Cerrá y agregá el bloque ##ORDER## con los datos del cuadro.\n"
+      : "Contestá primero lo que el cliente dijo en su último mensaje.\n") +
+    "No menciones esta corrección.\n"
+  );
+}
+
+/** ¿El último mensaje del cliente es un "SÍ CONFIRMO" inequívoco? */
+function confirmoElCuadro(messages) {
+  const ult = [...(messages || [])].reverse().find((m) => m && m.role === "user");
+  const t = String((ult && ult.content) || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  return /^\W*(?:si\W+)?confirmo\W*$/.test(t);
+}
+
+/**
+ * Los datos del último cuadro de confirmación, si está completo, es contraentrega
+ * y su total es el vigente. Cualquier duda → null, y sigue el camino de siempre.
+ */
+function pedidoDelCuadro(messages, cot) {
+  if (!cot || !cot.ok) return null;
+  const delBot = (messages || []).filter((m) => m && m.role === "assistant").slice(-5);
+  const cuadro = [...delBot].reverse().find((m) => /confirmemos tu pedido/i.test(String(m.content || "")));
+  if (!cuadro) return null;
+  const campo = (re) => {
+    const l = String(cuadro.content).split("\n").find((x) => re.test(x));
+    return l ? l.slice(l.indexOf(":") + 1).replace(/[*_]/g, "").trim() : "";
+  };
+  const p = {
+    nombre: campo(/^\W*nombre[^:]*:/i),
+    celular: campo(/^\W*celular[^:]*:/i).replace(/\D/g, "").slice(-10),
+    ciudad: campo(/^\W*ciudad[^:]*:/i),
+    direccion: campo(/^\W*direcci[oó]n[^:]*:/i),
+    unidades: cot.uds,
+    pago: "contraentrega",
+    total: Number(campo(/^\W*total[^:]*recibir[^:]*:/i).split("(")[0].replace(/\D/g, "")),
+  };
+  const talla = campo(/^\W*tallas?[^:]*:/i);
+  const color = campo(/^\W*(?:color|franja)[^:]*:/i);
+  if (talla) p.talla = talla;
+  if (color) p.color = color;
+  if (!p.nombre || !/^3\d{9}$/.test(p.celular) || !p.ciudad || !p.direccion) return null;
+  if ((!cot.productoId || cot.productoId === "impermeable") && (!talla || !color)) return null;
+  return p.total === Number(cot.total) ? p : null;
+}
+
+/**
+ * Falta la ciudad y la respuesta traía un monto malo. Antes se tiraba entera, y al
+ * que preguntaba "¿vienen los dos?" le llegaba solo "¿para qué ciudad?". Ahora se
+ * conserva lo que sí contesta y se le agrega la pregunta.
+ */
+function respuestaSinCiudad(reply, cot, contexto) {
+  const PREGUNTA = "Para darte el total exacto, ¿para qué ciudad sería el envío? 📦";
+  const visible = extractMedia(extractOrder(String(reply).replace(/##HANDOFF##/g, "")).clean).clean;
+  const { texto } = cotizacion.depurarImportes(visible, cot, contexto);
+  const sirve =
+    texto.split(/\s+/).filter(Boolean).length >= 5 &&
+    !cotizacion.pideConfirmacion(texto) &&
+    cotizacion.validarRespuesta(texto, cot, contexto).ok;
+  if (!sirve) return `¡Con gusto! 🙌 ${PREGUNTA}`;
+  return /\?/.test(texto) && /ciudad|municipio/i.test(texto) ? texto : `${texto}\n\n${PREGUNTA}`;
+}
+
+/** "Según el bloque de precio…": el cliente no tiene por qué leer el guion. */
+function sinJergaInterna(texto) {
+  const JERGA = /\bbloque\s+(?:de\s+|del\s+)?[`#* ]*(?:precio|pedido|order)/i;
+  const t = String(texto || "");
+  if (!JERGA.test(t)) return t;
+  const limpio = t
+    .replace(/seg[uú]n\s+el\s+bloque\s+(?:de\s+|del\s+)?[`#* ]*precio[`*]*\s*[,:]?\s*(\S)/gi, (_, c) => c.toUpperCase())
+    .split(/(?<=[.!?\n])/)
+    .filter((o) => !JERGA.test(o))
+    .join("")
+    .trim();
+  return limpio || "¡Listo! 🙌 ¿Te ayudo con algo más?";
+}
+
 async function generateReply(phone, userText) {
   intervenciones.set(phone, []);
   if (intervenciones.size > 500) intervenciones.delete(intervenciones.keys().next().value);
@@ -759,7 +916,7 @@ async function generateReply(phone, userText) {
     const conCiudad = store
       .todosLosPedidos()
       .filter((p) => p && p.telefono_chat === phone && !p.anulado && !p.sin_confirmar && p.ciudad);
-    const ultimo = conCiudad[conCiudad.length - 1];
+    const ultimo = conCiudad[0]; // viene del más nuevo al más viejo
     if (ultimo && !paraOtro) {
       destino = { ciudad: String(ultimo.ciudad), varias: [], origen: "ciudad_de_su_pedido_anterior" };
       console.log(
@@ -926,6 +1083,7 @@ async function generateReply(phone, userText) {
     // ========================================================================
     const guionConPrecio =
       buildSystemPrompt(productoId) + "\n\n" + cotizacion.bloqueDeDatos(cot, contextoPrecio) +
+      notaDePedidoRegistrado(phone) +
       "\n\n" + lineaFechaDeHoy();
     const conNota = comercial.guionConNota(guionConPrecio, conv.messages, userText, {
       sinPromo2: Boolean(
@@ -945,10 +1103,11 @@ async function generateReply(phone, userText) {
     const guion = conNota.prompt;
 
     const MAX_INTENTOS = 2;
+    let correccion = "";
     for (let intento = 1; intento <= MAX_INTENTOS; intento++) {
       let candidata;
       try {
-        candidata = await callIA(guion, conv.messages);
+        candidata = await callIA(guion + correccion, conv.messages);
       } catch (e) {
         console.error("Error IA:", e.message);
         marcar(phone, "error_ia");
@@ -963,6 +1122,9 @@ async function generateReply(phone, userText) {
       reply = candidata;
       if (validacion.ok) break;
       marcar(phone, `intento${intento}_rechazado`);
+      // 20-dic: el segundo intento iba con el MISMO guion, sin decirle qué estuvo
+      // mal, así que el modelo solía repetir el error.
+      correccion = notaDeCorreccion(candidata, validacion, cot, confirmoElCuadro(conv.messages));
 
       console.warn(
         `⚠️  Respuesta con importes no validados (intento ${intento}/${MAX_INTENTOS}) para ${phone}: ` +
@@ -1064,7 +1226,17 @@ async function generateReply(phone, userText) {
       // cuadro válido, que es el caso de un número suelto mal en otra frase.
       const pediaConfirmar = cotizacion.pideConfirmacion(reply);
       const laDepuracionLoDesarmo = !(seSalva && cotizacion.pideConfirmacion(depurado.texto));
-      if (pediaConfirmar && laDepuracionLoDesarmo) {
+      // 🔴 20-dic (Maicao, $125.000): la clienta escribió "SI CONFIRMO" y recibió
+      // "dejame revisarlo bien". Si confirmó un cuadro completo con el total
+      // vigente, la venta la cierra el código aunque el modelo falle dos veces.
+      const confirmado = confirmoElCuadro(conv.messages) ? pedidoDelCuadro(conv.messages, cot) : null;
+      if (confirmado) {
+        reply =
+          `¡Listo, ${confirmado.nombre.split(/\s+/)[0]}! Pedido confirmado ✅ Apenas salga te mando por acá ` +
+          `el número de guía 📦\n##ORDER## ${JSON.stringify(confirmado)}`;
+        marcar(phone, "cierre_por_codigo");
+        console.warn(`✅ ${phone} confirmó el cuadro y el modelo falló: se cierra con los datos del cuadro.`);
+      } else if (pediaConfirmar && laDepuracionLoDesarmo) {
         if (!cot.ok) {
           reply = cotizacion.faltaParaConfirmar(cot);
           console.warn(
@@ -1106,7 +1278,9 @@ async function generateReply(phone, userText) {
           );
         }
       } else if (seSalva) {
-        reply = esperaUnPrecio ? `${depurado.texto}\n\n${lineaCalculada}` : depurado.texto;
+        // 20-dic: el precio va PRIMERO. Al final quedaba "¿te sirve ese total?"
+        // antes de haber dicho el total.
+        reply = esperaUnPrecio ? `${lineaCalculada}\n\n${depurado.texto}` : depurado.texto;
         marcar(phone, "depurada");
         console.log(
           `✂️  RESPUESTA DEPURADA para ${phone}: se quitó ${JSON.stringify(depurado.quitadas)} y se ` +
@@ -1142,7 +1316,7 @@ async function generateReply(phone, userText) {
           reply =
             cot.motivo === "varios_destinos"
               ? "Para darte el total exacto, ¿a cuál de esas ciudades sería el envío? 📦"
-              : "¡Con gusto! 🙌 Para darte el total exacto, ¿para qué ciudad sería el envío? 📦";
+              : respuestaSinCiudad(reply, cot, contextoPrecio);
         marcar(phone, "pregunta_ciudad");
           console.log(
             `📍 Sin destino para ${phone} (${cot.motivo}): se PREGUNTA la ciudad en vez de escalar.`
@@ -1215,7 +1389,7 @@ async function generateReply(phone, userText) {
   reply = reply.replace(/##HANDOFF##/g, "").trim();
 
   const orderRes = extractOrder(reply);
-  reply = orderRes.clean;
+  reply = sinJergaInterna(orderRes.clean);
   let order = orderRes.order;
   // true = el bloque venía cortado y se reconstruyó campo por campo. Puede
   // faltarle algo, así que el aviso al dueño tiene que decirlo.
@@ -1234,7 +1408,11 @@ async function generateReply(phone, userText) {
   // ==========================================================================
   const pedidosDelCliente = store
     .todosLosPedidos()
-    .filter((p) => p && p.telefono_chat === phone && !p.anulado && !p.sin_confirmar);
+    .filter((p) => p && p.telefono_chat === phone && !p.anulado && !p.sin_confirmar)
+    // 20-dic: `todosLosPedidos` viene del más nuevo al más viejo, y acá abajo se
+    // toma el ÚLTIMO como "el más nuevo": a quien compró dos veces se le
+    // contestaba con el pedido (y la guía) de la primera compra.
+    .reverse();
   const ultimaDelBotAntes =
     [...conv.messages].reverse().find((m) => m && m.role === "assistant")?.content || "";
   const intencion = posventa.intencionDelTurno(userText, {
@@ -1718,52 +1896,12 @@ async function generateReply(phone, userText) {
           `🔴 RESPUESTA DE CIERRE REEMPLAZADA (${phone}): el pedido requiere revisión (${motivos}) ` +
             "y el mensaje le confirmaba la venta al cliente. Se manda una respuesta que no promete despacho."
         );
-        // 10-dic (Q58 a Medellín): si lo ÚNICO pendiente es ver la plata de un
-        // pago anticipado que todavía no llega, no hay nada que "confirmar del
-        // envío": se le pide el comprobante y el bot sigue atendiendo.
-        const soloFaltaComprobante =
-          !savedOrder.comprobante_recibido &&
-          store.motivosDeRevision(savedOrder).every((m) => m.clave === "pago_anticipado_sin_verificar");
-        // 11-dic: si lo único pendiente es el municipio (y quizá el comprobante),
-        // no hay nada que revisar a mano todavía: se le pregunta al cliente y el
-        // bot sigue atendiendo para tomar la respuesta.
-        const claves = store.motivosDeRevision(savedOrder).map((m) => m.clave);
-        const soloFaltaMunicipio =
-          claves.includes("ciudad_sin_municipio") &&
-          claves.every((c) => c === "ciudad_sin_municipio" || c === "pago_anticipado_sin_verificar");
-        // 15-dic: lo mismo si lo único que falta es la dirección completa: se
-        // le pide al cliente y el bot sigue atendiendo, para tomar la respuesta.
-        const soloFaltaDireccion =
-          claves.includes("direccion_incompleta") &&
-          claves.every((c) =>
-            ["direccion_incompleta", "ciudad_sin_municipio", "pago_anticipado_sin_verificar"].includes(c)
-          );
-        if (soloFaltaDireccion) {
-          const nom = String(savedOrder.nombre || "").trim().split(/\s+/)[0];
-          reply =
-            `${nom ? `¡Gracias ${nom}! ` : "¡Gracias! "}Ya anoté tu pedido ✅ Para poder sacar la guía ` +
-            `me falta ${require("./direccion").loQueFaltaParaElCliente(savedOrder.direccion)} 🙌`;
-          revisionHumana = { motivo: "pedido_en_revision", detalle: motivos, sinPausa: true, silencioso: true };
-        } else if (soloFaltaMunicipio) {
-          const nom = String(savedOrder.nombre || "").trim().split(/\s+/)[0];
-          const dir = String(savedOrder.direccion || "").trim();
-          const oficina = /oficina|interrapid/i.test(dir);
-          reply =
-            `${nom ? `¡Gracias ${nom}! ` : "¡Gracias! "}Ya tengo tus datos anotados ✅ ` +
-            (oficina
-              ? "Solo me falta saber en qué ciudad o municipio queda la oficina de Interrapidísimo donde lo vas a reclamar"
-              : `Solo me falta confirmar en qué ciudad o municipio queda ${dir ? `la dirección «${dir.slice(0, 80)}»` : "la dirección"}`) +
-            " para poder sacar la guía 📦";
-          revisionHumana = { motivo: "pedido_en_revision", detalle: motivos, sinPausa: true, silencioso: true };
-        } else if (soloFaltaComprobante) {
-          const nom = String(savedOrder.nombre || "").trim().split(/\s+/)[0];
-          const tot = Number(savedOrder.total) > 0 ? ` de $${Number(savedOrder.total).toLocaleString("es-CO")}` : "";
-          reply =
-            `${nom ? `¡Gracias ${nom}! ` : "¡Gracias! "}Ya tengo tus datos anotados ✅ ` +
-            `Apenas me mandes por acá el comprobante del pago${tot}, lo verificamos y queda listo para despacho 📦`;
+        const pedido = loQueFaltaDelPedido(savedOrder);
+        if (pedido) {
+          reply = pedido;
           revisionHumana = { motivo: "pedido_en_revision", detalle: motivos, sinPausa: true, silencioso: true };
         } else {
-          reply = cotizacion.respuestaEnRevision(savedOrder);
+          reply = cotizacion.respuestaEnRevision(savedOrder, { porPrecio: esPorPrecio(savedOrder) });
           // 🔑 Avisa, no solo pausa: este caso nacía silencioso en la entrega 1.
           revisionHumana = { motivo: "pedido_en_revision", detalle: motivos };
         }
@@ -1795,8 +1933,13 @@ async function generateReply(phone, userText) {
         `🔴 CIERRE ANUNCIADO SOBRE UN PEDIDO EN REVISIÓN (${phone}): ${motivos}. ` +
           "Se reemplaza el mensaje: el cliente no puede quedar creyendo que su compra está hecha."
       );
-      reply = cotizacion.respuestaEnRevision(bloqueado);
-      revisionHumana = { motivo: "cierre_sobre_pedido_en_revision", detalle: motivos };
+      // 20-dic: si lo que falta lo puede dar el cliente (dirección, municipio,
+      // comprobante), se le pide igual que al guardar el pedido.
+      const pedido = loQueFaltaDelPedido(bloqueado);
+      reply = pedido || cotizacion.respuestaEnRevision(bloqueado, { porPrecio: esPorPrecio(bloqueado) });
+      revisionHumana = pedido
+        ? { motivo: "cierre_sobre_pedido_en_revision", detalle: motivos, sinPausa: true, silencioso: true }
+        : { motivo: "cierre_sobre_pedido_en_revision", detalle: motivos };
     }
   }
 

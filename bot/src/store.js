@@ -2585,6 +2585,13 @@ function saveOrder(order, contexto = {}) {
       const j = indiceDePedido(orders, repetido.id || repetido.fecha);
       const diferencias = [];
       const mejoras = {};
+      // 20-dic (Quibdó, Cali, Chaparral): el bot le pide al cliente la dirección que
+      // falta, él contesta "la recojo en la oficina" o da la calle, y eso contaba
+      // como un dato en conflicto: el pedido se quedaba en REVISAR con la
+      // dirección vieja, el bot decía "estoy confirmando el valor del envío" y al
+      // otro día le volvía a pedir la dirección. Si la guardada no servía, la
+      // nueva no la contradice: la completa.
+      const completaLaDireccion = direccionIncompleta(repetido) && !direccionIncompleta(record);
       for (const campo of ["nombre", "celular", "ciudad", "direccion", "color", "talla", "pago"]) {
         const nuevo = String(record[campo] == null ? "" : record[campo]).trim();
         const viejo = String(repetido[campo] == null ? "" : repetido[campo]).trim();
@@ -2593,6 +2600,12 @@ function saveOrder(order, contexto = {}) {
         // radios quedó en REVISAR por una tilde. Se usa la misma comparación por
         // significado que el resto del archivo (sin tildes, sin signos, misma ciudad).
         if (!nuevo || mismoValorDeCampo(campo, nuevo, viejo)) continue;
+        if (campo === "direccion" && completaLaDireccion) {
+          for (const k of ["direccion", "entrega", "direccion_estado", "transportadora", "direccion_dudosa", "direccion_falta"]) {
+            mejoras[k] = record[k];
+          }
+          continue;
+        }
         // 🔴 10-dic: "Hospital La Vega (sobre las perimetrales)" vs "Hospital La
         // Vega", o "Azul (2XL) y Morado (L)" vs "Azul y Morado", dejaban el pedido
         // en REVISAR y al cliente esperando con el chat en pausa. Si un valor es el
@@ -2610,6 +2623,7 @@ function saveOrder(order, contexto = {}) {
         orders[j] = { ...orders[j], ...mejoras };
         writeJSON(ORDERS_FILE, orders);
         console.log(`🔧 ${record.nombre || "?"}: el cliente agregó detalle (${Object.keys(mejoras).join(", ")}); se actualizó sin revisión.`);
+        return { ...orders[j], duplicadoIgnorado: true };
       }
       if (j !== -1 && diferencias.length) {
         orders[j] = {

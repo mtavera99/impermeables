@@ -505,6 +505,24 @@ function dosPorTallas(texto) {
   return { dos: false, ambiguo: false, tallas };
 }
 
+// Pedir "solo la XL" es pedir UNA. Se exige una palabra de pedido (envíeme,
+// quiero, por ahora…): "solo la L" a secas puede ser la talla de los dos, y
+// "solo me falta la talla" o "¿solo tienen XL?" no dicen ninguna cantidad.
+const RE_SOLO_UNA_TALLA = new RegExp(
+  `\\b(?:solo|solamente|unicamente|nada mas)\\s+(?:quiero\\s+|me llevo\\s+|seria\\s+)?` +
+    `(?:(?:el|la|en|de|una|un)\\s+){0,2}(?:talla\\s+)?${TALLA}\\b`,
+  "i"
+);
+const RE_VERBO_DE_PEDIDO =
+  /\b(envie\w*|envi[eo]\s+me|mand[eo]\w*|mande\s+me|quiero|deme|dame|llevo|llevaria|seria|dejemos|dejeme|por ahora|por el momento|mejor)\b/i;
+function pideSoloUnaTalla(t, tallas) {
+  if (tallas.length !== 1) return false;
+  // Sin tildes: el `\b` de JavaScript es ASCII y "únicamente" arranca con tilde.
+  const plano = sinTilde(t);
+  if (/\?|\b(falta|tiene|tienen|hay|queda|quedan|dos|2|ambos|los)\b/i.test(plano)) return false;
+  return RE_SOLO_UNA_TALLA.test(plano) && RE_VERBO_DE_PEDIDO.test(plano);
+}
+
 function resolverCantidad(texto, previa) {
   const t = String(texto == null ? "" : texto);
   const heredable = Number.isFinite(Number(previa)) && Number(previa) >= 1 ? Number(previa) : 0;
@@ -551,6 +569,11 @@ function resolverCantidad(texto, previa) {
 
   // 3️⃣ Lo que el cliente declaró con palabras manda sobre cualquier inferencia.
   if (RE_UNO.test(t) || RE_SOLO_UN_NUMERO.test(t)) {
+    return { uds: 1, escalar: false, explicita: true, heredada: false };
+  }
+  // 20-dic: "Envíeme únicamente el talla XL por ahora", después de haber pedido
+  // dos. No trae "uno", así que se seguían cotizando los dos conjuntos.
+  if (pideSoloUnaTalla(t, porTallas.tallas || [])) {
     return { uds: 1, escalar: false, explicita: true, heredada: false };
   }
   // ⚠️ `preguntaPorDos` va DESPUÉS de RE_UNO a propósito: si el cliente dice
@@ -650,7 +673,30 @@ function prepararTextoDeCiudad(texto) {
   // "payande.tolina" → "payande tolina"
   t = t.replace(/([A-Za-zÁÉÍÓÚÑáéíóúñ])\.([A-Za-zÁÉÍÓÚÑáéíóúñ])/g, "$1 $2");
   for (const [re, depto] of ABREVIATURAS_DE_DEPARTAMENTO) t = t.replace(re, depto);
-  return expandirApodosDeCiudad(t);
+  return ordenarMunicipioYDepartamento(expandirApodosDeCiudad(t));
+}
+
+// 20-dic: "Para el Departamento de putumayo municipio de villagarzon" no daba
+// ninguna ciudad: el lector espera "Villagarzón Putumayo". El cliente quedó sin
+// total y dos horas después el bot le volvió a preguntar la ciudad.
+function ordenarMunicipioYDepartamento(texto) {
+  const t = String(texto || "");
+  const m = /\bmunicipio\s+(?:de|del)\s+([^,.;:\n()?!]+)/i.exec(t);
+  if (!m) return t;
+  const { deptos, plano } = municipiosConocidos();
+  const palabras = m[1].trim().split(/\s+/);
+  const dicho = departamentoEn(t);
+  for (let n = Math.min(4, palabras.length); n >= 1; n--) {
+    const nombre = palabras.slice(0, n).join(" ");
+    const de =
+      deptos.get(plano(nombre).replace(/^(el|la|los|las) /, "").replace(/ /g, "")) ||
+      deptos.get(plano(nombre).replace(/ /g, ""));
+    if (!de) continue;
+    // Con el departamento dicho, se verifica; sin él, solo si el municipio es único.
+    const depto = dicho ? (municipioEnDepartamento(nombre, dicho) ? dicho : "") : de.size === 1 ? [...de][0] : "";
+    return depto ? `${nombre} ${depto}` : t;
+  }
+  return t;
 }
 
 // Nombres del tarifario de 3+ palabras ("SAN CARLOS DE GUAROA", "SANTA ROSA DE
@@ -3746,7 +3792,15 @@ function depurarImportes(texto, cot, contexto = {}) {
     })
     .join("");
 
-  return { texto: salida.replace(/\s+/g, " ").replace(/\s+([.,!?])/g, "$1").trim(), quitadas };
+  return {
+    texto: salida
+      .replace(/\s+/g, " ")
+      .replace(/\s+([.,!?])/g, "$1")
+      // 20-dic: "…a Bogotá.Te ahorrás": al unir pedazos se perdía el espacio.
+      .replace(/([.!?])(?=[A-ZÁÉÍÓÚÑ¡¿])/g, "$1 ")
+      .trim(),
+    quitadas,
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -4365,9 +4419,17 @@ function afirmaCierre(texto) {
  * Conserva la información útil (tenemos los datos), no promete fecha ni despacho,
  * y no lo deja sin respuesta.
  */
-function respuestaEnRevision(order) {
+function respuestaEnRevision(order, { porPrecio = true } = {}) {
   const nombre = String((order && order.nombre) || "").trim().split(/\s+/)[0];
   const ciudad = String((order && order.ciudad) || "").trim();
+  // 20-dic: si lo que hay que mirar NO es el precio, no se le siembra la duda del
+  // valor a un cliente que ya aceptó el total.
+  if (!porPrecio) {
+    return (
+      `${nombre ? `¡Gracias ${nombre}! ` : "¡Gracias! "}Ya tengo tus datos anotados ✅ ` +
+      "El equipo revisa un último detalle de tu pedido antes de sacar la guía y te escribe por acá 🙌"
+    );
+  }
   return (
     `${nombre ? `¡Gracias ${nombre}! ` : "¡Gracias! "}Ya tengo tus datos anotados ✅ ` +
     `Antes de despachar estoy confirmando el valor final${ciudad ? ` del envío a ${ciudad}` : ""} ` +
