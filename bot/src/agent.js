@@ -171,6 +171,20 @@ async function callOpenAICompat(systemPrompt, messages, retries = 2) {
 // cada mensaje, así que desde el segundo se cobra a ~10% del precio.
 // max_tokens 4096 y no 1600: el razonamiento interno también cuenta contra el
 // tope, y si se agota se corta el bloque ##ORDER## del final (ver Gemini).
+// 20-dic: el guion (igual en cada turno del mismo producto) y el bloque de
+// PRECIO + fecha (cambian en cada turno) iban en UN solo bloque cacheado, así que
+// la caché casi nunca coincidía y cada respuesta pagaba el guion completo. Ahora
+// el guion va en su propio bloque con cache_control y lo variable va después.
+function bloquesDeSistema(systemPrompt) {
+  const s = String(systemPrompt || "");
+  const i = s.indexOf("\n\n## PRECIO");
+  if (i < 2000) return [{ type: "text", text: s, cache_control: { type: "ephemeral" } }];
+  return [
+    { type: "text", text: s.slice(0, i), cache_control: { type: "ephemeral" } },
+    { type: "text", text: s.slice(i + 2) },
+  ];
+}
+
 async function callClaude(systemPrompt, messages) {
   // La API exige que el primer mensaje sea del cliente y que se alternen; se
   // juntan los consecutivos del mismo rol por si el historial trae dos seguidos.
@@ -190,7 +204,7 @@ async function callClaude(systemPrompt, messages) {
   const res = await clienteClaude().messages.create({
     model: ANTHROPIC_MODEL,
     max_tokens: 4096,
-    system: [{ type: "text", text: systemPrompt, cache_control: { type: "ephemeral" } }],
+    system: bloquesDeSistema(systemPrompt),
     output_config: { effort: ANTHROPIC_EFFORT },
     messages: msgs,
   });
