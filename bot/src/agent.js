@@ -1747,7 +1747,10 @@ async function generateReply(phone, userText) {
   // configurado, el chat pasa al dueño. Ver datos-de-pago.js.
   // ==========================================================================
   {
-    const pago = datosDePago.corregir(reply);
+    const numerosDelCliente = ((conv && conv.messages) || [])
+      .filter((m) => m.role === "user")
+      .flatMap((m) => String(m.content || "").match(/\d[\d .\-]{5,}\d/g) || []);
+    const pago = datosDePago.corregir(reply, process.env, { numerosDelCliente });
     if (pago.corregido) {
       const detalle = pago.problemas.map((x) => x.motivo).join(" · ");
       console.warn(`💸🔴 DATOS DE PAGO INVENTADOS para ${phone}: ${detalle}. Se reemplazan por los reales.`);

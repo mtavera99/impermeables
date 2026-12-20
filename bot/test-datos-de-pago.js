@@ -72,11 +72,19 @@ const inventados = [
 // "@bikerpro123456" tiene 6 dígitos pegados: también tiene que caer.
 for (const t of inventados) chequear(`inventado cae: "${t}"`, !dp.revisar(t, conLlave).ok);
 
+// ── 20-dic (Maicao): "Dale" + el celular del cliente NO es un dato de pago
+chequear('"Dale, anoto el 3001234567 como celular principal" no se toca',
+  dp.revisar("Dale, anoto el 3001234567 como celular principal para la transportadora", conLlave).ok);
+chequear("el número que escribió el cliente no se toma por cuenta",
+  dp.revisar("Listo, uso el 3001234567 y despacho", conLlave, { numerosDelCliente: ["3001234567- 3001234568"] }).ok);
+chequear("pero con Nequi en la línea sí se revisa aunque sea del cliente",
+  !dp.revisar("Pagá por Nequi al 3001234567", conLlave, { numerosDelCliente: ["3001234567"] }).ok);
+
 // ── está enganchado donde corresponde
 const src = fs.readFileSync(path.join(__dirname, "src", "agent.js"), "utf8");
 chequear("generateReply corrige ANTES de pausar el chat",
-  src.indexOf("datosDePago.corregir(reply)") > 0 &&
-  src.indexOf("datosDePago.corregir(reply)") < src.indexOf("if (handoff || (revisionHumana && !revisionHumana.sinPausa)) store.setPaused"));
+  src.indexOf("datosDePago.corregir(reply") > 0 &&
+  src.indexOf("datosDePago.corregir(reply") < src.indexOf("if (handoff || (revisionHumana && !revisionHumana.sinPausa)) store.setPaused"));
 const prompt = fs.readFileSync(path.join(__dirname, "src", "prompt.js"), "utf8");
 chequear("el guion prohíbe inventar datos de pago", /NUNCA inventes datos de pago/.test(prompt));
 chequear("y ningún número real quedó escrito en el código",

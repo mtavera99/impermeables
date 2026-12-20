@@ -40,11 +40,12 @@ Esto descarga `/panel` y agrupa las conversaciones en:
    Formato de `/tmp/chats_plan.json`:
    ```json
    {
-     "recover_orders": [{"telefono_chat": "573...", "nombre": "...", "celular": "3...", "ciudad": "...", "direccion": "...", "producto": "v10", "unidades": 2, "total": 122000}],
+     "recover_orders": [{"telefono_chat": "573...", "nombre": "...", "celular": "3...", "ciudad": "...", "direccion": "...", "producto": "intercom_v10_2x", "unidades": 2, "total": 122000}],
      "reply_and_close": [{"to": "573...", "texto": "..."}],
      "close_only": ["573...", "CO...."]
    }
    ```
+   - **`producto` usa el id del catálogo:** `intercom_v10_2x`, `intercom_q58_max`, `radio_bf777s` o `impermeable` ("v10" a secas no lo reconoce el catálogo).
    - **Radios BF-777S:** en `unidades` va el número de **CAJAS**, no de radios (1 caja = 2 radios; 2 cajas = $169.000). Ejemplo: 4 radios = `unidades: 2`.
 4. Si el panel mostraba tope de 60 chats, vuelve a correr `fetch` hasta que solo queden los `manuales`.
 

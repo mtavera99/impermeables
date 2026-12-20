@@ -93,15 +93,21 @@ function bloqueOficial(env = process.env) {
  * Revisa un texto que va a leer el cliente.
  * Devuelve { ok, problemas: [{linea, motivo}] }.
  */
-function revisar(texto, env = process.env) {
+function revisar(texto, env = process.env, opts = {}) {
   const permitidos = digitosPermitidos(env);
+  // 20-dic (Maicao): "Dale, anoto el 300… como celular principal" se leía como
+  // línea de pago por el "Dale", se borraba y se pegaban los datos de pago
+  // anticipado a una clienta que había elegido contraentrega. Los números que
+  // el propio cliente escribió en el chat son SUS celulares, no cuentas.
+  const delCliente = new Set((opts.numerosDelCliente || []).map(soloDigitos).filter((d) => d.length >= 7));
   const titular = plano(titularConfigurado(env));
   const lineas = String(texto || "").split("\n");
   const problemas = [];
 
   lineas.forEach((linea, i) => {
-    const p = plano(linea);
-    const previa = i > 0 ? plano(lineas[i - 1]) : "";
+    // "Dale, …" / "¡Dale!" al inicio es una muletilla, no la billetera Dale.
+    const p = plano(linea).replace(/^[\s¡!*_]*dale\b[\s,!.]*/, "");
+    const previa = i > 0 ? plano(lineas[i - 1]).replace(/^[\s¡!*_]*dale\b[\s,!.]*/, "") : "";
     // La línea habla de pagos, o es un número suelto justo debajo de una que sí
     // ("Nequi:\n300 123 4567").
     const esDePago =
@@ -116,6 +122,11 @@ function revisar(texto, env = process.env) {
       if (/^\s*(pesos|cop|mil)\b/.test(despues)) continue;
       const d = soloDigitos(m[0]);
       if (d.length < 6) continue;
+      const fuerte = /\b(cuenta|ahorros?|corriente|nequi|daviplata|bre-?b|llave|bancolombia|davivienda|bbva|banco|transfer\w*|consign\w*|titular)\b/.test(p);
+      if (!fuerte && delCliente.has(d)) continue;
+      // Un celular colombiano (3XXXXXXXXX) en una línea que habla del contacto o
+      // del envío es el teléfono del cliente para la transportadora.
+      if (!fuerte && /^3\d{9}$/.test(d) && /\b(celular|cel|telefono|whatsapp|contacto|transportadora|principal|anoto|guia)\b/.test(p)) continue;
       if (!permitidos.has(d)) {
         problemas.push({ linea: linea.trim(), motivo: `número de pago que no está configurado (${d.length} dígitos)` });
         return;
@@ -146,8 +157,8 @@ function revisar(texto, env = process.env) {
  *   · sinDatosReales = true → no hay ningún medio en Render y el chat tiene que
  *     pasar al dueño, que es quien comparte los datos.
  */
-function corregir(texto, env = process.env) {
-  const r = revisar(texto, env);
+function corregir(texto, env = process.env, opts = {}) {
+  const r = revisar(texto, env, opts);
   if (r.ok) return { texto, corregido: false, sinDatosReales: false, problemas: [] };
 
   const malas = new Set(r.problemas.map((x) => x.linea));
