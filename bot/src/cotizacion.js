@@ -606,10 +606,71 @@ function resolverCantidad(texto, previa) {
  * `bandaDe` reconoce la ciudad dentro de una cadena más larga, así que empezando
  * por la ventana larga "para Cali" también daría positivo y arrastraría basura.
  */
+// ============================================================================
+// 🗣️ APODOS DE CIUDAD — 20-dic
+//
+// "A curramba" no se reconocía como Barranquilla: el turno quedó sin destino y
+// el modelo (Haiku) le contestó al cliente "¡Bogotá, perfecto!". El cliente
+// habla así; el tarifario no. Se traduce el apodo ANTES de buscar la ciudad.
+// Solo apodos inconfundibles: nada que también sea un barrio o un apellido.
+// ============================================================================
+const APODOS_DE_CIUDAD = [
+  [/\bcurramba\b/gi, "Barranquilla"],
+  [/\bla\s+arenosa\b/gi, "Barranquilla"],
+  [/\bb\s*\/\s*quilla\b|\bbquilla\b|\bbaranquilla\b/gi, "Barranquilla"],
+  [/\bmedallo\b/gi, "Medellín"],
+  [/\bbucara\b|\bb\s*\/\s*manga\b|\bbmanga\b/gi, "Bucaramanga"],
+  [/\bvillavo\b/gi, "Villavicencio"],
+  [/\bbarranca\b/gi, "Barrancabermeja"],
+  [/\bla\s+heroica\b/gi, "Cartagena"],
+  [/\bla\s+sucursal\s+del\s+cielo\b/gi, "Cali"],
+  [/\b2\s*(?:quebradas|qbradas)\b/gi, "Dosquebradas"],
+];
+
+function expandirApodosDeCiudad(texto) {
+  let t = String(texto == null ? "" : texto);
+  for (const [re, ciudad] of APODOS_DE_CIUDAD) t = t.replace(re, ciudad);
+  return t;
+}
+
+// Nombres del tarifario de 3+ palabras ("SAN CARLOS DE GUAROA", "SANTA ROSA DE
+// CABAL"). Las ventanas de abajo llegan a 3 palabras y van de la más corta a la
+// más larga, así que "San Carlos de Guaroa Meta" se quedaba en "San Carlos" —que
+// existe en Antioquia y Córdoba— y el bot no daba el total (20-dic).
+let _nombresLargos = null;
+function nombresLargosDelTarifario() {
+  if (_nombresLargos) return _nombresLargos;
+  const todos = new Set();
+  for (const banda of Object.values(fletes.BANDAS || {})) {
+    for (const c of banda.ciudades || []) if (String(c).trim().split(/\s+/).length >= 3) todos.add(fletes.normalizar(c));
+  }
+  _nombresLargos = [...todos].sort((a, b) => b.length - a.length);
+  return _nombresLargos;
+}
+
 function ciudadesEn(texto) {
   const salida = [];
   const vistas = new Set();
-  const crudo = String(texto == null ? "" : texto);
+  const crudo = expandirApodosDeCiudad(texto);
+
+  // Los nombres largos del tarifario van primero: así la regla de contención de
+  // abajo descarta la versión recortada ("San Carlos").
+  {
+    const norm = ` ${fletes.normalizar(crudo)} `;
+    for (const largo of nombresLargosDelTarifario()) {
+      if (!norm.includes(` ${largo} `)) continue;
+      if ([...vistas].some((v) => v.includes(largo))) continue;
+      vistas.add(largo);
+      const n = largo.split(" ").length;
+      const pal = crudo.split(/[\s,.;:()]+/).filter(Boolean);
+      let original = "";
+      for (let k = 0; k + n <= pal.length && !original; k++) {
+        const v = pal.slice(k, k + n).join(" ");
+        if (fletes.normalizar(v) === largo) original = v;
+      }
+      salida.push(original || largo);
+    }
+  }
 
   // ⚠️ PRIMERO las combinaciones "ciudad + departamento", y no por gusto: si se
   // deja que gane la ventana de una palabra, "Mosquera Nariño" se reduce a

@@ -81,6 +81,45 @@ persona mirando la cuenta. Tampoco le prometas una hora exacta de despacho.`;
 // configurada, el bot NO inventa ni dice que no existe: confirma que sí se puede
 // pasar y escala a un asesor para que dé la dirección.
 // ============================================================================
+// ============================================================================
+// 🎯 REGLAS DE CIERRE — 20-dic, al pasar las respuestas a Claude Haiku
+//
+// Haiku cumple "no inventes" al pie de la letra y es más cortés que Gemini. En
+// la primera noche eso costó ventas: contestó "no lo tengo confirmado" a
+// "¿cuánto se demora?", mandó a esperar un asesor a las 2 a. m. y, cuando un
+// cliente que ya había dado nombre y celular se enredó, le dijo "nadie ha hecho
+// ningún pedido… lo que decidas está bien" y lo soltó. Estas reglas le dicen
+// cuándo la prudencia sobra y cómo sostener el cierre sin presionar.
+// ============================================================================
+function reglasDeCierre({ corto = false } = {}) {
+  // El guion del impermeable ya trae tiempos de entrega y reglas de cierre, y
+  // vive pegado al techo de 9.000 tokens: lleva solo lo que le faltaba.
+  if (corto)
+    return `
+## 🎯 SOSTÉN EL CIERRE
+- Cliente que duda o se confunde tras mostrar interés: NO te eches para atrás ni digas "lo que
+  decidas está bien". Recuérdale en una línea qué le ofreces y el total, y pregunta: *"¿Te lo despacho?"*.
+- No pases a un asesor por algo que este guion resuelve. Nunca nombres una ciudad que el cliente no dijo.
+`;
+  return `
+## 🎯 SOSTENÉ EL CIERRE — UN BUEN VENDEDOR NO SUELTA AL CLIENTE
+- **Lo que no sabés es solo lo técnico de arriba.** Precio, envío (bloque \`## PRECIO\`), tiempo
+  de entrega y pago contraentrega SÍ los sabés: respondelos directo, sin "te confirmo".
+- Si tenés que confirmar un dato técnico, decilo en una línea y **en el mismo mensaje seguí con
+  la venta** (el total o el siguiente paso). Nunca termines un mensaje solo con "¿querés que lo
+  averigüe?".
+- **Cliente que duda o se confunde** ("¿qué pedido?", "¿quién es?", "estoy enredado") después de
+  mostrar interés: NO te eches para atrás ni digas "nadie ha hecho ningún pedido" o "lo que
+  decidas está bien". Recordale en una línea qué le ofrecés y el total, y hacé UNA pregunta
+  fácil: *"Es el combo que te coticé, $X en total y pagás al recibir. ¿Te lo despacho?"*.
+  Solo si dice claramente que no ("no gracias", "no me interesa"), despedite amable.
+- **No pases a un asesor por algo que este guion ya resuelve.** Un "te escribe un asesor" de
+  noche es una venta perdida: usalo solo en los casos de "PASAR A UN HUMANO".
+- ⛔ **Nunca nombres una ciudad que el cliente no dijo.** Si el bloque \`## PRECIO\` dice que no
+  hay destino, pedile que te confirme la ciudad o municipio.
+`;
+}
+
 function bodegaInfo() {
   // ⚠️ POR QUÉ ESTA DIRECCIÓN SÍ VA EN EL CÓDIGO Y LOS NEQUI NO.
   //
@@ -253,6 +292,9 @@ El cliente habla en RADIOS. Cada caja son 2 radios:
 ## LA CIUDAD
 El precio no cambia con la ciudad, pero la necesitás para despachar. Cuando la tengas, el bloque
 \`## PRECIO\` de abajo te trae el total ya calculado: usalo tal cual.
+**Tiempo de entrega: 1 a 3 días hábiles según la ciudad** (pueblos lejanos, a veces un poco
+más). Este dato SÍ está confirmado: si preguntan cuánto se demora, decilo y volvé al cierre.
+${reglasDeCierre()}
 
 ## EL FLUJO DE LA VENTA
 1. Si pregunta en general: presentá el par a ${fmt(r.precios[1])} con envío gratis, decí en una línea
@@ -800,7 +842,7 @@ Solo cuando el cliente CONFIRME (ej. "sí confirmo", "dale"), además del mensaj
   ⛔ Nunca lo inventes, nunca lo dejes vacío, y **nunca pongas ahí el identificador
   del chat**: hay clientes que usan nombre de usuario de WhatsApp y no tienen número
   visible, así que ahí el dato SOLO puede salir de que ellos lo escriban.
-
+${reglasDeCierre({ corto: true })}
 ## PASAR A UN HUMANO
 Si el cliente está muy molesto, pide un asesor, o pregunta algo que no puedes resolver, dile que un asesor le escribe enseguida y agrega como última línea: ##HANDOFF##
 
@@ -1006,7 +1048,10 @@ No insistas más de una vez.
    ${fmt(v10.precios[2])} es el total final cuando todavía falta sumar el envío es mentirle
    al cliente y termina en un rechazo en la puerta.
 4. Pago **contraentrega**: paga cuando lo recibe. Enviamos a toda Colombia.
-
+5. **Tiempo de entrega: 1 a 3 días hábiles según la ciudad** (pueblos lejanos, a veces un
+   poco más). Este dato SÍ está confirmado: si preguntan "¿cuánto se demora?", decilo tal cual
+   y volvé al cierre. ⛔ Nunca contestes "no lo tengo confirmado" ni "lo averiguo" sobre esto.
+${reglasDeCierre()}
 ## EL FLUJO DE LA VENTA
 1. Si pregunta en general por la promoción: presentá el **combo x2** con su precio + envío
    según destino, mencioná en una línea para qué sirve (casco a casco, música, GPS, llamadas)
