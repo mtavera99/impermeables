@@ -320,9 +320,12 @@
   {
     "video": "renders/reel54_peaje_motos.mp4",
     "caption": "renders/reel54_peaje_motos_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-17 (parrilla 48–59, estilo caricatura)",
-    "version": "caricatura"
+    "version": "caricatura",
+    "publicado_en": "2026-12-20T17:39:56.542Z",
+    "ig": "https://www.instagram.com/reel/DhLdYW6OgEd/",
+    "fb": "https://www.facebook.com/reel/1154439857368078"
   },
   {
     "video": "renders/reel55_radios_sin_senal.mp4",
