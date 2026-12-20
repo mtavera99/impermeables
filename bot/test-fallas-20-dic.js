@@ -150,6 +150,23 @@ const pedidosDe = (tel) => store.todosLosPedidos().filter((p) => p.telefono_chat
     ok("contesta y pregunta la ciudad", /trae los dos/.test(r.reply) && /ciudad/.test(r.reply) && !r.reply.includes("122.000"), r.reply);
   }
 
+  console.log("\n— Se contesta lo que preguntó y el precio sale una sola vez —");
+  {
+    const tel = "573000000309";
+    await decir(tel, "¡Hola! Quiero más información de la promo RADIOS!");
+    await decir(tel, "San Luis Antioquia", "¡Listo! 🙌");
+    store.pushMsg(tel, "assistant", "¿Te lo enviamos a la casa?");
+    const malo = "¡Claro! Te lo dejamos en la oficina de Interrapidísimo de San Luis 📦 ¿Está todo bien? Respondé SÍ CONFIRMO.";
+    const r = await decir(tel, "Vivimos en una finca, ¿se puede a la oficina?", malo, malo);
+    ok("contesta lo de la oficina y dice el total", /en la oficina de Interrap/.test(r.reply) && r.reply.includes("$99.000"), r.reply);
+
+    const t2 = "573000000310";
+    const doble = "¡Excelente! Los dos V10 2X te quedan en $122.000 en total. Uno solo te sale en $70.000.";
+    await decir(t2, V10);
+    const r2 = await decir(t2, "Cali", doble, doble);
+    ok("no repite el total", r2.reply.split("$122.000").length === 2 && !r2.reply.includes("70.000"), r2.reply);
+  }
+
   console.log("\n— Textos —");
   {
     const tel = "573000000307";

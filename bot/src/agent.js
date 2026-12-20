@@ -1270,8 +1270,16 @@ async function generateReply(phone, userText) {
               (validacion.problemas || []).map((p) => p.detalle).join(" · "),
           };
         } else {
+          // 20-dic: preguntaron "vivimos en una finca, ¿se puede a la oficina?", el
+          // modelo contestó bien y cerró con "SÍ CONFIRMO" sin el total: se tiraba
+          // todo y solo salía el precio. Si no era un cuadro, se conserva la
+          // respuesta (sin sus preguntas finales) y el total va después.
+          const eraUnCuadro = /confirmemos tu pedido|\btotal\b/i.test(reply);
+          const respuesta =
+            seSalva && !eraUnCuadro ? depurado.texto.replace(/(?:\s*¿[^?]*\?\W*)+$/u, "").trim() : "";
           reply =
-            `${lineaCalculada}\n\n¿Te parece bien y lo despacho? Confírmame y seguimos 🏍️`;
+            `${respuesta ? `${respuesta}\n\n` : ""}${lineaCalculada}\n\n` +
+            "¿Te parece bien y lo despacho? Confírmame y seguimos 🏍️";
           console.warn(
             `🧾 El cuadro iba a salir sin el total para ${phone}: se reemplaza por la línea de ` +
               "precio calculada, que sí lo trae."
@@ -1280,7 +1288,9 @@ async function generateReply(phone, userText) {
       } else if (seSalva) {
         // 20-dic: el precio va PRIMERO. Al final quedaba "¿te sirve ese total?"
         // antes de haber dicho el total.
-        reply = esperaUnPrecio ? `${lineaCalculada}\n\n${depurado.texto}` : depurado.texto;
+        // Y si lo que quedó ya trae el total, no se repite.
+        const yaDiceElTotal = depurado.texto.includes(Number(cot.total).toLocaleString("es-CO"));
+        reply = esperaUnPrecio && !yaDiceElTotal ? `${lineaCalculada}\n\n${depurado.texto}` : depurado.texto;
         marcar(phone, "depurada");
         console.log(
           `✂️  RESPUESTA DEPURADA para ${phone}: se quitó ${JSON.stringify(depurado.quitadas)} y se ` +
