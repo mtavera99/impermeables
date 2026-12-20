@@ -51,6 +51,22 @@ function franjaVigente(ahora = new Date()) {
   return abiertas.length ? new Date(Math.max(...abiertas)) : null;
 }
 
+// La cola tal como está AHORA en main. Una corrida que esperó a otra trabaja con el commit
+// de cuando la dispararon, sin el "publicado" de la anterior: así salió doble el Reel 54 (20-dic).
+function colaEnMain() {
+  const git = (...a) => execFileSync("git", a, { cwd: BASE, encoding: "utf8", timeout: 60 * 1000, maxBuffer: 20 * 1024 * 1024 });
+  git("fetch", "-q", ...(process.env.GITHUB_ACTIONS ? ["--depth=1"] : []), "origin", "main");
+  return JSON.parse(git("show", "FETCH_HEAD:reels/cola_publicacion.json"));
+}
+
+// Motivo para NO publicar `item` según la cola actual, o null si puede salir.
+function motivoNoPublicar(colaActual, item, franja) {
+  if (franja && colaActual.some((x) => x.publicado_en && new Date(x.publicado_en) >= franja)) return "otra corrida ya publicó en esta franja";
+  const it = colaActual.find((x) => x.video === item.video);
+  if (!it || it.estado !== "aprobado") return `${item.video} ya no está "aprobado" en main`;
+  return null;
+}
+
 function main() {
   if (!fs.existsSync(COLA)) { log("Sin cola de publicación; nada que hacer."); return; }
   if (fs.existsSync(LOCK) && Date.now() - fs.statSync(LOCK).mtimeMs < 30 * 60 * 1000) { log("Otra publicación en curso; salgo."); return; }
@@ -80,6 +96,13 @@ function main() {
     return;
   }
 
+  if (MODO_FRANJA) {
+    let motivo;
+    try { motivo = motivoNoPublicar(colaEnMain(), item, franjaVigente()); }
+    catch (e) { log("ERROR: no pude leer la cola actual de main; no publico a ciegas:", e.message); process.exitCode = 1; return; }
+    if (motivo) { log("No publico:", motivo); return; }
+  }
+
   fs.writeFileSync(LOCK, String(process.pid));
   try {
     log("Publicando", item.video);
@@ -104,4 +127,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { franjaVigente };
+module.exports = { franjaVigente, colaEnMain, motivoNoPublicar };

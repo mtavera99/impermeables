@@ -3,6 +3,11 @@
 **Última actualización:** 2026-12-19 14:30 (COT)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
+## Reel 54 publicado doble (2026-12-20, Claude Code)
+- El de los peajes salió dos veces en IG y en FB (12:39 y 12:41). La segunda corrida de GitHub esperó a la primera, pero trabajaba con la cola vieja, sin el "publicado".
+- **Arreglo:** `reels/publicar_siguiente.js` vuelve a leer la cola actual de `main` justo antes de publicar; si la franja ya salió, o no puede leerla, no publica.
+- Copias: IG `DhLdYW6OgEd` y `DhLdnlfAMYt`; FB `1154439857368078` y `1201383452574276`. Borrar una de cada red lo decide el dueño.
+
 ## TikTok orgánico (2026-12-18 noche, Claude Code)
 - **12 Reels programados en TikTok Studio** (@bikerpro.co), elegidos por las vistas en FB, de los que nunca habían salido en TikTok (allá iban hasta el Reel 23):
   - 18-dic 20:30: 32 calentar moto (600k vistas en FB).
