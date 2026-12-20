@@ -1077,14 +1077,17 @@ async function generateReply(phone, userText) {
         // un dato que el bot puede preguntar: ¿de qué departamento?
         const deptosPosibles = (cot.destino && cot.destino.preguntarDepartamento) || [];
         if (cot.motivo === "ambiguo" && deptosPosibles.length >= 2) {
-          const nombre = String((cot.destino && cot.destino.ciudad) || "Ese municipio").replace(/\b\w/g, (l) => l.toUpperCase());
+          const nombre = String((cot.destino && cot.destino.ciudad) || "Ese municipio")
+            .split(" ")
+            .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : w))
+            .join(" ");
           reply = `¿${nombre} de ${deptosPosibles.slice(0, -1).join(", ")} o de ${deptosPosibles[deptosPosibles.length - 1]}? Así te doy el total exacto 📦`;
           console.log(`📍 Municipio homónimo para ${phone}: se PREGUNTA el departamento en vez de escalar.`);
         } else if (soloFaltaLaCiudad) {
           reply =
             cot.motivo === "varios_destinos"
               ? "Para darte el total exacto, ¿a cuál de esas ciudades sería el envío? 📦"
-              : "¡Con gusto te doy el total! ¿Para qué ciudad sería el envío? 📦";
+              : "¡Con gusto! 🙌 Para darte el total exacto, ¿para qué ciudad sería el envío? 📦";
           console.log(
             `📍 Sin destino para ${phone} (${cot.motivo}): se PREGUNTA la ciudad en vez de escalar.`
           );
