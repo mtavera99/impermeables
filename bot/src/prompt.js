@@ -128,8 +128,9 @@ function ubicacionCorta() {
     `Contestalo directo, sin dar valores de envío: *"Estamos en ${ciudad}: despachamos desde ` +
     `nuestra bodega (${direccion}) a toda Colombia, y pagás al recibir 📦"*. Es bodega de ` +
     `despacho, no local con vitrina. ⛔ Nunca digas "no tengo confirmado" sobre esto.\n` +
-    `Si quiere PASAR A RECOGER: decile que sí se puede y que un asesor le coordina la hora y el ` +
-    `valor sin envío, y poné ##HANDOFF##. Mientras, seguí con la venta normal.\n`
+    `⛔ Preguntar dónde están NO es pedir recoger: NO pongas ##HANDOFF## ni ofrezcas asesor por eso.\n` +
+    `SOLO si el cliente DICE que quiere ir a recoger ("paso por allá", "lo recojo"): decile que sí ` +
+    `se puede, que un asesor le coordina la hora y el valor sin envío, y ahí sí ##HANDOFF##.\n`
   );
 }
 
