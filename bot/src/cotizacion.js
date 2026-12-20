@@ -720,7 +720,7 @@ function ciudadesEn(texto) {
   // Si el cliente nombró un municipio CON su departamento, ese es el destino: una
   // palabra suelta que también es ciudad ("Pedro Bello, San Onofre Sucre") es
   // un apellido o un barrio, no un segundo destino.
-  if (conDepartamento.length) return salida;
+  if (conDepartamento.length) return sinLocalidadesDeBogota(salida);
 
   for (const trozo of crudo.split(/[,.;:\n()/|?¿!¡]+/)) {
     const palabras = trozo.trim().split(/\s+/).filter(Boolean);
@@ -745,7 +745,17 @@ function ciudadesEn(texto) {
       }
     }
   }
-  return salida;
+  return sinLocalidadesDeBogota(salida);
+}
+
+// 20-dic: "Bogotá Kennedy" daba DOS destinos (Bogotá y la localidad Kennedy) y el
+// bot contestaba "todavía no tengo el valor del envío a Kennedy". Una localidad
+// nombrada junto a Bogotá es un barrio de Bogotá, no otra ciudad.
+function sinLocalidadesDeBogota(lista) {
+  const loc = new Set((fletes.LOCALIDADES_BOGOTA || []).map((x) => fletes.normalizar(x)));
+  const hayBogota = lista.some((x) => fletes.normalizar(x) === "BOGOTA");
+  if (!hayBogota) return lista;
+  return lista.filter((x) => !loc.has(fletes.normalizar(x)));
 }
 
 // ============================================================================
