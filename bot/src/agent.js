@@ -990,7 +990,14 @@ async function generateReply(phone, userText) {
       const contestoLaCiudad =
         cotizacion.ciudadesEn(String(userText || "")).length > 0 ||
         cotizacion.botPidioCiudad(conv.messages);
-      const esperaUnPrecio = preguntoPorPrecio || contestoLaCiudad;
+      // 20-dic: "y si llevo 2?" también pide un total (el de 2 unidades). Sin esto,
+      // si el modelo erraba el monto, el cliente recibía "se me enredó la respuesta"
+      // en vez del total calculado para las 2 unidades.
+      const cantidadDeEsteTurno = cotizacion.resolverCantidad(String(userText || ""));
+      const preguntoPorCantidad =
+        cotizacion.preguntaPorDos(String(userText || "")) ||
+        (cantidadDeEsteTurno.explicita && cantidadDeEsteTurno.uds >= 2);
+      const esperaUnPrecio = preguntoPorPrecio || contestoLaCiudad || preguntoPorCantidad;
 
       // ======================================================================
       // ✂️ PRIMERO SE INTENTA SALVAR LA RESPUESTA, no reemplazarla
