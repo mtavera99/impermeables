@@ -73,6 +73,7 @@
   - **NO emitir:** Medellín, impermeable 2XL verde $82.000 (falta el sí y confirmar la ciudad).
   - **Anticipado Medellín, Messenger …3660 (pago verificado por el dueño el 20-dic, según Chats):** 2 V10, $117.000, NONE, sin recaudo, "NO cobrar". Ya está en LISTO (…9588), a la OFICINA PRINCIPAL de Interrapidísimo en Medellín (PLUS no aplica: es anticipado).
   - **Anticipado Cali …3375 (pago verificado por el dueño el 20-dic, según Chats):** 2 V10, $117.000, NONE, sin recaudo, "NO cobrar". LISTO.
+  - **Cúcuta …7148** (2 V10 $123.000 contraentrega, Norte de Santander, PLUS): LISTO. En observaciones: "LLAMAR ANTES de entregar".
   - **Pereira …8821:** UN paquete y UNA guía con dos productos, $181.900 contraentrega: 1 impermeable L franja ROJA + 1 combo de 2 V10 2X. Poner ambos en las observaciones. Los registros de $82.000 y $122.000 quedaron anulados: NO emitirlos.
   - **Villagarzón, PUTUMAYO …9004:** vale UN solo pedido, 2 impermeables franja blanca (XL y L), $155.000 contraentrega, oficina **principal** Inter (el panel solo dice "oficina"), PLUS, DANE 86885000. El de 1 unidad por $85.000 quedó anulado: el cliente lo cambió por los dos.
   - **Maicao …5351** (2 V10 $125.000 contraentrega, a domicilio, PLUS): vale solo el pedido del 20-dic; los anteriores están anulados.
