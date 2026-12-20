@@ -1117,6 +1117,12 @@ const SENALES_DE_MODELO = [
   // El plural, que es como se nombra el producto ("los radios", "6 radios").
   // ⚠️ Sin "fm" ni "emisoras" detrás: "radios fm" sigue siendo del Q58.
   { producto: "radio_bf777s", re: /\bradios\b(?!\s*(?:fm|am)\b)/, confianza: "alta", senal: "dijo radios" },
+  // 20-dic (chat real): "¿Cuánto valen, de cuántos kilómetros, de esos radi…?"
+  // El audio-a-texto corta la palabra. "esos/estos/los radi…" es el producto, y
+  // preguntar el alcance en KILÓMETROS solo lo hace quien busca radios (el
+  // intercomunicador se mide en metros).
+  { producto: "radio_bf777s", re: /\b(?:esos|estos|los|unos|dos|par de)\s+radi(?:o|os)?\b(?!\s*(?:fm|am)\b)/, confianza: "alta", senal: "dijo esos radi…" },
+  { producto: "radio_bf777s", re: /\bradi\w*\b[^.?!]{0,60}\b(?:kil[oó]metros?|kms?)\b|\b(?:kil[oó]metros?|kms?)\b[^.?!]{0,60}\bradi/, confianza: "alta", senal: "radio + kilómetros" },
 ];
 
 /**
