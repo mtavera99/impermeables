@@ -3742,6 +3742,22 @@ async function handleWebhook(body) {
         if (evalRechazo.rechaza) {
           store.marcarNoMolestar(from);
           console.log(`(${from}) pidio no ser contactado (${evalRechazo.motivo}). Marcado como noMolestar.`);
+          // 🛑 20-dic: al que está molesto se le contesta UNA vez, sin vender nada ni
+          // preguntarle nada. Con un pedido en curso sigue el camino normal: puede
+          // ser un reclamo.
+          const PARAR = "Listo, no te escribimos más 🙌 Disculpa la molestia.";
+          const conv = store.getConv(from);
+          const tienePedido = store.todosLosPedidos().some((p) => String(p.telefono_chat || "") === String(from));
+          if (evalRechazo.fastidio && !tienePedido && !conv.paused && !text.includes("?")) {
+            const yaSeLoDijo = [...(conv.messages || [])].reverse().find((m) => m && m.role === "assistant")?.content === PARAR;
+            store.pushMsg(from, "user", text);
+            anotarEvento({ tipo: "pidio-no-mensajes", de: from });
+            if (!yaSeLoDijo) {
+              await sendText(from, PARAR);
+              store.pushMsg(from, "assistant", PARAR);
+            }
+            return;
+          }
         } else if (evalRechazo.esCorreccion) {
           console.log(`(${from}) dijo "no" pero es una corrección del pedido, NO un rechazo.`);
         }

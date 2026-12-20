@@ -93,6 +93,8 @@ function evaluar(phone, c, pedidos, ahora = Date.now()) {
   if (!c) return no("sin conversación");
   if (c.paused) return no("pausado: lo tiene un humano");
   if (c.noMolestar) return no("pidió no molestar");
+  const corte = require("./rechazo").cortaSeguimiento(c.messages);
+  if (corte) return no(corte);
   const ms = Array.isArray(c.messages) ? c.messages : [];
   const cuadro = ultimoCuadro(ms);
   if (!cuadro) return no("no hay cuadro");

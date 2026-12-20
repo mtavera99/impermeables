@@ -41,6 +41,39 @@ const aplanar = (s) =>
 //
 // Cuatro familias, y cada una salió de una frase real:
 // ---------------------------------------------------------------------------
+// 🔴 20-dic, auditoría de 3.057 chats: de 19 frases reales de molestia el detector
+// no reconocía NINGUNA ("No más mensajes por favor", "No jodan", "un mensaje más y
+// reporto el número por spam"). 12 clientes tuvieron que repetir el no, hasta 5
+// veces. Esto es lo que hace que bloqueen y reporten la línea.
+const SENALES_DE_FASTIDIO = [
+  /\bno (mas|mass|mande\w* mas|envie\w* mas) (mensaj|publicidad|propaganda|spam)/,
+  /\bno me (vuelvan? a )?(mand|envi|pas)(e|es|en|ar|ando)? (mas|nada|mensaj|publicidad|propaganda|eso|esto)\b/,
+  /\bno me (mand|envi)\w* mas\b|\bno (quiero|necesito) (mas )?(mensaj|publicidad|propaganda)/,
+  /\bno (me )?(jod|fastid|fregu|friegu|insista|insistan)/,
+  /\bdej\w* de (mandar|enviar|joder|fastidiar|fregar|insistir|llamar)/,
+  /\b(reporto|reportar|reportare|denuncio|denunciar) (el |este |su |tu |al )?(numero|chat|contacto|whatsapp)|\bspam\b/,
+  /\b(bloquearlos?|bloquearlas?|los? bloqueo|voy a bloquear|va a? ?tocar bloque\w*)\b/,
+  /\bcans(on|ona|ones|onas)\b|\bmamones\b|\btanta insistencia\b|\bme insistan\b/,
+  /\b(aburrid|cansad|mamad|jart|hart)(o|a|os|as) (con|de) (tant|sus|tus|los|el|ese|esos|este) ?\w* ?(insist|mensaj|spam|propaganda)?/,
+  /\bhijos? ?de ?p\w*|\bhijue\w*|\bmalparid\w*|\bgonorrea\b/,
+];
+
+// "No gracias" no es un enojo, pero tampoco quiere tres recordatorios más: se le
+// corta el SEGUIMIENTO (no las noticias de un pedido) hasta que vuelva a mostrar
+// interés él mismo.
+const SENALES_SUAVES = [
+  /\bno,? (\w+,? ){0,2}gracias\b/,
+  /\bno (estoy|estamos|me encuentro) (muy )?interesad/,
+  /\bno me interesan?\b/,
+  /\bya no,? gracias\b|\bya no (lo |los |la |las )?(quiero|necesit|neces|nesec)/,
+  /\bya (lo |los |la |las )?(consegui|compre|compramos)\b/,
+  /\bno (lo |los )?(voy|va|vamos) a (comprar|llevar|pedir)/,
+];
+
+// Vuelve a mostrar interés: se levanta el corte suave.
+const SENALES_DE_COMPRA =
+  /\?|\b(quiero|necesito|buscando|mandame|mandeme|enviame|enviame|envieme|cuanto|precio|me interesa|me llevo|lo llevo|talla|direccion|contra ?entrega|pagar|pago|3\d{9})\b/;
+
 const SENALES_RECHAZO = [
   // 1. Pide explícitamente que no le escriban
   /\bno me (escrib|llam|contact|molest|insist)/,
@@ -120,6 +153,11 @@ function evaluar(texto) {
     return { rechaza: false, motivo: null, esCorreccion: true };
   }
 
+  for (const re of SENALES_DE_FASTIDIO) {
+    if (re.test(t)) {
+      return { rechaza: true, fastidio: true, motivo: re.source.slice(0, 48), esCorreccion: false };
+    }
+  }
   for (const re of SENALES_RECHAZO) {
     if (re.test(t)) {
       return { rechaza: true, motivo: re.source.slice(0, 48), esCorreccion: false };
@@ -128,9 +166,44 @@ function evaluar(texto) {
   return { rechaza: false, motivo: null, esCorreccion: false };
 }
 
+/** "No gracias", "no estoy interesado": un no tranquilo, sin nada de compra al lado. */
+function esNoSuave(texto) {
+  const t = aplanar(texto);
+  if (!t || t.length > 260 || esCorreccion(t)) return false;
+  const re = SENALES_SUAVES.find((x) => x.test(t));
+  if (!re) return false;
+  // "No, gracias, en realidad estoy buscando los dos" sigue comprando.
+  return !SENALES_DE_COMPRA.test(t.replace(re, " ").replace(/\b(no|ya no) (me interesan?|lo quiero|quiero|necesito)\b/g, " "));
+}
+
+// El propio bot ya se comprometió: "no te vuelvo a escribir", "ya no te molesto más".
+const PROMESA_DEL_BOT =
+  /\bno te (vuelvo a (escribir|molestar)|escribo mas|molesto mas|mando mas|envio mas|enviare mas|escribire mas|molestare mas)/;
+
+/**
+ * ¿Hay que dejar de mandarle mensajes AUTOMÁTICOS de venta? Se calcula sobre el
+ * historial, así cubre también los chats de antes del arreglo.
+ * @returns {string} el motivo, o "" si se le puede escribir
+ */
+function cortaSeguimiento(messages) {
+  let motivo = "";
+  for (const m of messages || []) {
+    if (!m || !m.content) continue;
+    const t = aplanar(m.content);
+    if (m.role === "user") {
+      if (evaluar(m.content).fastidio) return "pidió que no le escriban";
+      if (esNoSuave(m.content)) motivo = "dijo que no, gracias";
+      else if (motivo && SENALES_DE_COMPRA.test(t)) motivo = "";
+    } else if (PROMESA_DEL_BOT.test(t)) {
+      motivo = "el bot le prometió no escribirle más";
+    }
+  }
+  return motivo;
+}
+
 /** Atajo booleano, para reemplazar la expresión que había en server.js. */
 function esRechazo(texto) {
   return evaluar(texto).rechaza;
 }
 
-module.exports = { evaluar, esRechazo, esCorreccion, SENALES_RECHAZO, SENALES_CORRECCION };
+module.exports = { esNoSuave, cortaSeguimiento, SENALES_DE_FASTIDIO, evaluar, esRechazo, esCorreccion, SENALES_RECHAZO, SENALES_CORRECCION };

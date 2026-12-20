@@ -26,6 +26,7 @@
 // ---------------------------------------------------------------------------
 
 const store = require("./store");
+const rechazo = require("./rechazo");
 const catalogo = require("./catalogo");
 const { sendText, sendTemplate } = require("./whatsapp");
 
@@ -468,6 +469,9 @@ function cuentaComoCompra(phone, c, porTel) {
 function elegible(phone, c, ahora, porTel) {
   if (cuentaComoCompra(phone, c, porTel)) return null; // ya compro (de verdad: ver cuentaComoCompra)
   if (c.noMolestar) return null;                   // pidio que no le escriban
+  // 20-dic: "No gracias" no marcaba nada y, como escribir reinicia el contador, cada
+  // "no" le compraba al cliente tres seguimientos más.
+  if (rechazo.cortaSeguimiento(c.messages)) return null;
   if (c.paused) return null;                       // un humano tomo el chat
   if (!c.ultimoDelCliente) return null;            // nunca escribio
   const hechos = c.seguimientos || 0;
@@ -589,6 +593,10 @@ async function correrSeguimientos() {
           `🔴 [seguimiento ${paso.n}] ${phone} NO SE ENTREGÓ: ${JSON.stringify(r.body?.error || r.body).slice(0, 180)}. ` +
             "El turno ya quedó consumido: se pierde este seguimiento, pero no se manda doble."
         );
+      } else {
+        // Queda en el historial: sin esto, en el panel parecía que el cliente decía
+        // "No gracias" de la nada, y el bot no sabía a qué le contestaba.
+        store.pushMsg(phone, "assistant", texto, { por: "seguimiento" });
       }
       enviados++;
       console.log(
@@ -606,6 +614,8 @@ async function correrSeguimientos() {
             "Si dice que faltan parámetros, la plantilla tiene variables {{1}} y hay que " +
             "mandarla con componentes. Si habla del idioma, revisar que sea es_CO."
         );
+      } else {
+        store.pushMsg(phone, "assistant", `[seguimiento automático: plantilla ${plantilla}]`, { por: "seguimiento" });
       }
       enviados++;
       console.log(
@@ -663,7 +673,7 @@ function diagnostico() {
 
     if (cuentaComoCompra(phone, c, porTel)) { r.compraron++; continue; }
     if (c.compro) r.sinConfirmarEnSeguimiento++;
-    if (c.noMolestar) { r.noMolestar++; continue; }
+    if (c.noMolestar || rechazo.cortaSeguimiento(c.messages)) { r.noMolestar++; continue; }
     if (c.paused) { r.enPausa++; continue; }
     if (!c.ultimoDelCliente) continue;
     const edad = ahora - c.ultimoDelCliente;
