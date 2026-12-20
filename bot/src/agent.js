@@ -1072,7 +1072,15 @@ async function generateReply(phone, userText) {
         // alguien: un destino sin tarifa medida, o un total que no se pudo calcular.
         // ====================================================================
         const soloFaltaLaCiudad = cot.motivo === "sin_destino" || cot.motivo === "varios_destinos";
-        if (soloFaltaLaCiudad) {
+        // 20-dic: "Mosquera" a secas (existe en Cundinamarca y Nariño) caía al
+        // "déjame confirmarte el envío" + chat a un humano, y nadie le escribía. Es
+        // un dato que el bot puede preguntar: ¿de qué departamento?
+        const deptosPosibles = (cot.destino && cot.destino.preguntarDepartamento) || [];
+        if (cot.motivo === "ambiguo" && deptosPosibles.length >= 2) {
+          const nombre = String((cot.destino && cot.destino.ciudad) || "Ese municipio").replace(/\b\w/g, (l) => l.toUpperCase());
+          reply = `¿${nombre} de ${deptosPosibles.slice(0, -1).join(", ")} o de ${deptosPosibles[deptosPosibles.length - 1]}? Así te doy el total exacto 📦`;
+          console.log(`📍 Municipio homónimo para ${phone}: se PREGUNTA el departamento en vez de escalar.`);
+        } else if (soloFaltaLaCiudad) {
           reply =
             cot.motivo === "varios_destinos"
               ? "Para darte el total exacto, ¿a cuál de esas ciudades sería el envío? 📦"

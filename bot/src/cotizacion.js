@@ -633,6 +633,26 @@ function expandirApodosDeCiudad(texto) {
   return t;
 }
 
+// 20-dic (revisión de ~2.900 chats): además de los apodos, el cliente escribe
+// "Jericó ant", "SubachoqueCundinamarca", "payande.tolina" o en letras de fuente
+// rara (𝙻𝚊 𝚅𝚒𝚛𝚐𝚒𝚗𝚒𝚊). Todo eso se lleva a texto normal antes de buscar la ciudad.
+const ABREVIATURAS_DE_DEPARTAMENTO = [
+  [/\b(?:ant|antq|antioq)\b\.?/gi, "Antioquia"],
+  [/\b(?:cund|cundi|cundin)\b\.?/gi, "Cundinamarca"],
+  [/\btolina\b/gi, "Tolima"],
+  [/\b(?:stder|sder|sant)\b\.?/gi, "Santander"],
+  [/\b(?:atl|atlco)\b\.?/gi, "Atlántico"],
+];
+function prepararTextoDeCiudad(texto) {
+  let t = String(texto == null ? "" : texto).normalize("NFKC");
+  // "SubachoqueCundinamarca" → "Subachoque Cundinamarca"
+  t = t.replace(/([a-záéíóúñ])([A-ZÁÉÍÓÚÑ])/g, "$1 $2");
+  // "payande.tolina" → "payande tolina"
+  t = t.replace(/([A-Za-zÁÉÍÓÚÑáéíóúñ])\.([A-Za-zÁÉÍÓÚÑáéíóúñ])/g, "$1 $2");
+  for (const [re, depto] of ABREVIATURAS_DE_DEPARTAMENTO) t = t.replace(re, depto);
+  return expandirApodosDeCiudad(t);
+}
+
 // Nombres del tarifario de 3+ palabras ("SAN CARLOS DE GUAROA", "SANTA ROSA DE
 // CABAL"). Las ventanas de abajo llegan a 3 palabras y van de la más corta a la
 // más larga, así que "San Carlos de Guaroa Meta" se quedaba en "San Carlos" —que
@@ -651,7 +671,7 @@ function nombresLargosDelTarifario() {
 function ciudadesEn(texto) {
   const salida = [];
   const vistas = new Set();
-  const crudo = expandirApodosDeCiudad(texto);
+  const crudo = prepararTextoDeCiudad(texto);
 
   // Los nombres largos del tarifario van primero: así la regla de contención de
   // abajo descarta la versión recortada ("San Carlos").
@@ -720,7 +740,7 @@ function ciudadesEn(texto) {
   // Si el cliente nombró un municipio CON su departamento, ese es el destino: una
   // palabra suelta que también es ciudad ("Pedro Bello, San Onofre Sucre") es
   // un apellido o un barrio, no un segundo destino.
-  if (conDepartamento.length) return sinLocalidadesDeBogota(salida);
+  if (conDepartamento.length) return consolidarDestinos(salida, crudo);
 
   for (const trozo of crudo.split(/[,.;:\n()/|?¿!¡]+/)) {
     const palabras = trozo.trim().split(/\s+/).filter(Boolean);
@@ -745,12 +765,73 @@ function ciudadesEn(texto) {
       }
     }
   }
-  return sinLocalidadesDeBogota(salida);
+  return consolidarDestinos(salida, crudo);
 }
 
 // 20-dic: "Bogotá Kennedy" daba DOS destinos (Bogotá y la localidad Kennedy) y el
 // bot contestaba "todavía no tengo el valor del envío a Kennedy". Una localidad
 // nombrada junto a Bogotá es un barrio de Bogotá, no otra ciudad.
+// 20-dic: "Medellín Itagüí", "Bello medellín", "Bogotá, Soacha", "Cali jamundi"
+// daban DOS destinos y el bot preguntaba "¿a cuál de esas ciudades?". El cliente
+// está diciendo su municipio dentro del área metropolitana: el destino es el
+// municipio. Y "ARGELIA Valle" + "Argelia Valle" (o "MOSQUERA Cundinamarca" +
+// "Pra Mosquera") son el MISMO lugar dicho dos veces.
+const AREA_METROPOLITANA = {
+  MEDELLIN: { depto: "Antioquia", municipios: ["BELLO", "ITAGUI", "ENVIGADO", "SABANETA", "LA ESTRELLA", "CALDAS", "COPACABANA", "GIRARDOTA", "BARBOSA"] },
+  BOGOTA: { depto: "Cundinamarca", municipios: ["SOACHA", "MOSQUERA", "FUNZA", "MADRID", "CHIA", "CAJICA", "COTA", "LA CALERA", "SIBATE", "ZIPAQUIRA", "FACATATIVA", "TOCANCIPA", "GACHANCIPA", "SOPO", "TENJO", "TABIO"] },
+  CALI: { depto: "Valle", municipios: ["JAMUNDI", "YUMBO", "PALMIRA", "CANDELARIA"] },
+  BARRANQUILLA: { depto: "Atlántico", municipios: ["SOLEDAD", "MALAMBO", "PUERTO COLOMBIA", "GALAPA"] },
+  BUCARAMANGA: { depto: "Santander", municipios: ["FLORIDABLANCA", "GIRON", "PIEDECUESTA"] },
+  PEREIRA: { depto: "Risaralda", municipios: ["DOSQUEBRADAS", "LA VIRGINIA", "SANTA ROSA DE CABAL"] },
+  CARTAGENA: { depto: "Bolívar", municipios: ["TURBACO"] },
+  CUCUTA: { depto: "Norte de Santander", municipios: ["VILLA DEL ROSARIO", "LOS PATIOS"] },
+  MANIZALES: { depto: "Caldas", municipios: ["VILLAMARIA"] },
+  ARMENIA: { depto: "Quindío", municipios: ["CALARCA"] },
+};
+const RELLENO_DE_DESTINO = new Set(["PRA", "PARA", "PA", "SI", "EN", "A", "AL", "DE", "DEL", "MUNICIPIO", "CIUDAD", "ES"]);
+function baseDelDestino(x) {
+  let pal = fletes.normalizar(x).split(" ").filter(Boolean);
+  while (pal.length > 1 && RELLENO_DE_DESTINO.has(pal[0])) pal.shift();
+  const plano = " " + pal.join(" ") + " ";
+  let base = plano;
+  for (const d of [...DEPARTAMENTOS].sort((a, b) => b.length - a.length)) {
+    const D = d.toUpperCase();
+    const sinD = base.replace(new RegExp(` ${D} `, "g"), " ");
+    if (sinD.trim()) base = sinD;
+  }
+  return base.replace(/\s+/g, " ").trim();
+}
+function consolidarDestinos(lista, texto = "") {
+  let l = sinLocalidadesDeBogota(lista);
+  // "para Palmira, no Cali", "¿Cali o Palmira?": el cliente CONTRAPONE dos
+  // destinos. Eso no es un área metropolitana: se sigue preguntando.
+  const contrapone = /\b(?:no|o|y|ni|mejor|cambio|cambia)\b/i.test(sinTilde(String(texto || "")));
+  // El mismo lugar dicho dos veces: se queda la versión más completa.
+  const porBase = new Map();
+  for (const x of l) {
+    const b = baseDelDestino(x);
+    const prev = porBase.get(b);
+    if (!prev || x.length > prev.length) porBase.set(b, x);
+  }
+  l = l.filter((x) => porBase.get(baseDelDestino(x)) === x);
+  // Capital + municipio de su área metropolitana: el destino es el municipio.
+  for (const [capital, area] of Object.entries(contrapone ? {} : AREA_METROPOLITANA)) {
+    const iCap = l.findIndex((x) => baseDelDestino(x) === capital);
+    if (iCap < 0) continue;
+    const iMun = l.findIndex((x) => area.municipios.includes(baseDelDestino(x)));
+    if (iMun < 0) continue;
+    let mun = l[iMun];
+    const amb = fletes.CIUDADES_AMBIGUAS && fletes.CIUDADES_AMBIGUAS[baseDelDestino(mun)];
+    if (amb && !departamentoEn(mun)) {
+      const d = amb.find((x) => sinTilde(x).startsWith(sinTilde(area.depto).split(" ")[0]));
+      if (d) mun = `${baseDelDestino(mun)} ${d}`;
+    }
+    l = l.filter((_, i) => i !== iCap && i !== iMun);
+    l.unshift(mun);
+  }
+  return l;
+}
+
 function sinLocalidadesDeBogota(lista) {
   const loc = new Set((fletes.LOCALIDADES_BOGOTA || []).map((x) => fletes.normalizar(x)));
   const hayBogota = lista.some((x) => fletes.normalizar(x) === "BOGOTA");
@@ -1132,7 +1213,10 @@ const PALABRAS_DE_FRASE = new Set(
     "amarillo amarilla naranja franja " +
     "porfa porfis plis cables bueno listo claro ok okay vale hola buenas buenos dias tardes noches entonces " +
     "garantia pago pagar envio enviar mandar manda mandame recoger llamar llame " +
-    "audifonos intercomunicador intercomunicadores impermeable radios radio").split(" ")
+    "audifonos intercomunicador intercomunicadores impermeable radios radio " +
+    // 20-dic: "Sii", "Nequi" y "Tengo moto" (→ "Tengo Meta") se cotizaron como pueblos.
+    "si sii siii no nequi daviplata bancolombia transferencia efectivo contraentrega " +
+    "tengo moto carro manana hoy toca cancelar").split(" ")
 );
 // ¿Se parece a un municipio real? DIVIPOLA + tarifario, con tolerancia a typos
 // ("abejoral", "sanbisente"). Lo que no se parece a ninguno (un barrio, una
@@ -1589,6 +1673,116 @@ function municipioDelDepartamentoSuelto(messages, userText) {
   return "";
 }
 
+// ============================================================================
+// 🛟 RESCATE DEL MUNICIPIO — 20-dic (revisión de ~2.900 chats)
+//
+// Después de "¿para qué ciudad sería?" el cliente contestaba "Para pereria",
+// "Hablo desde se gavia antioquia", "Rio negro Antioquia", "Buga Valle",
+// "Buritica interrapidisimo" o un corregimiento ("CHICORAL TOLIMA"), y el bot
+// le volvía a preguntar la ciudad, a veces tres veces. Es la última red: busca
+// un municipio REAL de la DIVIPOLA (exacto, o con 1-2 letras de diferencia y la
+// misma inicial) y, si el cliente dijo el departamento, solo dentro de él.
+// Si queda más de un municipio posible, no adivina: devuelve "".
+// ============================================================================
+const CORREGIMIENTOS = {
+  CHICORAL: "Espinal", BRUSELAS: "Pitalito", MINGUEO: "Dibulla", "LA CRUZADA": "Remedios",
+  PAYANDE: "San Luis Tolima", "LA HORMIGA": "Valle del Guamuez", HORMIGA: "Valle del Guamuez",
+  PIEDRANCHA: "Mallama", "EL PORVENIR": "",
+};
+const ALIAS_DE_MUNICIPIO = { BUGA: "GUADALAJARA DE BUGA", "SAN VICENTE ANTIOQUIA": "SAN VICENTE FERRER" };
+let _divipolaPorClave = null;
+function divipolaPorClave() {
+  if (_divipolaPorClave) return _divipolaPorClave;
+  _divipolaPorClave = new Map();
+  let filas = [];
+  try { filas = require("./divipola-municipios.json"); } catch (e) {}
+  for (const [, mun, depto] of filas) {
+    const nombre = fletes.normalizar(mun);
+    const clave = nombre.replace(/ /g, "");
+    if (!_divipolaPorClave.has(clave)) _divipolaPorClave.set(clave, []);
+    _divipolaPorClave.get(clave).push({ nombre, depto: fletes.normalizar(depto) });
+  }
+  return _divipolaPorClave;
+}
+// "PERERIA" / "PEREIRA": dos letras vecinas cambiadas de lugar cuentan como una.
+function transpuesta(a, b) {
+  if (a.length !== b.length || a.length < 6) return false;
+  const d = [];
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) d.push(i);
+  return d.length === 2 && d[1] === d[0] + 1 && a[d[0]] === b[d[1]] && a[d[1]] === b[d[0]];
+}
+const titulo = (x) => x.toLowerCase().replace(/(^|\s)\S/g, (l) => l.toUpperCase());
+function rescatarMunicipio(texto) {
+  const prep = prepararTextoDeCiudad(texto);
+  const norm = fletes.normalizar(prep);
+  const pal = norm.split(" ").filter(Boolean);
+  if (!pal.length || pal.length > 16) return "";
+  for (const [corr, mun] of Object.entries(CORREGIMIENTOS)) {
+    if (mun && ` ${norm} `.includes(` ${corr} `)) return mun;
+  }
+  const depto = departamentoEn(prep).toUpperCase();
+  const frase = (w) => PALABRAS_DE_FRASE.has(w.toLowerCase());
+  const mapa = divipolaPorClave();
+  const ventanas = [];
+  const dijoMunicipio = /\bMUNICIPIO\b/.test(norm);
+  const conSenalDeLugar = /\b(PARA|PA|EN|DESDE|MUNICIPIO|CIUDAD|SIUDAD|PUEBLO|VIVO|SOY|LLAMA|QUEDA|UBICADO|UBICADA|ESTOY|HABLO|ENVIO|ENVIAR|DESPACHO)\b/.test(norm) || !!depto;
+  for (const n of [5, 4, 3, 2, 1]) {
+    for (let i = 0; i + n <= pal.length; i++) {
+      const v = pal.slice(i, i + n);
+      // Una palabra común sola no es un pueblo ("Negra" ≈ Neira); dentro de un
+      // nombre compuesto sí puede ir ("Rio Negro", "Salado Blanco").
+      if (n === 1 && frase(v[0])) continue;
+      if (n === 1 && pal.length > 3 && !conSenalDeLugar) continue;
+      if (RELLENO_DE_DESTINO.has(v[0]) && v[0] !== "LA" && v[0] !== "EL") continue;
+      const texto = v.join(" ");
+      if (DEPARTAMENTOS.includes(texto.toLowerCase()) && !dijoMunicipio) continue;
+      ventanas.push(ALIAS_DE_MUNICIPIO[`${texto} ${depto}`.trim()] || ALIAS_DE_MUNICIPIO[texto] || texto);
+    }
+  }
+  const delDepto = (hits) => (depto ? hits.filter((h) => h.depto.includes(depto.replace(/^VALLE$/, "VALLE DEL CAUCA"))) : hits);
+  const buscar = (exacto) => {
+    for (const v of ventanas) {
+      const clave = v.replace(/ /g, "");
+      if (clave.length < 4) continue;
+      let hits = [];
+      if (exacto) {
+        hits = mapa.get(clave) || [];
+        // "Parsmedellin", "Abello": la preposición pegada al nombre.
+        if (!hits.length) {
+          for (let k = 1; k <= 4 && !hits.length; k++) {
+            const resto = clave.slice(k);
+            if (resto.length >= 6 && mapa.has(resto)) hits = mapa.get(resto);
+          }
+        }
+      } else {
+        if (clave.length < 6) continue;
+        const tope = clave.length >= 9 ? 2 : 1;
+        for (const [k, lista] of mapa) {
+          if (k[0] !== clave[0] || Math.abs(k.length - clave.length) > tope) continue;
+          if (distancia(clave, k) <= tope || transpuesta(clave, k)) hits = hits.concat(lista);
+        }
+      }
+      // "municipio de Caldas": el departamento nombrado ES el municipio, no filtra.
+      const filtra = depto && v !== depto;
+      if (filtra) hits = delDepto(hits);
+      const nombres = [...new Set(hits.map((h) => h.nombre))];
+      if (nombres.length === 1) {
+        const mismos = mapa.get(nombres[0].replace(/ /g, "")) || [];
+        const d = filtra && mismos.length > 1 ? hits[0].depto : "";
+        return titulo(d ? `${nombres[0]} ${d}` : nombres[0]);
+      }
+      if (nombres.length > 1) return "";
+    }
+    return "";
+  };
+  // "¿cuánto dura la batería?" ≈ "Labateca": una pregunta sin señal de lugar no
+  // se lee con tolerancia a errores de escritura.
+  const pregunta = /\?|^(?:CUANTO|CUANTA|QUE|COMO|DONDE|CUAL|TIENE|SIRVE|PUEDO|SE PUEDE|VIENE|TRAE|INCLUYE)\b/.test(
+    fletes.normalizar(String(texto || "")) + (String(texto || "").includes("?") ? "?" : "")
+  );
+  return buscar(true) || (pregunta && !conSenalDeLugar ? "" : buscar(false));
+}
+
 function destinoDelHilo(conv, userText) {
   const messages = (conv && conv.messages) || [];
   const establecido = (conv && conv.cotizacion && conv.cotizacion.ciudad) || "";
@@ -1775,10 +1969,12 @@ function destinoDelHilo(conv, userText) {
       return { ciudad: leido.ciudad, varias: [], origen: "respuesta_a_la_pregunta" };
     }
     const malEscrito = municipioConDeptoMalEscrito(userText);
-    if (malEscrito) {
+    if (malEscrito && !esFraseYNoLugar(userText)) {
       const ciudad = malEscrito.depto ? `${malEscrito.municipio} ${malEscrito.depto}` : malEscrito.municipio;
       return { ciudad: ciudad.replace(/\b\w/g, (l) => l.toUpperCase()), varias: [], origen: "respuesta_a_la_pregunta" };
     }
+    const rescatado = rescatarMunicipio(userText);
+    if (rescatado) return { ciudad: rescatado, varias: [], origen: "respuesta_a_la_pregunta · rescatada" };
   }
 
   // El cliente dice su municipio sin que nadie le haya preguntado.
@@ -1853,10 +2049,12 @@ function destinoDelHilo(conv, userText) {
         return { ciudad: leido.ciudad, varias: [], origen: "historial · respondio_la_pregunta" };
       }
       const malEscrito = municipioConDeptoMalEscrito(texto);
-      if (malEscrito) {
+      if (malEscrito && !esFraseYNoLugar(texto)) {
         const ciudad = malEscrito.depto ? `${malEscrito.municipio} ${malEscrito.depto}` : malEscrito.municipio;
         return { ciudad: ciudad.replace(/\b\w/g, (l) => l.toUpperCase()), varias: [], origen: "historial · respondio_la_pregunta" };
       }
+      const rescatado = rescatarMunicipio(texto);
+      if (rescatado) return { ciudad: rescatado, varias: [], origen: "historial · respondio_la_pregunta · rescatada" };
     }
   }
   return { ciudad: "", varias: [], origen: "no_hay" };
