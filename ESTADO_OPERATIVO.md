@@ -101,6 +101,12 @@
 - **Dosquebradas Coordinadora 64532859384 (canceló):** ya está en terminal origen. La devolución espera el OK del dueño en el chat.
 - **WhatsApp Web:** hoy no escribió nadie nuevo a la línea alterna.
 - **Devoluciones pedidas (con OK del dueño):** Dosquebradas 64532859384 (ce8075b0) y Cali 64532857617 (29b5f584), porque los clientes cancelaron. Lorica Envía: reclamo 88096d0e (priorizar entrega). Maicao Envía: espera respuesta del cliente; si no contesta, devolución con el OK del dueño.
+- **Ronda 119 de Chats (19-dic noche), solicitudes creadas en 99, sin respuesta todavía:**
+  - Medellín 64532851468: CAMBIO_DIRECCION dce2c88b.
+  - Cali 64532855435: CAMBIO_DIRECCION 596c0ba5 (faltaba el conjunto).
+  - Ayapel 240067968235: ampliar el plazo en oficina, 44edbe82.
+  - Envigado 64532859319: entregar el lunes 21 y no el martes, 4cc1da06. Sigue en CREADO.
+  - Pereira 240068233413: ya estaba pedido "dejar en oficina" desde el 18-dic; falta que figure en Reclame en oficina.
 - **⚠️ PENDIENTE LUNES 21-dic: guía TikTok, Coordinadora 64532842323.** El recaudo ya se pagó el 18-dic por el enlace de Coordinadora. Bogotá Pinares 64532855649 ya se entregó el 18-dic. La guía TikTok sigue quieta en terminal destino Bogotá desde el 18-dic sin tercer intento. No se puede abrir reclamo porque el del 11-dic (1f05044c) sigue abierto y dice por error que el cliente ya tenía el paquete. Si el lunes no se ha entregado: el dueño pide en el soporte en vivo de 99 cerrar el 1f05044c y abrir un nuevo intento de entrega sin cobro. Hay una tarea programada para el lunes a las 8:30.
 
 ## Novedades 99 Envíos (2026-12-18, Claude Code)
