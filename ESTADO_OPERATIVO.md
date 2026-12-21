@@ -19,7 +19,9 @@
 - **Majagual, Inter 240068693148:** la guía sí va a Majagual (DANE 70429000) y ya está en Reclame en oficina. No hace falta corregirla.
 - **Limpieza del panel (21-dic tarde, orden del dueño):** anulados por 3 días sin dato Popayán …1560, Bogotá …8886, La Unión …4818, Palmira …4373, Quibdó …7008 y Cáceres …2797. También Medellín …8621 (lo dejó para después).
 - **Medellín …2560:** registrado de nuevo con 6 impermeables a $320.000 y el de $148.000 quedó anulado. Sigue en REVISAR: falta su sí al precio nuevo (NO emitir sin ese sí).
-- **Sin ventana de 24 h (no se les puede escribir por el bot):** Medellín …5712 (ANTICIPADO $117.000, falta la dirección, nunca se anula), Yalí …0778, Corozal …4533, Funza …8887, Bogotá …0417 y Medellín …2560. Bogotá …5954 sigue frenado hasta enero.
+- **Recordatorios por WhatsApp Web, línea alterna (OK del dueño, 21-dic 3:45–3:52 p. m.):** se les escribió a Medellín …5712, Yalí …0778, Funza …8887, Bogotá …0417 y Medellín …2560 (6 impermeables a $320.000, pidiendo el sí). A Corozal …4533 no se le pudo escribir: su chat del bot no tiene número y el celular que dio no es válido. Si no responden, Corozal, Funza y Bogotá …0417 se anulan el 22-dic. Bogotá …5954 sigue frenado hasta enero.
+- **Medellín …5712 (ANTICIPADO $117.000) ya respondió:** que va a la **oficina Interrapidísimo de Belén, en Medellín**. Se le confirmó que sale en el despacho del 22-dic. Va con NONE, sin recaudo y "NO cobrar". En el panel sigue en REVISAR con la dirección vieja: corregirla al emitir.
+- **Orden del dueño (21-dic ~3:40 p. m.):** no se despacha nada más hoy. Lo que entre ahora sale en el corte del 22-dic.
 - **99 Envíos (21-dic):** saldo disponible para retiro $18.194.474 y cashback $87.006. Faltan unos $23.400.000 de recaudo COD de las guías de hoy.
 - **No salieron:**
   - Medellín …8847 (2 Q58, revisa antes de pagar): Inter rechazó el domicilio. El cliente eligió la oficina principal Inter y SALIÓ: guía 240069109527, PLUS, manifiesto `MAN-2026-1221-FB1BD1` cerrado, PDF a bodega 3/3. Total del día: 175 guías.
