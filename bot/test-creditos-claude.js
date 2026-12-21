@@ -135,6 +135,20 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms));
   chequear("marca pedido repetido", de("573000000606").includes("pedido_repetido"), JSON.stringify(casos));
   chequear("3104567890 es un celular válido", vigilante.celularDeRelleno("3104567890") === false, "");
 
+  // 20-dic: pedidos que siguen en REVISAR después de 20 min.
+  const base = { celular: "3104567890", ciudad: "Medellín", producto: "intercom_v10_2x", total: 122000, pago: "contraentrega" };
+  const enRevision = [
+    { ...base, fecha: new Date(ahora - 40 * min).toISOString(), celular: "3104567807", telefono_chat: "573000000607", direccion: "La Divisa" },
+    { ...base, fecha: new Date(ahora - 5 * min).toISOString(), celular: "3104567808", telefono_chat: "573000000608", direccion: "La Divisa" },
+    { ...base, fecha: new Date(ahora - 40 * min).toISOString(), celular: "3104567809", telefono_chat: "573000000609", direccion: "Calle 48C # 97A-10" },
+    { ...base, fecha: new Date(ahora - 40 * min).toISOString(), celular: "3104567810", telefono_chat: "573000000610", direccion: "Calle 48C # 97A-10", guia: "123" },
+  ];
+  const casosR = vigilante.detectar({}, enRevision, ahora - 60 * min, ahora);
+  const deR = (t) => (casosR.find((c) => c.tel === t) || { motivos: [] }).motivos;
+  chequear("marca el pedido frenado en revisión hace más de 20 min", deR("573000000607").includes("pedido_en_revision"), JSON.stringify(casosR));
+  chequear("le da 20 min al bot antes de marcarlo", deR("573000000608").length === 0, JSON.stringify(casosR));
+  chequear("no marca un pedido listo ni uno ya despachado", deR("573000000609").length === 0 && deR("573000000610").length === 0, JSON.stringify(casosR));
+
   // ── 5. VIGILANTE: una vuelta completa con Opus simulado ─────────────────
   const avisos = [];
   claudeDice = {

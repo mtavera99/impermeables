@@ -802,6 +802,51 @@ function sinJergaInterna(texto) {
   return limpio || "¡Listo! 🙌 ¿Te ayudo con algo más?";
 }
 
+/**
+ * 20-dic: si el pedido abierto está frenado SOLO por la dirección (y a lo sumo el
+ * comprobante) y el último mensaje del cliente es una dirección válida o "lo
+ * recojo en la oficina", se guarda y se devuelve la respuesta. null si no aplica.
+ */
+function direccionCompletada(phone, userText) {
+  const texto = String(userText || "")
+    .replace(/\bofi[sc]ina\b/gi, "oficina")
+    .trim();
+  if (!texto || texto.length > 220 || /\?/.test(texto)) return null;
+  const pedido = store.pedidoEnRevisionDe(phone);
+  if (!pedido) return null;
+  const claves = store.motivosDeRevision(pedido).map((m) => m.clave);
+  if (!claves.includes("direccion_incompleta")) return null;
+  if (!claves.every((c) => c === "direccion_incompleta" || c === "pago_anticipado_sin_verificar")) return null;
+  const nuevo = store.completarDireccion(pedido.id || pedido.fecha, texto);
+  if (!nuevo) return null;
+  const pendiente = loQueFaltaDelPedido(nuevo);
+  if (pendiente) return pendiente;
+  if (store.requiereRevision(nuevo)) return null;
+  const nom = String(nuevo.nombre || "").trim().split(/\s+/)[0];
+  const donde =
+    nuevo.entrega === "oficina"
+      ? `para recoger en la oficina de Interrapidísimo${nuevo.ciudad ? ` de ${nuevo.ciudad}` : ""}`
+      : `a «${String(nuevo.direccion).slice(0, 120)}»`;
+  const tot = Number(nuevo.total) > 0 ? ` por $${Number(nuevo.total).toLocaleString("es-CO")}` : "";
+  const pago = /contra/i.test(String(nuevo.pago || "")) ? " y pagas al recibir" : "";
+  return (
+    `¡Listo${nom ? ` ${nom}` : ""}! ✅ Tu pedido${tot} queda ${donde}${pago}. ` +
+    "Sale en el próximo despacho y te mando la guía por acá 📦"
+  );
+}
+
+/** ¿El bot ya mandó este mismo mensaje como su última respuesta? */
+function repiteUltimaRespuesta(phone, texto) {
+  const conv = store.getConv(phone);
+  const msgs = (conv && conv.messages) || [];
+  const ult = [...msgs].reverse().find((m) => m && m.role === "assistant");
+  const norm = (v) => String(v || "").replace(/\s+/g, " ").trim();
+  return Boolean(ult && norm(ult.content) === norm(texto));
+}
+
+const RESPUESTA_SIN_REPETIR =
+  "¡Gracias! 🙌 Ya le pasé tus datos al equipo para que revise tu pedido; te escribimos por acá en un momento.";
+
 async function generateReply(phone, userText) {
   intervenciones.set(phone, []);
   if (intervenciones.size > 500) intervenciones.delete(intervenciones.keys().next().value);
@@ -862,6 +907,14 @@ async function generateReply(phone, userText) {
   if (arranque) {
     store.pushMsg(phone, "assistant", arranque);
     return { reply: arranque, order: null, handoff: false, media: [], pedidoRescatado: false, revisionHumana: null };
+  }
+
+  // 🏠 20-dic: el cliente mandó la dirección que le faltaba al pedido → se guarda
+  // en código y se le confirma, sin pasar por el modelo. Ver direccionCompletada.
+  const completada = direccionCompletada(phone, userText);
+  if (completada) {
+    store.pushMsg(phone, "assistant", completada);
+    return { reply: completada, order: null, handoff: false, media: [], pedidoRescatado: false, revisionHumana: null };
   }
 
   // ==========================================================================
@@ -1954,7 +2007,11 @@ async function generateReply(phone, userText) {
             "y el mensaje le confirmaba la venta al cliente. Se manda una respuesta que no promete despacho."
         );
         const pedido = loQueFaltaDelPedido(savedOrder);
-        if (pedido) {
+        if (pedido && repiteUltimaRespuesta(phone, pedido)) {
+          // 20-dic: no se le manda dos veces seguidas la misma pregunta; pasa a una persona.
+          reply = RESPUESTA_SIN_REPETIR;
+          revisionHumana = { motivo: "pedido_en_revision", detalle: `el bot iba a repetir el mismo mensaje · ${motivos}` };
+        } else if (pedido) {
           reply = pedido;
           revisionHumana = { motivo: "pedido_en_revision", detalle: motivos, sinPausa: true, silencioso: true };
         } else {
@@ -1993,10 +2050,16 @@ async function generateReply(phone, userText) {
       // 20-dic: si lo que falta lo puede dar el cliente (dirección, municipio,
       // comprobante), se le pide igual que al guardar el pedido.
       const pedido = loQueFaltaDelPedido(bloqueado);
-      reply = pedido || cotizacion.respuestaEnRevision(bloqueado, { porPrecio: esPorPrecio(bloqueado) });
-      revisionHumana = pedido
-        ? { motivo: "cierre_sobre_pedido_en_revision", detalle: motivos, sinPausa: true, silencioso: true }
-        : { motivo: "cierre_sobre_pedido_en_revision", detalle: motivos };
+      if (pedido && repiteUltimaRespuesta(phone, pedido)) {
+        // 20-dic: no se le manda dos veces seguidas la misma pregunta; pasa a una persona.
+        reply = RESPUESTA_SIN_REPETIR;
+        revisionHumana = { motivo: "cierre_sobre_pedido_en_revision", detalle: `el bot iba a repetir el mismo mensaje · ${motivos}` };
+      } else {
+        reply = pedido || cotizacion.respuestaEnRevision(bloqueado, { porPrecio: esPorPrecio(bloqueado) });
+        revisionHumana = pedido
+          ? { motivo: "cierre_sobre_pedido_en_revision", detalle: motivos, sinPausa: true, silencioso: true }
+          : { motivo: "cierre_sobre_pedido_en_revision", detalle: motivos };
+      }
     }
   }
 

@@ -3301,6 +3301,55 @@ function anotarRecordatorioEntrega(refPedido, datos) {
  *   avisa al dueño. Si el cliente repite "no tengo la plata" tres veces, el
  *   dueño recibe un aviso, no tres.
  */
+/**
+ * 20-dic (Calamar, Itagüí, Medellín): el pedido quedó frenado SOLO por la
+ * dirección, el bot se la pidió y el cliente la mandó ("Calle 5#7-12", "recojo
+ * en oficina"). Si el modelo contestaba "listo" sin volver a armar el pedido, la
+ * dirección no se guardaba nunca y el cliente recibía la misma pregunta hasta 5
+ * veces. Esto la guarda directo, sin depender del modelo.
+ *
+ * @returns {object|null} el pedido actualizado, o null si no se tocó nada
+ */
+function completarDireccion(refPedido, texto) {
+  try {
+    ensure();
+    const orders = readJSON(ORDERS_FILE, []);
+    const i = indiceDePedido(orders, refPedido);
+    if (i === -1 || orders[i].guia || orders[i].anulado) return null;
+    const r = direccion.revisar(texto);
+    if (!r.despachable) return null;
+    const ciudad = String(orders[i].ciudad || "").trim();
+    const calle = String(texto).replace(/\s+/g, " ").trim().slice(0, 200);
+    // El barrio o la referencia que había dado antes no se pierde: va después de la calle.
+    const viejo = String(orders[i].direccion || "").replace(/\s+/g, " ").trim();
+    const sumaViejo =
+      viejo && !/pendiente|oficina|interrapid/i.test(viejo) && !aplanarTexto(calle).includes(aplanarTexto(viejo));
+    const nueva =
+      r.entrega === "oficina"
+        ? `OFICINA Interrapidísimo${ciudad ? ` — ${ciudad}` : ""}`
+        : sumaViejo
+          ? `${calle}, ${viejo}`.slice(0, 260)
+          : calle;
+    orders[i] = {
+      ...orders[i],
+      direccion: nueva,
+      direccion_anterior: orders[i].direccion,
+      entrega: r.entrega,
+      direccion_estado: r.estado,
+      ...(r.transportadora ? { transportadora: r.transportadora } : {}),
+      direccion_dudosa: false,
+      direccion_falta: null,
+      direccion_completada_por_cliente: new Date().toISOString(),
+    };
+    writeJSON(ORDERS_FILE, orders);
+    console.log(`🏠 ${orders[i].nombre || "?"}: el cliente completó la dirección (${r.entrega}); se guardó en el pedido.`);
+    return orders[i];
+  } catch (e) {
+    console.error(`🔴 No se pudo completar la dirección: ${e.message}`);
+    return null;
+  }
+}
+
 function marcarRiesgoDeEntrega(refPedido, riesgo) {
   try {
     ensure();
@@ -3543,4 +3592,5 @@ module.exports = {
   guiaEnviadaAlCliente, conciliarGuiasConPedidos, indiceDeGuiasPorTelefono,
   // 🚚 Recordatorio pre-entrega: una vez por pedido, y el riesgo que contesta el cliente.
   reclamarRecordatorioEntrega, anotarRecordatorioEntrega, marcarRiesgoDeEntrega,
+  completarDireccion,
 };

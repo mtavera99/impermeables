@@ -135,6 +135,18 @@ function detectar(convs, pedidos, desde, ahora = Date.now()) {
     );
     if (gemelos.length) marcar(o.telefono_chat, "pedido_repetido", at);
   }
+
+  // 20-dic: pedidos que siguen en REVISAR (falta dirección, no dijo un "sí" claro,
+  // datos que no coinciden…). Se le dan 20 min al bot para pedir el dato; si sigue
+  // frenado, se avisa una vez por pedido. El pago anticipado sin verificar solo no
+  // cuenta: eso es mirar el banco, y lo ve el dueño.
+  const { motivosDeRevision } = require("./store");
+  for (const o of pedidos) {
+    const at = Date.parse(o.fecha || 0);
+    if (!at || o.anulado || o.guia || at < desde - 30 * 60000 || ahora - at < 20 * 60000) continue;
+    const claves = motivosDeRevision(o).map((m) => m.clave);
+    if (claves.some((c) => c !== "pago_anticipado_sin_verificar")) marcar(o.telefono_chat, "pedido_en_revision", at);
+  }
   return [...casos.values()].map((c) => ({ tel: c.tel, motivos: c.motivos, clave: c.claves.sort().join(";") }));
 }
 
@@ -142,7 +154,7 @@ const SISTEMA = `Eres el jefe de ventas de BikerPro (impermeables, intercomunica
 El código marcó este chat como sospechoso. Lee la conversación y los pedidos registrados y decide si hay una VENTA EN RIESGO o un PEDIDO MAL REGISTRADO que el dueño deba atender YA.
 
 No es importante: cliente que solo pregunta y se va, cliente que ya fue bien atendido, garantías/cambios/devoluciones (esas las ve el dueño por otro lado: márcalas importante=false salvo que haya un pedido mal registrado).
-Sí es importante: el cliente quedó sin el total o sin respuesta y estaba interesado; confirmó y el pedido no quedó; pedido con celular inválido o repetido; el bot dijo algo falso o confuso que puede tumbar la venta.
+Sí es importante: el cliente quedó sin el total o sin respuesta y estaba interesado; confirmó y el pedido no quedó; pedido con celular inválido o repetido; pedido que sigue en revisión (falta la dirección, no dijo un "sí" claro, datos que no coinciden) aunque el cliente ya haya mandado el dato o nadie se lo haya pedido; el bot dijo algo falso o confuso que puede tumbar la venta.
 
 En "mensaje_para_cliente" NO prometas características, funciones, garantías, precios ni tiempos de entrega que no aparezcan en la conversación o en los pedidos de arriba (por ejemplo: control por voz, Siri/Google, resistencia al agua, compatibilidad con otras marcas). Si el cliente preguntó algo que no sabes, el mensaje dice que se lo confirmamos, sin inventar la respuesta.
 
@@ -164,7 +176,11 @@ async function analizar(caso, conv, pedidos) {
   const suyos = pedidos
     .filter((o) => String(o.telefono_chat || "") === String(caso.tel) || (caso.celular && o.celular === caso.celular))
     .slice(0, 5)
-    .map((o) => ({ fecha: o.fecha, ciudad: o.ciudad, producto: o.producto, unidades: o.unidades, total: o.total, celular: o.celular, pago: o.pago }));
+    .map((o) => ({
+      fecha: o.fecha, ciudad: o.ciudad, direccion: o.direccion, producto: o.producto, unidades: o.unidades,
+      total: o.total, celular: o.celular, pago: o.pago,
+      en_revision_porque: require("./store").textoDeRevision(o) || "",
+    }));
   const r = await api.pedir({
     etiqueta: "vigilante",
     modelo: MODELO,
@@ -192,6 +208,7 @@ const NOMBRES = {
   pausado_sin_atender: "chat en pausa sin atender",
   pedido_sin_celular_valido: "pedido sin celular válido",
   pedido_repetido: "pedido repetido",
+  pedido_en_revision: "pedido frenado en revisión",
 };
 
 function armarAviso(hallazgos) {

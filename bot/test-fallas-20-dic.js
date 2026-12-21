@@ -90,7 +90,7 @@ const pedidosDe = (tel) => store.todosLosPedidos().filter((p) => p.telefono_chat
     const p = pedidosDe(tel);
     ok(
       `${ciudad}: un solo pedido, con la dirección nueva y LISTO`,
-      p.length === 1 && p[0].direccion === buena && !store.requiereRevision(p[0]),
+      p.length === 1 && String(p[0].direccion).toLowerCase() === buena.toLowerCase() && !store.requiereRevision(p[0]),
       JSON.stringify(p.map((q) => [q.direccion, store.textoDeRevision(q)]))
     );
     ok(`${ciudad}: no dice que está confirmando el valor`, !/valor final/.test(r2.reply), r2.reply);
