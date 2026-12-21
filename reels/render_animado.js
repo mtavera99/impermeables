@@ -790,7 +790,8 @@ Object.assign(SPECS, require("./specs_vectoriales.js")); // estilo vectorial apr
 Object.assign(SPECS, require("./specs_ads.js"));
 Object.assign(SPECS, require("./specs_parrilla.js")); // parrilla 36–47 (escenas de pantalla completa)
 Object.assign(SPECS, require("./specs_img.js")); // reels con imágenes de Gemini (dic-2026)
-Object.assign(SPECS, require("./specs_toon.js")); // parrilla 48–59 estilo caricatura (dic-2026)
+Object.assign(SPECS, require("./specs_toon.js")); 
+Object.assign(SPECS, require("./specs_serie.js")); // serie con personajes El Parce y Don Rigo (dic-2026) // parrilla 48–59 estilo caricatura (dic-2026)
 
 // Une palabras habladas en una sola palabra de subtítulo ("ochenta kilómetros por hora" → "80 km/h")
 function applyMerges(words, merges) {

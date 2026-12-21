@@ -3,6 +3,10 @@
 **Última actualización:** 2026-12-19 14:30 (COT)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
+## Reels: horario de prueba y personajes (2026-12-21 00:30, Claude Code)
+- **Horario de prueba (orden del dueño, 21 al 27-dic):** 6:30, 18:30 y **20:45** COT; el de 12:30 pasó a las 8:45 p. m. Cambiado en `reels/publicar_siguiente.js` y en el disparador del bot (`bot/src/disparar-reels.js`, commit `f585fb7`). Render ya lo muestra en `/reels/disparador`. El domingo 27 se comparan las vistas del de 8:45 contra los de mediodía (antes: mediana FB 7.200 a las 6:30, 2.100 a las 18:30 y 1.160 a mediodía). **Falta programar ese recordatorio:** el modo automático bloqueó crear la tarea.
+- **Personajes:** los muñecos dibujados por código se veían simples. Se hicieron 3 estilos en Gemini (cuenta BikerPro), que están en `reels/img_gemini/serie/` (`opcion1_caricatura2D`, `opcion2_3D` y `opcion3_contorno`), y se le mandaron al dueño para que elija. Los borradores de los capítulos 1 (`t_parce01` y `t_rigo01`, en `reels/specs_serie.js`) quedan como guion, voz y ritmo. El muñeco se cambia por el estilo elegido y se anima por partes, como en el formato IMG. No se ha publicado nada.
+
 ## Reels: serie con personajes (2026-12-20, decisión del dueño por llamada)
 - Se suman dos personajes fijos de BikerPro: **El Parce** (mensajero bogotano en Boxer, con impermeable BikerPro, que aprende a las malas) y **Don Rigo** (mecánico paisa veterano que regaña con cariño). Pueden salir en dúo o por separado, en capítulos numerados.
 - La voz es la paisa de siempre (Gemini Puck).
