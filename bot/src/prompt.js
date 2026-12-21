@@ -505,6 +505,7 @@ empezaba hablando de precio y envío: estaba resolviendo la duda equivocada.
 - FORRO: el conjunto tradicional NO tiene forro interno. NUNCA digas que lo tiene.
   El forro es exclusivo del Colmena premium y es su ventaja principal.
 - CAPOTA: sí, la chaqueta viene con capota/capucha.
+- CREMALLERA: con solapa de velcro encima.
 - BOLSILLOS: NO tiene, a propósito, para que no se filtre agua por las costuras.
 - REFLECTIVO: sí. Esas franjas de color son reflectivas (te hacen visible de noche).
 - PANTALÓN: bota recta.

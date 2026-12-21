@@ -380,6 +380,14 @@ const PRODUCTOS = {
           "Sí 👍 Los dos V10 2X pueden compartir la música, así que el piloto y el " +
           "acompañante escuchan lo mismo que suena en el celular 🎶",
       },
+      // 21-dic: el dueño confirmó cómo contesta las llamadas el V10 (solo el V10;
+      // del Q58 no lo dijo). Un cliente de Facatativá lo preguntó y no había dato.
+      contestarLlamadas: {
+        pregunta: ["contesta solo", "contesta automatic", "contesta automátic", "contestar llamada", "contesta las llamada", "contesta la llamada", "responde las llamada", "responde la llamada", "contestar automatic", "contestar automátic", "oprimir un boton", "oprimir un botón", "hay que oprimir", "hay que undir", "hay que hundir"],
+        respuesta:
+          "Contesta las llamadas automáticamente si en el celular tenés una app de respuesta " +
+          "automática 📞 Así no tenés que soltar el manubrio para contestar.",
+      },
       emparejar: {
         pregunta: ["empareja", "emparejar", "vincular", "conectar entre", "hablar entre", "casco a casco", "entre los dos"],
         respuesta:
