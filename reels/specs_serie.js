@@ -89,7 +89,7 @@ module.exports.t_rigo_linea = { html: "escena_toon.html", previews: "auto", merg
 // ── Voces de la serie (diálogos con armar_dialogo.js) ──
 module.exports.VOCES = {
   parce: { gemini: "Puck", voz: { perfil: "Mensajero joven de 25 años, colombiano, acento paisa marcado, buena energía, chistoso y un poco atolondrado.", estilo: "contando una historia que le pasó, como un parcero que echa el cuento con gracia y ritmo, emocionado. Ritmo: rápido." } },
-  novia: { gemini: "Kore", voz: { perfil: "Muchacha paisa de 24 años, colombiana, acento paisa de Medellín bien marcado.", estilo: "brava y asustada, gritando desde la parte de atrás de la moto con el viento en contra; exasperada, con carácter. Ritmo: rápido." } },
+  novia: { gemini: "Despina", voz: { perfil: "Muchacha paisa de 24 años, colombiana, voz femenina juvenil y dulce, acento paisa de Medellín bien marcado.", estilo: "regañando con cariño y risa al novio, femenina y expresiva, con carácter. Ritmo: rápido." } }, // voz 5 que eligió Santiago (21-dic)
   rigo: { gemini: "Algieba", voz: module.exports.t_rigo01.voz },
 };
 // Cap. 2 de El Parce (P2 del BANCO-GUIONES): la parrillera que no lo oía → intercomunicador V10
