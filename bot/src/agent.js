@@ -626,6 +626,44 @@ function conAclaracionDeCascos(reply, productoId, uds) {
   return `${reply}\n\n${texto}`;
 }
 
+// ============================================================================
+// 🔴 20-dic (Bogotá, 4 radios): el modelo armó el cuadro con «Dirección: (Por
+// favor, confírmame la dirección…)», le dijo "Ya tengo todo" y le pidió SÍ
+// CONFIRMO. El cliente confirmó y el pedido quedó sin dirección. Un cuadro que
+// pide confirmar con la dirección vacía o de relleno no sale: se pide la
+// dirección y el cuadro se arma cuando llegue.
+// ============================================================================
+const RE_DIRECCION_DE_RELLENO =
+  /\?|conf[ií]rm|por favor|porfa|pendiente|falta|ind[ií]c|reg[aá]la|p[aá]same|prefer[ií]s|prefieres|por definir|sin direcci|^\s*\(|^[\s\-–—_.]*$/i;
+
+function direccionDelCuadro(reply) {
+  const linea = String(reply || "")
+    .split("\n")
+    .find((l) => /direcci[oó]n\s*(de entrega)?\s*:/i.test(l));
+  if (linea === undefined) return null;
+  return linea.replace(/^.*?direcci[oó]n\s*(de entrega)?\s*:/i, "").replace(/[*_]/g, "").trim();
+}
+
+function cuadroSinDireccion(reply) {
+  if (!reply || !cotizacion.pideConfirmacion(reply)) return null;
+  const dir = direccionDelCuadro(reply);
+  const vacia =
+    dir === null ? !/oficina|interrapid/i.test(reply) : RE_DIRECCION_DE_RELLENO.test(dir);
+  if (!vacia) return null;
+  const dato = (re) => {
+    const l = String(reply).split("\n").find((x) => re.test(x));
+    return l ? l.replace(/^.*?:/, "").replace(/[*_]/g, "").trim() : "";
+  };
+  const nom = dato(/nombre\s*:/i).split(/\s+/)[0];
+  const ciudad = dato(/ciudad\s*:/i).split(",")[0];
+  return (
+    `¡Listo${nom ? ` ${nom}` : ""}! Ya casi está ✅ Solo me falta la dirección de entrega` +
+    `${ciudad && !RE_DIRECCION_DE_RELLENO.test(ciudad) ? ` en ${ciudad}` : ""}: la calle o carrera con el número ` +
+    "y el barrio (ej: «Calle 45 # 12-30, barrio Centro»), o si preferís lo recogés en la oficina de " +
+    "Interrapidísimo. Con eso te paso el resumen para confirmar 📦"
+  );
+}
+
 // 20-dic: qué tuvo que corregir el código en el último turno de cada chat
 // (respuesta rechazada, depurada, reemplazada…). Solo lo lee /probar, para
 // comparar modelos con datos y no a ojo.
@@ -2115,6 +2153,15 @@ async function generateReply(phone, userText) {
 
   // 🪖 Aclaración de cascos en el cuadro de confirmación de intercomunicadores.
   // La pone el CÓDIGO, no el modelo: ver `conAclaracionDeCascos`.
+  // 📍 Cuadro de confirmación con la dirección vacía o de relleno: se pide la
+  // dirección en vez de pedir SÍ CONFIRMO. Ver `cuadroSinDireccion`.
+  const pideDireccion = cuadroSinDireccion(reply);
+  if (pideDireccion) {
+    console.warn(`📍 Cuadro sin dirección para ${phone}: se pide la dirección antes de confirmar.`);
+    marcar(phone, "cuadro_sin_direccion");
+    reply = pideDireccion;
+  }
+
   reply = conAclaracionDeCascos(reply, productoId, cot && cot.uds);
 
   store.pushMsg(phone, "assistant", reply);
@@ -2230,6 +2277,7 @@ function revisarTelefono(order, chatId) {
 // ni escribirle nada al cliente.
 module.exports = {
   pideRevisarAntesDePagar,
+  cuadroSinDireccion,
   conModeloDePrueba,
   intervencionesDe,
   conAclaracionDeCascos,
