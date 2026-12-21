@@ -22,6 +22,7 @@
 - **Medellín …2560:** registrado de nuevo con 6 impermeables a $320.000 y el de $148.000 quedó anulado. Sigue en REVISAR: falta su sí al precio nuevo (NO emitir sin ese sí).
 - **Recordatorios por WhatsApp Web, línea alterna (OK del dueño, 21-dic 3:45–3:52 p. m.):** se les escribió a Medellín …5712, Yalí …0778, Funza …8887, Bogotá …0417 y Medellín …2560 (6 impermeables a $320.000, pidiendo el sí). A Corozal …4533 no se le pudo escribir: su chat del bot no tiene número y el celular que dio no es válido. Si no responden, Corozal, Funza y Bogotá …0417 se anulan el 22-dic. Bogotá …5954 sigue frenado hasta enero.
 - **Medellín …5712 (ANTICIPADO $117.000) ya respondió:** que va a la **oficina Interrapidísimo de Belén, en Medellín**. Se le confirmó que sale en el despacho del 22-dic. Va con NONE, sin recaudo y "NO cobrar". En el panel sigue en REVISAR con la dirección vieja: corregirla al emitir.
+- **Para el corte del 22-dic, anticipados LISTO con el pago verificado:** Medellín …5712 (oficina Inter Belén, $117.000; verificado en el panel con lo que confirmó el dueño en la sesión de despacho) y Pereira …8971 (2 V10, $117.000, domicilio en Villa Santana; Chats dice que el dueño confirmó el pago). Los dos van con NONE, sin recaudo y "NO cobrar".
 - **Orden del dueño (21-dic ~3:40 p. m.):** no se despacha nada más hoy. Lo que entre ahora sale en el corte del 22-dic.
 - **99 Envíos (21-dic):** saldo disponible para retiro $18.194.474 y cashback $87.006. Faltan unos $23.400.000 de recaudo COD de las guías de hoy.
 - **No salieron:**
