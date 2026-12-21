@@ -16,6 +16,14 @@
   - Holds por el chat: Bogotá …5954 (enero), Yalí …0778 (dirección), Cajicá …2509 (canceló el 20-dic; ya ANULADO por Chats), Medellín …8621 (lo dejó para después) y Bogotá …1232 (oficina sin definir).
   - Siguen en REVISAR: Popayán …1560, …8886, La Unión …4818, Palmira …4373, Medellín …5712 (anticipado sin dirección), Quibdó …7008, Cáceres, Corozal …4533, Funza, Medellín …2560 y Bogotá …0417.
 
+## Novedades 99 Envíos (2026-12-21 13:50, Claude Code)
+- **Barrido (API v2 desde Chrome; `fetch-v2` sigue con 401/2FA):** `114` en Reclame en oficina y `23` con novedad (137 guías).
+- **Avisos por el panel:** `117/117` enviados, `fallaron: 0` (plan `cjlhl93g`): `103` Reclame en oficina (más el punto drop de Coordinadora en Cali), `11` intentos o telemercadeo y `3` de Envía por dirección (Tierralta, Valledupar y Cartagena …4477, obstrucción en la vía). Plazo según la llegada: jueves 24 (20–21-dic), miércoles 23 (19), martes 22 (17–18) y "hoy lunes 21" (16-dic o antes).
+- **El Copey 240068472884:** el panel tiene la guía como `"null"` (bug ya conocido) y no la empareja. Se le avisó por WhatsApp Web (línea alterna), con plazo hasta el miércoles 23.
+- **Autogestión 99:** Acacías 240068805867 y La Vega 240068235925 (telemercadeo; se entrega en el hospital) reprogramadas para el martes 22-dic con "llamar antes". Moniquirá, Florida, Leticia, Pereira y Arauquita ya estaban en `PENDIENTE_GESTION`.
+- **No se avisaron (19):** Pitalito (entregada hoy); devolución regional (Suárez …9936 y Carepa …9362); devolución pedida (Río de Oro …5858 y Villavicencio drop); Marmato …1876 (devolución pendiente de e8ebc629); Ayapel (PQR para ampliar el plazo); Arauquita (visita de hoy confirmada por Chats); Ubaté (devuelta, reenvío anticipado); Lejanías, Buenos Aires y San Onofre, como siempre; y de Envía, Santa Marta …3735 y Soledad (rehúsan), Maicao (rehúsa, espera el OK del dueño), San Alberto y Cartagena …3336 (los ve Chats), Valencia (solucionada en malla desde el 10-dic, sin moverse) y **Mompós 014166624007 (novedad nueva: "destinatario no pagará / no tiene plata"), que decide el dueño o Chats**.
+- En la línea alterna hay mensajes nuevos de interesados sin responder (p. ej. "¿puedo ver los productos disponibles?").
+
 ## Reel 56 publicado doble (2026-12-21 mañana, Claude Code)
 - Salió en la franja de las 6:30 desde el Mac (11:30Z: IG `DhNYAehB3SA`, FB `2116438032389206`) y desde GitHub (11:33Z: IG `DhNYTNQN-q2`, FB `1146794454852167`). Borrar uno lo decide Santiago; no se ha borrado nada.
 - **Causa:** el Mac se reinició el 20-dic a las 9:45 p. m. y, al arrancar, launchd volvió a cargar `com.bikerpro.reels` desde `~/Library/LaunchAgents` (el "unload" del 10-dic no sobrevive a un reinicio). El Mac no sube la cola a GitHub, así que el candado de "ya salió en la franja" no lo vio.
