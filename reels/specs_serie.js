@@ -227,7 +227,7 @@ module.exports.t_parce04 = { html: "escena_toon.html", previews: "auto", merge: 
     { cue: "Busqué", shot: "p4_busca", tr: "glitch", sfx: [["pop", "chaqueta,", 0.45], ["pop2", "maleta,", 0.45], ["pop3", "casco.", 0.45], ["boom", "Nada.", 0.5]] },
     { cue: "Buenas", shot: "p4_policia", tr: "zoom", sfx: [["whoosh", 0, 0.4], ["ding", "pase?", 0.4]] },
     { cue: "yo,", shot: "p4_oye", tr: "barrido", sfx: [["viento", 0, 0.5], ["glitch", "parcera?", 0.45]] },
-    { cue: "¡Atrás,", shot: "p4_atras", tr: "giro", sfx: [["impact", 0, 0.4], ["pop", "¡Buenas", 0.45]] },
+    { cue: "¡Atrás,", shot: "p4_atras", tr: "giro", speed: 0, sfx: [["impact", 0, 0.4], ["pop", "¡Buenas", 0.45]] },
     { cue: "Tranquilo,", shot: "p4_placa", tr: "zoom", sfx: [["whoosh3", 0, 0.4], ["ding", "placa.", 0.5]] },
     { cue: "Y", shot: "p4_cta", tr: "blur", sfx: [["pop", 0, 0.4], ["riser", "Capítulo", 0.35]] },
   ] };

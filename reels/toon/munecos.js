@@ -464,7 +464,10 @@ window.jineteParce = function (x, gy, s, t, o = {}) {
 };
 function perfilParce(t, o, v) {
   const A = v.a, jd = A * 16, mood = o.mood || "feliz", PA = !!o.parcera;
-  if (PA) { const w1 = Math.sin(t * 9) * 26, w2 = Math.sin(t * 9 + 1.3) * 34; ctx.save(); ctx.translate(-120, -10); // melena larga que vuela con el viento
+  if (PA && o.peloQuieto) { const w = Math.sin(t * 2.2) * 6; ctx.save(); ctx.translate(-110, -10); // moto quieta: la melena cae por la espalda
+    relleno(() => { ctx.beginPath(); ctx.moveTo(40, -70); ctx.quadraticCurveTo(-90, -40, -110, 80); ctx.quadraticCurveTo(-130, 210 + w, -90, 320 + w); ctx.quadraticCurveTo(-60, 290 + w, -40, 330 + w); ctx.quadraticCurveTo(-10, 290, 20, 320 + w * 0.6); ctx.quadraticCurveTo(10, 220, 40, 120); ctx.closePath(); }, "#3a2218", -40, 200, 0.25, 0.15, 7);
+    ctx.strokeStyle = "rgba(160,100,60,0.55)"; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-20, -20); ctx.quadraticCurveTo(-90, 120, -70, 280 + w); ctx.moveTo(10, 40); ctx.quadraticCurveTo(-30, 180, -10, 290); ctx.stroke(); ctx.restore(); }
+  else if (PA) { const w1 = Math.sin(t * 9) * 26, w2 = Math.sin(t * 9 + 1.3) * 34; ctx.save(); ctx.translate(-120, -10); // melena larga que vuela con el viento
     relleno(() => { ctx.beginPath(); ctx.moveTo(30, -60); ctx.quadraticCurveTo(-120, -40 + w1 * 0.3, -260, 30 + w1); ctx.quadraticCurveTo(-330, 70 + w2, -400, 40 + w2); ctx.quadraticCurveTo(-330, 120 + w1, -250, 130 + w1 * 0.6); ctx.quadraticCurveTo(-330, 190 + w2, -380, 200 + w2); ctx.quadraticCurveTo(-240, 230, -120, 170); ctx.quadraticCurveTo(-40, 160, 30, 120); ctx.closePath(); }, "#3a2218", -150, 260, 0.25, 0.15, 7);
     ctx.strokeStyle = "rgba(160,100,60,0.55)"; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-20, 0); ctx.quadraticCurveTo(-160, 40 + w1 * 0.5, -300, 70 + w2 * 0.8); ctx.moveTo(-20, 80); ctx.quadraticCurveTo(-170, 150, -300, 170 + w2 * 0.8); ctx.stroke(); ctx.restore(); }
   // cara de perfil mirando a la derecha: frente, nariz, labios, mentón y quijada
