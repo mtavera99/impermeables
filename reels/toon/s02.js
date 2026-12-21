@@ -24,13 +24,13 @@ function taller(t, o = {}) { // taller de Don Rigo
 function numero(n, k) { if (k <= 0) return; const s = backOut(k); ctx.save(); ctx.translate(170, 520); ctx.scale(s, s); ctx.rotate(-0.08); circ(0, 0, 110, OUT); circ(0, 0, 98, "#e53935"); ctx.fillStyle = "#fff"; ctx.font = `900 130px ${FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(n, 0, 8); ctx.restore(); }
 function ok(txt, k, y = 1660) { if (k <= 0) return; const s = backOut(k); ctx.save(); ctx.translate(540, y); ctx.scale(s, s); ctx.fillStyle = "rgba(0,0,0,0.3)"; rr(-430, -66, 870, 140, 40); ctx.fill(); ctx.fillStyle = "#2fbf71"; rr(-440, -76, 880, 140, 40); ctx.fill();
   ctx.fillStyle = "#fff"; ctx.font = `900 50px ${FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("✓ " + txt, 0, -4); ctx.restore(); }
-function rigoEsquina(t, k = 1) { if (k <= 0) return; ctx.save(); ctx.beginPath(); ctx.rect(700, 1160, 380, 640); ctx.clip(); rigo(900, 2050, 0.62, t, { mood: "bravo", armL: "senala" }); ctx.restore(); }
+function rigoEsquina(t, k = 1) { if (k <= 0) return; ctx.save(); ctx.globalAlpha = clamp(k * 2); rigo(860, 2010, 0.6, t, { mood: "bravo", armL: "senala", look: [-0.6, 0] }); ctx.restore(); } // sin recorte: el brazo que señala no se corta
 function badge(k) { capitulo("DON RIGO", 1, "Cómo lo roban en el taller", k); }
 function billete(x, y, rot, s) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.fillStyle = OUT; rr(-104, -54, 208, 108, 12); ctx.fill(); ctx.fillStyle = "#7cc88a"; rr(-96, -46, 192, 92, 8); ctx.fill(); circ(0, 0, 28, "#4fa65f"); ctx.fillStyle = "#1e5a2a"; ctx.font = `900 36px ${FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("$", 0, 2); ctx.restore(); }
 
 SH.r_hook = (t, lt, sc) => { // gancho: Don Rigo de cerca, serio, señalando; la plata vuela de la billetera
   taller(t); const z = lerp(1.18, 1.05, easeOut(clamp(lt / 3)));
-  cam(z, 540, 1000, () => rigo(560, 2180, 1.12, t, { mood: "bravo", armL: "senala", armR: "abajo", llave: true }));
+  cam(z, 540, 1000, () => rigo(560, 2010, 0.98, t, { mood: "bravo", armL: "regana", armR: "abajo", llave: true }));
   for (let i = 0; i < 9; i++) { const k = ((lt * 0.7 + i / 9) % 1), x = (i % 2 ? 900 + rnd(i) * 140 : 40 + rnd(i) * 140) + Math.sin(t * 2 + i) * 30, y = 1500 - k * 1300; billete(x, y, Math.sin(t * 3 + i) * 0.6, 0.7 + rnd(i + 4) * 0.4); }
   ctx.save(); ctx.translate(540, 560); ctx.rotate(-0.04); ctx.scale(lerp(1.08, 1, clamp(lt / 0.3)), lerp(1.08, 1, clamp(lt / 0.3)));
   ctx.fillStyle = "rgba(0,0,0,0.35)"; rr(-420, -96, 852, 210, 36); ctx.fill(); ctx.fillStyle = "#e53935"; rr(-430, -110, 860, 210, 36); ctx.fill();
@@ -85,8 +85,8 @@ SH.r_cadena = (t, lt, sc) => { // 3) kit de arrastre "completo" cuando solo est�
 };
 SH.r_final = (t, lt, sc) => { // Don Rigo y El Parce juntos; sello para compartir
   taller(t); const ks = tk("Mandeselo", sc, lt, -0.1, 0.5);
-  parce(290, 1840, 0.8, t, { mood: "feliz", talk: 0, armR: "pulgar", look: [0.6, -0.2] });
-  rigo(800, 1840, 0.84, t, { mood: ks > 0 ? "guino" : "serio", armL: "jarra", armR: "abajo" });
+  parce(270, 1840, 0.76, t, { mood: "feliz", talk: 0, armR: "pulgar", look: [0.6, -0.2] });
+  rigo(790, 1840, 0.76, t, { mood: ks > 0 ? "guino" : "serio", armL: "jarra", armR: "abajo" });
   tag(540, 560, "Un buen mecánico NO se pone bravo 👀", clamp(lt / 0.4) * (1 - ks), { size: 42, bg: "#fff" });
   stamp(540, 580, "MÁNDESELO AL QUE", "SALE PELADO 💸", ks); shareBtn(tk("Mandeselo", sc, lt, 0.8, 0.4));
 };
