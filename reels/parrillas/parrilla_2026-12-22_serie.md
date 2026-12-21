@@ -45,3 +45,22 @@ Falta: viernes 25 (68 S2 frenar solo con el de atrás · 69 R2 "run run" · 70 P
 Ajuste aplicado a la cola: venden **61** (Don Rigo cap. 1, mar), **63** (El Parce cap. 2, V10, mié) y **66** (Don Rigo cap. 3, V10 de regalo, jue).
 Sin producto (sin clip REAL ni venta en video o caption): 60, 62, 64, 65 y 67. En 62 y 64 el consejo ya no nombra el impermeable ("por capas y algo que corte el viento"); en 67 la novia saca un impermeable dibujado, sin marca.
 Series: El Parce no / sí / no; Don Rigo sí / no / sí. El cap. 4 del Parce (el retén) puede llevar producto.
+
+## Producción (21-dic tarde): cubierto hasta el domingo 27 (todo "pendiente")
+El plan de arriba para viernes y sábado cambió: S2 (freno delantero), S5 (casco suelto) y S6 (gritarle al parrillero) ya salieron como Reels 17, 28 y 31, así que se cambiaron por temas nuevos.
+
+| Franja | Reel | Vende | Archivo |
+|---|---|---|---|
+| vie 25, 6:30 | 68 · sin muñeco: pie descansando en el freno de atrás | no | `reel68_pie_en_el_freno.mp4` (28,5 s) |
+| vie 25, 18:30 | 69 · El Parce cap. 4 "El retén" (¿y el pase? / ¿y la parcera?; policía nuevo, voz Gemini Orus) | no | `serie_parce04_cap4.mp4` (31,3 s) |
+| vie 25, 20:45 | 70 · sin muñeco: WD-40 en la cadena | no | `reel70_wd40_cadena.mp4` (25,7 s) |
+| sáb 26, 6:30 | 71 · sin muñeco: frenar encima del policía acostado | no | `reel71_policia_acostado.mp4` (26,2 s) |
+| sáb 26, 18:30 | 72 · Don Rigo cap. 4 "El run run" (parqueadero subterráneo) | no | `serie_rigo04_runrun.mp4` (29,6 s) |
+| sáb 26, 20:45 | 73 · El Parce cap. 5 "El aguacero que nadie esperaba" (clip REAL del impermeable) | **sí** | `serie_parce05_cap5.mp4` (25,7 s) |
+| dom 27, 6:30 | 74 · sin muñeco: direccional prendida | no | `reel74_direccional_prendida.mp4` (26,2 s) |
+| dom 27, 18:30 | 75 · sin muñeco: casco colgado del espejo | no | `reel75_casco_en_el_espejo.mp4` (24,2 s) |
+| dom 27, 20:45 | 76 · Don Rigo cap. 5 "La revisión antes del viaje" (clip REAL del impermeable) | **sí** | `serie_rigo05_cap5.mp4` (31,3 s) |
+
+- El viernes 25 (Navidad) no vende ninguno, a propósito.
+- Escenas: `toon/r68.js`, `r70.js`, `r71.js`, `r74.js`, `r75.js`, `s07.js` (Parce cap. 4), `s08.js` (Rigo cap. 4), `s09.js` (Parce cap. 5) y `s10.js` (Rigo cap. 5).
+- Herramientas: `rigoPro({policia:true, sobreTorso, sobreCabeza})` dibuja policías; `window.rellenoM` expone el relleno con sombra de `munecos.js`; `render_animado.js` reintenta solo cuando el STT gratis de Azure responde 429 (pasa cuando varias sesiones renderizan a la vez).

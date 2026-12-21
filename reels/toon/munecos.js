@@ -324,12 +324,12 @@ const RK = { sk: "#e3a882", skd: "#c0825d", skl: "#f2c4a2", lid: "#cf9670", iris
 const OV0 = "#3c66a8", OVD0 = "#2c4f86", OVL0 = "#5a86c8";
 window.rigoPro = function (x, y, s, t, o = {}) {
   o = Object.assign({ mood: "serio", armL: "abajo", armR: "abajo", look: [0, 0], llave: !o.cliente, esRigo: !o.cliente }, o);
-  const CL = !!o.cliente, OV = CL ? "#8fae7e" : OV0, OVD = CL ? "#6f8e60" : OVD0, OVL = CL ? "#a9c59a" : OVL0;
+  const PO = !!o.policia, CL = !!o.cliente || PO, OV = PO ? "#34503b" : CL ? "#8fae7e" : OV0, OVD = PO ? "#24392a" : CL ? "#6f8e60" : OVD0, OVL = PO ? "#4b6b53" : CL ? "#a9c59a" : OVL0; // policia: uniforme verde (chaleco y gorra los pone la escena)
   const v = vozDe(t, o), resp = Math.sin(t * 2.2 + 1), andando = o.walk != null, paso = o.walk || 0;
   const bob = andando ? -Math.abs(Math.sin(paso)) * 16 : resp * 5 - v.a * 3;
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
   sombraPiso(240, bob); ctx.translate(0, bob);
-  const cP = { pant: CL ? "#7d8796" : OV, bota: CL ? "#3b6fb0" : "#5b3d28", ancho: 120, muslo: 225, canilla: 215, dobladillo: CL ? "#6a7482" : OVD };
+  const cP = { pant: PO ? "#2c4432" : CL ? "#7d8796" : OV, bota: PO ? "#15161a" : CL ? "#3b6fb0" : "#5b3d28", ancho: 120, muslo: 225, canilla: 215, dobladillo: CL ? "#6a7482" : OVD };
   pierna([-82, -480], paso + Math.PI, andando, -1, cP); pierna([82, -480], paso, andando, 1, cP);
   // torso con barriga
   const torso = () => { ctx.beginPath(); ctx.moveTo(-196, -450); ctx.bezierCurveTo(-262, -560, -250, -720, -168, -812); ctx.quadraticCurveTo(0, -850, 168, -812); ctx.bezierCurveTo(250, -720, 262, -560, 196, -450); ctx.quadraticCurveTo(0, -400, -196, -450); ctx.closePath(); };
@@ -339,7 +339,7 @@ window.rigoPro = function (x, y, s, t, o = {}) {
   ctx.fillStyle = "#f2efe8"; ctx.beginPath(); ctx.moveTo(-70, -850); ctx.lineTo(70, -850); ctx.lineTo(40, -760); ctx.lineTo(-40, -760); ctx.closePath(); ctx.fill(); // camiseta
   [[110, -520, 36, 20, 0.4], [-140, -610, 24, 15, -0.3], [40, -470, 18, 11, 0.2], [-60, -700, 14, 9, 0]].forEach(([mx, my, a, b, r]) => { ctx.fillStyle = "rgba(20,20,26,0.42)"; ctx.beginPath(); ctx.ellipse(mx, my, a, b, r, 0, Math.PI * 2); ctx.fill(); }); // manchas de aceite
   ctx.restore();
-  if (CL) { ctx.save(); torso(); ctx.clip(); ctx.strokeStyle = "rgba(255,255,255,0.35)"; ctx.lineWidth = 14; for (let i = -6; i < 7; i++) { ctx.beginPath(); ctx.moveTo(i * 60, -900); ctx.lineTo(i * 60 + 120, -380); ctx.stroke(); } ctx.restore(); } else {
+  if (PO) { if (o.sobreTorso) o.sobreTorso(torso); } else if (CL) { ctx.save(); torso(); ctx.clip(); ctx.strokeStyle = "rgba(255,255,255,0.35)"; ctx.lineWidth = 14; for (let i = -6; i < 7; i++) { ctx.beginPath(); ctx.moveTo(i * 60, -900); ctx.lineTo(i * 60 + 120, -380); ctx.stroke(); } ctx.restore(); } else {
   ctx.strokeStyle = OVD; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(0, -840); ctx.lineTo(0, -540); ctx.stroke(); // cierre
   relleno(() => { ctx.beginPath(); rr(-92, -580, 184, 110, 16); }, OVL, 0, 200, 0.25, 0.1, 6); // bolsillo
   ctx.fillStyle = "#9aa3b0"; rr(-60, -612, 16, 60, 6); ctx.fill(); ctx.fillStyle = "#e53935"; rr(-36, -602, 16, 50, 6); ctx.fill(); // destornilladores
@@ -365,6 +365,7 @@ window.rigoPro = function (x, y, s, t, o = {}) {
   const tilt = (o.tilt || 0) + Math.sin(t * 1.4) * 0.025 + v.a * 0.02 * Math.sin(t * 6);
   ctx.save(); ctx.translate(0, -1050 + v.a * 3); ctx.rotate(tilt);
   if (CL) cabezaCliente(t, o, v); else cabezaRigo(t, o, v);
+  if (o.sobreCabeza) o.sobreCabeza();
   ctx.restore();
   ctx.restore();
 };
@@ -505,6 +506,7 @@ function perfilParce(t, o, v) {
 // las escenas existentes usan parce()/rigo(): ahora dibujan las versiones nuevas
 window.parce = window.parcePro;
 window.rigo = window.rigoPro;
+window.rellenoM = relleno; // para que las escenas dibujen piezas con el mismo acabado
 })();
 
 window.parceraPro = (x, y, s, t, o = {}) => window.parcePro(x, y, s, t, Object.assign({ parcera: true }, o));

@@ -96,6 +96,25 @@ const TXT = {
     "Pero espera, que lo peor no es el frío. Es el viento que se te mete: llegas con las manos tiesas y frenas más tarde. " +
     "El truco: vístete por capas, ponte encima algo que te corte el viento, y lleva guantes. " +
     "Mándaselo al que va a viajar este diciembre.",
+  resalto:
+    "¿Frenas encima del policía acostado? Por eso te da ese totazo. " +
+    "Cuando frenas, el peso se va pa' delante y la suspensión de adelante se hunde. " +
+    "Si llegas así al resalto, ya no le queda pa' dónde bajar: el golpe te llega directo a las muñecas y a la espalda. " +
+    "Y lo peor: si lo pasas torcido, la llanta se te puede resbalar por el borde. " +
+    "El truco: frena antes, suelta el freno justo antes de subirlo, y pásalo derecho. Así la suspensión trabaja por ti. " +
+    "Mándaselo al que siempre se come el policía acostado.",
+  direccional:
+    "¿Llevas la direccional prendida tres cuadras? El carro de enfrente cree que vas a voltear… y se te atraviesa. " +
+    "Tú vas derecho, pero tu moto está diciendo otra cosa: el que va a salir de la esquina ve la luz, piensa que tú volteas, y arranca. " +
+    "Y lo peor: tú ni sabes que la llevas prendida, porque con el casco puesto no se oye el clic. " +
+    "El truco: después de cada giro, mira el tablero y apágala. Si tu moto no la apaga sola, que se te vuelva costumbre. " +
+    "Mándaselo al que lleva la direccional prendida desde la casa.",
+  freno:
+    "¿Llevas el pie descansando en el freno de atrás? Tu luz de freno lleva prendida todo el viaje. El carro de atrás la ve prendida todo el tiempo… y deja de creerle. Pero espera, que hay algo peor: el día que frenas de verdad, para él es lo mismo de siempre, y no frena a tiempo. Y mientras tanto, la pastilla va rozando todo el camino: se calienta y se gasta sin que estés frenando. El truco: el pie en el estribo, y al freno solo cuando vas a frenar. Mándaselo al que maneja con el pie en el freno.",
+  wd40:
+    "¿Le echas WD-40 a la cadena? Le estás quitando la grasa, no poniéndosela. El WD-40 sirve para limpiar y para sacar la humedad… pero no se queda pegado. La cadena necesita lubricante de cadena, uno que se quede agarrado a los eslabones. Y ahí está la trampa: por eso te queda brillante dos días… y después suena como una licuadora. El truco: si quieres, límpiala con WD-40, pero después échale lubricante de cadena. Mándaselo al que cree que el WD-40 sirve pa' todo.",
+  espejo:
+    "¿Cuelgas el casco del espejo de la moto? Lo estás dañando por dentro. El espejo se le entierra en el acolchado, justo donde va tu cabeza. Y debajo del acolchado hay un icopor: eso es lo que te protege en un golpe. Pero lo peor no es eso: colgado ahí, con un empujoncito se cae al piso. Y un golpe puede dañar ese icopor aunque por fuera el casco se vea perfecto. El truco: no lo cuelgues; llévalo contigo o déjalo bien apoyado. Mándaselo al que siempre deja el casco colgado del espejo.",
 };
 const META = [
   ["pais", "reel48_de_que_pais_es_tu_moto", ["¿De qué país es", "TU MOTO?"]],
@@ -112,6 +131,11 @@ const META = [
   ["loma", "reel59_parquear_en_loma", ["Parquear en una loma:", "EL TRUCO"]],
   ["buzo", "reel62_buzo_algodon_paramo", ["¿Buzo de algodón", "A LAS 4 A.M.?"]],
   ["tanque", "reel65_tanque_hasta_arriba", ["¿Llenas la moto", "HASTA QUE SE REBOSA?"]],
+  ["resalto", "reel71_policia_acostado", ["¿Frenas encima del", "POLICÍA ACOSTADO?"]],
+  ["direccional", "reel74_direccional_prendida", ["¿La direccional prendida", "TRES CUADRAS?"]],
+  ["freno", "reel68_pie_en_el_freno", ["¿Pie en el freno", "DE ATRÁS?"]],
+  ["wd40", "reel70_wd40_cadena", ["¿WD-40", "EN LA CADENA?"]],
+  ["espejo", "reel75_casco_en_el_espejo", ["¿Casco colgado", "DEL ESPEJO?"]],
 ];
 let SCN = {};
 try { SCN = require("./escenas_toon.js"); } catch (e) { SCN = {}; }

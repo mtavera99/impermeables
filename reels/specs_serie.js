@@ -168,3 +168,85 @@ module.exports.t_parce03 = { html: "escena_toon.html", previews: "auto", merge: 
     { cue: "me", shot: "c4_viento", tr: "zoom", sfx: [["whoosh", 0, 0.45], ["ding", "viento.", 0.45]] },
     { cue: "Mándeselo", shot: "c4_cta", tr: "zoom", sfx: [["ding", 0, 0.45], ["riser", "Capítulo", 0.35]] },
   ] };
+// Reel 72 · Don Rigo cap. 4 "El run run" (R2/S4) · SIN producto
+module.exports.t_rigo04 = { html: "escena_toon.html", previews: "auto", merge: [], maxExtra: 20, tempo: 1.05, slug: "serie_rigo04_runrun",
+  partes: [
+    { quien: "rigo", texto: "¡Mijo, deje de acelerar esa moto antes de apagarla, que eso no es un carro de los ochenta!" },
+    { quien: "parce", texto: "Es pa' que quede con gasolina pa' prender mañana, Don Rigo." },
+    { quien: "rigo", texto: "¿Cuál gasolina? Las motos de inyección no necesitan eso: ese run run solo quema gasolina y hace bulla. Eso era maña de cuando las motos eran de carburador." },
+    { quien: "parce", texto: "Pero mi papá lo hacía, mi tío lo hacía…" },
+    { quien: "rigo", texto: "¡Y todos botando gasolina! Apáguela suavecito y listo. Mándeselo al que siempre hace el run run en el parqueadero." },
+  ],
+  hl: ["acelerar", "apagarla,", "ochenta!", "gasolina", "mañana,", "inyección", "quema", "bulla.", "carburador.", "papá", "tío", "botando", "suavecito", "parqueadero."],
+  cover: { title: ["¿RUN RUN", "antes de apagar? 😤"], scene: 0, at: 1.2 },
+  scenes: [
+    { shot: "g4_gancho", sfx: [["boom", 0.05, 0.4], ["skid", 0.15, 0.35], ["buzz", "ochenta!", 0.35]] },
+    { cue: "Es#2", shot: "g4_excusa", tr: "zoom", sfx: [["pop", 0, 0.4], ["sube", "gasolina", 0.4]] },
+    { cue: "¿Cuál", shot: "g4_inyeccion", tr: "glitch", sfx: [["impact", 0, 0.4], ["pop2", "inyección", 0.4], ["ding", "necesitan", 0.4], ["whoosh3", "quema", 0.4], ["pop", "carburador.", 0.4]] },
+    { cue: "Pero", shot: "g4_familia", tr: "barrido", sfx: [["pop", "papá", 0.4], ["pop2", "tío", 0.4]] },
+    { cue: "¡Y", shot: "g4_botando", tr: "zoom", sfx: [["boom", 0, 0.45], ["skid", "botando", 0.35]] },
+    { cue: "Apáguela", shot: "g4_apague", tr: "blur", sfx: [["whoosh", 0, 0.4], ["ding", "suavecito", 0.45]] },
+    { cue: "Mándeselo", shot: "g4_cta", tr: "zoom", sfx: [["ding", 0, 0.45], ["pop3", "parqueadero.", 0.4]] },
+  ] };
+// Reel 76 · Don Rigo cap. 5 "La revisión antes del viaje" (R5) · VENDE impermeable (clip REAL en post)
+module.exports.t_rigo05 = { html: "escena_toon.html", previews: "auto", merge: [], maxExtra: 20, tempo: 1.08, slug: "serie_rigo05_revision",
+  partes: [
+    { quien: "rigo", texto: "¿Se va de viaje mañana, mijo? Venga le reviso tres cosas en veinte segundos." },
+    { quien: "rigo", texto: "Uno: las llantas. Busque el testigo de desgaste: si el labrado ya llegó ahí, cámbiela antes de salir. Dos: la cadena, ni muy templada ni muy floja, y bien lubricada. Tres: las luces, todas, y la de freno también." },
+    { quien: "parce", texto: "¿Y el impermeable, Don Rigo?" },
+    { quien: "rigo", texto: "¡Eso va primero, mijo! De dos piezas: le corta el viento del páramo y le aguanta el aguacero que nadie esperaba. Mándeselo al que se va de viaje sin revisar nada." },
+  ],
+  hl: ["viaje", "mañana,", "tres", "Uno:", "llantas.", "testigo", "Dos:", "cadena,", "templada", "floja,", "Tres:", "luces,", "freno", "impermeable,", "primero,", "piezas:", "viento", "aguacero", "revisar"],
+  cover: { title: ["Antes del VIAJE:", "3 cosas en 20 s 🔧"], scene: 0, at: 1.2 },
+  scenes: [
+    { shot: "g5_gancho", sfx: [["ding", 0.05, 0.4], ["pop", "tres", 0.4], ["pop2", "segundos.", 0.4]] },
+    { cue: "Uno:", shot: "g5_llanta", tr: "zoom", sfx: [["whoosh", 0, 0.4], ["ding", "testigo", 0.45], ["buzz", "cámbiela", 0.35]] },
+    { cue: "Dos:", shot: "g5_cadena", tr: "barrido", sfx: [["whoosh3", 0, 0.4], ["pop", "templada", 0.4], ["pop2", "floja,", 0.4], ["ding", "lubricada.", 0.4]] },
+    { cue: "Tres:", shot: "g5_luces", tr: "giro", sfx: [["whoosh", 0, 0.4], ["ding", "freno", 0.45]] },
+    { cue: "¿Y#2", shot: "g5_pregunta", tr: "zoom", sfx: [["pop", 0, 0.4], ["impact", "¡Eso", 0.5], ["riser", "primero,", 0.4]] },
+    { cue: "De", shot: "g5_real", tr: "zoom", sfx: [["boom", 0, 0.45], ["ding", "piezas:", 0.4], ["whoosh3", "viento", 0.35], ["pop", "aguacero", 0.4]] },
+    { cue: "Mándeselo", shot: "g5_cta", tr: "zoom", sfx: [["ding", 0, 0.45], ["pop3", "revisar", 0.4]] },
+  ] };
+// Voz del policía del retén (cap. 4 del Parce)
+module.exports.VOCES.policia = { gemini: "Orus", voz: { perfil: "Policía de tránsito colombiano de 40 años, voz grave y calmada, acento paisa suave.", estilo: "amable pero serio, hablando claro en un retén de noche. Ritmo: normal." } };
+// Reel 69 · P4 El Parce cap. 4 "El retén" (sin producto). Tomas nuevas: POV llegando al retén, viñetas de la búsqueda, pantalla partida "lo que dijo / lo que oyó".
+module.exports.t_parce04 = { html: "escena_toon.html", previews: "auto", merge: [], maxExtra: 20, tempo: 1.05, slug: "serie_parce04_reten",
+  partes: [
+    { quien: "parce", texto: "Capítulo cuatro: retén en la vía… y yo sin saber dónde dejé el SOAT." },
+    { quien: "parce", texto: "Busqué en la chaqueta, en la maleta, hasta dentro del casco. Nada. Y el policía me preguntó:" },
+    { quien: "policia", texto: "Buenas noches, joven. ¿Y el pase?" },
+    { quien: "parce", texto: "Y yo, con el viento en el casco, entendí: ¿y la parcera? ¡Atrás, mi agente, ella viene conmigo!" },
+    { quien: "novia", texto: "¡Buenas noches!" },
+    { quien: "policia", texto: "Tranquilo, joven. El SOAT se lo consulto por la placa." },
+    { quien: "parce", texto: "Y yo sudando por nada. ¿Usted carga los papeles o también los busca en el retén? Capítulo cinco: el aguacero que nadie esperaba." },
+  ],
+  hl: ["cuatro:", "retén", "SOAT.", "chaqueta,", "maleta,", "casco.", "Nada.", "pase?", "parcera?", "¡Atrás,", "placa.", "sudando", "papeles", "retén?", "cinco:", "aguacero"],
+  cover: { title: ["Retén en la vía", "¿Y EL SOAT? 😰"], scene: 0, at: 1.2 },
+  scenes: [
+    { shot: "p4_gancho", sfx: [["riser", 0.05, 0.45], ["buzz", "SOAT.", 0.4]] },
+    { cue: "Busqué", shot: "p4_busca", tr: "glitch", sfx: [["pop", "chaqueta,", 0.45], ["pop2", "maleta,", 0.45], ["pop3", "casco.", 0.45], ["boom", "Nada.", 0.5]] },
+    { cue: "Buenas", shot: "p4_policia", tr: "zoom", sfx: [["whoosh", 0, 0.4], ["ding", "pase?", 0.4]] },
+    { cue: "yo,", shot: "p4_oye", tr: "barrido", sfx: [["viento", 0, 0.5], ["glitch", "parcera?", 0.45]] },
+    { cue: "¡Atrás,", shot: "p4_atras", tr: "giro", sfx: [["impact", 0, 0.4], ["pop", "¡Buenas", 0.45]] },
+    { cue: "Tranquilo,", shot: "p4_placa", tr: "zoom", sfx: [["whoosh3", 0, 0.4], ["ding", "placa.", 0.5]] },
+    { cue: "Y", shot: "p4_cta", tr: "blur", sfx: [["pop", 0, 0.4], ["riser", "Capítulo", 0.35]] },
+  ] };
+// Reel 73 · P5 El Parce cap. 5 "El aguacero que nadie esperaba" (VENDE el impermeable; clip REAL en PARCE5_REAL)
+module.exports.t_parce05 = { html: "escena_toon.html", previews: "auto", merge: [], maxExtra: 20, tempo: 1.05, slug: "serie_parce05_aguacero",
+  partes: [
+    { quien: "parce", texto: "Capítulo cinco: de regreso del viaje dije: en diciembre no llueve." },
+    { quien: "parce", texto: "A los dos minutos, una nube negra… solo encima de mí. Los demás, secos." },
+    { quien: "novia", texto: "¡Ay, Parce! ¿Y ahora qué hacemos?" },
+    { quien: "parce", texto: "Ahora nada, mi amor. Esta vez empaqué yo: el impermeable de dos piezas, encima de la ropa, y seguí cantando." },
+    { quien: "parce", texto: "Mándeselo al que nunca carga impermeable porque no va a llover. ¿Y qué quiere que le pase al Parce en el capítulo seis?" },
+  ],
+  hl: ["cinco:", "regreso", "llueve.", "nube", "negra…", "encima", "mí.", "secos.", "ahora", "empaqué", "yo:", "impermeable", "piezas,", "cantando.", "llover.", "seis?"],
+  cover: { title: ["“En diciembre", "NO LLUEVE” 😎"], scene: 0, at: 1.3 },
+  scenes: [
+    { shot: "p5_gancho", sfx: [["ding", 0.05, 0.4], ["pop", "llueve.", 0.4]] },
+    { cue: "A", shot: "p5_nube", tr: "zoom", sfx: [["boom", "nube", 0.5], ["lluvia", "negra…", 0.4], ["buzz", "secos.", 0.35]] },
+    { cue: "¡Ay,", shot: "p5_novia", tr: "barrido", sfx: [["gota", 0, 0.45], ["impact", "hacemos?", 0.35]] },
+    { cue: "nada,", shot: "p5_empaque", tr: "giro", sfx: [["pop", "empaqué", 0.4], ["sube", "impermeable", 0.45], ["ding", "impermeable", 0.45], ["whoosh", "encima", 0.45]] },
+    { cue: "seguí", shot: "p5_canta", tr: "zoom", sfx: [["pop2", 0, 0.4]] },
+    { cue: "Mándeselo", shot: "p5_cta", tr: "blur", sfx: [["ding", 0, 0.45], ["pop3", "seis?", 0.4]] },
+  ] };

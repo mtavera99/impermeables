@@ -420,5 +420,68 @@
     "estado": "pendiente",
     "nota": "Reel 67 · serie El Parce cap. 3 (páramo → impermeable) · franja jue 24 20:45 · SIN producto",
     "version": "serie"
+  },
+  {
+    "video": "renders/reel68_pie_en_el_freno.mp4",
+    "caption": "renders/reel68_pie_en_el_freno_caption.txt",
+    "estado": "pendiente",
+    "nota": "Reel 68 · sin personaje (pie descansando en el freno de atrás) · franja vie 25 6:30 · SIN producto",
+    "version": "caricatura"
+  },
+  {
+    "video": "renders/serie_parce04_cap4.mp4",
+    "caption": "renders/serie_parce04_cap4_caption.txt",
+    "estado": "pendiente",
+    "nota": "Reel 69 · serie El Parce cap. 4 (el retén) · franja vie 25 18:30 · SIN producto",
+    "version": "serie"
+  },
+  {
+    "video": "renders/reel70_wd40_cadena.mp4",
+    "caption": "renders/reel70_wd40_cadena_caption.txt",
+    "estado": "pendiente",
+    "nota": "Reel 70 · sin personaje (WD-40 en la cadena) · franja vie 25 20:45 · SIN producto",
+    "version": "caricatura"
+  },
+  {
+    "video": "renders/reel71_policia_acostado.mp4",
+    "caption": "renders/reel71_policia_acostado_caption.txt",
+    "estado": "pendiente",
+    "nota": "Reel 71 · sin personaje (frenar encima del policía acostado) · franja sáb 26 6:30 · SIN producto",
+    "version": "caricatura"
+  },
+  {
+    "video": "renders/serie_rigo04_runrun.mp4",
+    "caption": "renders/serie_rigo04_runrun_caption.txt",
+    "estado": "pendiente",
+    "nota": "Reel 72 · serie Don Rigo cap. 4 (el run run) · franja sáb 26 18:30 · SIN producto",
+    "version": "serie"
+  },
+  {
+    "video": "renders/serie_parce05_cap5.mp4",
+    "caption": "renders/serie_parce05_cap5_caption.txt",
+    "estado": "pendiente",
+    "nota": "Reel 73 · serie El Parce cap. 5 (el aguacero que nadie esperaba → impermeable) · franja sáb 26 20:45 · CON producto",
+    "version": "serie"
+  },
+  {
+    "video": "renders/reel74_direccional_prendida.mp4",
+    "caption": "renders/reel74_direccional_prendida_caption.txt",
+    "estado": "pendiente",
+    "nota": "Reel 74 · sin personaje (direccional prendida) · franja dom 27 6:30 · SIN producto",
+    "version": "caricatura"
+  },
+  {
+    "video": "renders/reel75_casco_en_el_espejo.mp4",
+    "caption": "renders/reel75_casco_en_el_espejo_caption.txt",
+    "estado": "pendiente",
+    "nota": "Reel 75 · sin personaje (casco colgado del espejo) · franja dom 27 18:30 · SIN producto",
+    "version": "caricatura"
+  },
+  {
+    "video": "renders/serie_rigo05_cap5.mp4",
+    "caption": "renders/serie_rigo05_cap5_caption.txt",
+    "estado": "pendiente",
+    "nota": "Reel 76 · serie Don Rigo cap. 5 (revisión antes del viaje → impermeable) · franja dom 27 20:45 · CON producto",
+    "version": "serie"
   }
 ]

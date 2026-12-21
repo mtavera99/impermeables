@@ -923,10 +923,16 @@ const silabas = (w) => Math.max(1, (w.toLowerCase().match(/[aeiouáéíóúü]+/
 
 async function azureSTTWords(wavPath, key, region) {
   // Fast transcription REST (el WebSocket del SDK falla con 1006 en esta red)
-  const r = execFileSync("curl", ["-sS", "-m", "120", "-H", `Ocp-Apim-Subscription-Key: ${key}`,
-    "-F", `audio=@${wavPath}`, "--form-string", 'definition={"locales":["es-CO"]}',
-    `https://${region}.api.cognitive.microsoft.com/speechtotext/transcriptions:transcribe?api-version=2024-11-15`]).toString();
-  const j = JSON.parse(r);
+  let r = "", j = {};
+  for (let intento = 1; intento <= 8; intento++) { // el plan gratis (F0) limita las llamadas: si responde 429, espera y reintenta
+    r = execFileSync("curl", ["-sS", "-m", "120", "-H", `Ocp-Apim-Subscription-Key: ${key}`,
+      "-F", `audio=@${wavPath}`, "--form-string", 'definition={"locales":["es-CO"]}',
+      `https://${region}.api.cognitive.microsoft.com/speechtotext/transcriptions:transcribe?api-version=2024-11-15`]).toString();
+    j = JSON.parse(r);
+    if (j.phrases || !/"429"|rate limit/i.test(r)) break;
+    const espera = 15 + intento * 10 + Math.floor(Math.random() * 10); console.log(`   Azure STT ocupado (429), reintento ${intento} en ${espera} s`);
+    execFileSync("sleep", [String(espera)]);
+  }
   if (!j.phrases) throw new Error("Azure STT: " + r.slice(0, 200));
   const out = [];
   for (const ph of j.phrases) for (const w of ph.words || []) out.push({ w: w.text, s: w.offsetMilliseconds / 1000, e: (w.offsetMilliseconds + w.durationMilliseconds) / 1000 });

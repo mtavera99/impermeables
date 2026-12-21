@@ -1,6 +1,6 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-21 04:30 (COT)
+**Última actualización:** 2026-12-21 (tarde, COT)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
 ## Reels: serie lista para aprobar y mezcla nueva (2026-12-21 madrugada, Claude Code)
@@ -14,6 +14,8 @@
 - **Cubierto hasta el jueves 24 (21-dic mañana), todos "pendiente":** 64 Don Rigo cap. 2 (calentar la moto), 65 tanquear hasta el pico (sin muñeco), 66 Don Rigo cap. 3 (carta al Niño Dios, V10 de regalo) y 67 El Parce cap. 3 (páramo). Detalle en `reels/parrillas/parrilla_2026-12-22_serie.md`. Falta el viernes 25 y el sábado 26.
 - **Solo 1 de 3 vende (regla de Santiago, 21-dic):** los otros 2 Reels del día son puro valor, sin clip REAL ni venta en el video o el caption. Ya se ajustó la cola: venden 61, 63 y 66; 60, 62, 64, 65 y 67 quedaron sin producto (62 y 64 con la voz rehecha).
 - **Reel 67 rehecho (pedido de Santiago, 21-dic):** bolsa dibujada como prenda puesta, novia más femenina (melena, aretes, labios, corazón en el casco) y tomas distintas al cap. 2. La novia ya usa la voz Gemini **Despina** (la "voz 5" que eligió Santiago), también en el 63. Pendiente: decidir si se cambia "bombero" por "el de la bomba" en el 65.
+- **Cubierto hasta el domingo 27 (21-dic tarde), todos "pendiente":** 68 freno de atrás, 69 El Parce cap. 4 (el retén), 70 WD-40 en la cadena, 71 policía acostado, 72 Don Rigo cap. 4 (run run), 73 El Parce cap. 5 (aguacero, VENDE impermeable), 74 direccional prendida, 75 casco en el espejo y 76 Don Rigo cap. 5 (revisión antes del viaje, VENDE impermeable). El viernes 25 no vende ninguno. Tabla en `reels/parrillas/parrilla_2026-12-22_serie.md`.
+- "Bombero" se queda así en el 65 (decisión de Santiago). Los 60–67 siguen "pendiente" hasta que Santiago los apruebe en el chat de la sesión de Reels.
 - **Al aprobar:** cambiar `estado` a `aprobado`, correr `bash reels/subir_media_cola.sh` y hacer push de la cola.
 
 ## Reels: horario de prueba y personajes (2026-12-21 00:30, Claude Code)
