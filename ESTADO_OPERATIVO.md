@@ -3,6 +3,13 @@
 **Última actualización:** 2026-12-19 14:30 (COT)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
+## Reels: serie con personajes (2026-12-20, decisión del dueño por llamada)
+- Se suman dos personajes fijos de BikerPro: **El Parce** (mensajero bogotano en Boxer, con impermeable BikerPro, que aprende a las malas) y **Don Rigo** (mecánico paisa veterano que regaña con cariño). Pueden salir en dúo o por separado, en capítulos numerados.
+- La voz es la paisa de siempre (Gemini Puck).
+- **Proporción:** 1 de los 3 Reels diarios lleva personaje; los otros 2 siguen en el formato actual. Se ajusta según cómo funcione.
+- En cada video: 1-2 s de producto real, historias de clientes sin datos personales y 3 ganchos medidos (retención a 3 s y compartidos).
+- No usar el nombre "Pistón" (lo usa otra cuenta de motos).
+
 ## Reel 54 publicado doble (2026-12-20, Claude Code)
 - El de los peajes salió dos veces en IG y en FB (12:39 y 12:41). La segunda corrida de GitHub esperó a la primera, pero trabajaba con la cola vieja, sin el "publicado".
 - **Arreglo:** `reels/publicar_siguiente.js` vuelve a leer la cola actual de `main` justo antes de publicar; si la franja ya salió, o no puede leerla, no publica.
