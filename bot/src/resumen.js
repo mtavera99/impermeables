@@ -149,6 +149,7 @@ function delDia(dia = hoyBogota(), datos = null) {
 
   let conversaciones = 0;
   let esperandoHumano = 0;
+  let seguimientosSinRespuesta = 0;
   let mensajesCliente = 0;
   const telsDelDia = new Set();
 
@@ -157,6 +158,17 @@ function delDia(dia = hoyBogota(), datos = null) {
     const msgs = c.messages || [];
     const delDia = msgs.filter((m) => diaBogota(m.at) === dia);
     if (delDia.length === 0) continue;
+    // 🔴 21-dic: se contaba toda conversación con CUALQUIER mensaje del día, y los
+    // seguimientos automáticos del bot (plantillas, "Te escribo por los
+    // intercomunicadores…") también son mensajes. A las 10:30 a. m. el panel decía
+    // 764 conversaciones y el cierre 2-3%, pero 513 eran solo seguimientos sin
+    // respuesta: los clientes que de verdad escribieron eran 251. Una conversación
+    // del día es una donde el CLIENTE escribió ese día, que es lo que se compara
+    // con Meta. Los seguimientos sin respuesta se cuentan aparte.
+    if (!delDia.some((m) => m.role === "user")) {
+      seguimientosSinRespuesta++;
+      continue;
+    }
     conversaciones++;
     telsDelDia.add(tel);
     mensajesCliente += delDia.filter((m) => m.role === "user").length;
@@ -186,6 +198,7 @@ function delDia(dia = hoyBogota(), datos = null) {
     conversaciones,
     mensajesCliente,
     esperandoHumano,
+    seguimientosSinRespuesta,
     // El cierre se topa en 100%. Puede pasar que haya más pedidos que
     // conversaciones del día: un cliente que escribió ayer y confirmó hoy
     // cuenta el pedido hoy pero su conversación no. Sin el tope, el panel
