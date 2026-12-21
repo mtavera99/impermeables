@@ -420,7 +420,7 @@ function render(aviso, opciones = {}) {
       <div class="kpi big ok"><b>${resumen.fmtCOP(hoy.ingresos)}</b><span>recaudo hoy</span>${delta(hoy.ingresos, ayer.ingresos)}</div>
       <div class="kpi"><b>${hoy.unidades}</b><span>unidades</span></div>
       <div class="kpi"><b>${resumen.fmtCOP(hoy.ticketPromedio)}</b><span>ticket promedio</span></div>
-      <div class="kpi"><b>${hoy.conversaciones}</b><span>conversaciones hoy</span>${delta(hoy.conversaciones, ayer.conversaciones)}${hoy.seguimientosSinRespuesta ? `<small>+ ${hoy.seguimientosSinRespuesta} seguimientos del bot sin respuesta (no cuentan)</small>` : ""}</div>
+      <div class="kpi"><b>${hoy.conversaciones}</b><span>conversaciones hoy</span>${delta(hoy.conversaciones, ayer.conversaciones)}${hoy.seguimientosSinRespuesta ? `<i class="d" title="Seguimientos del bot sin respuesta del cliente: no cuentan como conversación">${hoy.seguimientosSinRespuesta} seguimientos</i>` : ""}</div>
       <div class="kpi"><b>${hoy.cierre.toFixed(1)}%${hoy.cierreTopado ? "*" : ""}</b><span>cierre</span></div>
       <div class="kpi"><b>${hoy.share2uds.toFixed(0)}%</b><span>share 2 uds</span></div>
       <div class="kpi ${hoy.esperandoHumano ? "warn" : ""}"><b>${hoy.esperandoHumano}</b><span>esperando humano</span></div>
