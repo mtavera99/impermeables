@@ -364,5 +364,26 @@
     "estado": "aprobado",
     "aprobado_por": "dueño 2026-12-17 (parrilla 48–59, estilo caricatura)",
     "version": "caricatura"
+  },
+  {
+    "video": "renders/serie_parce01_cap1.mp4",
+    "caption": "renders/serie_parce01_cap1_caption.txt",
+    "estado": "pendiente",
+    "nota": "Reel 60 · serie El Parce cap. 1 · franja mar 22 18:30",
+    "version": "serie"
+  },
+  {
+    "video": "renders/serie_rigo01_cap1.mp4",
+    "caption": "renders/serie_rigo01_cap1_caption.txt",
+    "estado": "pendiente",
+    "nota": "Reel 61 · serie Don Rigo cap. 1 · franja mar 22 20:45",
+    "version": "serie"
+  },
+  {
+    "video": "renders/reel62_buzo_algodon_paramo.mp4",
+    "caption": "renders/reel62_buzo_algodon_paramo_caption.txt",
+    "estado": "pendiente",
+    "nota": "Reel 62 · sin personaje · franja mié 23 6:30",
+    "version": "caricatura"
   }
 ]

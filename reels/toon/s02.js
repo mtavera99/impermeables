@@ -87,7 +87,28 @@ SH.r_final = (t, lt, sc) => { // Don Rigo y El Parce juntos; sello para comparti
   taller(t); const ks = tk("Mandeselo", sc, lt, -0.1, 0.5);
   parce(270, 1840, 0.76, t, { mood: "feliz", talk: 0, armR: "pulgar", look: [0.6, -0.2] });
   rigo(790, 1840, 0.76, t, { mood: ks > 0 ? "guino" : "serio", armL: "jarra", armR: "abajo" });
-  tag(540, 560, "Un buen mecánico NO se pone bravo 👀", clamp(lt / 0.4) * (1 - ks), { size: 42, bg: "#fff" });
+  if (!sc.sinTag) tag(540, 560, "Un buen mecánico NO se pone bravo 👀", clamp(lt / 0.4) * (1 - ks), { size: 42, bg: "#fff" });
   stamp(540, 580, "MÁNDESELO AL QUE", "SALE PELADO 💸", ks); shareBtn(tk("Mandeselo", sc, lt, 0.8, 0.4));
+};
+// Don Rigo presenta el producto real en la pantalla del taller (el clip real se monta encima en post, en PANTALLA)
+window.PANTALLA_RIGO = { x: 150, y: 520, w: 420, h: 746 };
+SH.r_producto = (t, lt, sc) => {
+  taller(t); const P = PANTALLA_RIGO, kin = clamp(lt / 0.35), kOn = tk("esto:", sc, lt, -0.05, 0.25), kBolsa = tk("bolsa", sc, lt, -0.1, 0.35);
+  ctx.save(); ctx.globalAlpha = kin; ctx.translate(0, (1 - easeOut(kin)) * -80);
+  ctx.strokeStyle = "#3a3f4a"; ctx.lineWidth = 18; ctx.beginPath(); ctx.moveTo(P.x + P.w / 2, P.y - 60); ctx.lineTo(P.x + P.w / 2, P.y - 110); ctx.stroke(); circ(P.x + P.w / 2, P.y - 110, 16, "#3a3f4a"); // soporte de pared
+  ctx.fillStyle = OUT; rr(P.x - 30, P.y - 30, P.w + 60, P.h + 60, 40); ctx.fill(); ctx.fillStyle = "#2b2f38"; rr(P.x - 22, P.y - 22, P.w + 44, P.h + 44, 34); ctx.fill(); // marco del televisor
+  ctx.save(); rr(P.x, P.y, P.w, P.h, 14); ctx.clip(); ctx.fillStyle = "#0d1016"; ctx.fillRect(P.x, P.y, P.w, P.h);
+  if (kOn < 1) { ctx.globalAlpha = 0.35 * (1 - kOn); for (let i = 0; i < 40; i++) { ctx.fillStyle = rnd(i + Math.floor(t * 20)) > 0.5 ? "#9aa1ad" : "#2b2f38"; ctx.fillRect(P.x, P.y + i * P.h / 40, P.w, P.h / 40); } ctx.globalAlpha = 1; }
+  if (kOn > 0 && kOn < 1) { ctx.fillStyle = `rgba(255,255,255,${1 - kOn})`; ctx.fillRect(P.x, P.y, P.w, P.h); }
+  if (kBolsa > 0) { ctx.globalAlpha = kBolsa; ctx.fillStyle = "#16181d"; ctx.fillRect(P.x, P.y, P.w, P.h); // al decir "bolsa": bolsa de basura tachada
+    ctx.fillStyle = "#30333b"; ctx.beginPath(); ctx.ellipse(P.x + P.w / 2, P.y + P.h / 2 + 40, 150, 190, 0, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.moveTo(P.x + P.w / 2 - 50, P.y + P.h / 2 - 140); ctx.lineTo(P.x + P.w / 2, P.y + P.h / 2 - 220); ctx.lineTo(P.x + P.w / 2 + 50, P.y + P.h / 2 - 140); ctx.fill();
+    ctx.strokeStyle = "#e53935"; ctx.lineWidth = 30; ctx.lineCap = "round"; const kx = easeOut(clamp((kBolsa - 0.3) / 0.7)); ctx.beginPath(); ctx.moveTo(P.x + 60, P.y + 220); ctx.lineTo(P.x + 60 + (P.w - 120) * kx, P.y + 220 + (P.h - 440) * kx); ctx.stroke(); ctx.globalAlpha = 1; }
+  ctx.restore();
+  ctx.restore();
+  // pastilla REAL arriba del televisor
+  const kr = tk("esto:", sc, lt, -0.1, 0.3); if (kr > 0) tag(P.x + P.w / 2, P.y - 70, kBolsa > 0.5 ? "❌ NO una bolsa" : "• REAL · BikerPro", kr, { size: 40, bg: kBolsa > 0.5 ? "#fff" : "#e53935", col: kBolsa > 0.5 ? "#e53935" : "#fff" });
+  // El Parce mira la pantalla y Don Rigo la señala
+  parce(240, 2010, 0.5, t, { mood: kBolsa > 0 ? "guino" : "feliz", talk: 0, look: [0.3, -0.9], armR: kOn > 0.5 ? "pulgar" : "abajo" });
+  rigo(860, 1930, 0.68, t, { mood: kOn > 0 ? "feliz" : "serio", armL: "senala", armR: "abajo", look: [-0.8, -0.3] });
 };
 })();

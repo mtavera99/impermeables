@@ -30,7 +30,7 @@ const YEL = "#ffd23f", ORG = "#ff8a3d", GRN = "#3ee07a", RED = "#ff5a5f", INK = 
 // ───────── Imágenes ─────────
 const IMGS = {}, DIR = "img_gemini/";
 const ASSETS = ["fondo_showroom.jpg", "ns200.png", "duke200.png", "bandera_india.png", "bandera_austria.png", "corona.png", "mapa_colombia.png", "caballo.png",
-  "fondo_carretera.jpg", "fondo_lateral.jpg", "fondo_vector_carretera.jpg", "motero.png", "licuadora.png", "oreja.png", "tapones.png", "casco_intercom.png"];
+  "fondo_carretera.jpg", "fondo_lateral.jpg", "fondo_vector_carretera.jpg", "motero.png", "licuadora.png", "oreja.png", "tapones.png", "casco_intercom.png", "real_v10_casco.jpg", "real_v10_combo.jpg"];
 const load = (src) => new Promise((res) => { if (IMGS[src]) return res(); const im = new Image(); im.onload = im.onerror = () => res(); im.src = src; IMGS[src] = im; });
 window.preloadImgs = (list) => Promise.all([...list, ...ASSETS.map((n) => DIR + n)].map(load));
 const I = (n) => { const im = IMGS[DIR + n]; return im && im.naturalWidth ? im : null; };
@@ -97,7 +97,7 @@ window.scenePlan = (dur, groups, spec) => {
   const ev = [];
   plan(spec, groups, dur).forEach((sc, i) => {
     const tr = sc.tr || ["zoom", "barrido", "blur", "giro"][(i - 1) % 4];
-    if (i > 0) ev.push([{ zoom: "whoosh", barrido: "whip", blur: "whoosh3", giro: "whoosh2" }[tr], Math.max(0, sc.s - 0.12), 0.35]);
+    if (i > 0) ev.push([{ zoom: "whoosh", barrido: "whip", blur: "whoosh3", giro: "whoosh2", glitch: "glitch" }[tr] || "whoosh", Math.max(0, sc.s - 0.12), 0.35]);
     if (sc.pill) ev.push([["pop", "pop2", "pop3"][i % 3], sc.s + (sc.pillAt || 0.35), 0.35]);
     (sc.sfx || []).forEach(([n, o, g]) => ev.push([n, typeof o === "string" ? wt(o, sc.s) : sc.s + (o || 0), g === undefined ? 0.6 : g]));
   });
@@ -424,6 +424,8 @@ window.renderAt = function (t, dur, groups, spec, opts) {
 <script src="toon/r57.js"></script>
 <script src="toon/r58.js"></script>
 <script src="toon/r59.js"></script>
+<script src="toon/r62.js"></script>
+<script src="toon/s03.js"></script>
 <script src="toon/s01.js"></script>
 <script src="toon/s02.js"></script>
 <script src="toon/s01img.js"></script>

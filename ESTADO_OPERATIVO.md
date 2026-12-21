@@ -1,7 +1,17 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-19 14:30 (COT)
+**Última actualización:** 2026-12-21 04:30 (COT)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
+
+## Reels: serie lista para aprobar y mezcla nueva (2026-12-21 madrugada, Claude Code)
+- **Mezcla diaria (orden del dueño):** MÍNIMO 1 de los 3 Reels va sin muñeco (caricatura clásica, voz paisa). Los otros 2 pueden llevar al Parce o a Don Rigo, guionados y con trama, siempre vendiendo, con el producto real dentro de la historia. Plan en `reels/parrillas/parrilla_2026-12-22_serie.md` y guiones en `reels/BANCO-GUIONES.md`.
+- **Personajes:** dibujados por código en `reels/toon/munecos.js`. Las imágenes de Gemini se descartaron. Don Rigo habla con la voz Gemini **Algieba** (la "voz 5" que eligió el dueño: viejito paisa cascarrabias) y lleva sombrero y carriel. La cara del Parce es la de la foto de referencia, con boca y quijada nuevas. La boca abre por sílabas y cierra en m/b/p y en las pausas. Hay un candado (`dentroDeCuadro`) para que los brazos no se salgan del cuadro.
+- **Listos y en `reels/cola_publicacion.json` como "pendiente" (no salen hasta el OK del dueño):**
+  - 60: El Parce cap. 1 (`serie_parce01_cap1.mp4`), martes 22 a las 18:30. El clip real del impermeable va en la tarjeta "REAL".
+  - 61: Don Rigo cap. 1 (`serie_rigo01_cap1.mp4`), martes 22 a las 20:45. El impermeable real sale en el televisor del taller, que Don Rigo señala. Ya no tiene el cuadro suelto que vio el dueño.
+  - 62: buzo de algodón en el páramo (`reel62_buzo_algodon_paramo.mp4`, sin muñeco), miércoles 23 a las 6:30.
+- **Hecho, pero no en la cola:** El Parce cap. 2, "La parrillera" (`serie_parce02_parrillera.mp4`), para el miércoles 23. Es el primer diálogo con 3 voces, armado con `reels/armar_dialogo.js`. La novia es un personaje nuevo (`parceraPro`) y se muestra la foto real del V10 en el casco.
+- **Al aprobar:** cambiar `estado` a `aprobado`, correr `bash reels/subir_media_cola.sh` y hacer push de la cola.
 
 ## Reels: horario de prueba y personajes (2026-12-21 00:30, Claude Code)
 - **Horario de prueba (orden del dueño, 21 al 27-dic):** 6:30, 18:30 y **20:45** COT; el de 12:30 pasó a las 8:45 p. m. Cambiado en `reels/publicar_siguiente.js` y en el disparador del bot (`bot/src/disparar-reels.js`, commit `f585fb7`). Render ya lo muestra en `/reels/disparador`. El domingo 27 se comparan las vistas del de 8:45 contra los de mediodía (antes: mediana FB 7.200 a las 6:30, 2.100 a las 18:30 y 1.160 a mediodía). **Falta programar ese recordatorio:** el modo automático bloqueó crear la tarea.

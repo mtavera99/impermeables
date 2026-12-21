@@ -34,7 +34,10 @@ SH.hoja_munecos = (t, lt, sc) => {
   ], R = [
     [() => rigoPro(280, 900, 0.6, t, { mood: "serio", armL: "ojo", talk: 0 }), "serio"], [() => rigoPro(800, 900, 0.6, t, { mood: "bravo", armL: "jarra", armR: "jarra", talk: 0.8 }), "bravo"],
     [() => rigoPro(280, 1800, 0.6, t, { mood: "feliz", armR: "pulgar", talk: 0.5 }), "feliz"], [() => rigoPro(800, 1800, 0.6, t, { mood: "guino", armL: "senala" }), "guiño"],
+  ], N = [
+    [() => parceraPro(280, 900, 0.6, t, { mood: "feliz", talk: 0 }), "feliz"], [() => parceraPro(800, 900, 0.6, t, { mood: "bravo", armL: "jarra", armR: "senala", talk: 0.8 }), "brava"],
+    [() => parceraPro(280, 1800, 0.6, t, { mood: "susto", armL: "arriba", armR: "arriba", talk: 0.6 }), "susto"], [() => parceraPro(800, 1800, 0.6, t, { mood: "guino", armR: "pulgar", talk: 0 }), "guiño"],
   ];
-  (P ? R : F).forEach(([f, n]) => f());
+  [F, R, N][P].forEach(([f, n]) => f());
 };
 })();

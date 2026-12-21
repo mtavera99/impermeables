@@ -83,6 +83,12 @@ const TXT = {
     "El truco: déjala con un cambio metido, en primera. Así el motor la frena y no se rueda. " +
     "Y si puedes, parquéala con la llanta de adelante hacia arriba. " +
     "Mándaselo al que vive en una loma.",
+  buzo:
+    "¿Vas a salir a carretera de madrugada con un buzo de algodón? Vas a llegar tiritando. " +
+    "El viento atraviesa el algodón como si nada. Y si en el páramo te cae una llovizna, el buzo se empapa y ya no se seca. " +
+    "Pero espera, que lo peor no es el frío. Es el viento que se te mete: llegas con las manos tiesas y frenas más tarde. " +
+    "El truco: un impermeable encima de la chaqueta. Corta el viento y te salva del aguacero que nadie esperaba. " +
+    "Mándaselo al que va a viajar este diciembre.",
 };
 const META = [
   ["pais", "reel48_de_que_pais_es_tu_moto", ["¿De qué país es", "TU MOTO?"]],
@@ -97,6 +103,7 @@ const META = [
   ["h2r", "reel57_moto_400kmh", ["0 a 400 km/h", "EN 26 SEGUNDOS"]],
   ["aguacero", "reel58_aguacero_carretera", ["Aguacero en carretera:", "NO TE PARES AQUÍ"]],
   ["loma", "reel59_parquear_en_loma", ["Parquear en una loma:", "EL TRUCO"]],
+  ["buzo", "reel62_buzo_algodon_paramo", ["¿Buzo de algodón", "A LAS 4 A.M.?"]],
 ];
 let SCN = {};
 try { SCN = require("./escenas_toon.js"); } catch (e) { SCN = {}; }

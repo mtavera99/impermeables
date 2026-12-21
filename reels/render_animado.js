@@ -1116,7 +1116,8 @@ function mixAudio(videoPath, voicePath, dur, events, outPath, bed) {
 
 async function main() {
   const specFlag = (process.argv.find((a) => a.startsWith("--spec=")) || "").split("=")[1] || "q58";
-  const SPEC = SPECS[specFlag] || SPECS.q58; SPEC_MAX_EXTRA = SPEC.maxExtra || 0; SPEC_VOZ = SPEC.voz || null;
+  const specJson = (process.argv.find((a) => a.startsWith("--spec-json=")) || "").split("=")[1]; // spec suelto (lo usa armar_dialogo.js)
+  const SPEC = specJson ? JSON.parse(fs.readFileSync(path.join(__dirname, specJson), "utf8")) : (SPECS[specFlag] || SPECS.q58); SPEC_MAX_EXTRA = SPEC.maxExtra || 0; SPEC_VOZ = SPEC.voz || null;
   const voiceFlag = (process.argv.find((a) => a.startsWith("--voice=")) || "").split("=")[1] || "adam";
   const slugFlag = (process.argv.find((a) => a.startsWith("--slug=")) || "").split("=")[1];
   const slug = slugFlag || SPEC.slug;
@@ -1160,6 +1161,7 @@ async function main() {
     console.log("1/3 Generando audio (es-MX-JorgeNeural) + timestamps...");
     audioData = generarAudioEdgeTTS(mp3Path, tsPath, SPEC.texto);
   }
+  if (process.argv.includes("--solo-voz")) { console.log(`VOZ ✅ ${mp3Path} (${audioData.dur.toFixed(1)}s)`); process.exit(0); } // solo la voz (para armar diálogos)
   let { dur } = audioData;
   let audioIn = mp3Path;
   const tempo = parseFloat((process.argv.find((a) => a.startsWith("--tempo=")) || "").split("=")[1]) || SPEC.tempo || 1;
@@ -1168,7 +1170,7 @@ async function main() {
     audioIn = path.join(RENDER_DIR, `${slug}_x${tempo}.mp3`);
     execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", mp3Path, "-filter:a", `atempo=${tempo}`, audioIn]);
     dur = dur / tempo;
-    rawWords = rawWords.map((w) => ({ w: w.w, s: w.s / tempo, e: w.e / tempo }));
+    rawWords = rawWords.map((w) => ({ ...w, s: w.s / tempo, e: w.e / tempo })); // conserva "quien" (diálogos)
     console.log(`    Voz acelerada x${tempo} → ${dur.toFixed(1)}s`);
   }
   const words = applyMerges(rawWords, SPEC.merge);
@@ -1185,7 +1187,7 @@ async function main() {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   await page.goto("file://" + path.join(BASE, SPEC.html), { waitUntil: "load" });
   const imgs = [...new Set((SPEC.scenes || []).flatMap((sc) => [sc.img, sc.baseSc && sc.baseSc.img]).filter(Boolean))];
-  if (imgs.length) await page.evaluate((l) => window.preloadImgs(l), imgs);
+  if (imgs.length || SPEC.html === "escena_toon.html") await page.evaluate((l) => window.preloadImgs && window.preloadImgs(l), imgs); // toon: siempre (carga ASSETS, p. ej. fotos reales del producto)
 
   // Guardar previews PNG directo desde el canvas
   const previews = SPEC.previews === "auto"
