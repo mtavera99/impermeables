@@ -266,7 +266,7 @@ function pedidosCSV() {
   //
   // ⚠️ La fila NO se borra: un pedido real con un número mal escrito sigue siendo
   // una venta, y esconderlo sería perderla. Se marca, no se oculta.
-  const cab = ["estado", "revisar_porque", "fecha", "dia_bogota", "nombre", "celular", "ciudad", "direccion", "talla", "color", "pago", "unidades", "unidades_origen", "total", "total_esperado", "anuncio_id", "anuncio_origen", "producto", "banda"];
+  const cab = ["estado", "revisar_porque", "fecha", "dia_bogota", "nombre", "celular", "ciudad", "direccion", "talla", "color", "pago", "unidades", "unidades_origen", "total", "total_esperado", "anuncio_id", "anuncio_origen", "producto", "banda", "transportadora_exigida"];
   // 📻 `producto` y `banda` (23-oct) van AL FINAL para no correr ninguna columna existente.
   // El informe de CPA clasificaba el producto por la FORMA del total, y los radios
   // ($99.000 · $169.000 · $229.000) caen justo en los rangos del Q58. Con el id del
@@ -295,6 +295,7 @@ function pedidosCSV() {
       p.anuncio_origen || "",
       p.producto || "",
       p.cotizacion_banda || "",
+      p.revisa_antes_de_pagar ? "interrapidisimo (revisa antes de pagar)" : "",
     ].map(q).join(",");
   });
   return [cab.join(","), ...filas].join("\n");

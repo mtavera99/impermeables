@@ -265,10 +265,20 @@ function buildSystemPrompt(productoId) {
   // impermeable (tallas, colores, $59.900). Ver esProductoSimple en catalogo.js.
   // 📻 Los radios van antes: son "producto simple" pero su guion es otro (precio
   // con envío gratis, se venden por caja, otro público).
-  if (catalogo.esRadio(productoId)) return promptRadio(catalogo.de(productoId));
-  if (catalogo.esProductoSimple(productoId)) return promptV10(catalogo.de(productoId));
-  return promptImpermeable();
+  if (catalogo.esRadio(productoId)) return promptRadio(catalogo.de(productoId)) + REVISAR_ANTES_DE_PAGAR;
+  if (catalogo.esProductoSimple(productoId)) return promptV10(catalogo.de(productoId)) + REVISAR_ANTES_DE_PAGAR;
+  return promptImpermeable() + REVISAR_ANTES_DE_PAGAR;
 }
+
+// 20-dic, regla del dueño: "¿lo puedo revisar antes de pagar?" → SÍ, por
+// Interrapidísimo, que es la única transportadora que deja abrir el paquete. El
+// modelo improvisó "la transportadora no permite abrirlo" y se perdió una venta.
+const REVISAR_ANTES_DE_PAGAR = `
+
+## 📦 "¿LO PUEDO REVISAR ANTES DE PAGAR?" → SÍ
+*"¡Claro! Va por Interrapidísimo, que te deja abrir y revisar el paquete antes de pagar, para que estés 100% tranquilo 📦"*
+Solo Interrapidísimo lo permite. ⛔ Nunca digas que la transportadora no deja abrirlo.
+`;
 
 // ============================================================================
 // 📻 EL GUION DE LOS RADIOS BF-777S (23-oct)

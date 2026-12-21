@@ -847,6 +847,13 @@ function repiteUltimaRespuesta(phone, texto) {
 const RESPUESTA_SIN_REPETIR =
   "¡Gracias! 🙌 Ya le pasé tus datos al equipo para que revise tu pedido; te escribimos por acá en un momento.";
 
+/** ¿El cliente pidió revisar (abrir, probar) el paquete antes de pagar? */
+const RE_REVISAR_ANTES =
+  /\b(?:revisar|abrir|destapar|probar|mirar|ver)(?:lo|la|los|las)?\b[^.?!\n]{0,40}\b(?:antes|primero)\b|\bpuedo (?:revisar|abrir|destapar|probar)(?:lo|la|los|las)?\b|\b(?:los|lo|la|las) quiere[n]? (?:revisar|abrir|probar|ver)\b|\brevisar(?:lo|la|los|las) (?:al recibir|cuando llegue)/i;
+function pideRevisarAntesDePagar(messages) {
+  return (messages || []).some((m) => m && m.role === "user" && RE_REVISAR_ANTES.test(String(m.content || "")));
+}
+
 async function generateReply(phone, userText) {
   intervenciones.set(phone, []);
   if (intervenciones.size > 500) intervenciones.delete(intervenciones.keys().next().value);
@@ -1930,6 +1937,11 @@ async function generateReply(phone, userText) {
       };
       savedOrder = store.saveOrder({
         ...conDireccion,
+        // 📦 20-dic: el cliente pidió revisar antes de pagar → sale por Interrapidísimo,
+        // la única transportadora que lo permite. Lo pone el código, no el modelo.
+        ...(pideRevisarAntesDePagar(conv && conv.messages)
+          ? { revisa_antes_de_pagar: true, transportadora: "interrapidisimo" }
+          : {}),
         // ====================================================================
         // 🛒 QUÉ SE VENDIÓ — LO PONE EL CÓDIGO, NO EL MODELO
         //
@@ -2217,6 +2229,7 @@ function revisarTelefono(order, chatId) {
 // necesita hacerle UNA pregunta corta al modelo sin pasar por el guion de ventas
 // ni escribirle nada al cliente.
 module.exports = {
+  pideRevisarAntesDePagar,
   conModeloDePrueba,
   intervencionesDe,
   conAclaracionDeCascos,

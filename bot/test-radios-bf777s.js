@@ -242,7 +242,8 @@ const store = require("./src/store");
 const antes = store.getOrders ? store.getOrders : null;
 const cab = resumen.pedidosCSV().split("\n")[0];
 chequear("el CSV trae la columna producto", cab.includes('"producto"') || /,producto,|,producto$/.test(cab), cab);
-chequear("y la columna banda, al final", /banda$/.test(cab.trim()), cab);
+// 20-dic: después de banda va transportadora_exigida (revisa antes de pagar → Interrapidísimo).
+chequear("y la columna banda, al final (antes de transportadora_exigida)", /banda,"?transportadora_exigida"?$/.test(cab.trim()), cab);
 void antes;
 
 // El clasificador del informe, corrido de verdad en Python.

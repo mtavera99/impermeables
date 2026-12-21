@@ -3640,8 +3640,25 @@ async function handleWebhook(body) {
             // Que el historial no siga diciendo "posible comprobante": la IA lo lee
             // y puede reemitir el pedido como pago anticipado (10-dic, radios).
             if (datos) store.reetiquetarImagenNoComprobante(from, mediaId, datos.queEs);
-            await sendText(from, comprobante.respuestaAlCliente(datos));
-            return;
+            // 📸 20-dic: la captura del ANUNCIO de un producto es una pregunta por ese
+            // producto. Se le contestaba "recibí tu imagen, el equipo la revisa" y el
+            // cliente quedaba sin precio (y el bot seguía con el impermeable). Ahora
+            // sigue como si hubiera escrito por ese producto. Solo si es un anuncio:
+            // la foto de un producto que ya recibió puede ser una garantía.
+            const queEs = String((datos && datos.queEs) || "");
+            const delAnuncio =
+              /anuncio|publicidad|instagram|facebook|captura|promoci|publicaci/i.test(queEs)
+                ? require("./catalogo").productoEn(queEs)
+                : null;
+            if (delAnuncio && delAnuncio.producto && !delAnuncio.adjetivo) {
+              if (!delAnuncio.generico) store.fijarProductoActivo(from, delAnuncio.producto, "mandó la foto del anuncio");
+              text = `Quiero información de lo que sale en la foto del anuncio que te mandé (${queEs.slice(0, 120)})`;
+              anotarEvento({ tipo: "foto-de-anuncio", de: from, producto: delAnuncio.producto });
+              console.log(`📸 ${from} mandó la foto del anuncio (${delAnuncio.producto}): sigue la venta de ese producto.`);
+            } else {
+              await sendText(from, comprobante.respuestaAlCliente(datos));
+              return;
+            }
           }
           // 🚚 20-dic: pagó el contraentrega por el enlace de Coordinadora. Está bien
           // pagado, pero no es plata que entre a la cuenta: ni aviso ni marca de pago.
