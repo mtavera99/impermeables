@@ -337,6 +337,13 @@ function esPedidoDeInfoDeProducto(texto) {
 
 function respuestaDeArranque(messages, texto, productoId) {
   if (!esPrimerContacto(messages)) return null;
+  // 20-dic: "me interesan los V10 para Bogotá" recibía el texto fijo, que termina
+  // en "¿para qué ciudad sería?". Si ya dijo la ciudad, contesta la IA con el total.
+  try {
+    if (require("./cotizacion").ciudadesEn(texto).length) return null;
+  } catch {
+    /* si falla la lectura de ciudad, sigue el arranque de siempre */
+  }
 
   // 🎧 El prerrellenado del anuncio del intercomunicador entra por acá, porque es
   // más largo que el del impermeable y el corte de 8 palabras lo dejaba afuera.

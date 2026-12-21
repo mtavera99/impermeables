@@ -21,5 +21,11 @@ for (const p of ["impermeable", "intercom_v10_2x", "intercom_q58_max", "radio_bf
   const g = buildSystemPrompt(p);
   chequear(`el guion de ${p} dice que sí se revisa por Interrapidísimo`, /REVISAR ANTES DE PAGAR/.test(g) && /Interrapidísimo/.test(g), "");
 }
+// 20-dic: si el primer mensaje ya trae la ciudad, no sale el texto fijo que la pregunta.
+const { respuestaDeArranque } = require("./src/primer-mensaje");
+chequear("con la ciudad en el primer mensaje no sale el arranque fijo",
+  respuestaDeArranque([{ role: "user", content: "x" }], "Hola, me interesan los intercomunicadores V10 para Bogota", "intercom_v10_2x") === null, "");
+chequear("sin ciudad sí sale el arranque fijo",
+  Boolean(respuestaDeArranque([{ role: "user", content: "x" }], "Hola, quiero más información de la promoción de intercomunicadores.", "intercom_v10_2x")), "");
 console.log(mal ? `\n🔴 ${mal} fallaron` : "\n🟢 todo bien");
 process.exit(mal ? 1 : 0);
