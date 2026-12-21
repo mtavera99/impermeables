@@ -10,7 +10,11 @@
 - **Cambios de transportadora:** Mitú …8057 salió por Coordinadora (PLUS), porque Inter no tiene contraentrega en Mitú. Medellín …5930 salió por Coordinadora (la cotización de Coordinadora se cayó una vez e Inter lo rechazó por zona de difícil acceso).
 - **Impresión:** el PDF de 84 hojas (guías en Carta con el producto en franja + 3 manifiestos) salió por send-doc a los 3 números (3/3 ok, por plantilla).
 - **Anticipado Bogotá Engativá …8681 (pago de $138.000 confirmado por el dueño el 21-dic):** el pago se marcó como verificado en el panel. 2 Q58 Max, Coordinadora 64532862298, NONE, recaudo $0, manifiesto `MAN-2026-1221-B16ADC` cerrado. El PDF salió a bodega (3/3 ok). Total del día: 174 guías.
-- **Clientes: guías NO enviadas todavía y panel sin conciliar** (falta el OK del dueño).
+- **Lote 2 (14:05): 8 guías** de pedidos que entraron después del corte. Coordinadora 5 (`MAN-2026-1221-9DA673`): Yumbo, Manizales, Jamundí, Medellín Manrique y Bogotá. Interrapidísimo 3 (`MAN-2026-1221-65D9C3`): Ocamonte y San Pedro de Urabá (revisan antes de pagar) y Río de Oro.
+- **Lote 3 (15:05): 2 guías** Inter (`MAN-2026-1221-49B5D2`): Tumaco (oficina) e Ibagué (oficina).
+- **Total del día: 185 guías.** Todos los manifiestos están cerrados y el PDF de cada lote llegó a bodega (3/3).
+- **Clientes (con el OK del dueño en la sesión):** 184 guías enviadas por WhatsApp en partes de 35, 0 fallidas y 0 sin pareja. Panel conciliado. La de Dosquebradas …5315 se mandó por Instagram (imagen y texto) y se sacó de la cola con `/marcar-despachado`, sin escribirle por WhatsApp.
+- **99 Envíos (21-dic):** saldo disponible para retiro $18.194.474 y cashback $87.006. Faltan unos $23.400.000 de recaudo COD de las guías de hoy.
 - **No salieron:**
   - Medellín …8847 (2 Q58, revisa antes de pagar): Inter rechazó el domicilio. El cliente eligió la oficina principal Inter y SALIÓ: guía 240069109527, PLUS, manifiesto `MAN-2026-1221-FB1BD1` cerrado, PDF a bodega 3/3. Total del día: 175 guías.
   - Holds por el chat: Bogotá …5954 (enero), Yalí …0778 (dirección), Cajicá …2509 (canceló el 20-dic; ya ANULADO por Chats), Medellín …8621 (lo dejó para después) y Bogotá …1232 (oficina sin definir).
