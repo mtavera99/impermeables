@@ -14,6 +14,10 @@
 - **Lote 3 (15:05): 2 guías** Inter (`MAN-2026-1221-49B5D2`): Tumaco (oficina) e Ibagué (oficina).
 - **Total del día: 185 guías.** Todos los manifiestos están cerrados y el PDF de cada lote llegó a bodega (3/3).
 - **Clientes (con el OK del dueño en la sesión):** 184 guías enviadas por WhatsApp en partes de 35, 0 fallidas y 0 sin pareja. Panel conciliado. La de Dosquebradas …5315 se mandó por Instagram (imagen y texto) y se sacó de la cola con `/marcar-despachado`, sin escribirle por WhatsApp.
+- **Lote 4 (14:45): 1 guía** Inter 240069123096 (`MAN-2026-1221-F26097`): Bogotá …1232, 2 cajas de radios por $169.000, a la oficina Inter **Candelaria, Calle 8 # 9-44** (cerca del Congreso, como pidió el cliente). Se le avisó y le llegó la guía. Total del día: 186 guías.
+- **Limpieza del panel (21-dic tarde, orden del dueño):** anulados por 3 días sin dato Popayán …1560, Bogotá …8886, La Unión …4818, Palmira …4373, Quibdó …7008 y Cáceres …2797. También Medellín …8621 (lo dejó para después).
+- **Medellín …2560:** registrado de nuevo con 6 impermeables a $320.000 y el de $148.000 quedó anulado. Sigue en REVISAR: falta su sí al precio nuevo (NO emitir sin ese sí).
+- **Sin ventana de 24 h (no se les puede escribir por el bot):** Medellín …5712 (ANTICIPADO $117.000, falta la dirección, nunca se anula), Yalí …0778, Corozal …4533, Funza …8887, Bogotá …0417 y Medellín …2560. Bogotá …5954 sigue frenado hasta enero.
 - **99 Envíos (21-dic):** saldo disponible para retiro $18.194.474 y cashback $87.006. Faltan unos $23.400.000 de recaudo COD de las guías de hoy.
 - **No salieron:**
   - Medellín …8847 (2 Q58, revisa antes de pagar): Inter rechazó el domicilio. El cliente eligió la oficina principal Inter y SALIÓ: guía 240069109527, PLUS, manifiesto `MAN-2026-1221-FB1BD1` cerrado, PDF a bodega 3/3. Total del día: 175 guías.
