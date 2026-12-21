@@ -354,11 +354,43 @@
     }
   },
   {
+    "video": "renders/serie_parce01_cap1.mp4",
+    "caption": "renders/serie_parce01_cap1_caption.txt",
+    "estado": "aprobado",
+    "nota": "Reel 60 · serie El Parce cap. 1 · franja lun 21 18:30 · SIN producto",
+    "version": "serie",
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
+  },
+  {
+    "video": "renders/serie_rigo01_cap1.mp4",
+    "caption": "renders/serie_rigo01_cap1_caption.txt",
+    "estado": "aprobado",
+    "nota": "Reel 61 · serie Don Rigo cap. 1 · franja lun 21 20:45 · CON producto",
+    "version": "serie",
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
+  },
+  {
     "video": "renders/reel57_moto_400kmh.mp4",
     "caption": "renders/reel57_moto_400kmh_caption.txt",
     "estado": "aprobado",
     "aprobado_por": "dueño 2026-12-17 (parrilla 48–59, estilo caricatura)",
     "version": "caricatura"
+  },
+  {
+    "video": "renders/serie_parce02_parrillera.mp4",
+    "caption": "renders/serie_parce02_parrillera_caption.txt",
+    "estado": "aprobado",
+    "nota": "Reel 63 · serie El Parce cap. 2 (V10) · franja mar 22 18:30 · CON producto",
+    "version": "serie",
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
+  },
+  {
+    "video": "renders/serie_rigo02_cap2.mp4",
+    "caption": "renders/serie_rigo02_cap2_caption.txt",
+    "estado": "aprobado",
+    "nota": "Reel 64 · serie Don Rigo cap. 2 (calentar la moto → impermeable) · franja mar 22 20:45 · SIN producto",
+    "version": "serie",
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
   },
   {
     "video": "renders/reel58_aguacero_carretera.mp4",
@@ -368,6 +400,22 @@
     "version": "caricatura"
   },
   {
+    "video": "renders/serie_parce03_cap3.mp4",
+    "caption": "renders/serie_parce03_cap3_caption.txt",
+    "estado": "aprobado",
+    "nota": "Reel 67 · serie El Parce cap. 3 (páramo → impermeable) · franja mié 23 18:30 · SIN producto",
+    "version": "serie",
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
+  },
+  {
+    "video": "renders/serie_rigo03_ninodios.mp4",
+    "caption": "renders/serie_rigo03_ninodios_caption.txt",
+    "estado": "aprobado",
+    "nota": "Reel 66 · serie Don Rigo cap. 3 (carta al Niño Dios → V10) · franja mié 23 20:45 · CON producto",
+    "version": "serie",
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
+  },
+  {
     "video": "renders/reel59_parquear_en_loma.mp4",
     "caption": "renders/reel59_parquear_en_loma_caption.txt",
     "estado": "aprobado",
@@ -375,122 +423,91 @@
     "version": "caricatura"
   },
   {
-    "video": "renders/serie_parce01_cap1.mp4",
-    "caption": "renders/serie_parce01_cap1_caption.txt",
-    "estado": "pendiente",
-    "nota": "Reel 60 · serie El Parce cap. 1 · franja mar 22 18:30 · SIN producto",
-    "version": "serie"
-  },
-  {
-    "video": "renders/serie_rigo01_cap1.mp4",
-    "caption": "renders/serie_rigo01_cap1_caption.txt",
-    "estado": "pendiente",
-    "nota": "Reel 61 · serie Don Rigo cap. 1 · franja mar 22 20:45 · CON producto",
-    "version": "serie"
-  },
-  {
-    "video": "renders/reel62_buzo_algodon_paramo.mp4",
-    "caption": "renders/reel62_buzo_algodon_paramo_caption.txt",
-    "estado": "pendiente",
-    "nota": "Reel 62 · sin personaje · franja mié 23 6:30 · SIN producto",
-    "version": "caricatura"
-  },
-  {
-    "video": "renders/serie_parce02_parrillera.mp4",
-    "caption": "renders/serie_parce02_parrillera_caption.txt",
-    "estado": "pendiente",
-    "nota": "Reel 63 · serie El Parce cap. 2 (V10) · franja mié 23 18:30 · CON producto",
-    "version": "serie"
-  },
-  {
-    "video": "renders/serie_rigo02_cap2.mp4",
-    "caption": "renders/serie_rigo02_cap2_caption.txt",
-    "estado": "pendiente",
-    "nota": "Reel 64 · serie Don Rigo cap. 2 (calentar la moto → impermeable) · franja mié 23 20:45 · SIN producto",
-    "version": "serie"
+    "video": "renders/serie_parce04_cap4.mp4",
+    "caption": "renders/serie_parce04_cap4_caption.txt",
+    "estado": "aprobado",
+    "nota": "Reel 69 · serie El Parce cap. 4 (el retén) · franja jue 24 18:30 · SIN producto",
+    "version": "serie",
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
   },
   {
     "video": "renders/reel65_tanque_hasta_arriba.mp4",
     "caption": "renders/reel65_tanque_hasta_arriba_caption.txt",
     "estado": "pendiente",
-    "nota": "Reel 65 · sin personaje (tanquear hasta el pico) · franja jue 24 6:30 · SIN producto",
-    "version": "caricatura"
+    "nota": "Reel 65 · sin personaje (tanquear hasta el pico) · franja jue 24 20:45 · SIN producto",
+    "version": "caricatura",
+    "rehacer": "dueño 2026-12-21: rehacer con El Parce y Don Rigo y cambiar \"bombero\" por algo más colombiano"
   },
   {
-    "video": "renders/serie_rigo03_ninodios.mp4",
-    "caption": "renders/serie_rigo03_ninodios_caption.txt",
-    "estado": "pendiente",
-    "nota": "Reel 66 · serie Don Rigo cap. 3 (carta al Niño Dios → V10) · franja jue 24 18:30 · CON producto",
-    "version": "serie"
-  },
-  {
-    "video": "renders/serie_parce03_cap3.mp4",
-    "caption": "renders/serie_parce03_cap3_caption.txt",
-    "estado": "pendiente",
-    "nota": "Reel 67 · serie El Parce cap. 3 (páramo → impermeable) · franja jue 24 20:45 · SIN producto",
-    "version": "serie"
-  },
-  {
-    "video": "renders/reel68_pie_en_el_freno.mp4",
-    "caption": "renders/reel68_pie_en_el_freno_caption.txt",
-    "estado": "pendiente",
-    "nota": "Reel 68 · sin personaje (pie descansando en el freno de atrás) · franja vie 25 6:30 · SIN producto",
-    "version": "caricatura"
-  },
-  {
-    "video": "renders/serie_parce04_cap4.mp4",
-    "caption": "renders/serie_parce04_cap4_caption.txt",
-    "estado": "pendiente",
-    "nota": "Reel 69 · serie El Parce cap. 4 (el retén) · franja vie 25 18:30 · SIN producto",
-    "version": "serie"
-  },
-  {
-    "video": "renders/reel70_wd40_cadena.mp4",
-    "caption": "renders/reel70_wd40_cadena_caption.txt",
-    "estado": "pendiente",
-    "nota": "Reel 70 · sin personaje (WD-40 en la cadena) · franja vie 25 20:45 · SIN producto",
-    "version": "caricatura"
-  },
-  {
-    "video": "renders/reel71_policia_acostado.mp4",
-    "caption": "renders/reel71_policia_acostado_caption.txt",
-    "estado": "pendiente",
-    "nota": "Reel 71 · sin personaje (frenar encima del policía acostado) · franja sáb 26 6:30 · SIN producto",
-    "version": "caricatura"
+    "video": "renders/reel62_buzo_algodon_paramo.mp4",
+    "caption": "renders/reel62_buzo_algodon_paramo_caption.txt",
+    "estado": "aprobado",
+    "nota": "Reel 62 · sin personaje · franja vie 25 6:30 · SIN producto",
+    "version": "caricatura",
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
   },
   {
     "video": "renders/serie_rigo04_runrun.mp4",
     "caption": "renders/serie_rigo04_runrun_caption.txt",
-    "estado": "pendiente",
-    "nota": "Reel 72 · serie Don Rigo cap. 4 (el run run) · franja sáb 26 18:30 · SIN producto",
-    "version": "serie"
+    "estado": "aprobado",
+    "nota": "Reel 72 · serie Don Rigo cap. 4 (el run run) · franja vie 25 18:30 · SIN producto",
+    "version": "serie",
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
   },
   {
     "video": "renders/serie_parce05_cap5.mp4",
     "caption": "renders/serie_parce05_cap5_caption.txt",
-    "estado": "pendiente",
-    "nota": "Reel 73 · serie El Parce cap. 5 (el aguacero que nadie esperaba → impermeable) · franja sáb 26 20:45 · CON producto",
-    "version": "serie"
+    "estado": "aprobado",
+    "nota": "Reel 73 · serie El Parce cap. 5 (el aguacero que nadie esperaba → impermeable) · franja vie 25 20:45 · CON producto",
+    "version": "serie",
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
   },
   {
-    "video": "renders/reel74_direccional_prendida.mp4",
-    "caption": "renders/reel74_direccional_prendida_caption.txt",
-    "estado": "pendiente",
-    "nota": "Reel 74 · sin personaje (direccional prendida) · franja dom 27 6:30 · SIN producto",
-    "version": "caricatura"
+    "video": "renders/reel68_pie_en_el_freno.mp4",
+    "caption": "renders/reel68_pie_en_el_freno_caption.txt",
+    "estado": "aprobado",
+    "nota": "Reel 68 · sin personaje (pie descansando en el freno de atrás) · franja sáb 26 6:30 · SIN producto",
+    "version": "caricatura",
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
   },
   {
     "video": "renders/reel75_casco_en_el_espejo.mp4",
     "caption": "renders/reel75_casco_en_el_espejo_caption.txt",
     "estado": "pendiente",
-    "nota": "Reel 75 · sin personaje (casco colgado del espejo) · franja dom 27 18:30 · SIN producto",
-    "version": "caricatura"
+    "nota": "Reel 75 · sin personaje (casco colgado del espejo) · franja sáb 26 18:30 · SIN producto",
+    "version": "caricatura",
+    "rehacer": "dueño 2026-12-21: rehacer con El Parce y Don Rigo"
   },
   {
     "video": "renders/serie_rigo05_cap5.mp4",
     "caption": "renders/serie_rigo05_cap5_caption.txt",
-    "estado": "pendiente",
-    "nota": "Reel 76 · serie Don Rigo cap. 5 (revisión antes del viaje → impermeable) · franja dom 27 20:45 · CON producto",
-    "version": "serie"
+    "estado": "aprobado",
+    "nota": "Reel 76 · serie Don Rigo cap. 5 (revisión antes del viaje → impermeable) · franja sáb 26 20:45 · CON producto",
+    "version": "serie",
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
+  },
+  {
+    "video": "renders/reel70_wd40_cadena.mp4",
+    "caption": "renders/reel70_wd40_cadena_caption.txt",
+    "estado": "aprobado",
+    "nota": "Reel 70 · sin personaje (WD-40 en la cadena) · franja dom 27 6:30 · SIN producto",
+    "version": "caricatura",
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
+  },
+  {
+    "video": "renders/reel71_policia_acostado.mp4",
+    "caption": "renders/reel71_policia_acostado_caption.txt",
+    "estado": "aprobado",
+    "nota": "Reel 71 · sin personaje (frenar encima del policía acostado) · franja dom 27 18:30 · SIN producto",
+    "version": "caricatura",
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
+  },
+  {
+    "video": "renders/reel74_direccional_prendida.mp4",
+    "caption": "renders/reel74_direccional_prendida_caption.txt",
+    "estado": "aprobado",
+    "nota": "Reel 74 · sin personaje (direccional prendida) · franja dom 27 20:45 · SIN producto",
+    "version": "caricatura",
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
   }
 ]
