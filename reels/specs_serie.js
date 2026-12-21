@@ -64,3 +64,7 @@ module.exports = OUT;
   module.exports.t_parce01img = { ...b, slug: "serie_parce01_img", audioFrom: "serie_parce01_bolsa",
     scenes: b.scenes.map((sc, i) => ({ ...sc, shot: sc.shot.replace(/^p_/, "pi_"), ...(i ? {} : { img: "img_gemini/serie/fondo_autopista.jpg" }) })) }; // img: obliga a precargar las imágenes
 }
+// Prueba de movimiento (21-dic): código pulido vs. Gemini por partes, misma voz (renders/serie_demo_mov.mp3, ya cortada).
+module.exports.t_demo_mov = { html: "escena_toon.html", previews: "auto", merge: [], maxExtra: 20, slug: "serie_demo_mov", tempo: 1, texto: "Yo soy el Parce, mensajero, Yo soy el Parce, mensajero,", hl: ["Parce,"],
+  cover: { title: ["PRUEBA DE", "MOVIMIENTO"], scene: 0, at: 0.5 },
+  scenes: [{ shot: "dm_codigo", img: "img_gemini/serie/fondo_autopista.jpg", sfx: [["whoosh", 0, 0.4]] }, { cue: "Yo#2", shot: "dm_gemini", tr: "zoom", sfx: [["pop", 0.05, 0.5]] }] };
