@@ -1,7 +1,19 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-21 (tarde, COT)
+**Última actualización:** 2026-12-21 (12:40 COT, despacho)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
+
+## Despacho 21-dic (2026-12-21 12:40, Claude Code)
+- **173 guías emitidas** por la API B2B, todas con el candado de destino (`fallas: 0`) y sin duplicados (se cruzó `GET /shipments` de hoy: 171 + 2 reintentos = todas registradas). Coordinadora 93 (`MAN-2026-1221-D737A7`), Interrapidísimo 73 (`MAN-2026-1221-EBA4F2`) y Envía 7 (`MAN-2026-1221-F79B38`). Las 173 quedaron empacadas y los 3 manifiestos cerrados por la API (se borró un manifiesto Inter repetido, DELETE 204). Seguro: PLUS 86, BASIC 79 y NONE 8. Recaudo COD $21.920.800.
+- **Anticipados (NONE, sin recaudo, "NO cobrar"), 8:** Medellín El Poblado …2033, Bogotá Portal de la Fontana …6535, Dosquebradas …5315 (la guía va por Instagram), La Unión Valle …3690, Cali …8623, Suba …6826, Medellín …9588 (oficina Inter) y Cali …3375.
+- **Revisa antes de pagar → solo Interrapidísimo (11):** el bot se lo promete a muchos clientes ("va por Interrapidísimo, podés abrir el paquete"). Se detectó en los chats: Caucasia …5725, Itagüí …3269, Pereira …4171, Pereira …7071, Medellín …0196, Medellín La Pradera …3876, Madrid …1858, Uribia, Buenaventura …1787, Orito y Medellín …8847.
+- **Cambios de transportadora:** Mitú …8057 salió por Coordinadora (PLUS), porque Inter no tiene contraentrega en Mitú. Medellín …5930 salió por Coordinadora (la cotización de Coordinadora se cayó una vez e Inter lo rechazó por zona de difícil acceso).
+- **Impresión:** el PDF de 84 hojas (guías en Carta con el producto en franja + 3 manifiestos) salió por send-doc a los 3 números (3/3 ok, por plantilla).
+- **Clientes: guías NO enviadas todavía y panel sin conciliar** (falta el OK del dueño).
+- **No salieron:**
+  - Medellín …8847 (2 Q58, revisa antes de pagar): Inter rechaza el domicilio por zona de difícil acceso. Chats le ofrece la oficina Inter o Coordinadora sin revisar.
+  - Holds por el chat: Bogotá …5954 (enero), Yalí …0778 (dirección), Cajicá …2509 (canceló el 20-dic; sigue en LISTO, falta anularlo), Medellín …8621 (lo dejó para después) y Bogotá …1232 (oficina sin definir).
+  - Siguen en REVISAR: Popayán …1560, …8886, La Unión …4818, Palmira …4373, Medellín …5712 (anticipado sin dirección), Quibdó …7008, Cáceres, Corozal …4533, Funza, Medellín …2560, Bogotá …0417 y Bogotá …8681 (anticipado sin verificar).
 
 ## Reel 56 publicado doble (2026-12-21 mañana, Claude Code)
 - Salió en la franja de las 6:30 desde el Mac (11:30Z: IG `DhNYAehB3SA`, FB `2116438032389206`) y desde GitHub (11:33Z: IG `DhNYTNQN-q2`, FB `1146794454852167`). Borrar uno lo decide Santiago; no se ha borrado nada.
