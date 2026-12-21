@@ -158,14 +158,14 @@ module.exports = {
     ],
   },
   buzo: {
-    hl: ["algodón?", "tiritando.", "atraviesa", "llovizna,", "empapa", "seca.", "peor", "viento", "tiesas", "tarde.", "truco:", "impermeable", "Corta", "aguacero", "Mándaselo", "viajar"],
+    hl: ["algodón?", "tiritando.", "atraviesa", "llovizna,", "empapa", "seca.", "peor", "viento", "tiesas", "tarde.", "truco:", "capas,", "viento,", "guantes.", "Mándaselo", "viajar"],
     cover: { title: ["¿Buzo de algodón", "A LAS 4 A.M.?"], scene: 0, at: 1.6 },
     scenes: [
       { shot: "r62_gancho", sfx: [["viento", 0, 0.5], ["pop", "algodón?", 0.45], ["glitch", "tiritando.", 0.4]] },
       { cue: "El", shot: "r62_tela", tr: "zoom", sfx: [["whoosh", 0, 0.45], ["whoosh3", "atraviesa", 0.4]] },
       { cue: "Y", shot: "r62_llovizna", tr: "barrido", sfx: [["lluvia", "llovizna,", 0.35], ["gota", "empapa", 0.5], ["buzz", "seca.", 0.35]] },
       { cue: "Pero", shot: "r62_giro", tr: "glitch", sfx: [["riser", 0, 0.45], ["boom", "peor", 0.4], ["skid", "tarde.", 0.4]] },
-      { cue: "truco:", shot: "r62_truco", tr: "giro", sfx: [["pop", "truco:", 0.45], ["whoosh", "impermeable", 0.4], ["ding", "Corta", 0.45], ["whoosh3", "aguacero", 0.4]] },
+      { cue: "truco:", shot: "r62_truco", tr: "giro", sfx: [["pop", "truco:", 0.45], ["pop2", "capas,", 0.4], ["whoosh", "encima", 0.4], ["ding", "guantes.", 0.45]] },
       { cue: "Mándaselo", shot: "r62_cta", tr: "zoom", sfx: [["ding", 0, 0.45]] },
     ],
   },

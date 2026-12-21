@@ -78,12 +78,13 @@ SH.r62_giro = (t, lt, sc) => {
 // 5 · el truco: impermeable por encima de la chaqueta; el viento rebota. Luego tarjeta para el clip REAL (se monta en post)
 window.R62_REAL = { x: 250, y: 520, w: 580, h: 1030 };
 SH.r62_truco = (t, lt, sc) => {
-  const ki = easeInOut(tk("impermeable", sc, lt, -0.2, 0.7)), kc = tk("aguacero", sc, lt, -0.6, 0.45);
+  const ki = easeInOut(tk("encima", sc, lt, -0.2, 0.7)), kc = 0;
   paramo(t, { dawn: 0.75, dist: t * 0.5 }); motero(560, 1720, 1.25, t, { imp: ki > 0.5 }); aliento(770, 1020, t, 0.6 * (1 - ki));
   if (ki > 0 && ki < 1) for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 + t * 5; circ(520 + Math.cos(a) * 360, 1150 + Math.sin(a) * 210, 10, "#ffd23f"); }
   viento(t, 900, 1300, 1, ki > 0.5 ? { stop: 760 } : {});
-  tag(540, 640, "✅ Impermeable ENCIMA de la chaqueta", tk("encima", sc, lt, -0.2, 0.35) * (1 - kc), { size: 44, bg: "#2fbf71", col: "#fff" });
-  tag(540, 760, "🛡️ Corta el viento", tk("Corta", sc, lt, -0.2, 0.35) * (1 - kc), { size: 50, bg: "#fff" });
+  tag(540, 640, "🧅 Vístete por CAPAS", tk("capas,", sc, lt, -0.2, 0.35), { size: 52, bg: "#ffd23f" });
+  tag(540, 760, "🛡️ Encima, algo que CORTE EL VIENTO", tk("encima", sc, lt, -0.2, 0.35), { size: 44, bg: "#2fbf71", col: "#fff" });
+  tag(540, 880, "🧤 Y guantes", tk("guantes.", sc, lt, -0.2, 0.35), { size: 50, bg: "#fff" });
   if (kc > 0) { // la cámara entra a una tarjeta: el clip real del impermeable BikerPro (se monta en post dentro de R62_REAL)
     const R = R62_REAL, e = easeOut(kc); ctx.fillStyle = `rgba(14,16,24,${0.75 * e})`; ctx.fillRect(0, 0, W, H);
     ctx.save(); ctx.translate(R.x + R.w / 2, R.y + R.h / 2); ctx.scale(lerp(0.3, 1, e), lerp(0.3, 1, e)); ctx.rotate((1 - e) * -0.2);

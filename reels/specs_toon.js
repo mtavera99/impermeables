@@ -94,7 +94,7 @@ const TXT = {
     "¿Vas a salir a carretera de madrugada con un buzo de algodón? Vas a llegar tiritando. " +
     "El viento atraviesa el algodón como si nada. Y si en el páramo te cae una llovizna, el buzo se empapa y ya no se seca. " +
     "Pero espera, que lo peor no es el frío. Es el viento que se te mete: llegas con las manos tiesas y frenas más tarde. " +
-    "El truco: un impermeable encima de la chaqueta. Corta el viento y te salva del aguacero que nadie esperaba. " +
+    "El truco: vístete por capas, ponte encima algo que te corte el viento, y lleva guantes. " +
     "Mándaselo al que va a viajar este diciembre.",
 };
 const META = [

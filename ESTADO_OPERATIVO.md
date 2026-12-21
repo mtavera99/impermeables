@@ -12,6 +12,8 @@
   - 62: buzo de algodón en el páramo (`reel62_buzo_algodon_paramo.mp4`, sin muñeco), miércoles 23 a las 6:30.
 - **63: El Parce cap. 2, "La parrillera"** (`serie_parce02_parrillera.mp4`), miércoles 23 a las 18:30, también "pendiente". Es el primer diálogo con 3 voces, armado con `reels/armar_dialogo.js`. La novia es un personaje nuevo (`parceraPro`) y se muestra la foto real del V10 en el casco.
 - **Cubierto hasta el jueves 24 (21-dic mañana), todos "pendiente":** 64 Don Rigo cap. 2 (calentar la moto), 65 tanquear hasta el pico (sin muñeco), 66 Don Rigo cap. 3 (carta al Niño Dios, V10 de regalo) y 67 El Parce cap. 3 (páramo). Detalle en `reels/parrillas/parrilla_2026-12-22_serie.md`. Falta el viernes 25 y el sábado 26.
+- **Solo 1 de 3 vende (regla de Santiago, 21-dic):** los otros 2 Reels del día son puro valor, sin clip REAL ni venta en el video o el caption. Ya se ajustó la cola: venden 61, 63 y 66; 60, 62, 64, 65 y 67 quedaron sin producto (62 y 64 con la voz rehecha).
+- **Reel 67 rehecho (pedido de Santiago, 21-dic):** bolsa dibujada como prenda puesta, novia más femenina (melena, aretes, labios, corazón en el casco) y tomas distintas al cap. 2. Pendiente: que elija la voz de la novia (muestra `renders/voces_novia.mp4`) y si se cambia "bombero" por "el de la bomba" en el 65.
 - **Al aprobar:** cambiar `estado` a `aprobado`, correr `bash reels/subir_media_cola.sh` y hacer push de la cola.
 
 ## Reels: horario de prueba y personajes (2026-12-21 00:30, Claude Code)

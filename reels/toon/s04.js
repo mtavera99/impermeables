@@ -78,23 +78,15 @@ SH.r2_frio = (t, lt, sc) => { // el Parce tiritando con el vaho: "¿Y el frío q
   for (let i = 0; i < 4; i++) { const p = (t * 0.9 + i / 4) % 1; ctx.fillStyle = `rgba(255,255,255,${0.6 * (1 - p)})`; ctx.beginPath(); ctx.arc(600 - p * 160, 1000 - p * 80, 30 + p * 60, 0, Math.PI * 2); ctx.fill(); }
   tag(540, 640, "🥶 ¿Y el frío qué, pues?", clamp(lt / 0.3), { size: 56, bg: "#5fb4ff", col: "#fff" });
 };
-SH.r2_cel = (t, lt, sc) => { // Don Rigo saca el celular y le muestra el impermeable real (el clip va dentro de la pantalla)
-  const kc = tk("impermeable", sc, lt, -0.45, 0.4), kv = tk("viento", sc, lt, -0.2, 0.35), kr = clamp(lt / 0.5);
-  madrugada(t); ctx.fillStyle = "rgba(20,24,36,0.4)"; ctx.fillRect(0, 0, W, H);
-  if (kc <= 0) { rigoPro(540, 1960, 0.86, t, { mood: "serio", armL: "senala", look: [0, 0] }); tag(540, 640, "🧠 El frío se lo quita USTED", kr, { size: 52, bg: "#ffd23f" }); return; }
-  // el celular sube desde abajo, sostenido por la mano de Don Rigo
-  const e = easeOut(kc), P = CEL_RIGO, oy = (1 - e) * 1200;
-  ctx.save(); ctx.translate(0, oy);
-  ctx.fillStyle = "rgba(0,0,0,0.35)"; rr(P.x - 26, P.y - 50, P.w + 60, P.h + 120, 60); ctx.fill();
-  ctx.fillStyle = OUT; rr(P.x - 34, P.y - 64, P.w + 68, P.h + 128, 64); ctx.fill(); ctx.fillStyle = "#2b2f38"; rr(P.x - 26, P.y - 56, P.w + 52, P.h + 112, 58); ctx.fill();
-  ctx.fillStyle = "#0e1118"; ctx.fillRect(P.x, P.y, P.w, P.h); ctx.fillStyle = "#11141b"; rr(P.x + P.w / 2 - 60, P.y - 40, 120, 22, 11); ctx.fill(); // cámara
-  // mano de Don Rigo (piel clara, dedos sobre el borde)
-  ctx.fillStyle = OUT; ctx.beginPath(); ctx.ellipse(P.x + P.w + 30, P.y + P.h * 0.72, 92, 150, -0.2, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#e9b48c"; ctx.beginPath(); ctx.ellipse(P.x + P.w + 30, P.y + P.h * 0.72, 82, 140, -0.2, 0, Math.PI * 2); ctx.fill();
-  { const hx = P.x + P.w + 30, hy = P.y + P.h * 0.72; ctx.fillStyle = OUT; rr(hx - 92, hy + 70, 200, 900, 40); ctx.fill(); ctx.fillStyle = "#2f5fb0"; rr(hx - 84, hy + 78, 184, 900, 34); ctx.fill(); ctx.fillStyle = "#e9b48c"; ctx.beginPath(); ctx.ellipse(hx, hy, 82, 140, -0.2, 0, Math.PI * 2); ctx.fill(); } // manga del overol pegada a la mano
-  [0, 1, 2].forEach((i) => { ctx.fillStyle = OUT; rr(P.x + P.w - 30, P.y + P.h * 0.5 + i * 78, 90, 58, 28); ctx.fill(); ctx.fillStyle = "#e9b48c"; rr(P.x + P.w - 24, P.y + P.h * 0.5 + i * 78 + 6, 80, 46, 23); ctx.fill(); });
-  ctx.restore();
-  tag(P.x + P.w / 2, P.y - 110 + oy, "• REAL · BikerPro", kc, { size: 42, bg: "#e53935", col: "#fff" });
-  tag(P.x + P.w / 2, P.y + P.h + 120 + oy, "🌬️ Corta el viento", kv, { size: 50, bg: "#ffd23f" });
+SH.r2_cel = (t, lt, sc) => { // consejo sin producto: Don Rigo le explica al Parce que el frío se lo quita él (por capas y algo que corte el viento)
+  const kc = tk("capas", sc, lt, -0.2, 0.35), ke = tk("encima", sc, lt, -0.2, 0.5), kv = tk("viento.", sc, lt, -0.2, 0.35), kr = clamp(lt / 0.5);
+  madrugada(t); ctx.fillStyle = "rgba(20,24,36,0.3)"; ctx.fillRect(0, 0, W, H);
+  rigoPro(300, 1980, 0.78, t, { mood: "serio", armL: "regana", look: [0.6, 0] });
+  const im = ke > 0.5; parcePro(790, 1990, 0.66, t, { mood: im ? "feliz" : "frio", impermeable: im, cubo: false, look: [-0.6, 0] });
+  if (ke > 0 && ke < 1) for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 + t * 5; circ(790 + Math.cos(a) * 220, 1500 + Math.sin(a) * 300, 10, "#ffd23f"); }
+  tag(540, 560, "🧠 El frío se lo quita USTED", kr, { size: 52, bg: "#ffd23f" });
+  tag(540, 680, "🧅 Abríguese por CAPAS", kc, { size: 50, bg: "#fff" });
+  tag(540, 800, "🌬️ Encima, algo que CORTE EL VIENTO", kv, { size: 44, bg: "#2fbf71", col: "#fff" });
 };
 SH.r2_cta = (t, lt, sc) => { // cierre: el Parce ya con impermeable, se va rodando suave; Don Rigo satisfecho
   const k = clamp(lt / 0.4);

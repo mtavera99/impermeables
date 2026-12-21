@@ -40,3 +40,8 @@ Fórmula que no se negocia: hábito que casi todo motero tiene + "lo estás haci
 
 Herramientas nuevas: `reels/comprimir_pausas.py` (acorta silencios largos de una voz armada) y la opción `camiseta` del Parce.
 Falta: viernes 25 (68 S2 frenar solo con el de atrás · 69 R2 "run run" · 70 P4 el retén) y sábado 26.
+
+## Regla nueva (21-dic): solo 1 de 3 vende
+Ajuste aplicado a la cola: venden **61** (Don Rigo cap. 1, mar), **63** (El Parce cap. 2, V10, mié) y **66** (Don Rigo cap. 3, V10 de regalo, jue).
+Sin producto (sin clip REAL ni venta en video o caption): 60, 62, 64, 65 y 67. En 62 y 64 el consejo ya no nombra el impermeable ("por capas y algo que corte el viento"); en 67 la novia saca un impermeable dibujado, sin marca.
+Series: El Parce no / sí / no; Don Rigo sí / no / sí. El cap. 4 del Parce (el retén) puede llevar producto.

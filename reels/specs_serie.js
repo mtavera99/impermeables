@@ -119,7 +119,7 @@ module.exports.t_rigo02 = { html: "escena_toon.html", previews: "auto", merge: [
     { quien: "parce", texto: "Es que en la mañana hay que calentarla bien, Don Rigo." },
     { quien: "rigo", texto: "¡Botando gasolina, mijo! Las motos de inyección con treinta segundos a un minuto tienen. El motor se calienta mejor andando suavecito que quieto." },
     { quien: "parce", texto: "¿Y el frío qué, pues?" },
-    { quien: "rigo", texto: "El frío se lo quita usted, no la moto: póngase un impermeable encima, que corta el viento de la madrugada. Mándeselo al que se toma el tinto mientras la moto se calienta." },
+    { quien: "rigo", texto: "El frío se lo quita usted, no la moto: abríguese por capas y póngase encima algo que le corte el viento. Mándeselo al que se toma el tinto mientras la moto se calienta." },
   ],
   hl: ["diez", "tamal!", "calentarla", "gasolina,", "inyección", "treinta", "minuto", "suavecito", "frío", "impermeable", "viento", "tinto"],
   cover: { title: ["10 MINUTOS calentando", "LA MOTO 😤"], scene: 0, at: 1.0 },

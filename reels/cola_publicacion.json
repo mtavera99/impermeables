@@ -369,56 +369,56 @@
     "video": "renders/serie_parce01_cap1.mp4",
     "caption": "renders/serie_parce01_cap1_caption.txt",
     "estado": "pendiente",
-    "nota": "Reel 60 · serie El Parce cap. 1 · franja mar 22 18:30",
+    "nota": "Reel 60 · serie El Parce cap. 1 · franja mar 22 18:30 · SIN producto",
     "version": "serie"
   },
   {
     "video": "renders/serie_rigo01_cap1.mp4",
     "caption": "renders/serie_rigo01_cap1_caption.txt",
     "estado": "pendiente",
-    "nota": "Reel 61 · serie Don Rigo cap. 1 · franja mar 22 20:45",
+    "nota": "Reel 61 · serie Don Rigo cap. 1 · franja mar 22 20:45 · CON producto",
     "version": "serie"
   },
   {
     "video": "renders/reel62_buzo_algodon_paramo.mp4",
     "caption": "renders/reel62_buzo_algodon_paramo_caption.txt",
     "estado": "pendiente",
-    "nota": "Reel 62 · sin personaje · franja mié 23 6:30",
+    "nota": "Reel 62 · sin personaje · franja mié 23 6:30 · SIN producto",
     "version": "caricatura"
   },
   {
     "video": "renders/serie_parce02_parrillera.mp4",
     "caption": "renders/serie_parce02_parrillera_caption.txt",
     "estado": "pendiente",
-    "nota": "Reel 63 · serie El Parce cap. 2 (V10) · franja mié 23 18:30",
+    "nota": "Reel 63 · serie El Parce cap. 2 (V10) · franja mié 23 18:30 · CON producto",
     "version": "serie"
   },
   {
     "video": "renders/serie_rigo02_cap2.mp4",
     "caption": "renders/serie_rigo02_cap2_caption.txt",
     "estado": "pendiente",
-    "nota": "Reel 64 · serie Don Rigo cap. 2 (calentar la moto → impermeable) · franja mié 23 20:45",
+    "nota": "Reel 64 · serie Don Rigo cap. 2 (calentar la moto → impermeable) · franja mié 23 20:45 · SIN producto",
     "version": "serie"
   },
   {
     "video": "renders/reel65_tanque_hasta_arriba.mp4",
     "caption": "renders/reel65_tanque_hasta_arriba_caption.txt",
     "estado": "pendiente",
-    "nota": "Reel 65 · sin personaje (tanquear hasta el pico) · franja jue 24 6:30",
+    "nota": "Reel 65 · sin personaje (tanquear hasta el pico) · franja jue 24 6:30 · SIN producto",
     "version": "caricatura"
   },
   {
     "video": "renders/serie_rigo03_ninodios.mp4",
     "caption": "renders/serie_rigo03_ninodios_caption.txt",
     "estado": "pendiente",
-    "nota": "Reel 66 · serie Don Rigo cap. 3 (carta al Niño Dios → V10) · franja jue 24 18:30",
+    "nota": "Reel 66 · serie Don Rigo cap. 3 (carta al Niño Dios → V10) · franja jue 24 18:30 · CON producto",
     "version": "serie"
   },
   {
     "video": "renders/serie_parce03_cap3.mp4",
     "caption": "renders/serie_parce03_cap3_caption.txt",
     "estado": "pendiente",
-    "nota": "Reel 67 · serie El Parce cap. 3 (páramo → impermeable) · franja jue 24 20:45",
+    "nota": "Reel 67 · serie El Parce cap. 3 (páramo → impermeable) · franja jue 24 20:45 · SIN producto",
     "version": "serie"
   }
 ]

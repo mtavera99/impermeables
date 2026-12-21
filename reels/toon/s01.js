@@ -103,9 +103,9 @@ SH.p_entrega = (t, lt, sc) => { // llega empapado a la puerta; el cliente sale b
   tag(330, 630, "📦 Pedido mojado", tk("pedido", sc, lt, -0.1, 0.3), { size: 46, bg: "#fff" });
 };
 SH.p_aprendi = (t, lt, sc) => { // 1,7 s de video real del impermeable (se monta en posproducción en el marco) y luego el chequeo en el Parce
-  const REAL = 1.7, kr = clamp(lt / 0.25), out = clamp((lt - REAL) / 0.3);
+  const REAL = window.SIN_PRODUCTO_P1 === false ? 1.7 : -0.3, kr = clamp(lt / 0.25), out = clamp((lt - REAL) / 0.3);
   const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#2f7fd6"); g.addColorStop(1, "#163b6e"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); rain(t, 0.5, 0.2);
-  if (out < 1) { ctx.save(); ctx.globalAlpha = 1 - out; const s = backOut(kr); ctx.translate(540, 1080); ctx.scale(s, s); ctx.fillStyle = "#fff"; rr(-372, -572, 744, 1144, 40); ctx.fill(); ctx.fillStyle = "#000"; rr(-352, -552, 704, 1104, 28); ctx.fill();
+  if (out < 1 && REAL > 0) { ctx.save(); ctx.globalAlpha = 1 - out; const s = backOut(kr); ctx.translate(540, 1080); ctx.scale(s, s); ctx.fillStyle = "#fff"; rr(-372, -572, 744, 1144, 40); ctx.fill(); ctx.fillStyle = "#000"; rr(-352, -552, 704, 1104, 28); ctx.fill();
     ctx.fillStyle = "#e53935"; rr(-150, -650, 300, 70, 35); ctx.fill(); ctx.fillStyle = "#fff"; ctx.font = `900 40px ${FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("● REAL", 0, -615); ctx.restore(); }
   if (out <= 0) return;
   ctx.save(); ctx.globalAlpha = out;

@@ -31,7 +31,8 @@ Esto aplica también a los personajes. El Parce ES el motero que comete el error
 - **Cambio visual cada 2–3 s:** plano, zoom, texto nuevo o expresión.
 - **Un solo dato por video.** Un solo error.
 - **Giro a mitad del video (~40%)** que retenga: "Y lo peor no es eso…" o "Pero espere, que hay algo peor…".
-- **Producto dentro de la historia, nunca como anuncio:** El Parce lo saca, Don Rigo lo recomienda. Máximo 4–6 s, más el clip REAL integrado: el personaje lo presenta y no se corta en seco.
+- **NO todos los videos venden (decisión de Santiago, 21-dic).** De los 3 del día, **solo 1 lleva el producto**. Los otros 2 son puro valor o entretenimiento para ganar seguidores y comunidad: la marca va presente sin ofrecer nada (El Parce con el impermeable puesto, logo pequeño, @bikerproco) y el cierre es "mándaselo a…" o "sígueme para el próximo capítulo". En las series de personajes se alterna: un capítulo con producto y uno o dos sin producto.
+- **Cuando sí hay producto, va dentro de la historia, nunca como anuncio:** El Parce lo saca, Don Rigo lo recomienda. Máximo 4–6 s, más el clip REAL integrado: el personaje lo presenta y no se corta en seco.
 - **CTA de alcance:** "Mándaselo al parcero que…". Eso son envíos por DM, lo que más pesa en Instagram. La venta ("escríbenos al WhatsApp, pagas al recibir") va en el caption o en la última línea, corta.
 - **Loop:** la última frase conecta con la primera cuando se pueda.
 - **Cifras:** solo las que sepamos ciertas. Si no estamos seguros, mejor sin número. Nunca inventar especificaciones de los productos (alcance, batería, etc.).
@@ -40,7 +41,7 @@ Esto aplica también a los personajes. El Parce ES el motero que comete el error
 ## 3. Mezcla diaria
 
 - **Mínimo 1 de 3 SIN muñeco:** el formato clásico con voz paisa y fórmula ganadora.
-- **Hasta 2 CON personaje:** historia o trama de El Parce y Don Rigo, siempre vendiendo.
+- **Hasta 2 CON personaje:** historia o trama de El Parce y Don Rigo. Solo 1 de los 3 del día vende (ver arriba).
 
 ---
 
