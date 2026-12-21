@@ -29,6 +29,7 @@ const SERIE = {
     ],
   },
   t_rigo01: {
+    voz: { perfil: "Señor colombiano de 65 años, mecánico de motos con 30 años de taller. Voz grave, ronca y gastada de señor mayor, acento colombiano del interior (paisa suave).", estilo: "como un abuelo regañón pero cariñoso que le cuenta un secreto a un muchacho. Pausado, con autoridad, con picardía. Ritmo: medio." },
     slug: "serie_rigo01_taller",
     ganchos: [
       "Treinta años de mecánico, mijo, y le voy a contar cómo lo roban en el taller.",
@@ -56,3 +57,10 @@ const SERIE = {
 const OUT = {};
 for (const [k, v] of Object.entries(SERIE)) OUT[k] = Object.assign({ html: "escena_toon.html", tempo: 1.05, previews: "auto", merge: [], maxExtra: 20 }, v);
 module.exports = OUT;
+
+// Misma historia y misma voz, con los personajes dibujados en Gemini (estilo 3, contorno grueso) y animados por código
+{
+  const b = module.exports.t_parce01;
+  module.exports.t_parce01img = { ...b, slug: "serie_parce01_img", audioFrom: "serie_parce01_bolsa",
+    scenes: b.scenes.map((sc, i) => ({ ...sc, shot: sc.shot.replace(/^p_/, "pi_"), ...(i ? {} : { img: "img_gemini/serie/fondo_autopista.jpg" }) })) }; // img: obliga a precargar las imágenes
+}

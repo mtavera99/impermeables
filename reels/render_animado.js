@@ -963,10 +963,12 @@ function alinearGuion(texto, rec, dur) {
   return { words, score: matched / Math.max(1, n), extra: m - matched };
 }
 
-let SPEC_MAX_EXTRA = 0;
+let SPEC_MAX_EXTRA = 0, SPEC_VOZ = null;
 async function generarAudioGemini(mp3Path, jsonPath, key, voice, texto, azureKey, azureRegion) {
-  const prompt = "# PERFIL\nMotociclista joven de Medellín, Colombia. Acento paisa marcado.\n" +
-    "# NOTAS DEL DIRECTOR\nEstilo: reel viral, energético, cercano, como un parcero contando un truco. Ritmo: rápido.\n" +
+  const perfil = (SPEC_VOZ && SPEC_VOZ.perfil) || "Motociclista joven de Medellín, Colombia. Acento paisa marcado.";
+  const estilo = (SPEC_VOZ && SPEC_VOZ.estilo) || "reel viral, energético, cercano, como un parcero contando un truco. Ritmo: rápido.";
+  const prompt = "# PERFIL\n" + perfil + "\n" +
+    "# NOTAS DEL DIRECTOR\nEstilo: " + estilo + "\n" +
     "Lee en voz alta EXACTAMENTE el texto de TRANSCRIPCIÓN, palabra por palabra: no agregues, quites ni cambies palabras.\n" +
     "# TRANSCRIPCIÓN\n" + texto;
   const model = readEnvKey("GEMINI_TTS_MODEL") || "gemini-3.8-flash-tts";
@@ -1114,7 +1116,7 @@ function mixAudio(videoPath, voicePath, dur, events, outPath, bed) {
 
 async function main() {
   const specFlag = (process.argv.find((a) => a.startsWith("--spec=")) || "").split("=")[1] || "q58";
-  const SPEC = SPECS[specFlag] || SPECS.q58; SPEC_MAX_EXTRA = SPEC.maxExtra || 0;
+  const SPEC = SPECS[specFlag] || SPECS.q58; SPEC_MAX_EXTRA = SPEC.maxExtra || 0; SPEC_VOZ = SPEC.voz || null;
   const voiceFlag = (process.argv.find((a) => a.startsWith("--voice=")) || "").split("=")[1] || "adam";
   const slugFlag = (process.argv.find((a) => a.startsWith("--slug=")) || "").split("=")[1];
   const slug = slugFlag || SPEC.slug;
