@@ -100,7 +100,10 @@ const RE_VIA = new RegExp(
     "troncal|peatonal|pasaje|manzana|lote|kilometros?|bloque|torre|apartamento|apto|interior|av|avda)\\b" +
     "|\\b(?:cll?e?|cra|crr?a?|carrara|kra|krr?|karr|kr|mz(?:na)?|lt|ave?|ak|ac|dg|diag|tvs?|transv|km|cs|c)" +
     // 15-dic: "Cra. 61", "Mz-12", "Tvs 69A": el punto o el guion también separan.
-    "\\.?\\s*-?\\s*#?\\s*\\d"
+    "\\.?\\s*-?\\s*#?\\s*\\d" +
+    // 21-dic: "Mz C casa 18" (Meta): la manzana abreviada con letra también ubica,
+    // igual que "manzana B casa 12". Sin esto quedaba como "solo barrio".
+    "|\\bmz(?:na)?\\.?\\s*-?\\s*[a-z]\\b"
 );
 const RE_NUMERO = /(#|n°|nro\.?|numero|no\.?\s*\d|\d+\s*-\s*\d+|\d{1,4})/;
 

@@ -31,7 +31,7 @@ for (const x of ["CC Plaza Central, Puente Aranda", "Toberín", "Zona norte, bar
 for (const x of ["Calle 46 # 51A-26, San Andresito Principal, local 416A", "Cc plaza central local 2-45",
   "Centro Comercial Santa Lucía, sótano 1, local Prontowash", "AV COLON 28-50", "Cra. 61 # 37a 43", "Mz-12 Cs-6 barrio Málaga",
   "Tvs 69A #3232", "Crra 12 # 10-44", "C29 #26A-31", "Barrio Casique manzana B casa 12", "Km 27 vía Barbosa",
-  "Calle 2 #1041", "Mz 28 casa 6, barrio Villa Flor 2", "Carrera 4 5-50", "Oficina Interrapidísimo",
+  "Calle 2 #1041", "Mz 28 casa 6, barrio Villa Flor 2", "Mz C casa 18 Villa Ejemplo", "MZ. B CASA 4", "Carrera 4 5-50", "Oficina Interrapidísimo",
   "Honterrapidicimo de ginebra valle"])
   chequear(`"${x}" sí alcanza`, direccion.revisar(x).despachable, JSON.stringify(direccion.revisar(x)));
 
