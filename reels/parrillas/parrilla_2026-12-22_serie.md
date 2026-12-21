@@ -29,3 +29,14 @@ Fórmula que no se negocia: hábito que casi todo motero tiene + "lo estás haci
 - **62 · S7 buzo de algodón** (`reel62_buzo_algodon_paramo.mp4`, 24 s): listo, con el clip real del impermeable en la tarjeta "ASÍ SE VE DE VERDAD". En cola como "pendiente".
 - **63 · P2 El Parce cap. 2 "La parrillera"** (`serie_parce02_parrillera.mp4`, 34 s): primer capítulo con diálogo de 3 voces (Parce = Puck, novia = Kore, Don Rigo = Algieba), armado con `node reels/armar_dialogo.js --spec=t_parce02`. Personaje nuevo: la novia (`parceraPro`, misma base del Parce). Foto real del V10 puesto en el casco cuando Don Rigo dice "intercomunicador". Escenas en `toon/s03.js`.
 - En los diálogos, cada muñeco mueve la boca solo con sus palabras (`quien` en las palabras).
+
+## Producción (21-dic mañana): cubierto hasta el jueves 24
+| Franja | Reel | Archivo |
+|---|---|---|
+| mié 23, 20:45 | 64 · Don Rigo cap. 2 "La moto no es un tamal" (diálogo con el Parce; impermeable real en el celular de Don Rigo) | `serie_rigo02_cap2.mp4` (30 s) |
+| jue 24, 6:30 | 65 · sin muñeco: tanquear hasta el pico (tanque en corte en la bomba) | `reel65_tanque_hasta_arriba.mp4` (25 s) |
+| jue 24, 18:30 | 66 · Don Rigo cap. 3 "La carta al Niño Dios" (foto real del combo V10 con moño) | `serie_rigo03_ninodios.mp4` (31 s) |
+| jue 24, 20:45 | 67 · El Parce cap. 3 "El páramo a las 4 a. m." (la novia saca el impermeable real; callback de la bolsa) | `serie_parce03_cap3.mp4` (24,5 s) |
+
+Herramientas nuevas: `reels/comprimir_pausas.py` (acorta silencios largos de una voz armada) y la opción `camiseta` del Parce.
+Falta: viernes 25 (68 S2 frenar solo con el de atrás · 69 R2 "run run" · 70 P4 el retén) y sábado 26.

@@ -145,6 +145,18 @@ module.exports = {
       { cue: "Y#2", shot: "orienta", tr: "barrido", sfx: [["whoosh", "adelante", 0.45], ["ding", "arriba.", 0.4], ["pop", "Mándaselo", 0.45]] },
     ],
   },
+  tanque: {
+    hl: ["rebose?", "plata.", "expande", "calor", "tapa,", "espacio:", "respiradero,", "pintura", "huele", "peor:", "plata", "pagaste.", "truco:", "corta", "pistola", "apretando.", "Mándaselo", "¡hasta", "arriba!"],
+    cover: { title: ["¿Llenas la moto", "HASTA QUE SE REBOSA?"], scene: 0, at: 1.2 },
+    scenes: [
+      { shot: "r65_gancho", sfx: [["boom", 0.05, 0.45], ["gota", 0.6, 0.5], ["cash", "plata.", 0.45]] },
+      { cue: "gasolina", shot: "r65_expande", tr: "zoom", sfx: [["sube", "calor", 0.4], ["buzz", "espacio:", 0.35]] },
+      { cue: "sale", shot: "r65_rebose", tr: "barrido", sfx: [["gota", "respiradero,", 0.55], ["pop", "pintura", 0.45], ["glitch", "huele", 0.35]] },
+      { cue: "Y#2", shot: "r65_giro", tr: "glitch", sfx: [["riser", 0, 0.4], ["boom", "peor:", 0.45], ["cash", "plata", 0.45]] },
+      { cue: "El", shot: "r65_truco", tr: "giro", sfx: [["pop", "truco:", 0.45], ["click", "corta", 0.7], ["ding", "corta", 0.4]] },
+      { cue: "Mándaselo", shot: "r65_cta", tr: "zoom", sfx: [["ding", 0, 0.45]] },
+    ],
+  },
   buzo: {
     hl: ["algodón?", "tiritando.", "atraviesa", "llovizna,", "empapa", "seca.", "peor", "viento", "tiesas", "tarde.", "truco:", "impermeable", "Corta", "aguacero", "Mándaselo", "viajar"],
     cover: { title: ["¿Buzo de algodón", "A LAS 4 A.M.?"], scene: 0, at: 1.6 },

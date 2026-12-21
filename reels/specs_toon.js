@@ -83,6 +83,13 @@ const TXT = {
     "El truco: déjala con un cambio metido, en primera. Así el motor la frena y no se rueda. " +
     "Y si puedes, parquéala con la llanta de adelante hacia arriba. " +
     "Mándaselo al que vive en una loma.",
+  tanque:
+    "¿Le pides al bombero que te llene la moto hasta que se rebose? Estás botando plata. " +
+    "La gasolina se expande con el calor del sol y del motor. Si la llenas hasta la tapa, no le queda espacio: " +
+    "se sale por el respiradero, te mancha la pintura del tanque y te huele a gasolina todo el día. " +
+    "Y lo peor: lo que se rebosa es plata que ya pagaste. " +
+    "El truco: llena hasta donde corta la pistola la primera vez, y no sigas apretando. " +
+    "Mándaselo al que le dice al bombero: ¡hasta arriba!",
   buzo:
     "¿Vas a salir a carretera de madrugada con un buzo de algodón? Vas a llegar tiritando. " +
     "El viento atraviesa el algodón como si nada. Y si en el páramo te cae una llovizna, el buzo se empapa y ya no se seca. " +
@@ -104,6 +111,7 @@ const META = [
   ["aguacero", "reel58_aguacero_carretera", ["Aguacero en carretera:", "NO TE PARES AQUÍ"]],
   ["loma", "reel59_parquear_en_loma", ["Parquear en una loma:", "EL TRUCO"]],
   ["buzo", "reel62_buzo_algodon_paramo", ["¿Buzo de algodón", "A LAS 4 A.M.?"]],
+  ["tanque", "reel65_tanque_hasta_arriba", ["¿Llenas la moto", "HASTA QUE SE REBOSA?"]],
 ];
 let SCN = {};
 try { SCN = require("./escenas_toon.js"); } catch (e) { SCN = {}; }

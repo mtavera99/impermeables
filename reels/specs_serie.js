@@ -112,3 +112,59 @@ module.exports.t_parce02 = { html: "escena_toon.html", previews: "auto", merge: 
     { cue: "Mijo,", shot: "c2_rigo", tr: "giro", sfx: [["boom", 0, 0.4], ["pop", "intercomunicador", 0.5], ["ding", "adivinar.", 0.4]] },
     { cue: "Ahora", shot: "c2_final", tr: "zoom", sfx: [["ding", "normalito,", 0.45], ["pop", "Mándeselo", 0.45], ["whoosh2", "sígame,", 0.4], ["riser", "capítulo", 0.35]] },
   ] };
+// Reel 64 · R3 Don Rigo y el calentamiento (tema del Reel 32, 600k): diálogo Rigo + Parce → impermeable como cortaviento
+module.exports.t_rigo02 = { html: "escena_toon.html", previews: "auto", merge: [], maxExtra: 20, tempo: 1.08, slug: "serie_rigo02_calentar",
+  partes: [
+    { quien: "rigo", texto: "¡Ese muchacho lleva diez minutos calentando la moto como si fuera un tamal!" },
+    { quien: "parce", texto: "Es que en la mañana hay que calentarla bien, Don Rigo." },
+    { quien: "rigo", texto: "¡Botando gasolina, mijo! Las motos de inyección con treinta segundos a un minuto tienen. El motor se calienta mejor andando suavecito que quieto." },
+    { quien: "parce", texto: "¿Y el frío qué, pues?" },
+    { quien: "rigo", texto: "El frío se lo quita usted, no la moto: póngase un impermeable encima, que corta el viento de la madrugada. Mándeselo al que se toma el tinto mientras la moto se calienta." },
+  ],
+  hl: ["diez", "tamal!", "calentarla", "gasolina,", "inyección", "treinta", "minuto", "suavecito", "frío", "impermeable", "viento", "tinto"],
+  cover: { title: ["10 MINUTOS calentando", "LA MOTO 😤"], scene: 0, at: 1.0 },
+  scenes: [
+    { shot: "r2_gancho", sfx: [["boom", 0.05, 0.45], ["buzz", "diez", 0.35], ["glitch", "tamal!", 0.4]] },
+    { cue: "Es", shot: "r2_tinto", tr: "zoom", sfx: [["pop", "calentarla", 0.4]] },
+    { cue: "¡Botando", shot: "r2_gasolina", tr: "glitch", sfx: [["impact", 0, 0.5], ["cash", "gasolina,", 0.4], ["pop", "inyección", 0.45], ["ding", "treinta", 0.45]] },
+    { cue: "El", shot: "r2_andando", tr: "barrido", sfx: [["whoosh", "andando", 0.4], ["buzz", "quieto.", 0.35]] },
+    { cue: "¿Y", shot: "r2_frio", tr: "giro", sfx: [["viento", 0, 0.5], ["gota", "pues?", 0.4]] },
+    { cue: "El#2", shot: "r2_cel", tr: "zoom", sfx: [["sube", "impermeable", 0.45], ["pop", "impermeable", 0.45], ["whoosh3", "viento", 0.4]] },
+    { cue: "Mándeselo", shot: "r2_cta", tr: "blur", sfx: [["ding", 0, 0.45], ["pop", "tinto", 0.45]] },
+  ] };
+// Reel 66 · R4 Lo que Don Rigo le pidió al Niño Dios (24-dic) → V10 de regalo
+module.exports.t_rigo03 = { html: "escena_toon.html", previews: "auto", merge: [], maxExtra: 20, tempo: 1.05, slug: "serie_rigo03_ninodios",
+  partes: [
+    { quien: "parce", texto: "Don Rigo le escribió una carta al Niño Dios… y no pidió plata." },
+    { quien: "rigo", texto: "Querido Niño Dios: uno, que los muchachos dejen de bajar las lomas en neutro. Dos, que le echen aceite a esa cadena, que chilla desde la esquina. Y tres…" },
+    { quien: "rigo", texto: "un intercomunicador, pa' no tener que gritarle a mi señora en la moto." },
+    { quien: "parce", texto: "¿Y por qué no se lo compra usted, pues?" },
+    { quien: "rigo", texto: "¡Porque es un regalo, mijo! Mándeselo a quien le va a dar el regalo… pa' que capte la indirecta." },
+  ],
+  hl: ["carta", "Niño", "plata.", "uno,", "neutro.", "Dos,", "aceite", "cadena,", "tres…", "intercomunicador,", "gritarle", "señora", "regalo,", "indirecta."],
+  cover: { title: ["La carta de Don Rigo", "AL NIÑO DIOS 🎄"], scene: 0, at: 1.2 },
+  scenes: [
+    { shot: "c3_gancho", sfx: [["ding", 0.05, 0.4], ["pop", "carta", 0.4], ["buzz", "plata.", 0.35]] },
+    { cue: "Querido", shot: "c3_carta", tr: "zoom", sfx: [["whoosh", 0, 0.4], ["pop", "uno,", 0.45], ["pop2", "Dos,", 0.45], ["skid", "chilla", 0.35]] },
+    { cue: "Y", shot: "c3_tres", tr: "blur", sfx: [["riser", 0, 0.5], ["boom", "intercomunicador,", 0.5], ["ding", "intercomunicador,", 0.45], ["pop", "señora", 0.4]] },
+    { cue: "¿Y", shot: "c3_porque", tr: "barrido", sfx: [["pop", 0, 0.35], ["impact", "¡Porque", 0.5]] },
+    { cue: "Mándeselo", shot: "c3_cta", tr: "zoom", sfx: [["ding", 0, 0.45], ["pop3", "indirecta.", 0.45]] },
+  ] };
+// Reel 67 · P3 El Parce cap. 3 "El páramo a las 4 a. m." → impermeable como cortaviento (la novia sí empacó)
+module.exports.t_parce03 = { html: "escena_toon.html", previews: "auto", merge: [], maxExtra: 20, tempo: 1.05, slug: "serie_parce03_paramo",
+  partes: [
+    { quien: "parce", texto: "Capítulo tres: salí a las cuatro de la mañana en camiseta… porque en tierra caliente hace calor." },
+    { quien: "parce", texto: "Pero subiendo el páramo se me congeló hasta el bigote. Y me envolví en una bolsa de basura… otra vez." },
+    { quien: "novia", texto: "¡Ay, no, Parce! Yo sí empaqué." },
+    { quien: "parce", texto: "Sacó el impermeable de dos piezas: me lo puse encima de la camiseta y se acabó el viento. Mándeselo al que dice que allá hace calor y sale en camiseta. Capítulo cuatro: el retén." },
+  ],
+  hl: ["tres:", "cuatro", "camiseta…", "calor.", "páramo", "congeló", "bigote.", "bolsa", "basura…", "otra", "empaqué.", "impermeable", "viento.", "calor", "camiseta.", "retén."],
+  cover: { title: ["Salí en CAMISETA", "AL PÁRAMO 🥶"], scene: 0, at: 1.2 },
+  scenes: [
+    { shot: "c4_gancho", sfx: [["boom", 0.05, 0.45], ["pop", "cuatro", 0.4], ["ding", "calor.", 0.4]] },
+    { cue: "Pero", shot: "c4_paramo", tr: "blur", sfx: [["viento", 0, 0.6], ["sube", "congeló", 0.4], ["glitch", "bigote.", 0.4]] },
+    { cue: "Y", shot: "c4_bolsa", tr: "barrido", sfx: [["whoosh3", "bolsa", 0.4], ["buzz", "otra", 0.4]] },
+    { cue: "¡Ay,", shot: "c4_empaque", tr: "giro", sfx: [["impact", 0, 0.4], ["sube", "empaqué.", 0.45], ["ding", "empaqué.", 0.45], ["pop", "dos", 0.4]] },
+    { cue: "me", shot: "c4_viento", tr: "zoom", sfx: [["whoosh", 0, 0.45], ["ding", "viento.", 0.45]] },
+    { cue: "Mándeselo", shot: "c4_cta", tr: "zoom", sfx: [["ding", 0, 0.45], ["riser", "Capítulo", 0.35]] },
+  ] };

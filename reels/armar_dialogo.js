@@ -23,5 +23,5 @@ lista.forEach((x, i) => { args.push("-i", x.f); fil.push(`[${i}:a]atrim=${x.ini.
 execFileSync("ffmpeg", ["-v", "error", "-y", ...args, "-filter_complex", fil.join(";") + ";" + lista.map((_, i) => `[a${i}]`).join("") + `concat=n=${lista.length}:v=0:a=1[o]`, "-map", "[o]", "-ac", "1", "-b:a", "192k", path.join(R, S.slug + ".mp3")]);
 const dur = parseFloat(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path.join(R, S.slug + ".mp3")]).toString());
 fs.writeFileSync(path.join(R, S.slug + "_words.json"), JSON.stringify({ dur, words, match: 1, extra: 0 }));
-fs.unlinkSync(path.join(__dirname, "_parte_tmp.json"));
+if (fs.existsSync(path.join(__dirname, "_parte_tmp.json"))) fs.unlinkSync(path.join(__dirname, "_parte_tmp.json"));
 console.log(`DIÁLOGO ✅ ${S.slug}.mp3 · ${dur.toFixed(1)}s · ${words.length} palabras · ${S.partes.length} partes`);

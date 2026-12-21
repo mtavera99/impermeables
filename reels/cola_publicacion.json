@@ -392,5 +392,33 @@
     "estado": "pendiente",
     "nota": "Reel 63 · serie El Parce cap. 2 (V10) · franja mié 23 18:30",
     "version": "serie"
+  },
+  {
+    "video": "renders/serie_rigo02_cap2.mp4",
+    "caption": "renders/serie_rigo02_cap2_caption.txt",
+    "estado": "pendiente",
+    "nota": "Reel 64 · serie Don Rigo cap. 2 (calentar la moto → impermeable) · franja mié 23 20:45",
+    "version": "serie"
+  },
+  {
+    "video": "renders/reel65_tanque_hasta_arriba.mp4",
+    "caption": "renders/reel65_tanque_hasta_arriba_caption.txt",
+    "estado": "pendiente",
+    "nota": "Reel 65 · sin personaje (tanquear hasta el pico) · franja jue 24 6:30",
+    "version": "caricatura"
+  },
+  {
+    "video": "renders/serie_rigo03_ninodios.mp4",
+    "caption": "renders/serie_rigo03_ninodios_caption.txt",
+    "estado": "pendiente",
+    "nota": "Reel 66 · serie Don Rigo cap. 3 (carta al Niño Dios → V10) · franja jue 24 18:30",
+    "version": "serie"
+  },
+  {
+    "video": "renders/serie_parce03_cap3.mp4",
+    "caption": "renders/serie_parce03_cap3_caption.txt",
+    "estado": "pendiente",
+    "nota": "Reel 67 · serie El Parce cap. 3 (páramo → impermeable) · franja jue 24 20:45",
+    "version": "serie"
   }
 ]

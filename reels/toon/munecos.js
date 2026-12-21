@@ -190,7 +190,7 @@ window.parcePro = function (x, y, s, t, o = {}) {
   if (o.wave) o.armR = o.wave > 0.5 ? "saludo" : o.armR;
   const v = vozDe(t, o), resp = Math.sin(t * 2.6), andando = o.walk != null, paso = o.walk || 0, frio = o.mood === "frio";
   const bob = andando ? -Math.abs(Math.sin(paso)) * 22 : resp * 4 - v.a * 3, tiemb = frio ? Math.sin(t * 52) * 5 : 0;
-  const imp = !!o.impermeable, PA = !!o.parcera, JK = imp ? "#1d2026" : PA ? "#c2417a" : "#4a78b0", JKL = imp ? "#2c3038" : PA ? "#e06a9c" : "#6f9bd0", ST = "#ff8a1f", REF = "#f3f6fa";
+  const imp = !!o.impermeable, PA = !!o.parcera, CAM = !!o.camiseta && !imp, JK = imp ? "#1d2026" : CAM ? "#2fbf71" : PA ? "#c2417a" : "#4a78b0", JKL = imp ? "#2c3038" : CAM ? "#4fd88b" : PA ? "#e06a9c" : "#6f9bd0", ST = "#ff8a1f", REF = "#f3f6fa";
   ctx.save(); ctx.translate(x + tiemb, y); ctx.scale(s, s);
   sombraPiso(210, bob); ctx.translate(0, bob);
   // piernas
@@ -210,13 +210,14 @@ window.parcePro = function (x, y, s, t, o = {}) {
   // torso
   const torso = () => { ctx.beginPath(); ctx.moveTo(-178, -470); ctx.quadraticCurveTo(-198, -700, -152, -842); ctx.quadraticCurveTo(0, -884, 152, -842); ctx.quadraticCurveTo(198, -700, 178, -470); ctx.quadraticCurveTo(0, -440, -178, -470); ctx.closePath(); };
   ctx.save(); ctx.translate(0, resp * -3); ctx.scale(1 + resp * 0.006, 1);
-  if (!imp) relleno(() => { ctx.beginPath(); ctx.moveTo(-70, -850); ctx.lineTo(70, -850); ctx.lineTo(54, -480); ctx.lineTo(-54, -480); ctx.closePath(); }, "#ece4d6", 0, 140, 0.2, 0);
+  if (!imp && !CAM) relleno(() => { ctx.beginPath(); ctx.moveTo(-70, -850); ctx.lineTo(70, -850); ctx.lineTo(54, -480); ctx.lineTo(-54, -480); ctx.closePath(); }, "#ece4d6", 0, 140, 0.2, 0);
   relleno(torso, JK, 0, 380, 0.32, 0.16);
   if (imp) { // impermeable BIKERPRO: cierre, franjas reflectivas naranja + plata, cuello alto
     ctx.save(); torso(); ctx.clip(); ctx.fillStyle = ST; ctx.fillRect(-200, -655, 400, 40); ctx.fillStyle = REF; ctx.fillRect(-200, -645, 400, 20); ctx.fillStyle = ST; ctx.fillRect(-200, -520, 400, 26); ctx.restore();
     ctx.strokeStyle = "#0d0f12"; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(0, -880); ctx.lineTo(0, -450); ctx.stroke(); ctx.strokeStyle = "#6a6f78"; ctx.lineWidth = 3; for (let yy = -870; yy < -460; yy += 14) { ctx.beginPath(); ctx.moveTo(-5, yy); ctx.lineTo(5, yy); ctx.stroke(); }
     ctx.fillStyle = ST; ctx.font = `900 30px ${FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("BIKERPRO", -88, -760);
     relleno(() => { ctx.beginPath(); rr(-96, -900, 192, 80, 30); }, JKL, 0, 200, 0.25, 0.12);
+  } else if (CAM) { ctx.strokeStyle = "rgba(0,0,0,0.25)"; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(0, -850, 60, 0.2, Math.PI - 0.2); ctx.stroke(); // cuello redondo de camiseta
   } else {
     ctx.save(); torso(); ctx.clip(); ctx.fillStyle = "#ece4d6"; ctx.beginPath(); ctx.moveTo(-60, -860); ctx.lineTo(60, -860); ctx.lineTo(36, -490); ctx.lineTo(-36, -490); ctx.closePath(); ctx.fill(); ctx.restore();
     ctx.strokeStyle = OUT; ctx.lineWidth = 6; [[-60, 1], [60, -1]].forEach(([x0, sd]) => { ctx.beginPath(); ctx.moveTo(x0, -860); ctx.lineTo(x0 - sd * 24, -490); ctx.stroke(); });
@@ -227,7 +228,7 @@ window.parcePro = function (x, y, s, t, o = {}) {
   if (o.cubo) { [OUT, ST].forEach((col, i) => { ctx.strokeStyle = col; ctx.lineWidth = i ? 20 : 30; [-1, 1].forEach((sd) => { ctx.beginPath(); ctx.moveTo(sd * 130, -850); ctx.quadraticCurveTo(sd * 150, -700, sd * 165, -560); ctx.stroke(); }); }); }
   ctx.restore();
   // brazos
-  const cB = imp ? { manga: JK, guante: "#26262c", puno: "#0f1114", franja: ST } : PA ? { manga: JK, guante: PK.sk, puno: JKL } : { manga: JK, guante: "#26262c", puno: "#7fa6d6" };
+  const cB = imp ? { manga: JK, guante: "#26262c", puno: "#0f1114", franja: ST } : CAM ? { manga: PK.sk, guante: PK.sk, puno: JKL } : PA ? { manga: JK, guante: PK.sk, puno: JKL } : { manga: JK, guante: "#26262c", puno: "#7fa6d6" };
   const sw = andando ? Math.sin(paso) * 0.45 : 0;
   const [l1, l2] = poseSuave("pL" + (o.id || s + "_" + Math.round(x / 150) + "_" + Math.round(y)), o.armL, -1, t, [-sw * (o.armL === "abajo" ? 1 : 0), 0]), [r1, r2] = poseSuave("pR" + (o.id || s + "_" + Math.round(x / 150) + "_" + Math.round(y)), o.armR, 1, t, [sw * (o.armR === "abajo" ? 1 : 0), 0]);
   const hL = brazo([-168, -810], l1, l2, cB, MANO[o.armL], -1), hR = brazo([168, -810], r1, r2, cB, MANO[o.armR], 1);
@@ -423,7 +424,7 @@ function cabezaCliente(t, o, v) {
 // ═══════════════ EL PARCE DE LADO EN LA MOTO ═══════════════
 // se dibuja sobre motoSide(..., { noRider: true }) con el mismo rebote. Devuelve el centro de la cabeza en pantalla.
 window.jineteParce = function (x, gy, s, t, o = {}) {
-  const imp = !!o.impermeable, PA = !!o.parcera, JK = imp ? "#1d2026" : PA ? "#c2417a" : "#4a78b0", PN = imp ? "#1d2026" : PA ? "#2d2f3a" : "#3d5f8f", ST = "#ff8a1f";
+  const imp = !!o.impermeable, PA = !!o.parcera, CAM = !!o.camiseta && !imp, JK = imp ? "#1d2026" : CAM ? "#2fbf71" : PA ? "#c2417a" : "#4a78b0", PN = imp ? "#1d2026" : PA ? "#2d2f3a" : "#3d5f8f", ST = "#ff8a1f";
   const bob = Math.sin(t * 22) * 2.2 * clamp(speedAt(t)) * 1.6, v = vozDe(t, o);
   ctx.save(); ctx.translate(x, gy); ctx.scale(s, s); ctx.translate(0, bob);
   // pierna (cadera → rodilla → pie en el estribo) y bota
@@ -436,7 +437,7 @@ window.jineteParce = function (x, gy, s, t, o = {}) {
   if (imp) { ctx.save(); tor(); ctx.clip(); ctx.fillStyle = ST; ctx.save(); ctx.translate(-60, -380); ctx.rotate(0.55); ctx.fillRect(-140, -12, 280, 24); ctx.fillStyle = "#f3f6fa"; ctx.fillRect(-140, -5, 280, 10); ctx.restore(); ctx.restore(); }
   else { ctx.strokeStyle = "rgba(240,200,120,0.75)"; ctx.lineWidth = 3; ctx.setLineDash([8, 7]); ctx.beginPath(); ctx.moveTo(-120, -320); ctx.quadraticCurveTo(-60, -300, -20, -300); ctx.stroke(); ctx.setLineDash([]); relleno(() => { ctx.beginPath(); ctx.moveTo(-30, -468); ctx.lineTo(24, -440); ctx.lineTo(-10, -410); ctx.closePath(); }, "#6f9bd0", 0, 50, 0.2, 0.1, 6); }
   // brazo al manubrio
-  extremidad([-40, -430], [56, -362], 56, JK, 0.3); extremidad([56, -362], [104, -372], 50, JK, 0.3);
+  extremidad([-40, -430], [56, -362], 56, JK, 0.3); extremidad([56, -362], [104, -372], 50, CAM ? PK.sk : JK, 0.3);
   if (imp) franja([0, -404], [16, -392], 54, ST);
   relleno(() => { ctx.beginPath(); ctx.ellipse(110, -372, 30, 26, 0, 0, Math.PI * 2); }, PA ? PK.sk : "#26262c", 110, 60, 0.25, 0.2, 7);
   // cuello y cabeza de perfil

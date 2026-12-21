@@ -11,6 +11,7 @@
   - 61: Don Rigo cap. 1 (`serie_rigo01_cap1.mp4`), martes 22 a las 20:45. El impermeable real sale en el televisor del taller, que Don Rigo señala. Ya no tiene el cuadro suelto que vio el dueño.
   - 62: buzo de algodón en el páramo (`reel62_buzo_algodon_paramo.mp4`, sin muñeco), miércoles 23 a las 6:30.
 - **63: El Parce cap. 2, "La parrillera"** (`serie_parce02_parrillera.mp4`), miércoles 23 a las 18:30, también "pendiente". Es el primer diálogo con 3 voces, armado con `reels/armar_dialogo.js`. La novia es un personaje nuevo (`parceraPro`) y se muestra la foto real del V10 en el casco.
+- **Cubierto hasta el jueves 24 (21-dic mañana), todos "pendiente":** 64 Don Rigo cap. 2 (calentar la moto), 65 tanquear hasta el pico (sin muñeco), 66 Don Rigo cap. 3 (carta al Niño Dios, V10 de regalo) y 67 El Parce cap. 3 (páramo). Detalle en `reels/parrillas/parrilla_2026-12-22_serie.md`. Falta el viernes 25 y el sábado 26.
 - **Al aprobar:** cambiar `estado` a `aprobado`, correr `bash reels/subir_media_cola.sh` y hacer push de la cola.
 
 ## Reels: horario de prueba y personajes (2026-12-21 00:30, Claude Code)
