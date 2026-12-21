@@ -372,6 +372,14 @@ const PRODUCTOS = {
           "Sí 👍 Es fácil de instalar. La unidad se fija al casco y los parlantes y el " +
           "micrófono van por dentro. No hay que hacerle modificaciones al casco.",
       },
+      // 20-dic: el dueño confirmó que el V10 también comparte la música. Antes el
+      // bot decía "prefiero confirmártelo" y la venta se quedaba esperando.
+      compartirMusica: {
+        pregunta: ["compartir musica", "compartir música", "misma musica", "misma música", "escuchar lo mismo", "escuchan lo mismo", "escuchamos lo mismo", "los dos escuchan", "los dos oyen"],
+        respuesta:
+          "Sí 👍 Los dos V10 2X pueden compartir la música, así que el piloto y el " +
+          "acompañante escuchan lo mismo que suena en el celular 🎶",
+      },
       emparejar: {
         pregunta: ["empareja", "emparejar", "vincular", "conectar entre", "hablar entre", "casco a casco", "entre los dos"],
         respuesta:
@@ -729,7 +737,7 @@ const PRODUCTOS = {
         respuesta: "Sí 👍 Trae una luz LED integrada, útil de noche y para que te vean 💡",
       },
       compartirMusica: {
-        pregunta: ["compartir musica", "compartir música", "misma musica", "misma música", "escuchar lo mismo"],
+        pregunta: ["compartir musica", "compartir música", "misma musica", "misma música", "escuchar lo mismo", "escuchan lo mismo", "escuchamos lo mismo", "los dos escuchan", "los dos oyen"],
         respuesta:
           "Sí 👍 Los dos equipos pueden compartir la música, así que el piloto y el " +
           "acompañante escuchan lo mismo 🎶",
@@ -1838,13 +1846,20 @@ function respuestaConfirmada(texto, productoId) {
   // ⛔ Si la pregunta toca algo sin confirmar, no se responde con un dato firme.
   if (preguntaSinDatoConfirmado(texto, productoId)) return null;
 
+  // 20-dic: gana la frase más larga que coincida, no la primera de la lista.
+  // "¿las dos personas escuchan lo mismo que se pone el celular?" caía en
+  // `celular` (una palabra) y no en `compartirMusica` ("escuchan lo mismo").
   const t = aplanar(texto);
+  let mejor = null;
   for (const [clave, dato] of Object.entries(p.datosConfirmados)) {
-    if ((dato.pregunta || []).some((s) => t.includes(aplanar(s)))) {
-      return { clave, respuesta: dato.respuesta };
+    for (const s of dato.pregunta || []) {
+      const f = aplanar(s);
+      if (f && t.includes(f) && (!mejor || f.length > mejor.largo)) {
+        mejor = { clave, respuesta: dato.respuesta, largo: f.length };
+      }
     }
   }
-  return null;
+  return mejor ? { clave: mejor.clave, respuesta: mejor.respuesta } : null;
 }
 
 /**
