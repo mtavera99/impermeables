@@ -4331,7 +4331,7 @@ app.listen(PORT, () => {
   recordatorioEntrega.arrancar(); // recordatorio pre-entrega 24-48h (solo si esta activo)
   recordatorioDireccion.arrancar(); // 15-dic: pide la dirección faltante (máx. 2 veces)
   rescateCuadro.arrancar(); // rescate del cuadro sin responder a los 20 min (va con el seguimiento)
-  dispararReels.arrancar(); // pide a GitHub publicar el Reel de cada franja (6:30, 12:30, 18:30)
+  dispararReels.arrancar(); // pide a GitHub publicar el Reel de cada franja (6:30, 18:30, 20:45)
   // 🔧 25-nov: repara los totales "[object Object]N" que dejó el bug de /pedido-manual.
   try {
     const r = store.repararTotalesRotos();

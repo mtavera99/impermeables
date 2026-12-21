@@ -14,7 +14,7 @@
  * Solo se publica lo que el dueño aprobó: nada en "pendiente" sale nunca.
  *
  * Modo franja (REELS_MODO_FRANJA=1, el que usa GitHub):
- *   Hay 3 franjas al día (hora Colombia): 6:30, 12:30 y 18:30. El cron de GitHub a
+ *   Hay 3 franjas al día (hora Colombia): 6:30, 18:30 y 20:45. El cron de GitHub a
  *   veces se atrasa o se salta corridas, así que el workflow corre varias veces
  *   después de cada franja. Cada corrida publica SOLO si:
  *     - ya pasó la hora de la franja y no han pasado más de VENTANA_H horas, y
@@ -30,7 +30,7 @@ const { execFileSync } = require("child_process");
 const BASE = __dirname;
 const COLA = path.join(BASE, "cola_publicacion.json");
 const LOCK = path.join(BASE, ".publicando.lock");
-const FRANJAS = [[6, 30], [12, 30], [18, 30]]; // hora Colombia (UTC-5, sin horario de verano)
+const FRANJAS = [[6, 30], [18, 30], [20, 45]]; // prueba del dueño desde el 20-dic: el de mediodía pasó a las 8:45 p. m. // hora Colombia (UTC-5, sin horario de verano)
 const VENTANA_H = 3;
 const MODO_FRANJA = process.env.REELS_MODO_FRANJA === "1";
 const DRY_RUN = process.env.REELS_DRY_RUN === "1";

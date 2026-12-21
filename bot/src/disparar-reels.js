@@ -2,7 +2,8 @@
 // disparó ninguna), así que el bot, que está prendido todo el día en Render, le
 // pide a GitHub que corra el workflow "Publicar Reels" en cada franja.
 //
-// - Franjas (hora Colombia): 6:30, 12:30 y 18:30.
+// - Franjas (hora Colombia): 6:30, 18:30 y 20:45. Prueba del dueño (20 al 27-dic):
+//   el de mediodía (mediana 1.160 vistas en FB) pasa a las 8:45 p. m.
 // - Dispara 2 veces por franja (+1 min y +40 min). publicar_siguiente.js (modo
 //   franja) publica solo una vez por franja, así que el segundo disparo solo
 //   sirve si el primero falló. Reiniciar el bot tampoco duplica nada.
@@ -12,7 +13,7 @@
 
 const REPO = "mtavera99/impermeables";
 const WORKFLOW = "publicar-reels.yml";
-const FRANJAS = [[6, 30], [12, 30], [18, 30]];
+const FRANJAS = [[6, 30], [18, 30], [20, 45]];
 const DISPAROS_MIN = [1, 40]; // minutos después del inicio de la franja
 const TOLERANCIA_MIN = 15; // si el reloj se atrasa, igual dispara dentro de esta ventana
 const CADA = 5 * 60 * 1000;
@@ -79,7 +80,7 @@ function arrancar() {
     console.log("Disparador de Reels DESACTIVADO (falta GITHUB_REELS_TOKEN o REELS_DISPARADOR=0)");
     return;
   }
-  console.log("Disparador de Reels ACTIVO ✅ (6:30, 12:30 y 18:30 COT)");
+  console.log("Disparador de Reels ACTIVO ✅ (6:30, 18:30 y 20:45 COT)");
   setTimeout(tick, 30 * 1000);
   setInterval(tick, CADA);
 }
