@@ -68,6 +68,13 @@ function motivoNoPublicar(colaActual, item, franja) {
 }
 
 function main() {
+  // Un solo publicador: GitHub Actions. El 21-dic el launchd del Mac revivió tras un reinicio
+  // y el Reel 56 salió doble (Mac 11:30Z + GitHub 11:32Z). Fuera de GitHub no publica,
+  // salvo que se pida a propósito con REELS_PUBLICAR_LOCAL=1.
+  if (!process.env.GITHUB_ACTIONS && process.env.REELS_PUBLICAR_LOCAL !== "1" && !DRY_RUN) {
+    log("Fuera de GitHub Actions no publico (el único publicador es el workflow). Para forzar: REELS_PUBLICAR_LOCAL=1.");
+    return;
+  }
   if (!fs.existsSync(COLA)) { log("Sin cola de publicación; nada que hacer."); return; }
   if (fs.existsSync(LOCK) && Date.now() - fs.statSync(LOCK).mtimeMs < 30 * 60 * 1000) { log("Otra publicación en curso; salgo."); return; }
   const cola = JSON.parse(fs.readFileSync(COLA, "utf8"));

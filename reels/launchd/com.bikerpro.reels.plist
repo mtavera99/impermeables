@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Publica el siguiente Reel aprobado de reels/cola_publicacion.json en los 3 horarios pico (hora local del Mac, COT).
+     RETIRADO: el único publicador es GitHub Actions (.github/workflows/publicar-reels.yml).
+     NO copiar a ~/Library/LaunchAgents: un "unload" no sobrevive a un reinicio del Mac, y el 21-dic
+     el Reel 56 salió doble por eso. publicar_siguiente.js ya no publica fuera de GitHub
+     (salvo REELS_PUBLICAR_LOCAL=1). Se deja solo como referencia. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.bikerpro.reels</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string><string>-lc</string>
+    <string>cd /Users/santiagotavera/Projects/impermeables/reels &amp;&amp; mkdir -p logs &amp;&amp; caffeinate -i node publicar_siguiente.js >> logs/auto_publicacion.log 2>&amp;1</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Hour</key><integer>6</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>12</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>18</integer><key>Minute</key><integer>30</integer></dict>
+  </array>
+  <key>RunAtLoad</key><false/>
+</dict>
+</plist>

@@ -3,6 +3,12 @@
 **Última actualización:** 2026-12-21 (tarde, COT)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
+## Reel 56 publicado doble (2026-12-21 mañana, Claude Code)
+- Salió en la franja de las 6:30 desde el Mac (11:30Z: IG `DhNYAehB3SA`, FB `2116438032389206`) y desde GitHub (11:33Z: IG `DhNYTNQN-q2`, FB `1146794454852167`). Borrar uno lo decide Santiago; no se ha borrado nada.
+- **Causa:** el Mac se reinició el 20-dic a las 9:45 p. m. y, al arrancar, launchd volvió a cargar `com.bikerpro.reels` desde `~/Library/LaunchAgents` (el "unload" del 10-dic no sobrevive a un reinicio). El Mac no sube la cola a GitHub, así que el candado de "ya salió en la franja" no lo vio.
+- **Arreglo:** se descargó el launchd y el plist se movió a `~/Library/LaunchAgents/desactivados/` (no carga de ahí). Además, `reels/publicar_siguiente.js` ya no publica fuera de GitHub Actions (para forzar: `REELS_PUBLICAR_LOCAL=1`). El único publicador es el workflow de GitHub.
+- El registro del Mac quedó anotado como `duplicado_mac` en la cola y en el historial. La copia local que guardó la otra sesión sigue en `git stash@{0}`.
+
 ## Reels: serie lista para aprobar y mezcla nueva (2026-12-21 madrugada, Claude Code)
 - **Mezcla diaria (orden del dueño):** MÍNIMO 1 de los 3 Reels va sin muñeco (caricatura clásica, voz paisa). Los otros 2 pueden llevar al Parce o a Don Rigo, guionados y con trama, siempre vendiendo, con el producto real dentro de la historia. Plan en `reels/parrillas/parrilla_2026-12-22_serie.md` y guiones en `reels/BANCO-GUIONES.md`.
 - **Personajes:** dibujados por código en `reels/toon/munecos.js`. Las imágenes de Gemini se descartaron. Don Rigo habla con la voz Gemini **Algieba** (la "voz 5" que eligió el dueño: viejito paisa cascarrabias) y lleva sombrero y carriel. La cara del Parce es la de la foto de referencia, con boca y quijada nuevas. La boca abre por sílabas y cierra en m/b/p y en las pausas. Hay un candado (`dentroDeCuadro`) para que los brazos no se salgan del cuadro.
