@@ -16,6 +16,7 @@ const catalogo = require("./catalogo");
 const mediaCatalogo = require("./media");
 const sombra = require("./sombra");
 const reparador = require("./reparador");
+const { conAvisoNavidad } = require("./aviso-navidad");
 
 // ============================================================================
 // PROVEEDOR DE IA — configurable, para no quedar amarrado a uno
@@ -857,8 +858,14 @@ function direccionCompletada(phone, userText) {
   if (!claves.every((c) => c === "direccion_incompleta" || c === "pago_anticipado_sin_verificar")) return null;
   const nuevo = store.completarDireccion(pedido.id || pedido.fecha, texto);
   if (!nuevo) return null;
+  // 🎄 Acá el pedido queda completo sin pasar por el modelo: el aviso sale igual.
+  const conAviso = (t) =>
+    conAvisoNavidad(t, nuevo, {
+      claves: store.motivosDeRevision(nuevo).map((m) => m.clave),
+      mensajes: store.getConv(phone).messages,
+    });
   const pendiente = loQueFaltaDelPedido(nuevo);
-  if (pendiente) return pendiente;
+  if (pendiente) return conAviso(pendiente);
   if (store.requiereRevision(nuevo)) return null;
   const nom = String(nuevo.nombre || "").trim().split(/\s+/)[0];
   const donde =
@@ -867,7 +874,7 @@ function direccionCompletada(phone, userText) {
       : `a «${String(nuevo.direccion).slice(0, 120)}»`;
   const tot = Number(nuevo.total) > 0 ? ` por $${Number(nuevo.total).toLocaleString("es-CO")}` : "";
   const pago = /contra/i.test(String(nuevo.pago || "")) ? " y pagas al recibir" : "";
-  return (
+  return conAviso(
     `¡Listo${nom ? ` ${nom}` : ""}! ✅ Tu pedido${tot} queda ${donde}${pago}. ` +
     "Sale en el próximo despacho y te mando la guía por acá 📦"
   );
@@ -2160,6 +2167,14 @@ async function generateReply(phone, userText) {
     console.warn(`📍 Cuadro sin dirección para ${phone}: se pide la dirección antes de confirmar.`);
     marcar(phone, "cuadro_sin_direccion");
     reply = pideDireccion;
+  }
+
+  // 🎄 Pedido terminado entre el 21-dic y el 1-ene: aviso de demora por las fechas.
+  if (savedOrder) {
+    reply = conAvisoNavidad(reply, savedOrder, {
+      claves: store.motivosDeRevision(savedOrder).map((m) => m.clave),
+      mensajes: conv && conv.messages,
+    });
   }
 
   reply = conAclaracionDeCascos(reply, productoId, cot && cot.uds);
