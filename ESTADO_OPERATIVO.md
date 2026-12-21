@@ -25,6 +25,7 @@
 - **Para el corte del 22-dic, anticipados LISTO con el pago verificado:** Medellín …5712 (oficina Inter Belén, $117.000; verificado en el panel con lo que confirmó el dueño en la sesión de despacho) y Pereira …8971 (2 V10, $117.000, domicilio en Villa Santana; Chats dice que el dueño confirmó el pago). Los dos van con NONE, sin recaudo y "NO cobrar".
 - **Yalí …0778 respondió (3:54 p. m.):** va a la **oficina de Interrapidísimo de Yalí, Antioquia**: 4 radios a $169.000 contraentrega, PLUS. Se le confirmó que sale el 22-dic; falta cambiar la dirección en el panel. A las 5 p. m., Funza, Bogotá …0417 y Medellín …2560 todavía no habían respondido.
 - **Para el corte del 22-dic (Chats):** Yalí …0778 se registró de nuevo a la oficina Inter de Yalí (PLUS) y el pedido viejo quedó anulado. Nuevo Medellín …1186: 2 Q58 $152.000 contraentrega, vereda La Cuchilla, San Cristóbal (zona rural). Lleva PLUS por ser vereda y va por Coordinadora; si la rechaza, por Inter. Al cliente se le dijo que, si no entran a la vereda, se le deja en la oficina más cercana.
+- **Anticipado Bucaramanga …8741 (Chats; el dueño confirmó el pago de $146.000 el 21-dic):** 2 Q58 a domicilio en San Gerardo. LISTO con el pago verificado. Va con NONE, sin recaudo y "NO cobrar", en el corte del 22-dic.
 - **Orden del dueño (21-dic ~3:40 p. m.):** no se despacha nada más hoy. Lo que entre ahora sale en el corte del 22-dic.
 - **99 Envíos (21-dic):** saldo disponible para retiro $18.194.474 y cashback $87.006. Faltan unos $23.400.000 de recaudo COD de las guías de hoy.
 - **No salieron:**
