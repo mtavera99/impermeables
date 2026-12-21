@@ -24,6 +24,12 @@
 - **No se avisaron (19):** Pitalito (entregada hoy); devolución regional (Suárez …9936 y Carepa …9362); devolución pedida (Río de Oro …5858 y Villavicencio drop); Marmato …1876 (devolución pendiente de e8ebc629); Ayapel (PQR para ampliar el plazo); Arauquita (visita de hoy confirmada por Chats); Ubaté (devuelta, reenvío anticipado); Lejanías, Buenos Aires y San Onofre, como siempre; y de Envía, Santa Marta …3735 y Soledad (rehúsan), Maicao (rehúsa, espera el OK del dueño), San Alberto y Cartagena …3336 (los ve Chats), Valencia (solucionada en malla desde el 10-dic, sin moverse) y **Mompós 014166624007 (novedad nueva: "destinatario no pagará / no tiene plata"), que decide el dueño o Chats**.
 - En la línea alterna hay mensajes nuevos de interesados sin responder (p. ej. "¿puedo ver los productos disponibles?").
 
+## Reels: serie arranca el lunes 21 (2026-12-21 mediodía, Claude Code)
+- **Santiago aprobó en el chat de Reels del 60 al 76, menos el 65 (gasolina) y el 75 (casco en el espejo),** que pidió rehacer con personajes y sin la palabra "bombero" (ahora dice "el de la bomba").
+- **Cola reordenada:** la serie sale en las noches desde HOY (lun 21 18:30 El Parce cap. 1 y 20:45 Don Rigo cap. 1) y los clásicos (57, 58, 59, 62, 68, 70, 71, 74) van a las 6:30 y el domingo 27. Vende 1 por día como máximo (61, 63, 66, 73, 76); el jueves 24 y el domingo 27 no vende ninguno. La media de los aprobados ya está en `reels-media`.
+- **Rehechos como dúo (sin número de capítulo, sin venta), en cola como "pendiente" hasta que Santiago los vea:** 65 `serie_duo_gasolina.mp4` (jue 24 20:45, escenas `toon/s11.js`) y 75 `serie_duo_casco.mp4` (sáb 26 18:30, `toon/s12.js`). Al aprobarlos: estado `aprobado`, `bash reels/subir_media_cola.sh` y push. Si no se aprueban a tiempo, la cola corre y sale el siguiente aprobado en esa franja.
+- Falta la parrilla desde el lunes 28.
+
 ## Reel 56 publicado doble (2026-12-21 mañana, Claude Code)
 - Salió en la franja de las 6:30 desde el Mac (11:30Z: IG `DhNYAehB3SA`, FB `2116438032389206`) y desde GitHub (11:33Z: IG `DhNYTNQN-q2`, FB `1146794454852167`). Borrar uno lo decide Santiago; no se ha borrado nada.
 - **Causa:** el Mac se reinició el 20-dic a las 9:45 p. m. y, al arrancar, launchd volvió a cargar `com.bikerpro.reels` desde `~/Library/LaunchAgents` (el "unload" del 10-dic no sobrevive a un reinicio). El Mac no sube la cola a GitHub, así que el candado de "ya salió en la franja" no lo vio.

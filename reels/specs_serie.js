@@ -250,3 +250,46 @@ module.exports.t_parce05 = { html: "escena_toon.html", previews: "auto", merge: 
     { cue: "seguí", shot: "p5_canta", tr: "zoom", sfx: [["pop2", 0, 0.4]] },
     { cue: "Mándeselo", shot: "p5_cta", tr: "blur", sfx: [["ding", 0, 0.45], ["pop3", "seis?", 0.4]] },
   ] };
+// Reel 65 (rehecho 21-dic, pedido de Santiago) · Dúo Don Rigo + El Parce "Hasta que se rebose" (sin número de capítulo, SIN producto).
+// Antes era clásico sin muñeco; Santiago pidió personajes y NO usar "bombero": se dice "el de la bomba". Escenas en toon/s11.js (prefijo d1_).
+module.exports.t_duo_gasolina = { html: "escena_toon.html", previews: "auto", merge: [], maxExtra: 20, tempo: 1.15, slug: "serie_duo_gasolina",
+  partes: [
+    { quien: "parce", texto: "¡Hermano, llénemela hasta arriba, hasta que se rebose!" },
+    { quien: "rigo", texto: "¡Quieto ahí, mijo! ¿Usted le va a regalar plata al de la bomba?" },
+    { quien: "parce", texto: "¿Cómo así, Don Rigo? Si así me rinde más." },
+    { quien: "rigo", texto: "La gasolina se expande con el calor del sol y del motor. Si la llena hasta la tapa, no le queda espacio y se le sale por el respiradero: le mancha la pintura del tanque y anda oliendo a gasolina todo el día." },
+    { quien: "parce", texto: "¿Y esa gasolina que se rebosa…?" },
+    { quien: "rigo", texto: "…ya la pagó, mijo. Llene hasta donde la pistola corta la primera vez, y no siga apretando. Mándeselo al que le dice al de la bomba: ¡hasta arriba!" },
+  ],
+  hl: ["arriba,", "rebose!", "regalar", "plata", "bomba?", "rinde", "expande", "calor", "tapa,", "espacio", "respiradero:", "pintura", "oliendo", "rebosa…?", "pagó,", "pistola", "corta", "apretando.", "¡hasta", "arriba!"],
+  cover: { title: ["¿Hasta que", "SE REBOSE? ⛽"], scene: 1, at: 0.3 },
+  scenes: [
+    { speed: 0, shot: "d1_gancho", sfx: [["boom", 0.05, 0.45], ["gota", "rebose!", 0.5]] },
+    { speed: 0, cue: "¡Quieto", shot: "d1_quieto", tr: "glitch", sfx: [["impact", 0, 0.45], ["cash", "plata", 0.45]] },
+    { speed: 0, cue: "¿Cómo", shot: "d1_rinde", tr: "zoom", sfx: [["pop", 0, 0.4]] },
+    { speed: 0, cue: "La", shot: "d1_expande", tr: "barrido", sfx: [["sube", "calor", 0.4], ["buzz", "espacio", 0.35], ["gota", "respiradero:", 0.55], ["pop", "pintura", 0.45], ["glitch", "oliendo", 0.35]] },
+    { speed: 0, cue: "esa", shot: "d1_plata", tr: "giro", sfx: [["riser", 0, 0.4], ["cash", "pagó,", 0.45]] },
+    { speed: 0, cue: "Llene", shot: "d1_truco", tr: "zoom", sfx: [["click", "corta", 0.7], ["ding", "corta", 0.4]] },
+    { speed: 0, cue: "Mándeselo", shot: "d1_cta", tr: "blur", sfx: [["ding", 0, 0.45]] },
+  ] };
+// Reel 75 (rehecho 21-dic, pedido de Santiago) · Dúo Don Rigo + El Parce "El casco en el espejo" (sin número de capítulo, SIN producto).
+// Escenas en toon/s12.js (prefijo d2_).
+module.exports.t_duo_casco = { html: "escena_toon.html", previews: "auto", merge: [], maxExtra: 20, tempo: 1.12, slug: "serie_duo_casco", // tempo 1.12 y sin "de adentro": la voz armada daba 38 s
+  partes: [
+    { quien: "rigo", texto: "¡Mijo! ¿Otra vez el casco colgado del espejo?" },
+    { quien: "parce", texto: "Tranquilo, Don Rigo, ahí no se cae." },
+    { quien: "rigo", texto: "¡Ahí está! Con un empujoncito se fue al piso. Y ese golpe le puede dañar el icopor, aunque por fuera se vea perfecto." },
+    { quien: "parce", texto: "¿Icopor? ¿Cuál icopor?" },
+    { quien: "rigo", texto: "El que va debajo del acolchado: eso es lo que le protege la cabeza en un golpe. Y colgado, el espejo se le entierra justo ahí. No lo cuelgue: lléveselo o déjelo bien apoyado. Mándeselo al que siempre deja el casco colgado del espejo." },
+  ],
+  hl: ["casco", "espejo?", "cae.", "empujoncito", "piso.", "golpe", "icopor", "perfecto.", "¿Icopor?", "acolchado:", "protege", "cabeza", "entierra", "cuelgue:", "lléveselo", "apoyado.", "espejo."],
+  cover: { title: ["¿Casco colgado", "DEL ESPEJO? 😬"], scene: 2, at: 0.8 },
+  scenes: [
+    { shot: "d2_gancho", sfx: [["boom", 0.05, 0.45], ["buzz", "espejo?", 0.4]] },
+    { cue: "Tranquilo,", shot: "d2_tranquilo", tr: "zoom", sfx: [["pop", "cae.", 0.4]] },
+    { cue: "¡Ahí", shot: "d2_cae", tr: "glitch", sfx: [["whip", "empujoncito", 0.4], ["impact", "piso.", 0.55], ["buzz", "perfecto.", 0.4]] },
+    { cue: "¿Icopor?#2", shot: "d2_cual", tr: "giro", sfx: [["pop", 0, 0.45]] },
+    { cue: "El", shot: "d2_icopor", tr: "barrido", sfx: [["sube", "acolchado:", 0.45], ["ding", "protege", 0.4], ["pop2", "entierra", 0.4]] },
+    { cue: "No", shot: "d2_truco", tr: "zoom", sfx: [["pop", "cuelgue:", 0.45], ["ding", "apoyado.", 0.45]] },
+    { cue: "Mándeselo", shot: "d2_cta", tr: "blur", sfx: [["ding", 0, 0.45]] },
+  ] };

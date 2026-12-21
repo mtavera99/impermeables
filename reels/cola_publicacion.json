@@ -431,12 +431,12 @@
     "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
   },
   {
-    "video": "renders/reel65_tanque_hasta_arriba.mp4",
-    "caption": "renders/reel65_tanque_hasta_arriba_caption.txt",
+    "video": "renders/serie_duo_gasolina.mp4",
+    "caption": "renders/serie_duo_gasolina_caption.txt",
     "estado": "pendiente",
-    "nota": "Reel 65 · sin personaje (tanquear hasta el pico) · franja jue 24 20:45 · SIN producto",
-    "version": "caricatura",
-    "rehacer": "dueño 2026-12-21: rehacer con El Parce y Don Rigo y cambiar \"bombero\" por algo más colombiano"
+    "nota": "Reel 65 · dúo Don Rigo & El Parce (hasta que se rebose, rehecho con personajes) · franja jue 24 20:45 · SIN producto",
+    "version": "serie",
+    "rehacer": "hecho 21-dic; falta que Santiago lo vea"
   },
   {
     "video": "renders/reel62_buzo_algodon_paramo.mp4",
@@ -471,12 +471,12 @@
     "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
   },
   {
-    "video": "renders/reel75_casco_en_el_espejo.mp4",
-    "caption": "renders/reel75_casco_en_el_espejo_caption.txt",
+    "video": "renders/serie_duo_casco.mp4",
+    "caption": "renders/serie_duo_casco_caption.txt",
     "estado": "pendiente",
-    "nota": "Reel 75 · sin personaje (casco colgado del espejo) · franja sáb 26 18:30 · SIN producto",
-    "version": "caricatura",
-    "rehacer": "dueño 2026-12-21: rehacer con El Parce y Don Rigo"
+    "nota": "Reel 75 · dúo Don Rigo & El Parce (casco en el espejo, rehecho con personajes) · franja sáb 26 18:30 · SIN producto",
+    "version": "serie",
+    "rehacer": "hecho 21-dic; falta que Santiago lo vea"
   },
   {
     "video": "renders/serie_rigo05_cap5.mp4",
