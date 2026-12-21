@@ -340,9 +340,12 @@
   {
     "video": "renders/reel56_fecha_llanta.mp4",
     "caption": "renders/reel56_fecha_llanta_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-17 (parrilla 48–59, estilo caricatura)",
-    "version": "caricatura"
+    "version": "caricatura",
+    "publicado_en": "2026-12-21T11:33:57.304Z",
+    "ig": "https://www.instagram.com/reel/DhNYTNQN-q2/",
+    "fb": "https://www.facebook.com/reel/1146794454852167"
   },
   {
     "video": "renders/reel57_moto_400kmh.mp4",
