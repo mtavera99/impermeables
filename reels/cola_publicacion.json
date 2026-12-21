@@ -356,10 +356,13 @@
   {
     "video": "renders/serie_parce01_cap1.mp4",
     "caption": "renders/serie_parce01_cap1_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "nota": "Reel 60 · serie El Parce cap. 1 · franja lun 21 18:30 · SIN producto",
     "version": "serie",
-    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)",
+    "publicado_en": "2026-12-21T23:35:59.591Z",
+    "ig": "https://www.instagram.com/reel/DhOq7DyBMvg/",
+    "fb": "https://www.facebook.com/reel/2054591771893205"
   },
   {
     "video": "renders/serie_rigo01_cap1.mp4",
