@@ -385,5 +385,12 @@
     "estado": "pendiente",
     "nota": "Reel 62 · sin personaje · franja mié 23 6:30",
     "version": "caricatura"
+  },
+  {
+    "video": "renders/serie_parce02_parrillera.mp4",
+    "caption": "renders/serie_parce02_parrillera_caption.txt",
+    "estado": "pendiente",
+    "nota": "Reel 63 · serie El Parce cap. 2 (V10) · franja mié 23 18:30",
+    "version": "serie"
   }
 ]

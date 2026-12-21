@@ -8,7 +8,7 @@ const OUT = "#1a1420";
 // el Parce manejando y la novia de parrillera (de lado)
 function parejaMoto(x, gy, s, t, o = {}) {
   motoSide(x, gy, s, t, { noRider: true });
-  const HN = jineteParce(x - 150 * s, gy - 30 * s, s, t, Object.assign({ parcera: true, mood: o.moodN || "feliz", tilt: o.tiltN || 0 }, o.oN || {}));
+  const HN = jineteParce(x - 200 * s, gy - 60 * s, s, t, Object.assign({ parcera: true, mood: o.moodN || "feliz", tilt: o.tiltN || 0 }, o.oN || {}));
   const HP = jineteParce(x, gy, s, t, { mood: o.mood || "feliz", tilt: o.tilt || 0 });
   if (o.intercom) [HN, HP].forEach((h) => { ctx.save(); ctx.translate(h[0] - 40 * s, h[1] + 10 * s); ctx.scale(s * 0.9, s * 0.9); ctx.fillStyle = OUT; rr(-34, -22, 68, 44, 14); ctx.fill(); ctx.fillStyle = "#2b2f38"; rr(-28, -16, 56, 32, 10); ctx.fill(); circ(8, 0, 9, "#5fb4ff"); ctx.restore(); });
   return { HN, HP };
@@ -46,14 +46,14 @@ SH.c2_gancho = (t, lt, sc) => { // de lado en la autopista: ella grita atrás, �
 };
 SH.c2_grito = (t, lt, sc) => { // primer plano de los dos cascos; el "¡Pare, que me quiero bajar!" se lo lleva el viento
   TOD = 0.25; const kg = tk("¡Pare,", sc, lt, -0.1, 0.3), kv = clamp((lt - tt("bajar!", sc, 0.25)) / 0.9);
-  cam(2.0, 470, 1150, () => { sideWorld(t); parejaMoto(520, 1620, 1.0, t, { mood: "feliz", moodN: "bravo", tiltN: 0.06, oN: { armR: "arriba" } }); viento(t, 1); speedLines(t, 0.7); });
+  cam(2.0, 440, 1150, () => { sideWorld(t); parejaMoto(520, 1620, 1.0, t, { mood: "feliz", moodN: "bravo", tiltN: 0.06, oN: { armR: "arriba" } }); viento(t, 1); speedLines(t, 0.7); });
   gritoAlViento(540, 640, "¡PARE, QUE ME QUIERO BAJAR!", kg, kv, t, { size: 46, cola: -140 });
   tag(540, 1700, "🌬️ El viento se lleva todo", tk("bajar!", sc, lt, 0.4, 0.35), { size: 46, bg: "#fff" });
 };
 SH.c2_casar = (t, lt, sc) => { // lo que el Parce entendió: "¡que me quiero CASAR!" → anillo, emoción y acelera
   TOD = 0.25; const kc = tk("casar!", sc, lt, -0.1, 0.35), ka = tk("aceleré…", sc, lt, -0.1, 0.5), kas = tk("asustada.", sc, lt, -0.3, 0.4);
   const z = ka > 0 ? lerp(1.9, 1.3, easeInOut(ka)) : 1.9;
-  cam(z, 600, 1130, () => { sideWorld(t); parejaMoto(520 + ka * 60, 1620, 1.0, t, { mood: kc > 0 ? "guino" : "feliz", moodN: ka > 0 ? "susto" : "bravo", tiltN: ka > 0 ? -0.12 : 0, oN: { talk: ka > 0 ? 0.8 : undefined } }); viento(t, 0.6 + ka); speedLines(t, 0.5 + ka); });
+  cam(z, 500, 1130, () => { sideWorld(t); parejaMoto(520 + ka * 60, 1620, 1.0, t, { mood: kc > 0 ? "guino" : "feliz", moodN: ka > 0 ? "susto" : "bravo", tiltN: ka > 0 ? -0.12 : 0, oN: { talk: ka > 0 ? 0.8 : undefined } }); viento(t, 0.6 + ka); speedLines(t, 0.5 + ka); });
   // nube de pensamiento del Parce
   const kp = tk("entendí:", sc, lt, 0, 0.35); if (kp > 0 && ka < 0.6) { ctx.save(); ctx.globalAlpha = 1 - clamp(ka * 1.7); ctx.translate(640, 620); ctx.scale(backOut(kp), backOut(kp));
     [[0, 0, 300, 150], [-200, 20, 120, 100], [200, 30, 120, 100], [-60, -60, 140, 110], [90, -70, 150, 110]].forEach(([x, y, rx, ry]) => { ctx.fillStyle = OUT; ctx.beginPath(); ctx.ellipse(x, y, rx + 8, ry + 8, 0, 0, Math.PI * 2); ctx.fill(); });
@@ -69,7 +69,7 @@ SH.c2_paro = (t, lt, sc) => { // se orillan: ella de pie, furiosa; él sin enten
   TOD = 0.25; const kl = tk("¡Llevo", sc, lt, -0.1, 0.35), k20 = tk("veinte", sc, lt, -0.05, 0.35);
   cam(lerp(1.12, 1.0, easeOut(clamp(lt / 1.2))) + kl * 0.06, 540, 1300, () => { sideWorld(t);
     motoSide(820, 1700, 0.7, t, { noRider: true });
-    parcePro(700, 1880, 0.62, t, { mood: kl > 0 ? "susto" : "feliz", armL: "abajo", armR: kl > 0 ? "arriba" : "abajo", look: [-0.7, 0], cubo: false });
+    parcePro(700, 1880, 0.62, t, { mood: kl > 0 ? "serio" : "feliz", armL: "abajo", armR: kl > 0 ? "arriba" : "abajo", look: [-0.7, 0], cubo: false });
     parceraPro(300, 1880, 0.66, t, { mood: "bravo", armL: "jarra", armR: kl > 0 ? "regana" : "senala", look: [0.7, 0] }); });
   if (kl > 0) { ctx.save(); ctx.translate(Math.sin(t * 40) * 4 * kl, 0); gritoAlViento(540, 640, "¡LLEVO 20 MINUTOS GRITÁNDOLE!", kl, 0, t, { size: 42, cola: -200 }); ctx.restore(); }
   if (k20 > 0) { ctx.save(); ctx.translate(880, 900); ctx.rotate(0.12); ctx.scale(backOut(k20), backOut(k20)); circ(0, 0, 96, OUT); circ(0, 0, 84, "#fff");
