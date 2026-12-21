@@ -12,7 +12,7 @@
 - **Anticipado Bogotá Engativá …8681 (pago de $138.000 confirmado por el dueño el 21-dic):** el pago se marcó como verificado en el panel. 2 Q58 Max, Coordinadora 64532862298, NONE, recaudo $0, manifiesto `MAN-2026-1221-B16ADC` cerrado. El PDF salió a bodega (3/3 ok). Total del día: 174 guías.
 - **Clientes: guías NO enviadas todavía y panel sin conciliar** (falta el OK del dueño).
 - **No salieron:**
-  - Medellín …8847 (2 Q58, revisa antes de pagar): Inter rechaza el domicilio por zona de difícil acceso. Chats ya le ofreció la oficina Inter (revisa antes de pagar) o Coordinadora a domicilio sin revisar; espera respuesta.
+  - Medellín …8847 (2 Q58, revisa antes de pagar): Inter rechazó el domicilio. El cliente eligió la oficina principal Inter y SALIÓ: guía 240069109527, PLUS, manifiesto `MAN-2026-1221-FB1BD1` cerrado, PDF a bodega 3/3. Total del día: 175 guías.
   - Holds por el chat: Bogotá …5954 (enero), Yalí …0778 (dirección), Cajicá …2509 (canceló el 20-dic; ya ANULADO por Chats), Medellín …8621 (lo dejó para después) y Bogotá …1232 (oficina sin definir).
   - Siguen en REVISAR: Popayán …1560, …8886, La Unión …4818, Palmira …4373, Medellín …5712 (anticipado sin dirección), Quibdó …7008, Cáceres, Corozal …4533, Funza, Medellín …2560 y Bogotá …0417.
 
