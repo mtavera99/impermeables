@@ -33,7 +33,7 @@ function cabezaLado(x, y, s, t, o = {}) {
 function parceMoto(x, gy, s, t, o = {}) {
   ctx.save(); ctx.translate(x, gy); ctx.scale(s, s);
   // cubo naranja detrás
-  ctx.fillStyle = OUT; rr(-330, -560, 190, 170, 20); ctx.fill(); ctx.fillStyle = "#ff8a1f"; rr(-322, -552, 174, 154, 16); ctx.fill(); ctx.fillStyle = "#ffb15c"; rr(-322, -552, 174, 34, 14); ctx.fill();
+  ctx.save(); ctx.translate(0, Math.sin(t * 22) * 3); ctx.rotate(-0.06); ctx.fillStyle = OUT; rr(-306, -572, 200, 190, 22); ctx.fill(); ctx.fillStyle = "#ff8a1f"; rr(-298, -564, 184, 174, 18); ctx.fill(); ctx.fillStyle = "#ffa54a"; rr(-298, -564, 184, 38, 16); ctx.fill(); ctx.fillStyle = "rgba(0,0,0,0.18)"; rr(-170, -564, 56, 174, 16); ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,0.6)"; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-284, -420); ctx.lineTo(-130, -420); ctx.stroke(); ctx.strokeStyle = OUT; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(-120, -540); ctx.quadraticCurveTo(-80, -480, -60, -420); ctx.stroke(); ctx.restore();
   // bolsa negra inflada (paracaídas)
   const b = o.bolsa || 0, rota = o.rota || 0;
   if (b > 0 && rota < 1) { const R = 60 + b * 330, cx = -70 - R * 0.95, cy = -470 - R * 0.25, wob = Math.sin(t * 18) * 0.05 * b;
@@ -43,9 +43,8 @@ function parceMoto(x, gy, s, t, o = {}) {
     ctx.strokeStyle = "rgba(255,255,255,0.15)"; ctx.lineWidth = 6; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(-60, -420 + i * 14); ctx.quadraticCurveTo(cx, cy - R * 0.2 + i * R * 0.25, cx - R * 0.7, cy - R * 0.1 + i * R * 0.3); ctx.stroke(); } ctx.restore(); }
   if (rota > 0 && rota < 1) { for (let i = 0; i < 16; i++) { const a = rnd(i + 3) * Math.PI * 2, d = 120 + easeOut(rota) * (400 + rnd(i) * 500); ctx.save(); ctx.translate(-380 + Math.cos(a) * d - rota * 400, -560 + Math.sin(a) * d * 0.7); ctx.rotate(a + rota * 8); ctx.globalAlpha = 1 - rota; ctx.fillStyle = OUT; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(70, 20); ctx.lineTo(30, 60); ctx.closePath(); ctx.fill(); ctx.restore(); } }
   ctx.restore();
-  let HP = null; motoSide(x, gy, s, t, { suit: o.suit || "#23262e", stripe: o.stripe || "#ff8a1f", helmet: (hx, hy) => (HP = [hx, hy]) });
-  if (HP) cabezaLado(HP[0] + 6 * s, HP[1] + 10 * s, s * 0.72, t, { mood: o.mood, wet: o.wet, tilt: o.tilt, talk: o.talk });
-  return HP;
+  motoSide(x, gy, s, t, { noRider: true });
+  return jineteParce(x, gy, s, t, { mood: o.mood, wet: o.wet, tilt: o.tilt, talk: o.talk, impermeable: !!o.impermeable });
 }
 function ciudad(t, dark, o = {}) { // calle de ciudad de frente: edificios de ladrillo, andén y vía
   const g = ctx.createLinearGradient(0, 0, 0, 1200); g.addColorStop(0, mixC("#7fc3f0", "#3a4352", dark)); g.addColorStop(1, mixC("#d7efff", "#5a6474", dark)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -93,12 +92,8 @@ SH.p_entrega = (t, lt, sc) => { // llega empapado a la puerta; el cliente sale b
   ciudad(t, 0.75); tormenta(0.4); rain(t, 0.7, 0.2);
   ctx.fillStyle = "#6b4a32"; rr(560, 760, 420, 760, 12); ctx.fill(); ctx.fillStyle = "#3a2a1e"; rr(590, 790, 360, 730, 8); ctx.fill(); // puerta
   const kb = tk("bravisimo.", sc, lt, -0.6, 0.5), ko = tk("cliente", sc, lt, -0.3, 0.5);
-  if (ko > 0) { ctx.save(); ctx.translate(770, 1520); ctx.scale(0.8, 0.8); ctx.globalAlpha = clamp(ko * 2); // cliente bravo en la puerta
-    ctx.fillStyle = "#1a1420"; rr(-150, -620, 300, 560, 60); ctx.fill(); ctx.fillStyle = "#5b8c5a"; rr(-138, -608, 276, 540, 54); ctx.fill();
-    circ(0, -760, 150, "#1a1420"); circ(0, -760, 138, "#c98a64"); ctx.fillStyle = "#2a1d17"; ctx.beginPath(); ctx.arc(0, -790, 140, Math.PI, Math.PI * 2); ctx.fill();
-    [-50, 50].forEach((dx) => { circ(dx, -760, 22, "#fff"); circ(dx, -756, 11, "#1a1420"); ctx.save(); ctx.translate(dx, -805); ctx.rotate(dx > 0 ? -0.45 : 0.45); ctx.fillStyle = "#2a1d17"; rr(-34, -9, 68, 18, 8); ctx.fill(); ctx.restore(); });
-    ctx.strokeStyle = "#1a1420"; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(-45, -680); ctx.quadraticCurveTo(0, -705, 45, -680); ctx.stroke();
-    if (kb > 0) { ctx.fillStyle = `rgba(255,90,70,${0.35 * kb})`; circ(0, -760, 138, `rgba(255,90,70,${0.35 * kb})`); for (let i = 0; i < 3; i++) { const k = (t * 1.5 + i / 3) % 1; ctx.fillStyle = `rgba(240,240,240,${0.8 * (1 - k)})`; circ(-140 + i * 140, -930 - k * 120, 30 + k * 30, `rgba(240,240,240,${0.8 * (1 - k)})`); } }
+  if (ko > 0) { ctx.save(); ctx.globalAlpha = clamp(ko * 2); const [bx] = [Math.sin(t * 30) * 6 * kb];
+    rigoPro(770 + bx, 1530, 0.74 * lerp(0.9, 1, backOut(ko)), t, { cliente: true, mood: kb > 0 ? "bravo" : "serio", armL: "jarra", armR: kb > 0 ? "senala" : "jarra", look: [-0.8, 0.2], talk: kb > 0 ? 0.35 + 0.4 * Math.abs(Math.sin(t * 9)) : 0 });
     ctx.restore(); }
   // charco y Parce mojado temblando con la caja empapada
   ctx.fillStyle = "rgba(150,190,240,0.5)"; ctx.beginPath(); ctx.ellipse(330, 1850, 260 + Math.sin(t * 3) * 10, 46, 0, 0, Math.PI * 2); ctx.fill();
@@ -125,7 +120,7 @@ SH.p_aprendi = (t, lt, sc) => { // 1,7 s de video real del impermeable (se monta
 };
 SH.p_seco = (t, lt, sc) => { // llega seco bajo la lluvia, feliz; pregunta y anuncia el capítulo 2
   TOD = 0.35; const kq = tk("Cual", sc, lt, -0.2, 0.5), k2 = tk("sigame,", sc, lt, -0.1, 0.45);
-  cam(lerp(1.15, 1, easeOut(clamp(lt / 1.5))), 540, 1200, () => { sideWorld(t); tormenta(0.8); rain(t, 0.9, 0.35); const HP = parceMoto(560, 1560, 0.95, t, { suit: "#16181d", stripe: "#ff8a1f", mood: "feliz" });
+  cam(lerp(1.15, 1, easeOut(clamp(lt / 1.5))), 540, 1200, () => { sideWorld(t); tormenta(0.8); rain(t, 0.9, 0.35); const HP = parceMoto(560, 1560, 0.95, t, { impermeable: true, mood: "feliz" });
     if (HP) for (let i = 0; i < 10; i++) { const k = (t * 2.2 + i / 10) % 1, a = -Math.PI / 2 + (rnd(i) - 0.5) * 2.4; circ(HP[0] - 60 + rnd(i + 2) * 120 + Math.cos(a) * k * 90, HP[1] - 60 + Math.sin(a) * k * 90 + k * k * 60, 7, `rgba(190,225,255,${1 - k})`); } });
   tag(540, 720, "☀️ Llego SECO", tk("seco.", sc, lt, -0.15, 0.35) * (1 - kq), { size: 58, bg: "#2fbf71", col: "#fff" });
   if (kq > 0 && k2 <= 0) { ["El de la autopista 🌧️", "Yo en el páramo 🥶", "Me cogió en Chía 😂"].forEach((s, i) => { const k = clamp((lt - tt("Cual", sc, 0) - i * 0.35) / 0.3); if (k <= 0) return; ctx.save(); ctx.translate(540 + (i % 2 ? 60 : -60), 640 + i * 150); ctx.scale(backOut(k), backOut(k)); ctx.fillStyle = "#fff"; rr(-300, -54, 600, 108, 54); ctx.fill(); circ(-240, 0, 34, ["#e53935", "#2f7fd6", "#2fbf71"][i]); ctx.fillStyle = "#1e2230"; ctx.font = `700 38px ${FONT}`; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(s, -190, 0); ctx.restore(); }); }

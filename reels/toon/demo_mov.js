@@ -24,3 +24,17 @@ SH.dm_gemini = (t, lt) => {
   rotulo("2 · GEMINI POR PARTES", "boca, ojos y mano por cuadros", "#5fd3ff", lt);
 };
 })();
+// hoja de revisión de los personajes de código (ánimos y poses)
+(() => {
+SH.hoja_munecos = (t, lt, sc) => {
+  ctx.fillStyle = "#cfe3f5"; ctx.fillRect(0, 0, W, H);
+  const P = sc.pag || 0, F = [
+    [() => parcePro(280, 900, 0.6, t, { mood: "feliz", armR: "saludo", talk: 0 }), "feliz"], [() => parcePro(800, 900, 0.6, t, { mood: "susto", armL: "arriba", armR: "arriba" }), "susto"],
+    [() => parcePro(280, 1800, 0.6, t, { mood: "frio", wet: 1, armL: "sostiene", armR: "sostiene" }), "frío"], [() => parcePro(800, 1800, 0.6, t, { mood: "guino", impermeable: true, armR: "pulgar", talk: 0.7 }), "impermeable"],
+  ], R = [
+    [() => rigoPro(280, 900, 0.6, t, { mood: "serio", armL: "ojo", talk: 0 }), "serio"], [() => rigoPro(800, 900, 0.6, t, { mood: "bravo", armL: "jarra", armR: "jarra", talk: 0.8 }), "bravo"],
+    [() => rigoPro(280, 1800, 0.6, t, { mood: "feliz", armR: "pulgar", talk: 0.5 }), "feliz"], [() => rigoPro(800, 1800, 0.6, t, { mood: "guino", armL: "senala" }), "guiño"],
+  ];
+  (P ? R : F).forEach(([f, n]) => f());
+};
+})();
