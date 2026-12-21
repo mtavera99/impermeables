@@ -29,7 +29,7 @@ const SERIE = {
     ],
   },
   t_rigo01: {
-    voz: { perfil: "Señor colombiano de 65 años, mecánico de motos con 30 años de taller. Voz grave, ronca y gastada de señor mayor, acento colombiano del interior (paisa suave).", estilo: "como un abuelo regañón pero cariñoso que le cuenta un secreto a un muchacho. Pausado, con autoridad, con picardía. Ritmo: medio." },
+    voz: { perfil: "Abuelo paisa de 75 años de un pueblo de Antioquia, mecánico de motos de toda la vida. Voz de VIEJO: ronca, rasposa, cascada, con la garganta gastada y un temblorcito de la edad. Acento paisa antioqueño muy marcado, cantadito, con el sonsonete de pueblo.", estilo: "viejito CASCARRABIAS y gruñón, regañando con mal genio desde la primera palabra, como un abuelo bravo que está aburrido de que le roben a los muchachos. Golpeado, alza la voz en lo importante, refunfuña. Nada de locutor ni de voz joven. Ritmo: medio." }, vozGemini: "Algieba" /* voz 5, elegida por el dueño el 21-dic */,
     slug: "serie_rigo01_taller",
     ganchos: [
       "Treinta años de mecánico, mijo, y le voy a contar cómo lo roban en el taller.",
@@ -74,3 +74,8 @@ module.exports.t_demo_mov = { html: "escena_toon.html", previews: "auto", merge:
     scenes: b.scenes.map((sc, i) => ({ ...sc, shot: sc.shot.replace(/^p_/, "p2_"), ...(i ? {} : { img: "img_gemini/serie2d/fondo_autopista.jpg" }) })) }; }
 module.exports.t_hoja_munecos = { html: "escena_toon.html", previews: "auto", merge: [], maxExtra: 20, slug: "serie_hoja_munecos", tempo: 1, audioFrom: "serie_demo_mov", texto: "-", hl: [],
   cover: { title: ["HOJA", "PERSONAJES"], scene: 0, at: 0.5 }, scenes: [{ shot: "hoja_munecos" }, { cue: "Yo#2", shot: "hoja_munecos", pag: 1 }] };
+// muestras cortas de voz para Don Rigo (no es un reel)
+module.exports.t_voz_rigo = { html: "escena_toon.html", previews: "auto", merge: [], maxExtra: 6, slug: "voz_rigo_muestra", tempo: 1,
+  texto: "Treinta años de mecánico, mijo, y le voy a contar cómo lo roban en el taller. Primero, el aceite: le cobran el cambio y solo le echan un chorrito encima.",
+  voz: { perfil: "Abuelo paisa de 75 años de un pueblo de Antioquia, mecánico de motos de toda la vida. Voz de VIEJO: ronca, rasposa, cascada, con la garganta gastada y un temblorcito de la edad. Acento paisa antioqueño muy marcado, cantadito, con el sonsonete de pueblo.", estilo: "viejito CASCARRABIAS y gruñón, regañando con mal genio desde la primera palabra, como un abuelo bravo que está aburrido de que le roben a los muchachos. Golpeado, alza la voz en lo importante, refunfuña. Nada de locutor ni de voz joven. Ritmo: medio." },
+  hl: [], cover: { title: ["VOZ"], scene: 0, at: 0.5 }, scenes: [{ shot: "hoja_munecos", pag: 1 }] };
