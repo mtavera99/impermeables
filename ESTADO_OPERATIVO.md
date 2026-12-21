@@ -24,6 +24,23 @@
   - Holds por el chat: Bogotá …5954 (enero), Yalí …0778 (dirección), Cajicá …2509 (canceló el 20-dic; ya ANULADO por Chats), Medellín …8621 (lo dejó para después) y Bogotá …1232 (oficina sin definir).
   - Siguen en REVISAR: Popayán …1560, …8886, La Unión …4818, Palmira …4373, Medellín …5712 (anticipado sin dirección), Quibdó …7008, Cáceres, Corozal …4533, Funza, Medellín …2560 y Bogotá …0417.
 
+## Guías quietas (2026-12-21 tarde, Claude Code)
+- **La pasada del jueves 17-dic no se hizo** (la tarea programada se interrumpió al empezar); la anterior fue el 15-dic. El lunes no tiene tarea programada.
+- **Barrido:** 357 guías activas con rastreo. 29 quietas: oficina ≥9 días, novedad ≥5, distribución ≥7 sin evento. Regla del dueño (21-dic): solo se pide lo que el cliente ya no puede recoger.
+- **6 `OTRO_LOGISTICO` creados** (ubicar, intentar la entrega llamando antes, o devolver), todos 201 y marcados en el radar:
+  - Coordinadora Villavicencio 64532846162 (ded1beae) y Medellín 64532842331 (9a25a44a), quietas en terminal destino.
+  - Inter Guarne 240067969419 (cc42f9c6).
+  - Servientrega La Victoria 2220972438 (f72b5ac8) y La Tebaida 2220972153 (faf58969).
+  - Envía Valencia 014166623626 (a62e905e).
+- **⚠️ 8 devoluciones del 14 y 15-dic siguen ABIERTAS sin que 99 las ejecute** (6–7 días): Barranco Minas, Mistrató, Marmato …0632, Suárez …6981, Remedios, Quibdó …4961, Lejanías, Villavicencio drop, más Envía Santa Marta …3735 (14-dic). No admiten otra PQR: hay que pedirlo por el soporte en vivo de 99 (decide el dueño).
+- **Devolución para el martes 22-dic (falta el OK del dueño para programarla):** 8 guías de 9 a 11 días en oficina o drop, avisadas a diario desde el 14-dic sin respuesta. El aviso de hoy les daba plazo hasta hoy, así que se piden mañana: El Rosal …9405, Líbano …0714, Puerto Berrío …0081, Trujillo …9189, Concordia …8955, Valledupar …8215, Risaralda …8091 y el drop de Coordinadora en Cali …1079.
+- **Excluidas:**
+  - Cali Coordinadora 64532844152: espera la dirección nueva del cliente; CAMBIO_DIRECCION preaprobado.
+  - Valledupar Envía: avisada hoy.
+  - Cartagena …3336 y San Alberto: los gestiona Chats.
+  - Buenos Aires: el cliente dice que lo recogió.
+  - Incautado.
+
 ## Novedades 99 Envíos (2026-12-21 13:50, Claude Code)
 - **Barrido (API v2 desde Chrome; `fetch-v2` sigue con 401/2FA):** `114` en Reclame en oficina y `23` con novedad (137 guías).
 - **Avisos por el panel:** `117/117` enviados, `fallaron: 0` (plan `cjlhl93g`): `103` Reclame en oficina (más el punto drop de Coordinadora en Cali), `11` intentos o telemercadeo y `3` de Envía por dirección (Tierralta, Valledupar y Cartagena …4477, obstrucción en la vía). Plazo según la llegada: jueves 24 (20–21-dic), miércoles 23 (19), martes 22 (17–18) y "hoy lunes 21" (16-dic o antes).
