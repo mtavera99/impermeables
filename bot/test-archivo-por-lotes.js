@@ -12,6 +12,7 @@ const VIEJO = Date.now() - 30 * 864e5;
 // ── 1. Migración exacta, con textos difíciles y formato con sangría (como writeJSON)
 {
   const DIR = fs.mkdtempSync(path.join(os.tmpdir(), "lotes-"));
+  process.on("exit", () => fs.rmSync(DIR, { recursive: true, force: true })); // no dejar temporales en el disco
   const raros = {};
   const textos = ['comillas " y \\\\ barra', "llaves { } [ ] adentro", "emoji 📻🏍️ y tildes ñáé", 'json {"a":1}', "salto\nde línea"];
   for (let i = 0; i < 2000; i++) raros["57300" + String(i).padStart(7, "0")] = { messages: [{ role: "user", content: textos[i % 5] + " " + i, at: VIEJO }], ultimoDelCliente: VIEJO, noMolestar: i % 7 === 0, perfil: { nombre: "Nombre \"raro\" " + i } };
@@ -45,6 +46,7 @@ const VIEJO = Date.now() - 30 * 864e5;
 // ── 2. Memoria: archivo histórico de ~60 MB con el heap de Render (268 MB)
 {
   const DIR = fs.mkdtempSync(path.join(os.tmpdir(), "lotes-mem-"));
+  process.on("exit", () => fs.rmSync(DIR, { recursive: true, force: true })); // no dejar temporales en el disco
   const o = {};
   for (let i = 0; i < 26000; i++) {
     const m = [];

@@ -144,6 +144,8 @@ El código marcó este chat como sospechoso. Lee la conversación y los pedidos 
 No es importante: cliente que solo pregunta y se va, cliente que ya fue bien atendido, garantías/cambios/devoluciones (esas las ve el dueño por otro lado: márcalas importante=false salvo que haya un pedido mal registrado).
 Sí es importante: el cliente quedó sin el total o sin respuesta y estaba interesado; confirmó y el pedido no quedó; pedido con celular inválido o repetido; el bot dijo algo falso o confuso que puede tumbar la venta.
 
+En "mensaje_para_cliente" NO prometas características, funciones, garantías, precios ni tiempos de entrega que no aparezcan en la conversación o en los pedidos de arriba (por ejemplo: control por voz, Siri/Google, resistencia al agua, compatibilidad con otras marcas). Si el cliente preguntó algo que no sabes, el mensaje dice que se lo confirmamos, sin inventar la respuesta.
+
 Responde SOLO un JSON:
 {"importante":true|false,"que_paso":"una o dos frases claras","que_hacer":"acción concreta para el dueño","mensaje_para_cliente":"texto listo para mandarle al cliente (corto, tono cercano colombiano), o vacío si no aplica"}`;
 
