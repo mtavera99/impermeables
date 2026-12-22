@@ -378,9 +378,12 @@
   {
     "video": "renders/reel57_moto_400kmh.mp4",
     "caption": "renders/reel57_moto_400kmh_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-17 (parrilla 48–59, estilo caricatura)",
-    "version": "caricatura"
+    "version": "caricatura",
+    "publicado_en": "2026-12-22T11:36:26.216Z",
+    "ig": "https://www.instagram.com/reel/DhP9X_YsC3u/",
+    "fb": "https://www.facebook.com/reel/1598390082048976"
   },
   {
     "video": "renders/serie_parce02_parrillera.mp4",
