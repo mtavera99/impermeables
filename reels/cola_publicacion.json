@@ -367,10 +367,13 @@
   {
     "video": "renders/serie_rigo01_cap1.mp4",
     "caption": "renders/serie_rigo01_cap1_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "nota": "Reel 61 · serie Don Rigo cap. 1 · franja lun 21 20:45 · CON producto",
     "version": "serie",
-    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)",
+    "publicado_en": "2026-12-22T01:51:54.845Z",
+    "ig": "https://www.instagram.com/reel/DhO6dPUuUPD/",
+    "fb": "https://www.facebook.com/reel/3507327126103894"
   },
   {
     "video": "renders/reel57_moto_400kmh.mp4",
