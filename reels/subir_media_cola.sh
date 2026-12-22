@@ -51,3 +51,6 @@ else
   echo "reels-media subida ✅"
 fi
 git worktree remove --force "$WT"
+
+# Libera disco: pedazos intermedios de Reels publicados hace 3 días o más (no toca renders/)
+node "$REPO/reels/lab56/limpiar_tramos.js" --borrar || true
