@@ -9,6 +9,36 @@
 - **Primero del estilo nuevo:** `nuevo01_hueco`, mar 22 a las 18:30. Comparar a las 48 h (jue 24 en la noche) segundos vistos, compartidos y seguidores nuevos. Si gana, se rediseñan los personajes.
 - El domingo 3 quedó con 3 clásicos porque se acaban los de personajes. Quedan hechos 7 clásicos para la semana del 4 de enero: 80, 81, 82, 83, 86, 87 y 90.
 
+## Novedades 99 Envíos (2026-12-22 tarde, Claude Code)
+- **⚠️ POSIBLE PÉRDIDA, 3 guías de Coordinadora del 18-dic:** 99 (asesora Mariana) le escribió a la bodega pidiendo la **tirilla de recolección** y fotos del contenido y del embalaje. Las 3 se recibieron en terminal origen el 18-dic. El 19-dic aparecen en "una terminal diferente a la destino" y el 21-dic quedan "pendientes de trazabilidad".
+  - 64532859310, Bello: 2 impermeables, COD $140.000. Manifiesto `MAN-2026-1218-0408DA`. PQR `POSIBLE_PERDIDA` d5f9eda2.
+  - 64532859317, Bello: 2 Q58 Max, COD $153.000. Mismo manifiesto. PQR df288809.
+  - 64532859713, Envigado: reposición de 4 Q58, sin recaudo, declarado $411.800. Manifiesto `MAN-2026-1218-B8C50B`. PQR f5eac758.
+  - **Falta:** que la bodega le mande a 99 la tirilla firmada por Coordinadora y las fotos (se pidió en el chat de bodega). En 99 los manifiestos no tienen firma ni conductor.
+- **Barrido:** `138` guías (oficina y novedad).
+- **Avisos por el panel:** `110/110`, `fallaron: 0` (plan `lox2fxx6`). Plazo según la llegada:
+  - Llegaron el 20-dic o después: jueves 24.
+  - Llegaron el 19: miércoles 23.
+  - Llegaron el 18 o antes: "hoy martes 22".
+- **El Copey 240068472884:** el panel muestra "null". Se le pidió a Chats el recordatorio por WhatsApp Web, que estaba en uso en otra ventana.
+- **Devoluciones pedidas:** las 8 guías de oficina que vencían el 21-dic, con el OK del dueño. Antes se confirmó que seguían sin recoger, sin reclamo abierto y sin respuesta del cliente.
+  - El Rosal: 40eacfea.
+  - Líbano: 7d535624.
+  - Puerto Berrío: 7875e3fa.
+  - Trujillo: 8aa4845c.
+  - Concordia: 2223ddfd.
+  - Valledupar: 42bd0245.
+  - Risaralda: 02f13c50.
+  - Cali drop 64532831079: 8804938f.
+  - Las 8 y las 3 de pérdida quedaron marcadas en el radar.
+- **Autogestión:** `14` intentos de Inter reprogramados para el 23-dic, todos en `PENDIENTE_GESTION`:
+  - "Llamar antes": Paipa, Sogamoso, Calarcá, Zarzal, Supía, Bugalagrande, La Unión, Saravena y Amalfi.
+  - "Dejar en oficina y llamar": Cartagena del Chairá, Betulia, Inírida y Manaure ×2.
+- **Envía rechazó la reprogramación** de Cartagena …0539, Cartagena …4477 y Montería …2588. Esas 3 se quedan solo con el aviso al cliente.
+- **Ya vencidas, avisadas otra vez con "hoy martes 22"** (próximas en pedir devolución si no las recogen): Málaga, Caldono ×2, Tibú, Manizales …9444, Belén de los Andaquíes y Uribia ×2.
+- **Entregadas o devueltas hoy:** Puerto Gaitán y Maceo se entregaron. Bogotá …6283 tiene devolución ratificada y Tierralta (Envía) ya figura devuelta.
+- **Chats, 22-dic:** de las 10 guías por las que reclamaban, 3 estaban entregadas. Medellín 64532859351 recibió la plantilla de novedad: el cliente pidió la entrega para otra fecha y falta que diga el día. Cartagena Envía 014166922436 sigue sin recoger desde el 14-dic: la recolección la decide el dueño.
+
 ## Despacho 22-dic (2026-12-22 tarde, Claude Code; OK del dueño en la sesión)
 - **82 guías emitidas** por la API B2B, todas con el candado de destino, sin errores ni cambios de transportadora: Coordinadora 30 (`MAN-2026-1222-6D00B4`), Interrapidísimo 49 (`MAN-2026-1222-846C32`) y Envía 3 (`MAN-2026-1222-4F5810`). Las 82 empacadas y los 3 manifiestos cerrados por la API. Seguro: PLUS 45, BASIC 32, NONE 5. Recaudo COD $10.155.900.
 - **Prioridad, emitidos de primeros:** Bucaramanga …4296 (64532864219, PLUS) y los 5 anticipados (NONE, sin recaudo, "NO cobrar"): Pereira …8971 (64532864218), Medellín …5712 (Inter 240069220174, oficina Belén), Bucaramanga …8741 (64532864220), Bogotá …2258 (64532864221) y Medellín …6377 (64532864222).
