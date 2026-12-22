@@ -37,6 +37,15 @@
 - **Envía rechazó la reprogramación** de Cartagena …0539, Cartagena …4477 y Montería …2588. Esas 3 se quedan solo con el aviso al cliente.
 - **Ya vencidas, avisadas otra vez con "hoy martes 22"** (próximas en pedir devolución si no las recogen): Málaga, Caldono ×2, Tibú, Manizales …9444, Belén de los Andaquíes y Uribia ×2.
 - **Entregadas o devueltas hoy:** Puerto Gaitán y Maceo se entregaron. Bogotá …6283 tiene devolución ratificada y Tierralta (Envía) ya figura devuelta.
+- **Barrido de Chats de las 3:35 p. m.: 6 reclamos `OTRO_LOGISTICO`, todos con respuesta 201:**
+  - Popayán 240068693322 (5e75e0f7): ampliar el plazo en oficina hasta el 26 y que la oficina llame al cliente con la dirección.
+  - Cocorná 240068468063 (eb6e78f8): ampliar el plazo hasta el 26.
+  - Bosa 64532851757 (aac337a7): priorizar la entrega.
+  - Bogotá 64532859360 (765630a3): priorizar la entrega; es anticipado, con recaudo $0.
+  - Bogotá 64532862162 (47693029): entregar el jueves 24.
+  - Cali 64532862223 (f75b8f18): entregar después de las 5 p. m.
+  - Sin reclamo: Cartagena del Chairá (ya tiene abierto el CAMBIO_DIRECCION 39963ee5); Bogotá 64532862246 y Envía Cartagena …0539 esperan datos del cliente.
+  - **Buga 240069098554:** el cliente canceló después de que salió la guía. La devolución la decide Santiago.
 - **Envía 14-dic, 8 guías ANULADAS en 99 por orden de Santiago** (nunca salieron de bodega). Novedades deja de rastrearlas y de avisarlas: 014166920877, …0492, …0459 (Barranquilla, el reclamo 6dbcd7e4 ya no aplica), …3216 (Taganga), …3185, …2436 (Cartagena), …2057 y …1500. Si los clientes piden el reenvío, los atiende Chats.
 - **Chats, 22-dic:** de las 10 guías por las que reclamaban, 3 estaban entregadas. Medellín 64532859351 recibió la plantilla de novedad: el cliente pidió la entrega para otra fecha y falta que diga el día. Cartagena Envía 014166922436 sigue sin recoger desde el 14-dic: la recolección la decide el dueño.
 
