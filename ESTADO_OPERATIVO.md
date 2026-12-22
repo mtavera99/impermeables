@@ -1,6 +1,6 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-21 (12:40 COT, despacho)
+**Última actualización:** 2026-12-22 (despacho)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
 ## Reels: semana 28-dic → 3-ene hecha, falta el OK del dueño (2026-12-22, Claude Code)
@@ -8,6 +8,18 @@
 - Los 21 están en la cola como **"pendiente"**: no salen hasta que Santiago los apruebe. Al aprobar: estado `aprobado`, `bash reels/subir_media_cola.sh` y push de la cola.
 - Quedan hechos 7 clásicos para la semana del 4 de enero: 80, 81, 82, 83, 86, 87 y 90.
 - **Prueba del estilo nuevo:** a las 48 h comparar segundos vistos, compartidos y seguidores nuevos contra los clásicos. Si gana, se rediseñan los personajes.
+
+## Despacho 22-dic (2026-12-22 tarde, Claude Code; OK del dueño en la sesión)
+- **82 guías emitidas** por la API B2B, todas con el candado de destino, sin errores ni cambios de transportadora: Coordinadora 30 (`MAN-2026-1222-6D00B4`), Interrapidísimo 49 (`MAN-2026-1222-846C32`) y Envía 3 (`MAN-2026-1222-4F5810`). Las 82 empacadas y los 3 manifiestos cerrados por la API. Seguro: PLUS 45, BASIC 32, NONE 5. Recaudo COD $10.155.900.
+- **Prioridad, emitidos de primeros:** Bucaramanga …4296 (64532864219, PLUS) y los 5 anticipados (NONE, sin recaudo, "NO cobrar"): Pereira …8971 (64532864218), Medellín …5712 (Inter 240069220174, oficina Belén), Bucaramanga …8741 (64532864220), Bogotá …2258 (64532864221) y Medellín …6377 (64532864222).
+- **Revisa antes de pagar → solo Inter:** 24 guías (detectadas en el chat o pedidas por Chats), entre ellas Cajicá …2463 y Medellín …2289.
+- **Bodega (PDF de 46 hojas por send-doc, 3/3 ok):** la hoja 1 lleva las notas: Pasto …2812 (64532864238) con 5 cajas = 10 radios; Medellín …2289 con las 4 piezas del impermeable; Bogotá …6645 con 2 XL, una morada y una roja; Bello …7745 con 4 Q58.
+- **Armenia …0200** salió a Armenia, QUINDÍO (barrio El Placer, envío $22.100).
+- **Anulados por 3 días sin dato:** Corozal …4533, Funza …8887 y Bogotá …0417.
+- **No salieron:** Bogotá …5954 (enero), Medellín …7707 (duda, lo frena Chats), Cali …5568 (anticipado sin comprobante), Bogotá …2004 y Medellín …2560 (sin su sí).
+- **Lote 2: 2 guías** Coordinadora (`MAN-2026-1222-A00FA7`, cerrado) de pedidos que entraron después del corte: Pasto …1581 (64532864306) y Bogotá …2595 (64532864307), BASIC, COD $266.000. PDF a bodega 3/3 y guía a los 2 clientes. **Total del día: 84 guías.**
+- **Clientes:** 82/82 guías enviadas por WhatsApp en 3 partes (28+28+26), 0 fallidas y 0 sin pareja; panel conciliado. Quedan en la cola: Bogotá …5954 (enero), Medellín …2560, Bogotá …2004 y Cali …5568. Medellín …7707 ya no figura (lo anuló Chats).
+- **Ojo:** `/pedidos.csv` deja en LISTO los pedidos que ya tienen guía. Para saber qué falta, usar la tabla de pendientes de `/panel`.
 
 ## Despacho 21-dic (2026-12-21 12:40, Claude Code)
 - **173 guías emitidas** por la API B2B, todas con el candado de destino (`fallas: 0`) y sin duplicados (se cruzó `GET /shipments` de hoy: 171 + 2 reintentos = todas registradas). Coordinadora 93 (`MAN-2026-1221-D737A7`), Interrapidísimo 73 (`MAN-2026-1221-EBA4F2`) y Envía 7 (`MAN-2026-1221-F79B38`). Las 173 quedaron empacadas y los 3 manifiestos cerrados por la API (se borró un manifiesto Inter repetido, DELETE 204). Seguro: PLUS 86, BASIC 79 y NONE 8. Recaudo COD $21.920.800.
