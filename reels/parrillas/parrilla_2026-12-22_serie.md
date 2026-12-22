@@ -1,5 +1,7 @@
 # Parrilla Reels 60+ (desde el martes 22-dic)
 
+> **Desde el 22-dic 18:30 manda la tabla de `parrilla_2026-12-28.md`** (los 3 formatos intercalados).
+
 Regla del dueño (21-dic):
 - Cada día, MÍNIMO 1 de los 3 Reels va SIN muñeco, en el formato caricatura de siempre, con la voz paisa (Puck), y con ganchos y temas que ya probamos que traen vistas (consejos tipo calentar la moto, ruido del casco y lo que pegó en FB).
 - Los otros 2 PUEDEN llevar a El Parce o Don Rigo, guionados. Algunos con historia o trama que sigue entre capítulos, pero sin perder la venta: el producto BikerPro va dentro de la historia y el cierre lleva a comprar, seguir la cuenta o comentar.

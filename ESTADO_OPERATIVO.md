@@ -3,11 +3,11 @@
 **Última actualización:** 2026-12-22 (despacho)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
-## Reels: semana 28-dic → 3-ene hecha, falta el OK del dueño (2026-12-22, Claude Code)
-- **Mezcla (reafirmada por Santiago el 22-dic):** cada día 2 Reels con El Parce y Don Rigo (estilo nuevo, `reels/lab56/`) y 1 sin personaje. Máximo 1 vende por día (mar 29, jue 31 y sáb 2). Tabla en `reels/parrillas/parrilla_2026-12-28.md`.
-- Los 21 están en la cola como **"pendiente"**: no salen hasta que Santiago los apruebe. Al aprobar: estado `aprobado`, `bash reels/subir_media_cola.sh` y push de la cola.
-- Quedan hechos 7 clásicos para la semana del 4 de enero: 80, 81, 82, 83, 86, 87 y 90.
-- **Prueba del estilo nuevo:** a las 48 h comparar segundos vistos, compartidos y seguidores nuevos contra los clásicos. Si gana, se rediseñan los personajes.
+## Reels: 21 aprobados y 3 formatos intercalados desde el 22-dic (2026-12-22 tarde, Claude Code)
+- **Santiago aprobó los 21** y pidió meter los nuevos desde la noche del 22-dic, mezclados con los que ya estaban. La cola tiene 38 aprobados, uno por franja, del mar 22 18:30 al dom 3-ene 20:45. Tabla en `reels/parrillas/parrilla_2026-12-28.md`.
+- **Cada día:** 6:30 clásico sin personajes; en la noche, un capítulo de la serie y uno del estilo nuevo (`reels/lab56/`), que se turnan 18:30 y 20:45. Máximo 1 vende por día.
+- **Primero del estilo nuevo:** `nuevo01_hueco`, mar 22 a las 18:30. Comparar a las 48 h (jue 24 en la noche) segundos vistos, compartidos y seguidores nuevos. Si gana, se rediseñan los personajes.
+- El domingo 3 quedó con 3 clásicos porque se acaban los de personajes. Quedan hechos 7 clásicos para la semana del 4 de enero: 80, 81, 82, 83, 86, 87 y 90.
 
 ## Despacho 22-dic (2026-12-22 tarde, Claude Code; OK del dueño en la sesión)
 - **82 guías emitidas** por la API B2B, todas con el candado de destino, sin errores ni cambios de transportadora: Coordinadora 30 (`MAN-2026-1222-6D00B4`), Interrapidísimo 49 (`MAN-2026-1222-846C32`) y Envía 3 (`MAN-2026-1222-4F5810`). Las 82 empacadas y los 3 manifiestos cerrados por la API. Seguro: PLUS 45, BASIC 32, NONE 5. Recaudo COD $10.155.900.
