@@ -17,7 +17,8 @@
 - **Armenia …0200** salió a Armenia, QUINDÍO (barrio El Placer, envío $22.100).
 - **Anulados por 3 días sin dato:** Corozal …4533, Funza …8887 y Bogotá …0417.
 - **No salieron:** Bogotá …5954 (enero), Medellín …7707 (duda, lo frena Chats), Cali …5568 (anticipado sin comprobante), Bogotá …2004 y Medellín …2560 (sin su sí).
-- **Lote 2: 2 guías** Coordinadora (`MAN-2026-1222-A00FA7`, cerrado) de pedidos que entraron después del corte: Pasto …1581 (64532864306) y Bogotá …2595 (64532864307), BASIC, COD $266.000. PDF a bodega 3/3 y guía a los 2 clientes. **Total del día: 84 guías.**
+- **Lote 2: 2 guías** Coordinadora (`MAN-2026-1222-A00FA7`, cerrado) de pedidos que entraron después del corte: Pasto …1581 (64532864306) y Bogotá …2595 (64532864307), BASIC, COD $266.000. PDF a bodega 3/3 y guía a los 2 clientes. (84 con el lote 2)
+- **Lote 3: 4 guías** Interrapidísimo (`MAN-2026-1222-16FEA3`, cerrado), COD $530.000: Líbano …8941 (240069225815), Floridablanca …7351 (240069225819; revisa antes de pagar; recompra, el pedido de octubre NO se emite), Florencia, Caquetá …5978 (240069225822; 2 cajas de radios; recompra, el pedido del 2-nov NO se emite) y Bogotá …5183 (240069225870, apto, PLUS). PDF a bodega 3/3 y guía a los 4 clientes. **Total del día: 88 guías.**
 - **Clientes:** 82/82 guías enviadas por WhatsApp en 3 partes (28+28+26), 0 fallidas y 0 sin pareja; panel conciliado. Quedan en la cola: Bogotá …5954 (enero), Medellín …2560, Bogotá …2004 y Cali …5568. Medellín …7707 ya no figura (lo anuló Chats).
 - **Ojo:** `/pedidos.csv` deja en LISTO los pedidos que ya tienen guía. Para saber qué falta, usar la tabla de pendientes de `/panel`.
 
