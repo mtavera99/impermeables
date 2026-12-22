@@ -66,6 +66,7 @@
 - **Envía del 14-dic, estado de los 8:** reenviados Maicao …9050 y Barranquilla …7410; anulados Cartagena …2436, Cartagena (2 V10, dijo que no), Santa Marta y San Alberto (ya no vive allá); sin contestar Barranquilla y Cartagena: reenviar solo si dicen que sí.
 - **Lote 7: 3 guías**, COD $416.000: Itagüí …0148 (Coordinadora 64532864672, `MAN-2026-1222-3F2EF1`), Tubará (Guaimaral), Atlántico …7893 (Envía 014167264806, 2 cajas de radios, PLUS, `MAN-2026-1222-ECE6C1`) y Samaniego, Nariño …9398 (Inter 240069237374, local, PLUS, revisa antes de pagar, `MAN-2026-1222-824239`). Bodega 3/3, clientes 3/3. **Total del día: 98 guías.**
 - **Iza, Boyacá …6059 (3 V10 $184.900, línea alterna) NO salió:** no se pudo confirmar que Interrapidísimo tenga oficina en Iza. Chats le pregunta si la prefiere en Sogamoso o a domicilio.
+- **Orden del dueño (22-dic tarde): no se despacha nada más hoy.** Todo lo que entre desde ahora sale en el corte del 23-dic, salvo que el dueño diga otra cosa en la sesión de despacho. Para próximos días: no sacar lotes pequeños sin preguntarle.
 - **Clientes:** 82/82 guías enviadas por WhatsApp en 3 partes (28+28+26), 0 fallidas y 0 sin pareja; panel conciliado. Quedan en la cola: Bogotá …5954 (enero), Medellín …2560, Bogotá …2004 y Cali …5568. Medellín …7707 ya no figura (lo anuló Chats).
 - **Ojo:** `/pedidos.csv` deja en LISTO los pedidos que ya tienen guía. Para saber qué falta, usar la tabla de pendientes de `/panel`.
 
