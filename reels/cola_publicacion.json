@@ -515,5 +515,152 @@
     "nota": "Reel 74 · sin personaje (direccional prendida) · franja dom 27 20:45 · SIN producto",
     "version": "caricatura",
     "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
+  },
+  {
+    "video": "renders/nuevo01_hueco.mp4",
+    "caption": "renders/nuevo01_hueco_caption.txt",
+    "estado": "pendiente",
+    "nota": "Nuevo 01 · El Parce y Don Rigo · franja lun 28 6:30 · SIN producto",
+    "version": "mundo3d"
+  },
+  {
+    "video": "renders/reel78_neutro_primera_segunda.mp4",
+    "caption": "renders/reel78_neutro_primera_segunda_caption.txt",
+    "estado": "pendiente",
+    "nota": "Reel 78 · sin personaje · franja lun 28 18:30 · SIN producto",
+    "version": "caricatura"
+  },
+  {
+    "video": "renders/nuevo11_neutro_semaforo.mp4",
+    "caption": "renders/nuevo11_neutro_semaforo_caption.txt",
+    "estado": "pendiente",
+    "nota": "Nuevo 11 · El Parce y Don Rigo · franja lun 28 20:45 · SIN producto",
+    "version": "mundo3d"
+  },
+  {
+    "video": "renders/nuevo02_moto_parada.mp4",
+    "caption": "renders/nuevo02_moto_parada_caption.txt",
+    "estado": "pendiente",
+    "nota": "Nuevo 02 · El Parce y Don Rigo · franja mar 29 6:30 · SIN producto",
+    "version": "mundo3d"
+  },
+  {
+    "video": "renders/nuevo08_mofle.mp4",
+    "caption": "renders/nuevo08_mofle_caption.txt",
+    "estado": "pendiente",
+    "nota": "Nuevo 08 · El Parce y Don Rigo · franja mar 29 18:30 · SIN producto",
+    "version": "mundo3d"
+  },
+  {
+    "video": "renders/reel79_celular_en_el_manubrio.mp4",
+    "caption": "renders/reel79_celular_en_el_manubrio_caption.txt",
+    "estado": "pendiente",
+    "nota": "Reel 79 · sin personaje · franja mar 29 20:45 · VENDE V10",
+    "version": "caricatura"
+  },
+  {
+    "video": "renders/reel85_por_que_no_tiene_reversa.mp4",
+    "caption": "renders/reel85_por_que_no_tiene_reversa_caption.txt",
+    "estado": "pendiente",
+    "nota": "Reel 85 · sin personaje · franja mié 30 6:30 · SIN producto",
+    "version": "caricatura"
+  },
+  {
+    "video": "renders/nuevo03_perro.mp4",
+    "caption": "renders/nuevo03_perro_caption.txt",
+    "estado": "pendiente",
+    "nota": "Nuevo 03 · El Parce y Don Rigo · franja mié 30 18:30 · SIN producto",
+    "version": "mundo3d"
+  },
+  {
+    "video": "renders/nuevo09_tictic.mp4",
+    "caption": "renders/nuevo09_tictic_caption.txt",
+    "estado": "pendiente",
+    "nota": "Nuevo 09 · El Parce y Don Rigo · franja mié 30 20:45 · SIN producto",
+    "version": "mundo3d"
+  },
+  {
+    "video": "renders/nuevo04_tinto.mp4",
+    "caption": "renders/nuevo04_tinto_caption.txt",
+    "estado": "pendiente",
+    "nota": "Nuevo 04 · El Parce y Don Rigo · franja jue 31 6:30 · SIN producto",
+    "version": "mundo3d"
+  },
+  {
+    "video": "renders/reel84_el_dia_que_no_lo_llevas.mp4",
+    "caption": "renders/reel84_el_dia_que_no_lo_llevas_caption.txt",
+    "estado": "pendiente",
+    "nota": "Reel 84 · sin personaje · franja jue 31 18:30 · VENDE impermeable",
+    "version": "caricatura"
+  },
+  {
+    "video": "renders/nuevo10_aceite_negro.mp4",
+    "caption": "renders/nuevo10_aceite_negro_caption.txt",
+    "estado": "pendiente",
+    "nota": "Nuevo 10 · El Parce y Don Rigo · franja jue 31 20:45 · SIN producto",
+    "version": "mundo3d"
+  },
+  {
+    "video": "renders/nuevo05_llantas_nuevas.mp4",
+    "caption": "renders/nuevo05_llantas_nuevas_caption.txt",
+    "estado": "pendiente",
+    "nota": "Nuevo 05 · El Parce y Don Rigo · franja vie 1 6:30 · SIN producto",
+    "version": "mundo3d"
+  },
+  {
+    "video": "renders/nuevo12_el_saludo.mp4",
+    "caption": "renders/nuevo12_el_saludo_caption.txt",
+    "estado": "pendiente",
+    "nota": "Nuevo 12 · El Parce y Don Rigo · franja vie 1 18:30 · SIN producto",
+    "version": "mundo3d"
+  },
+  {
+    "video": "renders/reel77_bateria_dos_minutos.mp4",
+    "caption": "renders/reel77_bateria_dos_minutos_caption.txt",
+    "estado": "pendiente",
+    "nota": "Reel 77 · sin personaje · franja vie 1 20:45 · SIN producto",
+    "version": "caricatura"
+  },
+  {
+    "video": "renders/reel88_audifono_en_la_oreja.mp4",
+    "caption": "renders/reel88_audifono_en_la_oreja_caption.txt",
+    "estado": "pendiente",
+    "nota": "Reel 88 · sin personaje · franja sáb 2 6:30 · VENDE V10",
+    "version": "caricatura"
+  },
+  {
+    "video": "renders/nuevo06_espejo.mp4",
+    "caption": "renders/nuevo06_espejo_caption.txt",
+    "estado": "pendiente",
+    "nota": "Nuevo 06 · El Parce y Don Rigo · franja sáb 2 18:30 · SIN producto",
+    "version": "mundo3d"
+  },
+  {
+    "video": "renders/nuevo13_visor_empanado.mp4",
+    "caption": "renders/nuevo13_visor_empanado_caption.txt",
+    "estado": "pendiente",
+    "nota": "Nuevo 13 · El Parce y Don Rigo · franja sáb 2 20:45 · SIN producto",
+    "version": "mundo3d"
+  },
+  {
+    "video": "renders/nuevo07_espada.mp4",
+    "caption": "renders/nuevo07_espada_caption.txt",
+    "estado": "pendiente",
+    "nota": "Nuevo 07 · El Parce y Don Rigo · franja dom 3 6:30 · SIN producto",
+    "version": "mundo3d"
+  },
+  {
+    "video": "renders/reel89_sacarle_aire_caliente.mp4",
+    "caption": "renders/reel89_sacarle_aire_caliente_caption.txt",
+    "estado": "pendiente",
+    "nota": "Reel 89 · sin personaje · franja dom 3 18:30 · SIN producto",
+    "version": "caricatura"
+  },
+  {
+    "video": "renders/nuevo14_parrillera.mp4",
+    "caption": "renders/nuevo14_parrillera_caption.txt",
+    "estado": "pendiente",
+    "nota": "Nuevo 14 · El Parce y Don Rigo · franja dom 3 20:45 · SIN producto",
+    "version": "mundo3d"
   }
 ]

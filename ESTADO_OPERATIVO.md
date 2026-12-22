@@ -3,6 +3,12 @@
 **Última actualización:** 2026-12-21 (12:40 COT, despacho)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
+## Reels: semana 28-dic → 3-ene hecha, falta el OK del dueño (2026-12-22, Claude Code)
+- **Mezcla (reafirmada por Santiago el 22-dic):** cada día 2 Reels con El Parce y Don Rigo (estilo nuevo, `reels/lab56/`) y 1 sin personaje. Máximo 1 vende por día (mar 29, jue 31 y sáb 2). Tabla en `reels/parrillas/parrilla_2026-12-28.md`.
+- Los 21 están en la cola como **"pendiente"**: no salen hasta que Santiago los apruebe. Al aprobar: estado `aprobado`, `bash reels/subir_media_cola.sh` y push de la cola.
+- Quedan hechos 7 clásicos para la semana del 4 de enero: 80, 81, 82, 83, 86, 87 y 90.
+- **Prueba del estilo nuevo:** a las 48 h comparar segundos vistos, compartidos y seguidores nuevos contra los clásicos. Si gana, se rediseñan los personajes.
+
 ## Despacho 21-dic (2026-12-21 12:40, Claude Code)
 - **173 guías emitidas** por la API B2B, todas con el candado de destino (`fallas: 0`) y sin duplicados (se cruzó `GET /shipments` de hoy: 171 + 2 reintentos = todas registradas). Coordinadora 93 (`MAN-2026-1221-D737A7`), Interrapidísimo 73 (`MAN-2026-1221-EBA4F2`) y Envía 7 (`MAN-2026-1221-F79B38`). Las 173 quedaron empacadas y los 3 manifiestos cerrados por la API (se borró un manifiesto Inter repetido, DELETE 204). Seguro: PLUS 86, BASIC 79 y NONE 8. Recaudo COD $21.920.800.
 - **Anticipados (NONE, sin recaudo, "NO cobrar"), 8:** Medellín El Poblado …2033, Bogotá Portal de la Fontana …6535, Dosquebradas …5315 (la guía va por Instagram), La Unión Valle …3690, Cali …8623, Suba …6826, Medellín …9588 (oficina Inter) y Cali …3375.
