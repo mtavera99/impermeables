@@ -388,10 +388,13 @@
   {
     "video": "renders/nuevo01_hueco.mp4",
     "caption": "renders/nuevo01_hueco_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "nota": "Nuevo 01 · El Parce y Don Rigo · franja mar 22 18:30 · SIN producto",
     "version": "mundo3d",
-    "aprobado_por": "dueño 2026-12-22 (chat de Reels)"
+    "aprobado_por": "dueño 2026-12-22 (chat de Reels)",
+    "publicado_en": "2026-12-22T23:38:22.519Z",
+    "ig": "https://www.instagram.com/reel/DhRP-B5oPSt/",
+    "fb": "https://www.facebook.com/reel/1662106579021386"
   },
   {
     "video": "renders/serie_rigo02_cap2.mp4",
