@@ -792,6 +792,7 @@ Object.assign(SPECS, require("./specs_parrilla.js")); // parrilla 36–47 (escen
 Object.assign(SPECS, require("./specs_img.js")); // reels con imágenes de Gemini (dic-2026)
 Object.assign(SPECS, require("./specs_toon.js")); 
 Object.assign(SPECS, require("./specs_serie.js")); // serie con personajes El Parce y Don Rigo (dic-2026) // parrilla 48–59 estilo caricatura (dic-2026)
+Object.assign(SPECS, require("./specs_s28.js")); // clásicos de la semana 28-dic → 3-ene
 
 // Une palabras habladas en una sola palabra de subtítulo ("ochenta kilómetros por hora" → "80 km/h")
 function applyMerges(words, merges) {

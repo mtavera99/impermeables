@@ -31,3 +31,7 @@ reels/historias/out/
 
 # Historias destacadas renderizadas y capturas de clientes (PII)
 reels/historias/destacadas/out/
+
+# Reels estilo nuevo: cuadros, voces y mezclas temporales
+reels/lab56/out/
+reels/_s56_*.json

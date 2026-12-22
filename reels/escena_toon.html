@@ -405,8 +405,8 @@ window.renderAt = function (t, dur, groups, spec, opts) {
   const ck = idx > 0 && !cover ? easeOut(clamp(lt / 0.25)) : 1; // corte con un empujón suave de cámara
   cam(lerp(1.06, 1, ck), 540, 960, () => (SH[sc.shot] || (() => {}))(t, lt, sc));
   if (cover) { const c = spec.cover || {}; ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.35)"; ctx.shadowBlur = 30; ctx.fillStyle = "#fff"; rr(110, 200, 860, 340, 40); ctx.fill(); ctx.restore();
-    ctx.fillStyle = "#1e2230"; ctx.font = `800 62px ${FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText((c.title || [])[0] || "", 540, 290);
-    ctx.fillStyle = ORANGE; ctx.font = `900 100px ${FONT}`; ctx.fillText((c.title || [])[1] || "", 540, 420); return; }
+    ctx.fillStyle = "#1e2230"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; const cabe = (txt, y, peso, z) => { ctx.font = `${peso} ${z}px ${FONT}`; const an = ctx.measureText(txt).width; if (an > 780) ctx.font = `${peso} ${Math.floor(z * 780 / an)}px ${FONT}`; ctx.fillText(txt, 540, y); }; cabe((c.title || [])[0] || "", 290, 800, 62);
+    ctx.fillStyle = ORANGE; cabe((c.title || [])[1] || "", 420, 900, 100); return; }
   drawSubs(t, groups, spec);
   ctx.font = `600 26px ${FONT}`; ctx.textAlign = "center"; ctx.fillStyle = "rgba(255,255,255,0.55)"; ctx.fillText("@bikerproco", 540, 1885);
 };
@@ -435,6 +435,20 @@ window.renderAt = function (t, dur, groups, spec, opts) {
 <script src="toon/r71.js"></script>
 <script src="toon/r74.js"></script>
 <script src="toon/r75.js"></script>
+<script src="toon/r77.js"></script>
+<script src="toon/r78.js"></script>
+<script src="toon/r79.js"></script>
+<script src="toon/r80.js"></script>
+<script src="toon/r81.js"></script>
+<script src="toon/r82.js"></script>
+<script src="toon/r83.js"></script>
+<script src="toon/r84.js"></script>
+<script src="toon/r85.js"></script>
+<script src="toon/r86.js"></script>
+<script src="toon/r87.js"></script>
+<script src="toon/r88.js"></script>
+<script src="toon/r89.js"></script>
+<script src="toon/r90.js"></script>
 <script src="toon/s07.js"></script>
 <script src="toon/s08.js"></script>
 <script src="toon/s09.js"></script>

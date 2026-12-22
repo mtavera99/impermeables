@@ -121,3 +121,13 @@ Revisé sus 16 reels animados cuadro a cuadro (el resto de su cuenta son videos 
 **Qué NO hacer (lo que el dueño rechazó):** foto real recortada del motero sobre un fondo, tarjetas blancas grandes que tapan todo, cuadros quietos.
 
 **⚠️ Regla del dueño (17-dic): mismo estilo, videos distintos.** No repetir el mismo esqueleto de tomas cambiando solo textos u objetos. Cada Reel lleva su propio mundo (ciudad, lluvia, noche, taller, bomba, pista, mapa desde arriba, POV, corte transversal, historia en sepia…), su propio recurso central (contador, balanza, antes/después, calendario, física con flechas, podio/top, pasos numerados…), su propio gancho y su propio cierre. Antes de animar una parrilla, comparar todos los guiones gráficos lado a lado: si dos comparten la secuencia, rehacer uno.
+
+## v7 — Estilo nuevo "mundo 3D con personajes" (22-dic-2026, a prueba)
+**Mezcla (Santiago, 21 y 22-dic):** cada día, 2 Reels con personajes en este estilo y 1 clásico sin muñeco (v6), del 28-dic al 3-ene. A las 48 h se comparan segundos vistos, compartidos y seguidores nuevos. Si gana, se rediseñan los personajes para este motor.
+
+- **Motor:** `reels/lab56/` (WebGL propio, sin fotos ni IA generativa). Los personajes son láminas dibujadas dentro de una calle con profundidad, sombra, piso mojado, desenfoque y cámara que se mueve.
+  - `base.js` (cámara, calle, personajes, subtítulos, título), `mundos.js` (campo, avenida, salón, noche, cuento), `piezas.js` (perro, carro con cara, hígado, llanta, caballo, espada…), `piezas2.js` (mofle por dentro, gota de aceite, casco con visor, cono, señor de 1904), `gl.js` y `arte.js`.
+  - Cada historia es `h/<clave>.js`: tomas ancladas a palabras de la voz, sonido propio y cierre propio. Diálogos en `guiones.js`.
+- **Pasos:** `node voz56.js <clave>` (voz) → `./ver.sh <clave> 0.05,2,5…` (hoja de cuadros para revisar) → `./final.sh <clave> <slug>` (video en `reels/renders/`).
+- **Un solo mundo por video**, distinto al de los demás; toma nueva cada 1,5–3 s; el golpe entra antes de 0,5 s; el último cuadro da pie al primero.
+- **Ojo con el Mac (8 GB):** máximo 2 renders a la vez. `turno.sh` hace la fila; sin eso la máquina se queda sin memoria y todo va 10 veces más lento.
