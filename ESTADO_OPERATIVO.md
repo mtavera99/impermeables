@@ -46,6 +46,8 @@
   - Cali 64532862223 (f75b8f18): entregar después de las 5 p. m.
   - Sin reclamo: Cartagena del Chairá (ya tiene abierto el CAMBIO_DIRECCION 39963ee5); Bogotá 64532862246 y Envía Cartagena …0539 esperan datos del cliente.
   - **Buga 240069098554:** el cliente canceló después de que salió la guía. La devolución la decide Santiago.
+- **22-dic noche, 4 `OTRO_LOGISTICO` más (201), pedidos por Chats:** El Copey 240068472884 (faa2a16d; que la oficina llame y lo guarde hasta el sáb 26), Envía Cartagena 014166814477 (c1382606; dirección completa con referencia, nuevo intento), Inter Madrid 240068692770 (c6afa5f6; prioridad, entrega en la tarde) y Coordinadora Bogotá 64532862246 (de1efaf3; miércoles 23 en la tarde).
+- **Posible pérdida, Bello 64532859310:** la clienta tiene un WhatsApp de Coordinadora que dice "Hemos recolectado tu envío". Sirve como prueba para el caso d5f9eda2 (la captura está en su chat del panel). TikTok 64532842323: 2 intentos sin entrega; lo lleva el dueño por el soporte de 99.
 - **Envía 14-dic, 8 guías ANULADAS en 99 por orden de Santiago** (nunca salieron de bodega). Novedades deja de rastrearlas y de avisarlas: 014166920877, …0492, …0459 (Barranquilla, el reclamo 6dbcd7e4 ya no aplica), …3216 (Taganga), …3185, …2436 (Cartagena), …2057 y …1500. Si los clientes piden el reenvío, los atiende Chats.
 - **Chats, 22-dic:** de las 10 guías por las que reclamaban, 3 estaban entregadas. Medellín 64532859351 recibió la plantilla de novedad: el cliente pidió la entrega para otra fecha y falta que diga el día. Cartagena Envía 014166922436 sigue sin recoger desde el 14-dic: la recolección la decide el dueño.
 
