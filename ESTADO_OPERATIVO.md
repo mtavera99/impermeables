@@ -27,6 +27,7 @@
   - Candelaria 240068909743 y Segovia 240068692225: ya pedidos a domicilio y reexpedición.
   - San Onofre: lo ve Chats.
   - El Copey: el panel tiene la guía en "null"; se le pidió a Chats el mensaje por WhatsApp Web.
+- **Chats, 23-dic 1:23 p. m.:** Coordinadora Soacha 64532862205: dejarlo en una oficina de Coordinadora y avisar cuál (OTRO_LOGISTICO 183f5b83). Inter Rionegro 240068805364: guardarlo en oficina hasta el sábado 26 (OTRO_LOGISTICO 4bca1022). Tibú 240068908351 (el cliente viaja): no se cambia nada hasta que Chats avise.
 - **Se les venció el plazo y se les avisó otra vez con "hoy miércoles 23":** Málaga, Caldono ×2, Tibú …9578, Manizales …9444, Belén de los Andaquíes y Uribia ×2. Siguen en oficina desde el 14–17-dic. **Decisión del dueño (23-dic): esperar al sábado 26.** Si el 26 siguen sin recoger, se pide la devolución.
 
 ## Novedades 99 Envíos (2026-12-22 tarde, Claude Code)
