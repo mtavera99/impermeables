@@ -85,7 +85,8 @@
 - **Bodega:** PDF de 29 hojas por send-doc, con hoja 1 de prioridades y notas (Bello …6158 lleva 4 V10; Medellín …3450 lleva 2 impermeables L, uno de franja blanca y otro de franja roja).
 - **Clientes:** 50/50 enviadas, 0 fallidas, panel conciliado. Render dio 502 dos veces a mitad del envío y se retomó sin duplicar.
 - **No salió Pereira …9568** (2 V10 $122.000, Remanso): Inter la rechazó por "zona de difícil acceso" (solo acepta oficina). Falta decidir: oficina Inter Pereira u otra transportadora.
-- **Frenados:** radios (Barranquilla …4666 y …5923, Arenal …6519, Riohacha …7801, Málaga …3746, Pesca …6055), Bogotá …5954 (enero) y en REVISAR Bogotá …2004, Medellín …5656, Cali …1167 (pago sin confirmar), Bogotá Fontibón …8186 (sin comprobante) y Yotoco …3486 (sin celular).
+- **Para el próximo corte:** Taminango, NARIÑO …8245 (2 V10 $125.000, oficina principal Inter, PLUS). San Gil …9787 canceló y quedó ANULADO (no salió con guía). Barranquilla …5923 (radios) canceló: ANULADO.
+- **Frenados:** radios (Barranquilla …4666, Arenal …6519, Riohacha …7801, Málaga …3746, Pesca …6055), Bogotá …5954 (enero) y en REVISAR Bogotá …2004, Medellín …5656, Cali …1167 (pago sin confirmar), Bogotá Fontibón …8186 (sin comprobante) y Yotoco …3486 (sin celular).
 
 ## Despacho 22-dic (2026-12-22 tarde, Claude Code; OK del dueño en la sesión)
 - **82 guías emitidas** por la API B2B, todas con el candado de destino, sin errores ni cambios de transportadora: Coordinadora 30 (`MAN-2026-1222-6D00B4`), Interrapidísimo 49 (`MAN-2026-1222-846C32`) y Envía 3 (`MAN-2026-1222-4F5810`). Las 82 empacadas y los 3 manifiestos cerrados por la API. Seguro: PLUS 45, BASIC 32, NONE 5. Recaudo COD $10.155.900.
