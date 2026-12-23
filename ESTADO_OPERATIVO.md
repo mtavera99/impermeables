@@ -1,6 +1,6 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-22 (despacho)
+**Última actualización:** 2026-12-23 (novedades)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
 ## Reels: 21 aprobados y 3 formatos intercalados desde el 22-dic (2026-12-22 tarde, Claude Code)
@@ -8,6 +8,26 @@
 - **Cada día:** 6:30 clásico sin personajes; en la noche, un capítulo de la serie y uno del estilo nuevo (`reels/lab56/`), que se turnan 18:30 y 20:45. Máximo 1 vende por día.
 - **Primero del estilo nuevo:** `nuevo01_hueco`, mar 22 a las 18:30. Comparar a las 48 h (jue 24 en la noche) segundos vistos, compartidos y seguidores nuevos. Si gana, se rediseñan los personajes.
 - El domingo 3 quedó con 3 clásicos porque se acaban los de personajes. Quedan hechos 7 clásicos para la semana del 4 de enero: 80, 81, 82, 83, 86, 87 y 90.
+
+## Novedades 99 Envíos (2026-12-23 mediodía, Claude Code)
+- **99 inestable:** `/dashboard/shipments` y `/shipping/guides/national?status=` dan 500 (DATABASE_ERROR), y la sincronización del radar también falla. El barrido se hizo con la lista de guías activas del radar y `/track` guía por guía (371 guías).
+- **Avisos por el panel:** `103/103` enviados, `fallaron: 0` (plan `pemlyj1f`).
+  - 82 Reclame en oficina Inter y 1 punto aliado de Coordinadora en Bogotá (64532857516).
+  - 16 intentos de entrega, 3 de dirección no encontrada (Coordinadora) y 1 que pidió entrega en otra fecha (64532859304).
+  - Plazo según la llegada a la oficina: 22–23-dic → viernes 26; 20–21 → jueves 24; 19 o antes → "hoy miércoles 23". Carepa y Cocorná → sábado 26 (plazo ampliado).
+- **Autogestión:** se reprogramaron para el 24-dic, con "llamar antes", Tibú 240068908351, Apartadó 240068477210 y Aguazul 240068477602 (si no se puede entregar, dejar en oficina). Todas en `PENDIENTE_GESTION`.
+- **⚠️ Coordinadora, lote en "terminal diferente a la destino":** 50 guías quedaron así el 22-dic entre las 6 y las 9:30 p. m., casi todas a las 8:12. Son del despacho del 21-dic y unas 12 del 18-dic. Además, 6 del 18-dic están en "pendiente de trazabilidad": las 3 de posible pérdida y 64532859521 (anticipado de Pereira), 64532859323 y 64532859384. El dueño lo pide por el soporte en vivo de 99 (23-dic).
+- **No se avisaron:**
+  - Calarcá y Zarzal: ya reprogramados.
+  - Paipa: el paquete viene incompleto.
+  - Campamento y 64532855534: cancelados.
+  - Maicao Envía: rehúsa.
+  - Mistrató, Remedios y las 8 devoluciones del 22-dic: en devolución.
+  - Moniquirá 240068691613: ya figura DEVUELTO el 23-dic.
+  - Candelaria 240068909743 y Segovia 240068692225: ya pedidos a domicilio y reexpedición.
+  - San Onofre: lo ve Chats.
+  - El Copey: el panel tiene la guía en "null"; se le pidió a Chats el mensaje por WhatsApp Web.
+- **Se les venció el plazo y se les avisó otra vez con "hoy miércoles 23":** Málaga, Caldono ×2, Tibú …9578, Manizales …9444, Belén de los Andaquíes y Uribia ×2. Siguen en oficina desde el 14–17-dic. La devolución, si no recogen, la decide el dueño.
 
 ## Novedades 99 Envíos (2026-12-22 tarde, Claude Code)
 - **⚠️ POSIBLE PÉRDIDA, 3 guías de Coordinadora del 18-dic:** 99 (asesora Mariana) le escribió a la bodega pidiendo la **tirilla de recolección** y fotos del contenido y del embalaje. Las 3 se recibieron en terminal origen el 18-dic. El 19-dic aparecen en "una terminal diferente a la destino" y el 21-dic quedan "pendientes de trazabilidad".
