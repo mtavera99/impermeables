@@ -2484,7 +2484,8 @@ const ARRANCO_EN = Date.now();
 // 🔓 SIN TOKEN a propósito (OK del dueño, 23-dic): un widget no puede guardar
 // tokens. Por eso SOLO lleva totales: nunca nombres, teléfonos, ciudades ni el
 // `detalle` de los pedidos. No agregar campos sin volver a preguntarle.
-// `meta` (gasto de hoy y saldo de la cuenta) lo aprobó él mismo el 23-dic.
+// `meta` (gasto de hoy y saldo de la cuenta) lo aprobó él mismo el 23-dic, igual que
+// `pendientes` (cuántos pedidos faltan por despachar).
 //
 // 🧠 Se guarda 1 minuto en memoria: el botón de refrescar trae lo del momento, y
 // leer todas las conversaciones pasa máximo una vez por minuto y solo si la piden.
@@ -2500,7 +2501,11 @@ app.get("/widget.json", async (_req, res) => {
         const r = resumen.delDia(dia, datos);
         return { dia, pedidos: r.pedidos, recaudo: r.ingresos, unidades: r.unidades, conversaciones: r.conversaciones, cierre: Number(r.cierre.toFixed(1)) };
       };
-      widgetGuardado = { at: Date.now(), hoy: totales(resumen.hoyBogota()), ayer: totales(resumen.ayerBogota()) };
+      widgetGuardado = {
+        at: Date.now(), hoy: totales(resumen.hoyBogota()), ayer: totales(resumen.ayerBogota()),
+        // Misma cuenta que la tarjeta "pendientes de despachar" del panel.
+        pendientes: datos.pedidos.filter((p) => !p.guia).length,
+      };
     }
     const totalesListos = widgetGuardado;
     const meta = await pautaMeta.deHoy(resumen.hoyBogota());
