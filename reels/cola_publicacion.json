@@ -421,10 +421,13 @@
   {
     "video": "renders/serie_rigo03_ninodios.mp4",
     "caption": "renders/serie_rigo03_ninodios_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "nota": "Reel 66 · serie Don Rigo cap. 3 (carta al Niño Dios → V10) · franja mié 23 18:30 · VENDE",
     "version": "serie",
-    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)",
+    "publicado_en": "2026-12-23T23:38:02.359Z",
+    "ig": "https://www.instagram.com/reel/DhT0vz0ubq_/",
+    "fb": "https://www.facebook.com/reel/1899613901242310"
   },
   {
     "video": "renders/nuevo11_neutro_semaforo.mp4",
