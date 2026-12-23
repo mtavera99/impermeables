@@ -2477,6 +2477,36 @@ app.get("/", (_req, res) => res.send("BikerPro bot activo 🏍️"));
 // credencial. Y es de SOLO LECTURA: no manda mensajes ni toca pedidos.
 // ============================================================================
 const ARRANCO_EN = Date.now();
+
+// ============================================================================
+// GET /widget.json: los totales del día para el widget del celular (23-dic)
+//
+// 🔓 SIN TOKEN a propósito (OK del dueño, 23-dic): un widget no puede guardar
+// tokens. Por eso SOLO lleva totales: nunca nombres, teléfonos, ciudades ni el
+// `detalle` de los pedidos. No agregar campos sin volver a preguntarle.
+//
+// 🧠 Se guarda 10 minutos en memoria: leer todas las conversaciones cuesta, y
+// así da igual cuántas veces la pidan.
+// ============================================================================
+const WIDGET_CACHE_MS = 10 * 60 * 1000;
+let widgetGuardado = null;
+app.get("/widget.json", (_req, res) => {
+  try {
+    if (!widgetGuardado || Date.now() - widgetGuardado.at > WIDGET_CACHE_MS) {
+      const datos = { convs: store.todasLasConversaciones(), pedidos: store.todosLosPedidos() };
+      const totales = (dia) => {
+        const r = resumen.delDia(dia, datos);
+        return { dia, pedidos: r.pedidos, recaudo: r.ingresos, unidades: r.unidades, conversaciones: r.conversaciones, cierre: Number(r.cierre.toFixed(1)) };
+      };
+      widgetGuardado = { at: Date.now(), hoy: totales(resumen.hoyBogota()), ayer: totales(resumen.ayerBogota()) };
+    }
+    res.set("Cache-Control", "no-store").json({ ok: true, ...widgetGuardado });
+  } catch (e) {
+    console.error("widget.json:", e.message);
+    res.status(500).json({ ok: false });
+  }
+});
+
 app.get("/health", (_req, res) => {
   const commit = String(process.env.RENDER_GIT_COMMIT || "");
   let disco = null;
