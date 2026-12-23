@@ -16,7 +16,7 @@ const catalogo = require("./catalogo");
 const mediaCatalogo = require("./media");
 const sombra = require("./sombra");
 const reparador = require("./reparador");
-const { conAvisoNavidad, conPlazoDeRadios } = require("./aviso-navidad");
+const { conAvisoNavidad, conPlazoDeRadios, conPlazoDeTemporada } = require("./aviso-navidad");
 
 // ============================================================================
 // PROVEEDOR DE IA — configurable, para no quedar amarrado a uno
@@ -2171,6 +2171,7 @@ async function generateReply(phone, userText) {
 
   // 📻 Radios sin guía: el plazo real es enero, no "1 a 3 días". Ver aviso-navidad.js.
   reply = conPlazoDeRadios(reply, productoId, { conGuia: !!store.pedidoDespachadoContraentregaDe(phone) });
+  reply = conPlazoDeTemporada(reply, productoId);
 
   // 🎄 Pedido terminado entre el 21-dic y el 1-ene: aviso de demora por las fechas.
   if (savedOrder) {

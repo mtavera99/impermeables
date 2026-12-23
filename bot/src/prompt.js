@@ -364,7 +364,7 @@ El precio no cambia con la ciudad, pero la necesitás para despachar. Cuando la 
 ${
     radiosDemorados()
       ? `**Tiempo de entrega: lo más probable es que lleguen en ENERO**, por la alta demanda y las fechas.
-Sin prometer un día. ⛔ No digas "1 a 3 días". Si preguntan si hay unidades: llegan a comienzos de enero.`
+Sin prometer un día. ⛔ No digas "1 a 3 días". ⛔ No digas que hay disponibilidad: las unidades llegan a comienzos de enero.`
       : `**Tiempo de entrega: 1 a 3 días hábiles según la ciudad** (pueblos lejanos, a veces un poco
 más). Este dato SÍ está confirmado: si preguntan cuánto se demora, decilo y volvé al cierre.`
   }

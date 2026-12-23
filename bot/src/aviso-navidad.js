@@ -31,7 +31,8 @@ const RE_AVISO_RADIOS = /radios te lleguen en enero/i;
 // Solo el plazo, nunca la frase entera: en la misma frase puede ir el precio.
 const RE_PLAZO =
   /(?:\b(?:en|entre|de|unos)\s+)?(?:\b(?:aproximadamente|unos|entre|de)\s+)?\b(?:1|uno)\s*(?:a|y|-|–)\s*(?:3|tres)\s+d[ií]as(?:\s+h[aá]biles)?(?:,?\s+(?:según|dependiendo de)\s+(?:la|tu) ciudad)?/gi;
-const RE_DISPONIBLE = /\bhay disponibilidad(?:, así que te lo podemos despachar de una)?/gi;
+const RE_DISPONIBLE =
+  /\b(?:(?:sí|si),?\s+)?(?:hay|tenemos|contamos con)\s+(?:disponibilidad|disponibles|stock|existencias|unidades disponibles)(?:, así que te lo podemos despachar de una)?/gi;
 
 function radiosDemorados(ahora = Date.now()) {
   return ahora >= DESDE && ahora < RADIOS_HASTA;
@@ -44,7 +45,21 @@ function conPlazoDeRadios(reply, productoId, { conGuia = false, ahora = Date.now
   if (!reply || productoId !== "radio_bf777s" || conGuia || !radiosDemorados(ahora)) return reply;
   return String(reply)
     .replace(RE_PLAZO, PLAZO_RADIOS)
-    .replace(RE_DISPONIBLE, (t) => (t[0] === "H" ? "Te lo dejamos reservado" : "te lo dejamos reservado"));
+    .replace(RE_DISPONIBLE, (t) =>
+      t[0] === t[0].toUpperCase() ? "Te los dejamos reservados" : "te los dejamos reservados"
+    );
+}
+
+/** Los demás productos: el plazo normal, avisando que por las fechas puede tardar más. */
+function conPlazoDeTemporada(reply, productoId, { ahora = Date.now() } = {}) {
+  if (!reply || productoId === "radio_bf777s" || !enTemporada(ahora)) return reply;
+  if (/(demorar|tardar|retras)/i.test(reply)) return reply;
+  let dicho = false;
+  return String(reply).replace(RE_PLAZO, (t) => {
+    if (dicho) return t;
+    dicho = true;
+    return `${t} (por estas fechas puede demorar un poco más)`;
+  });
 }
 
 // Al cliente todavía le falta algo por contestar, o el valor no está en firme: su
@@ -84,4 +99,4 @@ function conAvisoNavidad(reply, pedido, { claves = [], mensajes = [], ahora = Da
   return `${String(reply).trimEnd()}\n\n${radios ? AVISO_RADIOS : AVISO}`;
 }
 
-module.exports = { conAvisoNavidad, conPlazoDeRadios, enTemporada, radiosDemorados, AVISO, AVISO_RADIOS, PLAZO_RADIOS };
+module.exports = { conAvisoNavidad, conPlazoDeRadios, conPlazoDeTemporada, enTemporada, radiosDemorados, AVISO, AVISO_RADIOS, PLAZO_RADIOS };
