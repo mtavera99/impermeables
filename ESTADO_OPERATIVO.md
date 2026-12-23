@@ -1,6 +1,6 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-23 (novedades)
+**Última actualización:** 2026-12-23 (despacho)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
 ## Reels: 21 aprobados y 3 formatos intercalados desde el 22-dic (2026-12-22 tarde, Claude Code)
@@ -77,6 +77,15 @@
 - **Posible pérdida, Bello 64532859310:** la clienta tiene un WhatsApp de Coordinadora que dice "Hemos recolectado tu envío". Sirve como prueba para el caso d5f9eda2 (la captura está en su chat del panel). TikTok 64532842323: 2 intentos sin entrega; lo lleva el dueño por el soporte de 99.
 - **Envía 14-dic, 8 guías ANULADAS en 99 por orden de Santiago** (nunca salieron de bodega). Novedades deja de rastrearlas y de avisarlas: 014166920877, …0492, …0459 (Barranquilla, el reclamo 6dbcd7e4 ya no aplica), …3216 (Taganga), …3185, …2436 (Cartagena), …2057 y …1500. Si los clientes piden el reenvío, los atiende Chats.
 - **Chats, 22-dic:** de las 10 guías por las que reclamaban, 3 estaban entregadas. Medellín 64532859351 recibió la plantilla de novedad: el cliente pidió la entrega para otra fecha y falta que diga el día. Cartagena Envía 014166922436 sigue sin recoger desde el 14-dic: la recolección la decide el dueño.
+
+## Despacho 23-dic (2026-12-23 tarde, Claude Code; OK del dueño en la sesión)
+- **Excepción de fin de año (orden del dueño):** desde hoy y hasta ~2-ene TODO sale por **Interrapidísimo**, porque los puntos de las otras transportadoras cierran por vacaciones. El dueño viaja del 24-dic al 1–2-ene; queda una persona de bodega despachando. Cortes previstos: 26, 27, 28, 29 y 30-dic (confirmar que Inter recoge). Seguro bien puesto en zonas de riesgo y aviso de posible demora.
+- **50 guías Inter** emitidas por la API B2B con el candado de destino, en `MAN-2026-1223-4CA827` (empacadas y cerrado). Seguro: PLUS 33, BASIC 16, NONE 1. Recaudo COD $6.418.800.
+- **Prioridad, emitidas de primeras:** Chía …4480 (240069296425), Zipaquirá …3872 (240069296421), Bogotá Suba Rincón …6203 (240069296448), Santa Bárbara …6903 (240069296458) y el anticipado Cali …5568 (240069296426, NONE, "NO cobrar").
+- **Bodega:** PDF de 29 hojas por send-doc, con hoja 1 de prioridades y notas (Bello …6158 lleva 4 V10; Medellín …3450 lleva 2 impermeables L, uno de franja blanca y otro de franja roja).
+- **Clientes:** 50/50 enviadas, 0 fallidas, panel conciliado. Render dio 502 dos veces a mitad del envío y se retomó sin duplicar.
+- **No salió Pereira …9568** (2 V10 $122.000, Remanso): Inter la rechazó por "zona de difícil acceso" (solo acepta oficina). Falta decidir: oficina Inter Pereira u otra transportadora.
+- **Frenados:** radios (Barranquilla …4666 y …5923, Arenal …6519, Riohacha …7801, Málaga …3746, Pesca …6055), Bogotá …5954 (enero) y en REVISAR Bogotá …2004, Medellín …5656, Cali …1167 (pago sin confirmar), Bogotá Fontibón …8186 (sin comprobante) y Yotoco …3486 (sin celular).
 
 ## Despacho 22-dic (2026-12-22 tarde, Claude Code; OK del dueño en la sesión)
 - **82 guías emitidas** por la API B2B, todas con el candado de destino, sin errores ni cambios de transportadora: Coordinadora 30 (`MAN-2026-1222-6D00B4`), Interrapidísimo 49 (`MAN-2026-1222-846C32`) y Envía 3 (`MAN-2026-1222-4F5810`). Las 82 empacadas y los 3 manifiestos cerrados por la API. Seguro: PLUS 45, BASIC 32, NONE 5. Recaudo COD $10.155.900.
