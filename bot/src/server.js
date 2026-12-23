@@ -2484,13 +2484,15 @@ const ARRANCO_EN = Date.now();
 // 🔓 SIN TOKEN a propósito (OK del dueño, 23-dic): un widget no puede guardar
 // tokens. Por eso SOLO lleva totales: nunca nombres, teléfonos, ciudades ni el
 // `detalle` de los pedidos. No agregar campos sin volver a preguntarle.
+// `meta` (gasto de hoy y saldo de la cuenta) lo aprobó él mismo el 23-dic.
 //
-// 🧠 Se guarda 10 minutos en memoria: leer todas las conversaciones cuesta, y
-// así da igual cuántas veces la pidan.
+// 🧠 Se guarda 1 minuto en memoria: el botón de refrescar trae lo del momento, y
+// leer todas las conversaciones pasa máximo una vez por minuto y solo si la piden.
 // ============================================================================
-const WIDGET_CACHE_MS = 10 * 60 * 1000;
+const pautaMeta = require("./pauta-meta");
+const WIDGET_CACHE_MS = 60 * 1000;
 let widgetGuardado = null;
-app.get("/widget.json", (_req, res) => {
+app.get("/widget.json", async (_req, res) => {
   try {
     if (!widgetGuardado || Date.now() - widgetGuardado.at > WIDGET_CACHE_MS) {
       const datos = { convs: store.todasLasConversaciones(), pedidos: store.todosLosPedidos() };
@@ -2500,7 +2502,9 @@ app.get("/widget.json", (_req, res) => {
       };
       widgetGuardado = { at: Date.now(), hoy: totales(resumen.hoyBogota()), ayer: totales(resumen.ayerBogota()) };
     }
-    res.set("Cache-Control", "no-store").json({ ok: true, ...widgetGuardado });
+    const totalesListos = widgetGuardado;
+    const meta = await pautaMeta.deHoy(resumen.hoyBogota());
+    res.set("Cache-Control", "no-store").json({ ok: true, ...totalesListos, metaConectada: pautaMeta.conectada(), meta });
   } catch (e) {
     console.error("widget.json:", e.message);
     res.status(500).json({ ok: false });
