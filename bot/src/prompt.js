@@ -7,6 +7,7 @@ const {
   fmt,
 } = require("./fletes");
 const catalogo = require("./catalogo");
+const { radiosDemorados } = require("./aviso-navidad");
 
 // Construye la sección de medios de pago anticipado a partir de variables de entorno
 // (así los números no quedan en el código público).
@@ -360,8 +361,13 @@ El cliente habla en RADIOS. Cada caja son 2 radios:
 ## LA CIUDAD
 El precio no cambia con la ciudad, pero la necesitás para despachar. Cuando la tengas, el bloque
 \`## PRECIO\` de abajo te trae el total ya calculado: usalo tal cual.
-**Tiempo de entrega: 1 a 3 días hábiles según la ciudad** (pueblos lejanos, a veces un poco
-más). Este dato SÍ está confirmado: si preguntan cuánto se demora, decilo y volvé al cierre.
+${
+    radiosDemorados()
+      ? `**Tiempo de entrega: lo más probable es que lleguen en ENERO**, por la alta demanda y las fechas.
+Sin prometer un día. ⛔ No digas "1 a 3 días". Si preguntan si hay unidades: llegan a comienzos de enero.`
+      : `**Tiempo de entrega: 1 a 3 días hábiles según la ciudad** (pueblos lejanos, a veces un poco
+más). Este dato SÍ está confirmado: si preguntan cuánto se demora, decilo y volvé al cierre.`
+  }
 ${reglasDeCierre()}
 ${ubicacionCorta()}
 

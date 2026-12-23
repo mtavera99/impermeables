@@ -96,7 +96,7 @@ const DUDAS = [
   {
     clave: "tiempo_de_entrega",
     pregunta: /\b(cuanto (tarda|demora|se demora)|cuando (llega|me llega)|en cuanto(s)? (llega|dias)|cuantos dias|para cuando|demora mucho)\b/,
-    respuesta: /\b(dias habiles|1 a 3|entre 1 y 3|uno a tres|transportadora)\b/,
+    respuesta: /\b(dias habiles|1 a 3|entre 1 y 3|uno a tres|transportadora|en enero)\b/,
     comoResolver: "plazo aproximado de la transportadora, 1 a 3 días hábiles, sin prometer un día exacto",
   },
   {

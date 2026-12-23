@@ -6,6 +6,7 @@
 // y no gasta tokens del guion.
 //
 // Sale del 21 de diciembre al 1 de enero (hora de Colombia) y se apaga solo.
+// Los radios tienen su propio aviso y plazo hasta el 4 de enero: ver abajo.
 // ============================================================================
 const DESDE = Date.parse("2026-12-21T00:00:00-05:00");
 const HASTA = Date.parse("2027-01-02T00:00:00-05:00"); // el 1 de enero todavía sale
@@ -16,6 +17,35 @@ const AVISO =
   "Ten un poquito de paciencia, que tu pedido te va a llegar 🙌";
 
 const RE_AVISO = /fechas de navidad/i;
+
+// 📻 RADIOS (pedido del dueño, 23-dic-2026): se siguen vendiendo, pero las unidades
+// llegan a comienzos de enero. El bot no puede decir "1 a 3 días hábiles": dice que
+// lo más probable es que lleguen en enero, sin prometer un día. Se apaga solo.
+const RADIOS_HASTA = Date.parse("2027-01-05T00:00:00-05:00");
+const PLAZO_RADIOS = "lo más probable en enero";
+const AVISO_RADIOS =
+  "🎄 Por la alta demanda y lo congestionadas que están las transportadoras en estas fechas de Navidad y fin de año, " +
+  "lo más probable es que tus radios te lleguen en enero. " +
+  "Apenas salgan te mandamos la guía por acá. Si prefieres no esperar, me cuentas y lo revisamos 🙌";
+const RE_AVISO_RADIOS = /radios te lleguen en enero/i;
+// Solo el plazo, nunca la frase entera: en la misma frase puede ir el precio.
+const RE_PLAZO =
+  /(?:\b(?:en|entre|de|unos)\s+)?(?:\b(?:aproximadamente|unos|entre|de)\s+)?\b(?:1|uno)\s*(?:a|y|-|–)\s*(?:3|tres)\s+d[ií]as(?:\s+h[aá]biles)?(?:,?\s+(?:según|dependiendo de)\s+(?:la|tu) ciudad)?/gi;
+const RE_DISPONIBLE = /\bhay disponibilidad(?:, así que te lo podemos despachar de una)?/gi;
+
+function radiosDemorados(ahora = Date.now()) {
+  return ahora >= DESDE && ahora < RADIOS_HASTA;
+}
+
+const esDeRadios = (pedido) => /radio_bf777s|bf-?777|baofeng/i.test(String((pedido && pedido.producto) || ""));
+
+/** Cambia "1 a 3 días hábiles" por el plazo real de los radios. Solo radios sin guía. */
+function conPlazoDeRadios(reply, productoId, { conGuia = false, ahora = Date.now() } = {}) {
+  if (!reply || productoId !== "radio_bf777s" || conGuia || !radiosDemorados(ahora)) return reply;
+  return String(reply)
+    .replace(RE_PLAZO, PLAZO_RADIOS)
+    .replace(RE_DISPONIBLE, (t) => (t[0] === "H" ? "Te lo dejamos reservado" : "te lo dejamos reservado"));
+}
 
 // Al cliente todavía le falta algo por contestar, o el valor no está en firme: su
 // pedido no está terminado. El aviso sale cuando lo complete.
@@ -41,15 +71,17 @@ function enTemporada(ahora = Date.now()) {
  *   mensajes: la conversación, para no repetir el aviso
  */
 function conAvisoNavidad(reply, pedido, { claves = [], mensajes = [], ahora = Date.now() } = {}) {
-  if (!reply || !pedido || !enTemporada(ahora)) return reply;
+  const radios = esDeRadios(pedido);
+  if (!reply || !pedido || !(radios ? radiosDemorados(ahora) : enTemporada(ahora))) return reply;
+  const re = radios ? RE_AVISO_RADIOS : RE_AVISO;
   // La IA a veces reemite un pedido viejo cuando el cliente dice "okey".
   if (pedido.duplicadoIgnorado && !pedido.confirmadoDespues && !pedido.correccionesSinAplicar) return reply;
   if (pedido.direccion_dudosa || claves.some((c) => PEDIDO_SIN_TERMINAR.has(c))) return reply;
   const yaSalio = (mensajes || []).some(
-    (m) => m && m.role === "assistant" && RE_AVISO.test(String(m.content || ""))
+    (m) => m && m.role === "assistant" && re.test(String(m.content || ""))
   );
-  if (yaSalio || RE_AVISO.test(reply)) return reply;
-  return `${String(reply).trimEnd()}\n\n${AVISO}`;
+  if (yaSalio || re.test(reply)) return reply;
+  return `${String(reply).trimEnd()}\n\n${radios ? AVISO_RADIOS : AVISO}`;
 }
 
-module.exports = { conAvisoNavidad, enTemporada, AVISO };
+module.exports = { conAvisoNavidad, conPlazoDeRadios, enTemporada, radiosDemorados, AVISO, AVISO_RADIOS, PLAZO_RADIOS };
