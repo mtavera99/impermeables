@@ -116,3 +116,4 @@ module.exports = {
     p("¿Me dijo morral, o me abrazó?", "enamorado y embobado. Ritmo: normal.", 0.3),
     r("Mándeselo a su parrillera. Con respeto.", "socarrón. Ritmo: normal.", 0.5)],
 };
+Object.assign(module.exports, require("./guiones_ene.js")(p, r, n)); // semana 4 → 10 ene

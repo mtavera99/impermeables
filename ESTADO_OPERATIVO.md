@@ -3,6 +3,12 @@
 **Última actualización:** 2026-12-23 (despacho)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
+## Reels: semana del 4 al 10 de enero, a medias y en pausa (2026-12-23 noche, Claude Code)
+- **Cubierto y aprobado:** 35 Reels, uno por franja, del mié 23-dic 18:30 al dom 3-ene 20:45, sin repetidos y con la media subida. Los publica GitHub.
+- **Falta 4–10 ene:** los 7 clásicos (80, 81, 82, 83, 86, 87 y 90) ya son video. De los 14 con personajes están los guiones (`reels/lab56/guiones_ene.js`), los textos y las escenas (`reels/lab56/h/`), pero ningún video. Faltan voces (cordon, delantero, trancon, despacito, gritos, parche), revisar cuadros, portadas y renders. Plan en `reels/parrillas/parrilla_2027-01-04.md`. Nada está en la cola ni aprobado.
+- **Pausa sin hora** (llamada de Santiago, Mac lleno): archivo `$TMPDIR/turnos_reels/pausa`. `turno.sh` espera mientras exista; ahora deja 1 render a la vez. `final.sh` saca el video en una pasada, sin tramos.
+- **Primer Reel del estilo nuevo (`nuevo01_hueco`) a las 23 h:** FB 15 s de promedio y 1.508 vistas; IG 15 s y 1.382.
+
 ## Reels: 21 aprobados y 3 formatos intercalados desde el 22-dic (2026-12-22 tarde, Claude Code)
 - **Santiago aprobó los 21** y pidió meter los nuevos desde la noche del 22-dic, mezclados con los que ya estaban. La cola tiene 38 aprobados, uno por franja, del mar 22 18:30 al dom 3-ene 20:45. Tabla en `reels/parrillas/parrilla_2026-12-28.md`.
 - **Cada día:** 6:30 clásico sin personajes; en la noche, un capítulo de la serie y uno del estilo nuevo (`reels/lab56/`), que se turnan 18:30 y 20:45. Máximo 1 vende por día.
