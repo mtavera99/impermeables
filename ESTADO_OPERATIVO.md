@@ -29,6 +29,7 @@
   - El Copey: el panel tiene la guía en "null"; se le pidió a Chats el mensaje por WhatsApp Web.
 - **Chats, 23-dic 1:23 p. m.:** Coordinadora Soacha 64532862205: dejarlo en una oficina de Coordinadora y avisar cuál (OTRO_LOGISTICO 183f5b83). Inter Rionegro 240068805364: guardarlo en oficina hasta el sábado 26 (OTRO_LOGISTICO 4bca1022). Tibú 240068908351 (el cliente viaja): no se cambia nada hasta que Chats avise.
 - **Coordinadora Medellín 64532855514** (dirección no encontrada): el cliente dio la referencia y se pidió un nuevo intento con "llamar antes" y sin devolver (CAMBIO_DIRECCION 63e149f7).
+- **Coordinadora Cali 64532859306** (en terminal origen desde el 21-dic): se pidió ubicarla y darle prioridad (OTRO_LOGISTICO e6324669). Medellín 64532864226: esperar a que Chats confirme si va a oficina o a casa. Las 50 en "terminal diferente": la ciudad de la guía coincide con la del pedido en todas; la descripción dice "(enlace, destino distinto)", así que podría ser una terminal de paso. Revisar el 24-dic si se movieron.
 - **Se les venció el plazo y se les avisó otra vez con "hoy miércoles 23":** Málaga, Caldono ×2, Tibú …9578, Manizales …9444, Belén de los Andaquíes y Uribia ×2. Siguen en oficina desde el 14–17-dic. **Decisión del dueño (23-dic): esperar al sábado 26.** Si el 26 siguen sin recoger, se pide la devolución.
 
 ## Novedades 99 Envíos (2026-12-22 tarde, Claude Code)
