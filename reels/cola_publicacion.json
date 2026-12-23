@@ -399,10 +399,13 @@
   {
     "video": "renders/serie_rigo02_cap2.mp4",
     "caption": "renders/serie_rigo02_cap2_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "nota": "Reel 64 · serie Don Rigo cap. 2 (calentar la moto → impermeable) · franja mar 22 20:45 · SIN producto",
     "version": "serie",
-    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)",
+    "publicado_en": "2026-12-23T01:52:23.803Z",
+    "ig": "https://www.instagram.com/reel/DhRfU80s8DQ/",
+    "fb": "https://www.facebook.com/reel/4746861655545082"
   },
   {
     "video": "renders/reel58_aguacero_carretera.mp4",
