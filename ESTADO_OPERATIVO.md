@@ -84,8 +84,8 @@
 - **Prioridad, emitidas de primeras:** Chía …4480 (240069296425), Zipaquirá …3872 (240069296421), Bogotá Suba Rincón …6203 (240069296448), Santa Bárbara …6903 (240069296458) y el anticipado Cali …5568 (240069296426, NONE, "NO cobrar").
 - **Bodega:** PDF de 29 hojas por send-doc, con hoja 1 de prioridades y notas (Bello …6158 lleva 4 V10; Medellín …3450 lleva 2 impermeables L, uno de franja blanca y otro de franja roja).
 - **Clientes:** 50/50 enviadas, 0 fallidas, panel conciliado. Render dio 502 dos veces a mitad del envío y se retomó sin duplicar.
-- **No salió Pereira …9568** (2 V10 $122.000, Remanso): Inter la rechazó por "zona de difícil acceso" (solo acepta oficina). Falta decidir: oficina Inter Pereira u otra transportadora.
-- **Para el próximo corte:** Taminango, NARIÑO …8245 (2 V10 $125.000, oficina principal Inter, PLUS). San Gil …9787 canceló y quedó ANULADO (no salió con guía). Barranquilla …5923 (radios) canceló: ANULADO.
+- **No salió Pereira …9568** (2 V10 $122.000): Inter rechazó el domicilio en Remanso por "zona de difícil acceso". El cliente aceptó recoger en la OFICINA principal Inter de Pereira (PLUS); quedó LISTO para el corte del 26-dic y el registro de Remanso está anulado.
+- **Para el próximo corte:** Taminango, NARIÑO …8245 (2 V10 $125.000, oficina principal Inter, PLUS). Manizales …4825 (2 V10 $122.000, domicilio) y Campoalegre, HUILA …6486 (2 Q58 $155.000, domicilio; el panel dice "Campo Alegre" sin departamento: confirmar en el chat). San Gil …9787 canceló y quedó ANULADO (no salió con guía). Barranquilla …5923 (radios) canceló: ANULADO.
 - **Frenados:** radios (Barranquilla …4666, Arenal …6519, Riohacha …7801, Málaga …3746, Pesca …6055), Bogotá …5954 (enero) y en REVISAR Bogotá …2004, Medellín …5656, Cali …1167 (pago sin confirmar), Bogotá Fontibón …8186 (sin comprobante) y Yotoco …3486 (sin celular).
 
 ## Despacho 22-dic (2026-12-22 tarde, Claude Code; OK del dueño en la sesión)
