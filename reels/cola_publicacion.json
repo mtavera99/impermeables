@@ -410,10 +410,13 @@
   {
     "video": "renders/reel58_aguacero_carretera.mp4",
     "caption": "renders/reel58_aguacero_carretera_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-17 (parrilla 48–59, estilo caricatura)",
     "version": "caricatura",
-    "nota": "Reel 58 · sin personaje · franja mié 23 6:30 · SIN producto"
+    "nota": "Reel 58 · sin personaje · franja mié 23 6:30 · SIN producto",
+    "publicado_en": "2026-12-23T11:38:34.543Z",
+    "ig": "https://www.instagram.com/reel/DhSiZlnIJQ-/",
+    "fb": "https://www.facebook.com/reel/1162554483430800"
   },
   {
     "video": "renders/serie_rigo03_ninodios.mp4",
