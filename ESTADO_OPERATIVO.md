@@ -31,6 +31,17 @@
 - **Coordinadora Medellín 64532855514** (dirección no encontrada): el cliente dio la referencia y se pidió un nuevo intento con "llamar antes" y sin devolver (CAMBIO_DIRECCION 63e149f7).
 - **Coordinadora Cali 64532859306** (en terminal origen desde el 21-dic): se pidió ubicarla y darle prioridad (OTRO_LOGISTICO e6324669). Medellín 64532864226: esperar a que Chats confirme si va a oficina o a casa. Las 50 en "terminal diferente": la ciudad de la guía coincide con la del pedido en todas; la descripción dice "(enlace, destino distinto)", así que podría ser una terminal de paso. Revisar el 24-dic si se movieron.
 - **Ibagué, Coordinadora 64532859376** (una de las 50): el cliente ya pagó los $122.000 por el enlace de Coordinadora el 21-dic (OnePay). Al entregar NO se cobra; está entre las 12 de prioridad que el dueño pidió al soporte. **Inter Bugalagrande 240068692940** ($155.000): segundo intento fallido el 23-dic y tiene un CAMBIO_DIRECCION abierto. NO pedir devolución; si Chats lo confirma, pedir que lo dejen en la oficina de Bugalagrande.
+- **Pasada de las 5:30 p. m. (pedida por el dueño):**
+  - Las 50 de Coordinadora en "terminal diferente" siguen igual, sin moverse desde el 22-dic 8:12 p. m. Las 6 sin trazabilidad también siguen igual.
+  - Los 313 reclamos siguen ABIERTOS: 99 no ha resuelto ninguno.
+  - Nuevas desde el mediodía, avisadas por el panel (3/3, plan `3tccinz1`): Envía Cartagena 014167070539 (dirección errada), Envía 014166982881 (dirección incompleta) y Envía Cartagena 014166982687 (varias visitas).
+  - Entregadas hoy: Suárez 240068693366, El Bagre 240068607361 y Uribia 240067969628.
+  - El punto drop de Villavicencio 64532837041 dice "instrucción del remitente de detener el envío", que corresponde a la devolución pedida.
+- **⚠️ Guías sin recoger** (solo "Creado / Generada en Bogotá" en el rastreo):
+  - Envía: las 14 de los despachos del 21 y 22-dic (no ha recogido nada desde el 21).
+  - Interrapidísimo: 17 del 21-dic (Uribia, Orito, Villanueva, Fortul, Cumaribo, Puerto Asís, Quibdó, Arauquita, San Pedro de Urabá ×2, etc.) y 21 del 22-dic.
+  - Coordinadora: 8 del 21–22-dic y 3 viejas en CREADO (Envigado 64532859326 del 18-dic, Medellín 64532857693 del 17-dic y Medellín 64532855641 del 16-dic).
+  - Hay que preguntar a bodega si se las entregó a la transportadora. Agendar la recolección lo decide el dueño.
 - **Se les venció el plazo y se les avisó otra vez con "hoy miércoles 23":** Málaga, Caldono ×2, Tibú …9578, Manizales …9444, Belén de los Andaquíes y Uribia ×2. Siguen en oficina desde el 14–17-dic. **Decisión del dueño (23-dic): esperar al sábado 26.** Si el 26 siguen sin recoger, se pide la devolución.
 
 ## Novedades 99 Envíos (2026-12-22 tarde, Claude Code)
