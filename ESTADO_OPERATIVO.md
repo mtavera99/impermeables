@@ -27,7 +27,7 @@
   - Candelaria 240068909743 y Segovia 240068692225: ya pedidos a domicilio y reexpedición.
   - San Onofre: lo ve Chats.
   - El Copey: el panel tiene la guía en "null"; se le pidió a Chats el mensaje por WhatsApp Web.
-- **Se les venció el plazo y se les avisó otra vez con "hoy miércoles 23":** Málaga, Caldono ×2, Tibú …9578, Manizales …9444, Belén de los Andaquíes y Uribia ×2. Siguen en oficina desde el 14–17-dic. La devolución, si no recogen, la decide el dueño.
+- **Se les venció el plazo y se les avisó otra vez con "hoy miércoles 23":** Málaga, Caldono ×2, Tibú …9578, Manizales …9444, Belén de los Andaquíes y Uribia ×2. Siguen en oficina desde el 14–17-dic. **Decisión del dueño (23-dic): esperar al sábado 26.** Si el 26 siguen sin recoger, se pide la devolución.
 
 ## Novedades 99 Envíos (2026-12-22 tarde, Claude Code)
 - **⚠️ POSIBLE PÉRDIDA, 3 guías de Coordinadora del 18-dic:** 99 (asesora Mariana) le escribió a la bodega pidiendo la **tirilla de recolección** y fotos del contenido y del embalaje. Las 3 se recibieron en terminal origen el 18-dic. El 19-dic aparecen en "una terminal diferente a la destino" y el 21-dic quedan "pendientes de trazabilidad".
