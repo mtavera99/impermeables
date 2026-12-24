@@ -39,6 +39,12 @@
 - **Sin recoger (CREADO), 35:** Inter 17 del 21-dic, 4 del 22 y 1 del 23. Envía 1 del 21 y 5 del 22. Coordinadora 2 del 22, 1 del 21 y 3 viejas (16, 17 y 18-dic), más Inter 1 del 16-dic. Preguntar a bodega lo decide el dueño.
 - **Pasto 64532862227:** Santiago autorizó la devolución en la sesión de Chats. 99 la rechazó con un 400 porque sigue abierto el reclamo 1db62c2e ("no devolver"). Santiago la pide por el soporte en vivo de 99. Si el 1db62c2e se cierra antes, avisar a Chats, que la vuelve a pedir; Novedades no la pide, para no duplicarla.
 - **Villavicencio 64532851491 y Facatativá 64532859322** ("pedido cancelado" en la puerta): se les mandó la plantilla de intento de entrega (plan `lwxphjep`). No pedir nada hasta que respondan.
+- **Chats, 24-dic tarde:**
+  - Soacha 64532848267: dirección corregida, CAMBIO_DIRECCION 546f8fc9 con "llamar antes" y sin devolver.
+  - Soacha 64532862142: se espera quién recibe o la fecha (el cliente viaja), para un solo reclamo.
+  - Envía Montería 014166982588: se espera el día y la hora de entrega.
+  - Bogotá 64532864249: no está el sábado; se espera una fecha desde el lunes 28.
+  - Bogotá 64532857586: el cliente ya no lo quiere. La devolución la decide Santiago y el 46965181 abierto la bloquearía.
 - **Sábado 26:** revisar las vencidas y las que llegaron a oficina entre el 17 y el 19-dic. La devolución se pide solo cuando el dueño diga "haz las devoluciones".
 
 ## Novedades 99 Envíos (2026-12-23 mediodía, Claude Code)
