@@ -79,7 +79,9 @@ function conDosModelos(reply, userText, productoId, { yaCompro = false, ciudad =
 // ── 2. DÍAS SIN DESPACHO ────────────────────────────────────────────────────
 // Para agregar otra pausa, se suma un renglón. Se apaga sola al llegar `hasta`.
 const PAUSAS = [
-  { desde: "2026-12-24T00:00:00-05:00", hasta: "2026-12-26T00:00:00-05:00", sale: "el sábado 26 de diciembre", clave: /\b26\b/ },
+  { desde: "2026-12-24T00:00:00-05:00", hasta: "2026-12-26T00:00:00-05:00", sale: "el sábado 26 de diciembre", clave: /\b26\b/, fiesta: "la Navidad" },
+  // El 2 de enero el despacho vuelve a la normalidad (el dueño, 24-dic).
+  { desde: "2026-12-31T00:00:00-05:00", hasta: "2027-01-02T00:00:00-05:00", sale: "a partir del 2 de enero", clave: /\b2 de enero\b/, fiesta: "el Año Nuevo" },
 ];
 const pausaDe = (ahora = Date.now()) =>
   PAUSAS.find((p) => ahora >= Date.parse(p.desde) && ahora < Date.parse(p.hasta)) || null;
@@ -120,7 +122,8 @@ function conDiaDeDespacho(reply, userText, productoId, { tieneGuia = false, pedi
       return (radio ? c : c.replace(RE_A_DIARIO, (t, accion, medio) => `${accion}${medio} ${sale}`)) + cierre;
     })
     .join("")
-    .replace(/\bde el s[aá]bado/g, "del sábado");
+    .replace(/\bde el s[aá]bado/g, "del sábado")
+    .replace(/\bde a partir del\b/g, "del");
   if (radio || cotizacion.pideConfirmacion(texto) || pausa.clave.test(texto)) return texto;
 
   const u = plano(userText);
@@ -130,7 +133,7 @@ function conDiaDeDespacho(reply, userText, productoId, { tieneGuia = false, pedi
     (m) => m && m.role === "assistant" && pausa.clave.test(String(m.content || ""))
   );
   if (!recoge && (pregunta || ((pedido || RE_PLAZO.test(texto)) && !yaSeDijo)))
-    texto = `${texto.trimEnd()}\n\n📦 Por la Navidad, los pedidos salen ${pausa.sale}.`;
+    texto = `${texto.trimEnd()}\n\n📦 Por ${pausa.fiesta}, los pedidos salen ${pausa.sale}.`;
   return texto;
 }
 

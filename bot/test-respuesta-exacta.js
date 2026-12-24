@@ -91,6 +91,13 @@ const decir = (tel, msg, ...ia) => { guion = ia; return agent.generateReply(tel,
   ok("'el despacho de hoy' queda bien escrito", /despacho del sábado 26/.test(d("Lo alistamos para que salga en el despacho de hoy mismo.")), d("Lo alistamos para que salga en el despacho de hoy mismo."));
   ok("'¿cuándo lo despachan?' dice el 26", /sábado 26/.test(d("¡Claro! ¿Qué talla?", "quiero un impermeable para Bogotá, ¿cuándo lo despachan?")), "");
 
+  const fin = (r, u = "") => conDiaDeDespacho(r, u, I, { ahora: a("2026-12-31T10:00:00-05:00") });
+  igual("31-dic: 'hoy mismo' pasa al 2 de enero", fin("Te lo despacho hoy mismo."), "Te lo despacho a partir del 2 de enero.");
+  igual("31-dic: 'el despacho de hoy' bien escrito", fin("Sale en el despacho de hoy."), "Sale en el despacho del 2 de enero.");
+  ok("31-dic: aviso de Año Nuevo", /Por el Año Nuevo, los pedidos salen a partir del 2 de enero/.test(fin("Llega entre 1 y 3 días hábiles.")), "");
+  ok("del 26 al 30 no hay aviso de día; el 1 sí; el 2 se apaga",
+    !pausaDe(a("2026-12-26T09:00:00-05:00")) && !pausaDe(a("2026-12-30T23:59:00-05:00")) && pausaDe(a("2027-01-01T23:59:00-05:00")) && !pausaDe(a("2027-01-02T00:00:00-05:00")), "");
+
   console.log("── Recoger en bodega ──");
   const c = (r, u = "", o) => conRecogidaCoordinada(r, u, o);
   t = c("¡Claro! Estamos en Calle 62bis #67-12 Sur, barrio Madelena, y te sale en $59.900. Abrimos las 24 horas, todos los días. Solo avísame antes de salir para tenerte el pedido listo 🙌", "puedo ir a recogerlo?");
