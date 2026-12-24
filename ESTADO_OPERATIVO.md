@@ -3,10 +3,12 @@
 **Última actualización:** 2026-12-24 (novedades)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
-## Reels: 14 nuevos terminados, esperan aprobación (2026-12-24 tarde, Claude Code)
-- **Aprobado y en cola:** 3 Reels por día hasta el dom 3-ene 20:45. Los publica GitHub.
-- **Listos sin aprobar:** `nuevo15` a `nuevo28` (estilo nuevo, `reels/lab56/`) y los clásicos 80, 81, 82, 83, 86, 87 y 90. No están en la cola.
-- **Propuesta pendiente del OK de Santiago:** cambiar los 8 capítulos de la serie que quedan en la cola por 8 del estilo nuevo. Tabla en `reels/parrillas/parrilla_2027-01-04.md`. Al aprobar: editar la cola, `bash reels/subir_media_cola.sh` y push.
+## Reels: 14 nuevos aprobados y en cola (2026-12-24 noche, Claude Code)
+- **Santiago aprobó los 14** (`nuevo15` a `nuevo28`, estilo nuevo, `reels/lab56/`) y el cambio de la serie. Los 8 capítulos que quedaban pasaron a estado `guardado` (no salen) y los reemplazan 8 nuevos desde hoy a las 20:45.
+- **Cubierto:** 3 Reels por día hasta el dom 3-ene 20:45. La media ya está en `reels-media`; publica GitHub sin el Mac.
+- **Del 4 al 6 de enero:** hay 5 nuevos aprobados para las noches. Faltan de aprobar los clásicos de la mañana 80, 82 y 86 (en cola como `pendiente`); si no se aprueban antes del 4, los nuevos corren a esas franjas.
+- **`nuevo27_trancon`:** aprobado, pero en `pendiente` a propósito: pasarlo a `aprobado` para el puente de Reyes (10–11 ene).
+- **Clásicos listos fuera de la cola:** 81, 83, 87 y 90.
 - **Retención en FB:** estilo nuevo 14–15 s; serie 5–9 s. Los virales de diciembre retuvieron 14 s o más.
 - **Render en el Mac:** de a uno, con `reels/lab56/final.sh`; no arranca con menos de 600 MB libres.
 
