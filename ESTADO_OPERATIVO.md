@@ -41,7 +41,7 @@
 - **Villavicencio 64532851491 y Facatativá 64532859322** ("pedido cancelado" en la puerta): se les mandó la plantilla de intento de entrega (plan `lwxphjep`). No pedir nada hasta que respondan.
 - **Chats, 24-dic tarde:**
   - Soacha 64532848267: dirección corregida, CAMBIO_DIRECCION 546f8fc9 con "llamar antes" y sin devolver.
-  - Soacha 64532862142: se espera quién recibe o la fecha (el cliente viaja), para un solo reclamo.
+  - Soacha 64532862142: ya no lo quiere (lo necesitaba para viajar). No se abre ningún reclamo, para que quede libre la devolución si Santiago la aprueba.
   - Envía Montería 014166982588: el cliente está en casa; nueva visita desde el sábado 26 con "llamar antes" y sin devolver, OTRO_LOGISTICO dfb2f2ed.
   - Bogotá 64532864249: no está el sábado; se espera una fecha desde el lunes 28.
   - Bogotá 64532857586: el cliente ya no lo quiere. La devolución la decide Santiago y el 46965181 abierto la bloquearía.
