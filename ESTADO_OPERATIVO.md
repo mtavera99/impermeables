@@ -1,6 +1,6 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-23 (despacho)
+**Última actualización:** 2026-12-24 (novedades)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
 ## Reels: semana del 4 al 10 de enero, a medias y en pausa (2026-12-23 noche, Claude Code)
@@ -14,6 +14,30 @@
 - **Cada día:** 6:30 clásico sin personajes; en la noche, un capítulo de la serie y uno del estilo nuevo (`reels/lab56/`), que se turnan 18:30 y 20:45. Máximo 1 vende por día.
 - **Primero del estilo nuevo:** `nuevo01_hueco`, mar 22 a las 18:30. Comparar a las 48 h (jue 24 en la noche) segundos vistos, compartidos y seguidores nuevos. Si gana, se rediseñan los personajes.
 - El domingo 3 quedó con 3 clásicos porque se acaban los de personajes. Quedan hechos 7 clásicos para la semana del 4 de enero: 80, 81, 82, 83, 86, 87 y 90.
+
+## Novedades 99 Envíos (2026-12-24, Claude Code)
+- **Barrido:** rastreo en vivo de 553 guías activas, sacadas del radar sincronizado hoy. Hay 98 en Reclame en oficina, 50 con novedad y 35 en CREADO.
+- **Avisos por el panel:** `112/112` enviados, `fallaron: 0` (plan `zgg9gbse`).
+  - 84 en oficina Inter y 1 en punto aliado de Coordinadora en Bogotá (64532857516).
+  - 18 intentos de entrega o ausente y 9 de dirección no encontrada.
+  - Plazo: si llegaron el 23 o el 24-dic, el lunes 28; si llegaron antes, el sábado 26. Las 8 vencidas también quedaron con plazo hasta el sábado 26.
+  - Saludo de Navidad por `/responder` a los 3 que tenían la ventana de 24 h abierta.
+- **No se avisaron:**
+  - Las 8 devoluciones del 22-dic, Río de Oro, Barranco Minas, Segovia y Candelaria (ya están pedidas o en gestión).
+  - San Onofre y El Copey (los ve Chats), Rionegro (guardado hasta el 26) y Tibú (el cliente viaja).
+  - Usme (reclamo de hoy), Soacha 64532862205 (se pidió dejarlo en oficina), las de devolución regional y las de "afectación del tiempo".
+- **Autogestión:** Ituango 240068807664 reprogramada para el sábado 26, con "llamar antes" y, si no se puede entregar, dejarla en la oficina. Amalfi, Apartadó, La Unión, Supía y Calarcá ya estaban en `PENDIENTE_GESTION`. Envía no acepta reprogramar.
+- **Reclamos `OTRO_LOGISTICO` pedidos por Chats (los 5 con 201):**
+  - Inter Usme 240069230837 (90cbcad6): la transportadora cobró de más en la puerta; nuevo intento cobrando solo $133.000.
+  - Coordinadora Cali 64532848216 (22c40294): ubicar y priorizar.
+  - Coordinadora Bogotá 64532857586 (46965181): el 20-dic "no conocen al destinatario"; nuevo intento llamando antes.
+  - Coordinadora Bogotá 64532864249 (2c827ffa): entregar desde el sábado 26.
+  - Coordinadora Cali 64532862207 (a673bf7b): ubicar y priorizar.
+  - Itagüí 240069099216: no se pide nada hasta que Chats diga.
+- **Posible pérdida resuelta:** las 3 del 18-dic volvieron a moverse el 24-dic. 64532859310 y 64532859317 están en la terminal destino y 64532859713 en transporte. También están en terminal destino 64532859521, 64532859323 y 64532859384. Siguen en "terminal diferente": 8 guías (64532862157, …173, …179, …217, …218, 64532864230, …246 y …253).
+- **"Pedido cancelado" en la puerta (Coordinadora):** Villavicencio 64532851491 ($148.000) y Facatativá 64532859322 ($113.000, del lote atrasado). Se le pasaron a Chats por si se pueden rescatar; si no, vuelven solas.
+- **Sin recoger (CREADO), 35:** Inter 17 del 21-dic, 4 del 22 y 1 del 23. Envía 1 del 21 y 5 del 22. Coordinadora 2 del 22, 1 del 21 y 3 viejas (16, 17 y 18-dic), más Inter 1 del 16-dic. Preguntar a bodega lo decide el dueño.
+- **Sábado 26:** revisar las vencidas y las que llegaron a oficina entre el 17 y el 19-dic. La devolución se pide solo cuando el dueño diga "haz las devoluciones".
 
 ## Novedades 99 Envíos (2026-12-23 mediodía, Claude Code)
 - **99 inestable:** `/dashboard/shipments` y `/shipping/guides/national?status=` dan 500 (DATABASE_ERROR), y la sincronización del radar también falla. El barrido se hizo con la lista de guías activas del radar y `/track` guía por guía (371 guías).
