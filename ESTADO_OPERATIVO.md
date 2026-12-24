@@ -37,6 +37,8 @@
 - **Posible pérdida resuelta:** las 3 del 18-dic volvieron a moverse el 24-dic. 64532859310 y 64532859317 están en la terminal destino y 64532859713 en transporte. También están en terminal destino 64532859521, 64532859323 y 64532859384. Siguen en "terminal diferente": 8 guías (64532862157, …173, …179, …217, …218, 64532864230, …246 y …253).
 - **"Pedido cancelado" en la puerta (Coordinadora):** Villavicencio 64532851491 ($148.000) y Facatativá 64532859322 ($113.000, del lote atrasado). Se le pasaron a Chats por si se pueden rescatar; si no, vuelven solas.
 - **Sin recoger (CREADO), 35:** Inter 17 del 21-dic, 4 del 22 y 1 del 23. Envía 1 del 21 y 5 del 22. Coordinadora 2 del 22, 1 del 21 y 3 viejas (16, 17 y 18-dic), más Inter 1 del 16-dic. Preguntar a bodega lo decide el dueño.
+- **Pasto 64532862227:** Santiago autorizó la devolución en la sesión de Chats. 99 la rechazó con un 400 porque sigue abierto el reclamo 1db62c2e ("no devolver"). Santiago la pide por el soporte en vivo de 99. Si el 1db62c2e se cierra antes, avisar a Chats, que la vuelve a pedir; Novedades no la pide, para no duplicarla.
+- **Villavicencio 64532851491 y Facatativá 64532859322** ("pedido cancelado" en la puerta): se les mandó la plantilla de intento de entrega (plan `lwxphjep`). No pedir nada hasta que respondan.
 - **Sábado 26:** revisar las vencidas y las que llegaron a oficina entre el 17 y el 19-dic. La devolución se pide solo cuando el dueño diga "haz las devoluciones".
 
 ## Novedades 99 Envíos (2026-12-23 mediodía, Claude Code)
