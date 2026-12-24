@@ -5,8 +5,8 @@
 
 ## Reels: 14 nuevos aprobados y en cola (2026-12-24 noche, Claude Code)
 - **Santiago aprobó los 14** (`nuevo15` a `nuevo28`, estilo nuevo, `reels/lab56/`) y el cambio de la serie. Los 8 capítulos que quedaban pasaron a estado `guardado` (no salen) y los reemplazan 8 nuevos desde hoy a las 20:45.
-- **Cubierto:** 3 Reels por día hasta el dom 3-ene 20:45. La media ya está en `reels-media`; publica GitHub sin el Mac.
-- **Del 4 al 6 de enero:** hay 5 nuevos aprobados para las noches. Faltan de aprobar los clásicos de la mañana 80, 82 y 86 (en cola como `pendiente`); si no se aprueban antes del 4, los nuevos corren a esas franjas.
+- **Cubierto:** 3 Reels por día hasta el mié 6-ene 18:30. La media ya está en `reels-media`; publica GitHub sin el Mac.
+- **Del 4 al 6 de enero:** aprobados y en cola 5 nuevos en las noches y los clásicos 80, 82 y 86 a las 6:30. Falta el Reel del mié 6 a las 20:45.
 - **`nuevo27_trancon`:** aprobado, pero en `pendiente` a propósito: pasarlo a `aprobado` para el puente de Reyes (10–11 ene).
 - **Clásicos listos fuera de la cola:** 81, 83, 87 y 90.
 - **Retención en FB:** estilo nuevo 14–15 s; serie 5–9 s. Los virales de diciembre retuvieron 14 s o más.

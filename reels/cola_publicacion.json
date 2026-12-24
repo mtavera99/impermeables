@@ -710,9 +710,10 @@
   {
     "video": "renders/reel80_el_camion_te_chupa.mp4",
     "caption": "renders/reel80_el_camion_te_chupa_caption.txt",
-    "estado": "pendiente",
-    "nota": "Reel 80 · sin personaje · franja lun 4 6:30 · falta el OK de Santiago",
-    "version": "caricatura"
+    "estado": "aprobado",
+    "nota": "Reel 80 · sin personaje · franja lun 4 6:30 · SIN producto",
+    "version": "caricatura",
+    "aprobado_por": "dueño 2026-12-24 (chat de Reels)"
   },
   {
     "video": "renders/nuevo16_sombra.mp4",
@@ -733,9 +734,10 @@
   {
     "video": "renders/reel82_llanta_mas_ancha.mp4",
     "caption": "renders/reel82_llanta_mas_ancha_caption.txt",
-    "estado": "pendiente",
-    "nota": "Reel 82 · sin personaje · franja mar 5 6:30 · falta el OK de Santiago",
-    "version": "caricatura"
+    "estado": "aprobado",
+    "nota": "Reel 82 · sin personaje · franja mar 5 6:30 · SIN producto",
+    "version": "caricatura",
+    "aprobado_por": "dueño 2026-12-24 (chat de Reels)"
   },
   {
     "video": "renders/nuevo21_papa.mp4",
@@ -756,9 +758,10 @@
   {
     "video": "renders/reel86_se_apaga_con_gasolina.mp4",
     "caption": "renders/reel86_se_apaga_con_gasolina_caption.txt",
-    "estado": "pendiente",
-    "nota": "Reel 86 · sin personaje · franja mié 6 6:30 · falta el OK de Santiago",
-    "version": "caricatura"
+    "estado": "aprobado",
+    "nota": "Reel 86 · sin personaje · franja mié 6 6:30 · SIN producto",
+    "version": "caricatura",
+    "aprobado_por": "dueño 2026-12-24 (chat de Reels)"
   },
   {
     "video": "renders/nuevo28_delantero.mp4",
