@@ -443,10 +443,13 @@
   {
     "video": "renders/reel59_parquear_en_loma.mp4",
     "caption": "renders/reel59_parquear_en_loma_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "aprobado_por": "dueño 2026-12-17 (parrilla 48–59, estilo caricatura)",
     "version": "caricatura",
-    "nota": "Reel 59 · sin personaje · franja jue 24 6:30 · SIN producto"
+    "nota": "Reel 59 · sin personaje · franja jue 24 6:30 · SIN producto",
+    "publicado_en": "2026-12-24T11:33:26.909Z",
+    "ig": "https://www.instagram.com/reel/DhVGnVWuBYN/",
+    "fb": "https://www.facebook.com/reel/1479304600981528"
   },
   {
     "video": "renders/nuevo04_tinto.mp4",
