@@ -432,10 +432,13 @@
   {
     "video": "renders/nuevo11_neutro_semaforo.mp4",
     "caption": "renders/nuevo11_neutro_semaforo_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "nota": "Nuevo 11 · El Parce y Don Rigo · franja mié 23 20:45 · SIN producto",
     "version": "mundo3d",
-    "aprobado_por": "dueño 2026-12-22 (chat de Reels)"
+    "aprobado_por": "dueño 2026-12-22 (chat de Reels)",
+    "publicado_en": "2026-12-24T01:53:44.454Z",
+    "ig": "https://www.instagram.com/reel/DhUESL9s7NM/",
+    "fb": "https://www.facebook.com/reel/1712353980280531"
   },
   {
     "video": "renders/reel59_parquear_en_loma.mp4",
