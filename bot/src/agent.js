@@ -17,6 +17,7 @@ const mediaCatalogo = require("./media");
 const sombra = require("./sombra");
 const reparador = require("./reparador");
 const { conAvisoNavidad, conPlazoDeRadios, conPlazoDeTemporada } = require("./aviso-navidad");
+const respuestaExacta = require("./respuesta-exacta");
 
 // ============================================================================
 // PROVEEDOR DE IA — configurable, para no quedar amarrado a uno
@@ -2179,6 +2180,27 @@ async function generateReply(phone, userText) {
       claves: store.motivosDeRevision(savedOrder).map((m) => m.clave),
       mensajes: conv && conv.messages,
     });
+  }
+
+  // 🎯 24-dic: los dos modelos, el día real de despacho y dónde estamos. Ver respuesta-exacta.js.
+  {
+    const ultimo = pedidosDelCliente[pedidosDelCliente.length - 1];
+    // Con la guía hecha hace poco, "¿cuándo llega?" es por ese paquete, no por el próximo despacho.
+    const conGuiaReciente =
+      !savedOrder &&
+      intencion.intencion !== "compra_adicional" &&
+      Boolean(ultimo && ultimo.guia) &&
+      Date.now() - Date.parse(ultimo.fecha || 0) < 20 * 86400000;
+    const antes = reply;
+    reply = respuestaExacta.conUbicacion(reply, userText, productoId);
+    if (reply !== antes && revisionHumana && revisionHumana.motivo === "respuesta_no_validada") revisionHumana = null;
+    reply = respuestaExacta.conDosModelos(reply, userText, productoId, { yaCompro: pedidosDelCliente.length > 0 });
+    reply = respuestaExacta.conDiaDeDespacho(reply, userText, productoId, {
+      tieneGuia: conGuiaReciente,
+      pedido: savedOrder,
+      mensajes: conv && conv.messages,
+    });
+    if (reply !== antes) marcar(phone, "respuesta_exacta");
   }
 
   reply = conAclaracionDeCascos(reply, productoId, cot && cot.uds);

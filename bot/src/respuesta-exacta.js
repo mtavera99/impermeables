@@ -1,0 +1,154 @@
+// ============================================================================
+// 🎯 TRES RESPUESTAS QUE EL MODELO DABA MAL (24-dic-2026, pedido del dueño)
+//
+//   1. "¿Qué intercomunicador hay?" → "solo manejamos el V10 2X" (dos veces en un
+//      día). También está el Q58 Max, y es el que conecta 3 motos o más.
+//   2. "Te lo despacho hoy mismo" un día sin despachos.
+//   3. "¿Dónde están ubicados?" → "se me enredó la respuesta".
+//
+// Las pone el CÓDIGO, al final del turno: salen siempre igual y no gastan guion.
+// ⛔ No tocan precios (salen del catálogo) ni la toma del pedido.
+// ============================================================================
+const catalogo = require("./catalogo");
+const cotizacion = require("./cotizacion");
+const { enFrases } = require("./promesas");
+
+const plano = (s) =>
+  String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const pesos = (n) => "$" + Number(n).toLocaleString("es-CO");
+
+// ── 1. LOS DOS MODELOS ──────────────────────────────────────────────────────
+const V10 = "intercom_v10_2x";
+const Q58 = "intercom_q58_max";
+const combo = (id) => pesos(catalogo.de(id).precios[2]);
+
+const losDosModelos = () =>
+  "Tenemos dos modelos de intercomunicador 🏍️\n" +
+  `• *V10 2X:* para hablar entre dos, piloto y acompañante o dos motos. El combo de 2 vale ${combo(V10)}.\n` +
+  `• *Q58 Max:* conecta 3 motos o más en grupo, y trae pantalla y radio FM. El combo de 2 vale ${combo(Q58)}.\n` +
+  "El envío va aparte según tu ciudad.";
+
+const paraGrupos = () =>
+  "Para comunicar 3 motos o más en grupo te sirve el *Q58 Max* 🏍️🏍️🏍️ El combo de 2 vale " +
+  `${combo(Q58)} más el envío. El V10 2X es para hablar entre dos.`;
+
+const RE_PREGUNTA_MODELOS = [
+  /\b(?:que|cuales|cuantos|cuantas)\s+(?:otros?\s+|otras?\s+)?(?:modelos?|referencias?|clases?|tipos?|intercomunicador(?:es)?|intercom)\s+(?:de\s+\w+\s+)?(?:hay|tienen?|tienes|manejan?|manejas|venden?|vendes|ofrecen?)\b/,
+  /\b(?:otros?|mas)\s+modelos?\b|\botras?\s+referencias?\b/,
+  /\bsol(?:o|amente)\s+(?:tienen?|tienes|manejan?|manejas|venden?|vendes|hay|es)\s+(?:es[eao]s?|est[eao]s?)\b/,
+];
+const RE_PREGUNTA_GRUPO =
+  /\bcuant[oa]s\s+(?:usuarios|dispositivos|equipos|aparatos|motos|personas|cascos)\b[^?]*\b(?:conect|comunic|habl|vincul|empare)|\bcuant[oa]s\s+se\s+(?:pueden\s+)?(?:conect|comunic|vincul|empare)|\b(?:conect|comunic|habl|vincul|empare)\w*[^?]{0,30}\bcuant[oa]s\b|\b(?:[3-9]|tres|cuatro|cinco|seis|siete|ocho)\s+(?:motos|motociclistas|pilotos)\b|\bvarias\s+motos\b|\ben\s+grupo\b/;
+// "Solo manejamos el V10 2X", "es el único modelo que tenemos", "no tenemos otro modelo".
+const RE_SOLO_UNO =
+  /\b(?:solo|solamente|unicamente)\b[^.!?]{0,25}\b(?:manejamos|tenemos|vendemos|trabajamos|contamos|ofrecemos)\b[^.!?]{0,30}\b(?:v10|q58|(?:este|ese|un) modelo)|\bunico\s+(?:modelo|intercomunicador)\b|\bno\s+(?:manejamos|tenemos|vendemos)\s+(?:otros?|mas)\s+modelos?\b/;
+const RE_LO_AVERIGUO = /averig|prefiero\s+confirm|te\s+lo\s+confirmo|dato\s+especifico/;
+
+const armar = (frases) => frases.map((f) => f.cuerpo + f.cierre).join("").trim();
+
+function conDosModelos(reply, userText, productoId, { yaCompro = false } = {}) {
+  if (!reply || !catalogo.esIntercom(productoId) || cotizacion.pideConfirmacion(reply)) return reply;
+  const u = plano(userText);
+  const nombraLosDos = (t) => /v\s?10/i.test(t) && /q\s?58/i.test(t);
+  const frases = enFrases(reply);
+  const buenas = frases.filter((f) => {
+    const t = plano(f.cuerpo);
+    return !RE_SOLO_UNO.test(t) || nombraLosDos(t) || /\b(?:color|negro|garantia)\b/.test(t);
+  });
+  const negoElOtro = buenas.length < frases.length;
+  const pideModelos = RE_PREGUNTA_MODELOS.some((re) => re.test(u));
+  const pideGrupo = RE_PREGUNTA_GRUPO.test(u);
+
+  if (negoElOtro || (pideModelos && !nombraLosDos(reply))) {
+    const resto = armar(buenas);
+    const camara = /\bcamara/.test(u) ? "\nNinguno de los dos trae cámara." : "";
+    return `${losDosModelos()}${camara}${resto ? `\n\n${resto}` : ""}`;
+  }
+  if (pideGrupo && productoId === V10 && !yaCompro && !/q\s?58/i.test(reply)) {
+    const resto = armar(frases.filter((f) => !RE_LO_AVERIGUO.test(plano(f.cuerpo))));
+    return `${paraGrupos()}${resto ? `\n\n${resto}` : ""}`;
+  }
+  return reply;
+}
+
+// ── 2. DÍAS SIN DESPACHO ────────────────────────────────────────────────────
+// Para agregar otra pausa, se suma un renglón. Se apaga sola al llegar `hasta`.
+const PAUSAS = [
+  { desde: "2026-12-24T00:00:00-05:00", hasta: "2026-12-26T00:00:00-05:00", sale: "el sábado 26 de diciembre", clave: /\b26\b/ },
+];
+const pausaDe = (ahora = Date.now()) =>
+  PAUSAS.find((p) => ahora >= Date.parse(p.desde) && ahora < Date.parse(p.hasta)) || null;
+
+const DIA = "(?:hoy(?: mismo)?(?! en d)|(?<!\\b(?:la|esta) )ma[ñn]ana(?: mismo)?)";
+const ACCION =
+  "(?:despach\\w*|sale[ns]?|salir|saldr[ií]an?|generar la gu[ií]a|" +
+  "(?:te|se) (?:l[oa]s? )?(?:env[ií]\\w+|mand\\w+)|(?:l[oa]s? )(?:env[ií]\\w+|mand\\w+)|envi[aá]rtel[oa]s?|mand[aá]rtel[oa]s?)";
+const RE_ACCION_DIA = new RegExp(`\\b(${ACCION})\\b([^.!?\\n]{0,45}?)\\b(${DIA})(?![\\wñáéíóú])`, "gi");
+const RE_DIA_ACCION = new RegExp(`(^|[.!?¿¡,\\n]\\s*|\\by\\s+)(hoy(?: mismo)?)\\b([^.!?,\\n]{0,25}?)\\b(${ACCION})\\b`, "gim");
+// "te lo despacho si confirmas hoy" y "te mando la foto hoy" no prometen un despacho.
+const RE_OTRA_COSA = /\b(?:pag|ped|pid|compr|confirm|valor|fotos?|info|datos|total|video|comprobante|qr)/;
+const RE_NIEGA = /\b(?:no|ni|tampoco|nunca)\b/;
+const RE_PLAZO = /\b(?:1|uno)\s*(?:a|y|-|–)\s*(?:3|tres)\s+d[ií]as/i;
+const RE_PREGUNTA_CUANDO =
+  /\b(?:cuando|hoy|manana|que\s+dia)\b[^?]*\b(?:lleg|sal[ei]|envi|despach|mand|entreg)|\b(?:lleg|sal[ei]|envi|despach|mand|entreg)\w*[^?]*\b(?:cuando|hoy|manana|que\s+dia)\b|\bcuanto\s+(?:se\s+)?(?:demora|tarda)/;
+const RE_RECOGE = /\brecog|\bpaso\s+por\b|\bir\s+por\b/;
+
+function conDiaDeDespacho(reply, userText, productoId, { tieneGuia = false, pedido = null, mensajes = [], ahora = Date.now() } = {}) {
+  const pausa = pausaDe(ahora);
+  if (!reply || !pausa || tieneGuia) return reply;
+  const radio = catalogo.esRadio(productoId);
+  const sale = radio ? "apenas lleguen las unidades" : pausa.sale;
+  let texto = enFrases(reply)
+    .map(({ cuerpo, cierre }) => {
+      if (RE_NIEGA.test(plano(cuerpo))) return cuerpo + cierre;
+      const c = cuerpo
+        .replace(RE_ACCION_DIA, (t, accion, medio) =>
+          RE_OTRA_COSA.test(plano(medio)) ? t : `${accion}${medio}${sale}`
+        )
+        .replace(RE_DIA_ACCION, (t, antes, dia, medio, accion) =>
+          RE_OTRA_COSA.test(plano(medio))
+            ? t
+            : `${antes}${dia[0] === "H" ? sale[0].toUpperCase() + sale.slice(1) : sale}${medio}${accion}`
+        );
+      return c + cierre;
+    })
+    .join("");
+  if (radio || cotizacion.pideConfirmacion(texto) || pausa.clave.test(texto)) return texto;
+
+  const u = plano(userText);
+  const recoge = RE_RECOGE.test(u) || RE_RECOGE.test(plano(pedido && pedido.direccion));
+  const pregunta = RE_PREGUNTA_CUANDO.test(u);
+  const yaSeDijo = (mensajes || []).slice(-8).some(
+    (m) => m && m.role === "assistant" && pausa.clave.test(String(m.content || ""))
+  );
+  if (!recoge && (pregunta || ((pedido || RE_PLAZO.test(texto)) && !yaSeDijo)))
+    texto = `${texto.trimEnd()}\n\n📦 Por la Navidad, los pedidos salen ${pausa.sale}.`;
+  return texto;
+}
+
+// ── 3. DÓNDE ESTAMOS ────────────────────────────────────────────────────────
+// ⚠️ "¿Dónde está mi pedido?" y "¿dónde queda la oficina?" NO son esto.
+const RE_DONDE_ESTAN = [
+  /\b(?:donde|en que (?:ciudad|parte|lugar))\s+(?:es que\s+)?(?:estan|se encuentran|quedan|son)\s*(?:ustedes\s*)?(?:ubicad[oa]s|localizad[oa]s)?\s*(?:ustedes\s*)?(?:$|[?.,!\n]|(?:y|para|en)\b)/,
+  /\bde\s+(?:donde|que (?:ciudad|parte))\s+(?:son|despachan|envian|mandan)\b/,
+  /\b(?:tienda|local|punto|almacen)\s+fisic[oa]\b/,
+  /\b(?:direccion|ubicacion)\s+de\s+(?:ustedes|la bodega|la tienda|el local|su (?:bodega|tienda|local))\b/,
+];
+const RE_YA_DICE_DONDE = /madelena|62 ?bis|estamos (?:ubicados )?en bogot|bodega (?:esta|queda) en|nuestra bodega/;
+const RE_ENREDO = /se me enredo la respuesta/;
+
+function conUbicacion(reply, userText, productoId) {
+  if (!reply || !RE_DONDE_ESTAN.some((re) => re.test(plano(userText)))) return reply;
+  const r = plano(reply);
+  if (RE_YA_DICE_DONDE.test(r) || cotizacion.pideConfirmacion(reply)) return reply;
+  // Mismas variables que el guion (prompt.js): vacía = se mudaron, no se inventa.
+  const direccion = (process.env.BODEGA_DIRECCION ?? "Calle 62bis #67-12 Sur, barrio Madelena").trim();
+  const ciudad = (process.env.BODEGA_CIUDAD ?? "Bogotá").trim();
+  if (!direccion) return reply;
+  const donde =
+    `Estamos en ${ciudad}: despachamos desde nuestra bodega (${direccion}) a toda Colombia y pagas al recibir 📦` +
+    (!productoId || productoId === "impermeable" ? " Si prefieres recogerlo allá, no pagas envío 🙌" : "");
+  return RE_ENREDO.test(r) ? `${donde}\n\n¿Te ayudo a dejar listo tu pedido?` : `${donde}\n\n${reply}`;
+}
+
+module.exports = { conDosModelos, conDiaDeDespacho, conUbicacion, pausaDe, losDosModelos, paraGrupos };
