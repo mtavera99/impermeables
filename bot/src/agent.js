@@ -2200,6 +2200,7 @@ async function generateReply(phone, userText) {
       pedido: savedOrder,
       mensajes: conv && conv.messages,
     });
+    reply = respuestaExacta.conRecogidaCoordinada(reply, userText, { pedido: savedOrder });
     if (reply !== antes) marcar(phone, "respuesta_exacta");
   }
 

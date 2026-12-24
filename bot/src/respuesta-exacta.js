@@ -41,7 +41,7 @@ const RE_PREGUNTA_GRUPO =
   /\bcuant[oa]s\s+(?:usuarios|dispositivos|equipos|aparatos|motos|personas|cascos)\b[^?]*\b(?:conect|comunic|habl|vincul|empare)|\bcuant[oa]s\s+se\s+(?:pueden\s+)?(?:conect|comunic|vincul|empare)|\b(?:conect|comunic|habl|vincul|empare)\w*[^?]{0,30}\bcuant[oa]s\b|\b(?:[3-9]|tres|cuatro|cinco|seis|siete|ocho)\s+(?:motos|motociclistas|pilotos)\b|\bvarias\s+motos\b|\ben\s+grupo\b/;
 // "Solo manejamos el V10 2X", "es el único modelo que tenemos", "no tenemos otro modelo".
 const RE_SOLO_UNO =
-  /\b(?:solo|solamente|unicamente)\b[^.!?]{0,25}\b(?:manejamos|tenemos|vendemos|trabajamos|contamos|ofrecemos)\b[^.!?]{0,30}\b(?:v10|q58|(?:este|ese|un) modelo)|\bunico\s+(?:modelo|intercomunicador)\b|\bno\s+(?:manejamos|tenemos|vendemos)\s+(?:otros?|mas)\s+modelos?\b/;
+  /\b(?:solo|solamente|unicamente)\b[^.!?]{0,25}\b(?:manejamos|tenemos|vendemos|trabajamos|contamos|ofrecemos)\b[^.!?]{0,30}\b(?:v10|q58|(?:este|ese|un) modelo)|\bunico\s+(?:modelo|intercomunicador)\b|\bno\s+(?:manejamos|tenemos|vendemos)\s+(?:otros?|mas)\s+modelos?\b|\b(?:enfocad|especializad|concentrad)\w*\s+(?:solo\s+|unicamente\s+)?en\s+(?:el|los)\s+(?:v\s?10|q\s?58)/;
 const RE_LO_AVERIGUO = /averig|prefiero\s+confirm|te\s+lo\s+confirmo|dato\s+especifico/;
 
 const armar = (frases) => frases.map((f) => f.cuerpo + f.cierre).join("").trim();
@@ -86,6 +86,8 @@ const ACCION =
 const RE_ACCION_DIA = new RegExp(`\\b(${ACCION})\\b([^.!?\\n]{0,45}?)\\b(${DIA})(?![\\wñáéíóú])`, "gi");
 const RE_DIA_ACCION = new RegExp(`(^|[.!?¿¡,\\n]\\s*|\\by\\s+)(hoy(?: mismo)?)\\b([^.!?,\\n]{0,25}?)\\b(${ACCION})\\b`, "gim");
 // "te lo despacho si confirmas hoy" y "te mando la foto hoy" no prometen un despacho.
+// "Se despachan a diario" también es falso en estos días.
+const RE_A_DIARIO = new RegExp(`\\b(${ACCION})\\b([^.!?\\n]{0,45}?)\\s+(?:a diario|diariamente|todos los d[ií]as(?: h[aá]biles)?|cada d[ií]a)(?![\\wñáéíóú])`, "gi");
 const RE_OTRA_COSA = /\b(?:pag|ped|pid|compr|confirm|valor|fotos?|info|datos|total|video|comprobante|qr)/;
 const RE_NIEGA = /\b(?:no|ni|tampoco|nunca)\b/;
 const RE_PLAZO = /\b(?:1|uno)\s*(?:a|y|-|–)\s*(?:3|tres)\s+d[ií]as/i;
@@ -110,9 +112,10 @@ function conDiaDeDespacho(reply, userText, productoId, { tieneGuia = false, pedi
             ? t
             : `${antes}${dia[0] === "H" ? sale[0].toUpperCase() + sale.slice(1) : sale}${medio}${accion}`
         );
-      return c + cierre;
+      return (radio ? c : c.replace(RE_A_DIARIO, (t, accion, medio) => `${accion}${medio} ${sale}`)) + cierre;
     })
-    .join("");
+    .join("")
+    .replace(/\bde el s[aá]bado/g, "del sábado");
   if (radio || cotizacion.pideConfirmacion(texto) || pausa.clave.test(texto)) return texto;
 
   const u = plano(userText);
@@ -124,6 +127,36 @@ function conDiaDeDespacho(reply, userText, productoId, { tieneGuia = false, pedi
   if (!recoge && (pregunta || ((pedido || RE_PLAZO.test(texto)) && !yaSeDijo)))
     texto = `${texto.trimEnd()}\n\n📦 Por la Navidad, los pedidos salen ${pausa.sale}.`;
   return texto;
+}
+
+// ── RECOGER EN BODEGA ───────────────────────────────────────────────────────
+// 24-dic, el dueño: el que quiera ir, que lo coordine por WhatsApp con la persona
+// de ese número. No se promete un horario ("abierto 24 horas") para no hacerle
+// perder el viaje a nadie. Es un número del negocio, no de un cliente.
+const WHATSAPP_BODEGA = (process.env.BODEGA_WHATSAPP ?? "304 663 0407").trim();
+const COORDINA = WHATSAPP_BODEGA
+  ? `Antes de ir, escríbenos por WhatsApp al ${WHATSAPP_BODEGA} para coordinar la hora.`
+  : "Antes de ir, coordina la hora con nosotros.";
+const RE_HORARIO_FIJO = /\b24\s*(?:horas|\/\s*7)\b|\bavis\w*\s+(?:\w+\s+)?antes\s+de\s+(?:salir|venir|ir)\b/;
+const RE_QUIERE_IR =
+  /\brecog(?:er|erlo|erla|erlos|erlas|o)\b|\b(?:puedo|podemos|podria|quiero|voy a|vamos a|para)\s+(?:pasar|ir|acercarme)\b|\bpaso\s+(?:por|a)\b/;
+const RE_OFICINA = /interrap|oficina|servientrega|coordinadora|\benvia\b|\btcc\b/;
+
+function conRecogidaCoordinada(reply, userText, { pedido = null } = {}) {
+  if (!reply || cotizacion.pideConfirmacion(reply)) return reply;
+  const hablaDeBodega = /bodega|madelena|62 ?bis/.test(plano(reply));
+  const frases = enFrases(reply);
+  const buenas = frases.filter((f) => {
+    const t = plano(f.cuerpo);
+    return !RE_HORARIO_FIJO.test(t) || /whatsapp|guia|pago|bateria/.test(t);
+  });
+  const dioHorario = hablaDeBodega && buenas.length < frases.length;
+  const u = plano(userText);
+  const quiereIr = hablaDeBodega && RE_QUIERE_IR.test(u) && !RE_OFICINA.test(u);
+  const pedidoEnBodega = /recoge en bodega/.test(plano(pedido && pedido.direccion));
+  if (!dioHorario && !quiereIr && !pedidoEnBodega) return reply;
+  const texto = dioHorario ? armar(buenas) : reply;
+  return texto.includes(COORDINA) ? texto : `${texto.trimEnd()}\n\n📲 ${COORDINA}`;
 }
 
 // ── 3. DÓNDE ESTAMOS ────────────────────────────────────────────────────────
@@ -147,8 +180,8 @@ function conUbicacion(reply, userText, productoId) {
   if (!direccion) return reply;
   const donde =
     `Estamos en ${ciudad}: despachamos desde nuestra bodega (${direccion}) a toda Colombia y pagas al recibir 📦` +
-    (!productoId || productoId === "impermeable" ? " Si prefieres recogerlo allá, no pagas envío 🙌" : "");
+    (!productoId || productoId === "impermeable" ? ` Si prefieres recogerlo allá, no pagas envío 🙌 ${COORDINA}` : "");
   return RE_ENREDO.test(r) ? `${donde}\n\n¿Te ayudo a dejar listo tu pedido?` : `${donde}\n\n${reply}`;
 }
 
-module.exports = { conDosModelos, conDiaDeDespacho, conUbicacion, pausaDe, losDosModelos, paraGrupos };
+module.exports = { conRecogidaCoordinada, COORDINA, conDosModelos, conDiaDeDespacho, conUbicacion, pausaDe, losDosModelos, paraGrupos };

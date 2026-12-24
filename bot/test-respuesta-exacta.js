@@ -14,7 +14,7 @@ global.fetch = async () => {
   return { ok: true, status: 200, async text() { return texto; }, async json() { return { candidates: [{ content: { parts: [{ text: texto }] } }] }; } };
 };
 const agent = require("./src/agent");
-const { conDosModelos, conDiaDeDespacho, conUbicacion, pausaDe } = require("./src/respuesta-exacta");
+const { conDosModelos, conDiaDeDespacho, conUbicacion, pausaDe, conRecogidaCoordinada, COORDINA } = require("./src/respuesta-exacta");
 const V = "intercom_v10_2x", Q = "intercom_q58_max", I = "impermeable", R = "radio_bf777s";
 let mal = 0;
 const ok = (n, c, d) => { console.log(`${c ? "✅" : "🔴"} ${n}${c ? "" : `\n     ${d}`}`); if (!c) mal++; };
@@ -74,6 +74,22 @@ const decir = (tel, msg, ...ia) => { guion = ia; return agent.generateReply(tel,
     igual(`no aplica: "${q}"`, conUbicacion("Ya te cuento.", q, I), "Ya te cuento.");
   const bien = "Nuestra bodega está en Bogotá. ¿Para qué ciudad?";
   igual("si ya lo dijo, no se repite", conUbicacion(bien, "donde estan", I), bien);
+
+  t = conDosModelos("Tenemos el V10 2X y el Q58 Max. ¡Hola! Por ahora estamos enfocados en el V10 2X. ¿Para qué ciudad?", "que modelos hay", V);
+  ok("'enfocados en el V10' se quita", !/enfocados/.test(t) && dos(t) && /qué ciudad/.test(t), t);
+  t = d("Los pedidos se despachan a diario desde Bogotá.", "cuando lo despachan");
+  ok("'se despachan a diario' no sale", !/diario/.test(t) && /sábado 26/.test(t), t);
+  ok("'el despacho de hoy' queda bien escrito", /despacho del sábado 26/.test(d("Lo alistamos para que salga en el despacho de hoy mismo.")), d("Lo alistamos para que salga en el despacho de hoy mismo."));
+  ok("'¿cuándo lo despachan?' dice el 26", /sábado 26/.test(d("¡Claro! ¿Qué talla?", "quiero un impermeable para Bogotá, ¿cuándo lo despachan?")), "");
+
+  console.log("── Recoger en bodega ──");
+  const c = (r, u = "", o) => conRecogidaCoordinada(r, u, o);
+  t = c("¡Claro! Estamos en Calle 62bis #67-12 Sur, barrio Madelena, y te sale en $59.900. Abrimos las 24 horas, todos los días. Solo avísame antes de salir para tenerte el pedido listo 🙌", "puedo ir a recogerlo?");
+  ok("caso real: sin horario, coordina al 304", !/24 horas|avísame/.test(t) && t.includes(COORDINA) && /59\.900/.test(t) && /Madelena/.test(t), t);
+  ok("quiere pasar: coordina", c("Sí, tenemos bodega en Bogotá.", "puedo pasar mañana?").includes(COORDINA), "");
+  ok("pedido RECOGE EN BODEGA: coordina", c("¡Listo!", "si confirmo", { pedido: { direccion: "RECOGE EN BODEGA" } }).includes(COORDINA), "");
+  for (const [r, u] of [["Te lo dejamos en la oficina.", "lo recojo en interrapidisimo"], ["La batería dura 24 horas.", "cuanto dura"], ["Despachamos desde nuestra bodega en Bogotá.", "para que ciudad envian"]])
+    igual(`no aplica: "${u}"`, c(r, u), r);
 
   console.log("── De punta a punta ──");
   const uno = "573001119911";
