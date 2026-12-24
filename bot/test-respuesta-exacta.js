@@ -91,6 +91,13 @@ const decir = (tel, msg, ...ia) => { guion = ia; return agent.generateReply(tel,
   ok("'el despacho de hoy' queda bien escrito", /despacho del sábado 26/.test(d("Lo alistamos para que salga en el despacho de hoy mismo.")), d("Lo alistamos para que salga en el despacho de hoy mismo."));
   ok("'¿cuándo lo despachan?' dice el 26", /sábado 26/.test(d("¡Claro! ¿Qué talla?", "quiero un impermeable para Bogotá, ¿cuándo lo despachan?")), "");
 
+  t = d("Como hoy es jueves, el pedido saldría a despacho y te estaría llegando entre el viernes 25 y el sábado 26 de diciembre 📦\n\n¿Te lo envío a tu casa?", "cuando me llega si pido hoy?");
+  ok("caso real: no promete entrega el 25 ni el 26", !/viernes|llegando/.test(t) && /salen el sábado 26 de diciembre y llegan entre 1 y 3/.test(t) && /a tu casa/.test(t) && t.match(/26/g).length === 1, t);
+  for (const f of ["Te llega mañana.", "Lo recibes el sábado.", "Te lo entregan el 25 de diciembre."])
+    ok(`"${f}"`, /salen el sábado 26/.test(d(f)) && !/mañana|recibes|25/.test(d(f)), d(f));
+  igual("no toca: '¿puedes recibir el sábado?'", d("¿Lo recibes el sábado?"), "¿Lo recibes el sábado?");
+  ok("con precio en la frase, el precio queda", /73\.000/.test(d("Te llega mañana por $73.000.", "cuando llega")), "");
+  ok("radios: enero", /en enero/.test(d("Te llegan mañana.", "", R)), d("Te llegan mañana.", "", R));
   const fin = (r, u = "") => conDiaDeDespacho(r, u, I, { ahora: a("2026-12-31T10:00:00-05:00") });
   igual("31-dic: 'hoy mismo' pasa al 2 de enero", fin("Te lo despacho hoy mismo."), "Te lo despacho a partir del 2 de enero.");
   igual("31-dic: 'el despacho de hoy' bien escrito", fin("Sale en el despacho de hoy."), "Sale en el despacho del 2 de enero.");

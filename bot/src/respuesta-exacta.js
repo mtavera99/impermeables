@@ -96,6 +96,9 @@ const RE_DIA_ACCION = new RegExp(`(^|[.!?¿¡,\\n]\\s*|\\by\\s+)(hoy(?: mismo)?)
 // "Se despachan a diario" también es falso en estos días.
 const RE_A_DIARIO = new RegExp(`\\b(${ACCION})\\b([^.!?\\n]{0,45}?)\\s+(?:a diario|diariamente|todos los d[ií]as(?: h[aá]biles)?|cada d[ií]a)(?![\\wñáéíóú])`, "gi");
 const RE_OTRA_COSA = /\b(?:pag|ped|pid|compr|confirm|valor|fotos?|info|datos|total|video|comprobante|qr)/;
+// "Te estaría llegando entre el viernes 25 y el sábado 26": una entrega imposible en la pausa.
+const RE_ENTREGA = /\b(?:lleg|entreg)\w*|\brecib(?:es|is|iras|irias|iendolo)\b/;
+const RE_DIA_NOMBRADO = /\bhoy\b|\bmanana\b|\b(?:jueves|viernes|sabado|domingo)\b|\b\d{1,2} de (?:dic|ene)/;
 const RE_NIEGA = /\b(?:no|ni|tampoco|nunca)\b/;
 const RE_PLAZO = /\b(?:1|uno)\s*(?:a|y|-|–)\s*(?:3|tres)\s+d[ií]as/i;
 const RE_PREGUNTA_CUANDO =
@@ -109,7 +112,12 @@ function conDiaDeDespacho(reply, userText, productoId, { tieneGuia = false, pedi
   const sale = radio ? "apenas lleguen las unidades" : pausa.sale;
   let texto = enFrases(reply)
     .map(({ cuerpo, cierre }) => {
-      if (RE_NIEGA.test(plano(cuerpo))) return cuerpo + cierre;
+      const p = plano(cuerpo);
+      if (RE_NIEGA.test(p)) return cuerpo + cierre;
+      if (RE_ENTREGA.test(p) && RE_DIA_NOMBRADO.test(p) && !/\$|\?/.test(cuerpo + cierre) && !/\bbodega\b/.test(p))
+        return radio
+          ? "Lo más probable es que tus radios te lleguen en enero 📦"
+          : `Los pedidos salen ${sale} y llegan entre 1 y 3 días hábiles después, según la ciudad 📦`;
       const c = cuerpo
         .replace(RE_ACCION_DIA, (t, accion, medio) =>
           RE_OTRA_COSA.test(plano(medio)) ? t : `${accion}${medio}${sale}`
