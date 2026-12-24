@@ -77,6 +77,9 @@ const decir = (tel, msg, ...ia) => { guion = ia; return agent.generateReply(tel,
 
   t = conDosModelos("Tenemos el V10 2X y el Q58 Max. ¡Hola! Por ahora estamos enfocados en el V10 2X. ¿Para qué ciudad?", "que modelos hay", V);
   ok("'enfocados en el V10' se quita", !/enfocados/.test(t) && dos(t) && /qué ciudad/.test(t), t);
+  t = conDosModelos("Por ahora estamos enfocados exclusivamente en el modelo **V10 2X**, que es el que tenemos disponible 🏍️\n\nEs muy completo.", "Que modelos tienen?", V);
+  ok("con negrillas y 'exclusivamente' también", dos(t) && !/enfocados/.test(t) && /muy completo/.test(t), t);
+  igual("una característica no es 'solo uno'", conDosModelos("El V10 2X está especializado en comunicación.", "para que sirve", V), "El V10 2X está especializado en comunicación.");
   t = d("Los pedidos se despachan a diario desde Bogotá.", "cuando lo despachan");
   ok("'se despachan a diario' no sale", !/diario/.test(t) && /sábado 26/.test(t), t);
   ok("'el despacho de hoy' queda bien escrito", /despacho del sábado 26/.test(d("Lo alistamos para que salga en el despacho de hoy mismo.")), d("Lo alistamos para que salga en el despacho de hoy mismo."));
@@ -86,6 +89,8 @@ const decir = (tel, msg, ...ia) => { guion = ia; return agent.generateReply(tel,
   const c = (r, u = "", o) => conRecogidaCoordinada(r, u, o);
   t = c("¡Claro! Estamos en Calle 62bis #67-12 Sur, barrio Madelena, y te sale en $59.900. Abrimos las 24 horas, todos los días. Solo avísame antes de salir para tenerte el pedido listo 🙌", "puedo ir a recogerlo?");
   ok("caso real: sin horario, coordina al 304", !/24 horas|avísame/.test(t) && t.includes(COORDINA) && /59\.900/.test(t) && /Madelena/.test(t), t);
+  t = c("Nuestra bodega está en Bogotá. Solo avísame por este chat antes de salir para tenerte el pedido listo.", "puedo pasar mañana?");
+  ok("'avísame por este chat antes de salir' se quita", !/avísame/.test(t) && t.includes(COORDINA), t);
   ok("quiere pasar: coordina", c("Sí, tenemos bodega en Bogotá.", "puedo pasar mañana?").includes(COORDINA), "");
   ok("pedido RECOGE EN BODEGA: coordina", c("¡Listo!", "si confirmo", { pedido: { direccion: "RECOGE EN BODEGA" } }).includes(COORDINA), "");
   for (const [r, u] of [["Te lo dejamos en la oficina.", "lo recojo en interrapidisimo"], ["La batería dura 24 horas.", "cuanto dura"], ["Despachamos desde nuestra bodega en Bogotá.", "para que ciudad envian"]])

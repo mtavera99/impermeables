@@ -14,7 +14,7 @@ const cotizacion = require("./cotizacion");
 const { enFrases } = require("./promesas");
 
 const plano = (s) =>
-  String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f*_]/g, "").toLowerCase();
 const pesos = (n) => "$" + Number(n).toLocaleString("es-CO");
 
 // ── 1. LOS DOS MODELOS ──────────────────────────────────────────────────────
@@ -41,7 +41,7 @@ const RE_PREGUNTA_GRUPO =
   /\bcuant[oa]s\s+(?:usuarios|dispositivos|equipos|aparatos|motos|personas|cascos)\b[^?]*\b(?:conect|comunic|habl|vincul|empare)|\bcuant[oa]s\s+se\s+(?:pueden\s+)?(?:conect|comunic|vincul|empare)|\b(?:conect|comunic|habl|vincul|empare)\w*[^?]{0,30}\bcuant[oa]s\b|\b(?:[3-9]|tres|cuatro|cinco|seis|siete|ocho)\s+(?:motos|motociclistas|pilotos)\b|\bvarias\s+motos\b|\ben\s+grupo\b/;
 // "Solo manejamos el V10 2X", "es el único modelo que tenemos", "no tenemos otro modelo".
 const RE_SOLO_UNO =
-  /\b(?:solo|solamente|unicamente)\b[^.!?]{0,25}\b(?:manejamos|tenemos|vendemos|trabajamos|contamos|ofrecemos)\b[^.!?]{0,30}\b(?:v10|q58|(?:este|ese|un) modelo)|\bunico\s+(?:modelo|intercomunicador)\b|\bno\s+(?:manejamos|tenemos|vendemos)\s+(?:otros?|mas)\s+modelos?\b|\b(?:enfocad|especializad|concentrad)\w*\s+(?:solo\s+|unicamente\s+)?en\s+(?:el|los)\s+(?:v\s?10|q\s?58)/;
+  /\b(?:solo|solamente|unicamente)\b[^.!?]{0,25}\b(?:manejamos|tenemos|vendemos|trabajamos|contamos|ofrecemos)\b[^.!?]{0,30}\b(?:v10|q58|(?:este|ese|un) modelo)|\bunico\s+(?:modelo|intercomunicador)\b|\bno\s+(?:manejamos|tenemos|vendemos)\s+(?:otros?|mas)\s+modelos?\b|\b(?:enfocad|especializad|concentrad|centrad)[oa]s\b[^.!?]{0,40}\b(?:v\s?10|q\s?58)|\bexclusivamente\b[^.!?]{0,30}\b(?:v\s?10|q\s?58)/;
 const RE_LO_AVERIGUO = /averig|prefiero\s+confirm|te\s+lo\s+confirmo|dato\s+especifico/;
 
 const armar = (frases) => frases.map((f) => f.cuerpo + f.cierre).join("").trim();
@@ -137,7 +137,7 @@ const WHATSAPP_BODEGA = (process.env.BODEGA_WHATSAPP ?? "304 663 0407").trim();
 const COORDINA = WHATSAPP_BODEGA
   ? `Antes de ir, escríbenos por WhatsApp al ${WHATSAPP_BODEGA} para coordinar la hora.`
   : "Antes de ir, coordina la hora con nosotros.";
-const RE_HORARIO_FIJO = /\b24\s*(?:horas|\/\s*7)\b|\bavis\w*\s+(?:\w+\s+)?antes\s+de\s+(?:salir|venir|ir)\b/;
+const RE_HORARIO_FIJO = /\b24\s*(?:horas|\/\s*7)\b|\bavis\w*\s+(?:\w+\s+){0,5}antes\s+de\s+(?:salir|venir|ir)\b/;
 const RE_QUIERE_IR =
   /\brecog(?:er|erlo|erla|erlos|erlas|o)\b|\b(?:puedo|podemos|podria|quiero|voy a|vamos a|para)\s+(?:pasar|ir|acercarme)\b|\bpaso\s+(?:por|a)\b/;
 const RE_OFICINA = /interrap|oficina|servientrega|coordinadora|\benvia\b|\btcc\b/;
