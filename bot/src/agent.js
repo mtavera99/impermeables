@@ -2194,7 +2194,10 @@ async function generateReply(phone, userText) {
     const antes = reply;
     reply = respuestaExacta.conUbicacion(reply, userText, productoId);
     if (reply !== antes && revisionHumana && revisionHumana.motivo === "respuesta_no_validada") revisionHumana = null;
-    reply = respuestaExacta.conDosModelos(reply, userText, productoId, { yaCompro: pedidosDelCliente.length > 0 });
+    reply = respuestaExacta.conDosModelos(reply, userText, productoId, {
+      yaCompro: pedidosDelCliente.length > 0,
+      ciudad: cot && cot.ok ? cot.ciudad : "",
+    });
     reply = respuestaExacta.conDiaDeDespacho(reply, userText, productoId, {
       tieneGuia: conGuiaReciente,
       pedido: savedOrder,

@@ -46,7 +46,7 @@ const RE_LO_AVERIGUO = /averig|prefiero\s+confirm|te\s+lo\s+confirmo|dato\s+espe
 
 const armar = (frases) => frases.map((f) => f.cuerpo + f.cierre).join("").trim();
 
-function conDosModelos(reply, userText, productoId, { yaCompro = false } = {}) {
+function conDosModelos(reply, userText, productoId, { yaCompro = false, ciudad = "" } = {}) {
   if (!reply || !catalogo.esIntercom(productoId) || cotizacion.pideConfirmacion(reply)) return reply;
   const u = plano(userText);
   const nombraLosDos = (t) => /v\s?10/i.test(t) && /q\s?58/i.test(t);
@@ -60,7 +60,12 @@ function conDosModelos(reply, userText, productoId, { yaCompro = false } = {}) {
   const pideGrupo = RE_PREGUNTA_GRUPO.test(u);
 
   if (negoElOtro || (pideModelos && !nombraLosDos(reply))) {
-    const resto = armar(buenas);
+    // Lo que el modelo escribe alrededor suele contradecir el cuadro ("por ahora
+    // manejamos el V10 2X"). Solo se conserva si el cliente preguntó algo más.
+    const preguntoAlgoMas = /\b(?:precio|vale|cuesta|cuanto|total|envio|bateria|alcance|garantia|pago|pagar|foto|video)/.test(u);
+    const resto = preguntoAlgoMas
+      ? armar(buenas)
+      : ciudad ? "¿Cuál te interesa?" : "¿Cuál te interesa y para qué ciudad sería? Así te doy el total exacto.";
     const camara = /\bcamara/.test(u) ? "\nNinguno de los dos trae cámara." : "";
     return `${losDosModelos()}${camara}${resto ? `\n\n${resto}` : ""}`;
   }
@@ -171,8 +176,11 @@ const RE_YA_DICE_DONDE = /madelena|62 ?bis|estamos (?:ubicados )?en bogot|bodega
 const RE_ENREDO = /se me enredo la respuesta/;
 
 function conUbicacion(reply, userText, productoId) {
-  if (!reply || !RE_DONDE_ESTAN.some((re) => re.test(plano(userText)))) return reply;
+  const u = plano(userText);
   const r = plano(reply);
+  // "¿Puedo pasar a recogerlo mañana?" también se enredaba.
+  const quiereIr = RE_ENREDO.test(r) && RE_QUIERE_IR.test(u) && !RE_OFICINA.test(u);
+  if (!reply || !(quiereIr || RE_DONDE_ESTAN.some((re) => re.test(u)))) return reply;
   if (RE_YA_DICE_DONDE.test(r) || cotizacion.pideConfirmacion(reply)) return reply;
   // Mismas variables que el guion (prompt.js): vacía = se mudaron, no se inventa.
   const direccion = (process.env.BODEGA_DIRECCION ?? "Calle 62bis #67-12 Sur, barrio Madelena").trim();

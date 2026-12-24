@@ -26,7 +26,7 @@ const decir = (tel, msg, ...ia) => { guion = ia; return agent.generateReply(tel,
   console.log("── Los dos modelos ──");
   const falso = "Así es, por ahora solo manejamos el V10 2X, que viene especializado en comunicación, pero no cuenta con cámara integrada. ¿Te gustaría que te cotice el envío a tu ciudad? 🏍️";
   let t = conDosModelos(falso, "Solo tienes ese modelo no tienes con cámara", V);
-  ok("caso real: nombra los dos y quita la frase falsa", dos(t) && !/solo manejamos/.test(t) && /Ninguno de los dos trae cámara/.test(t) && /cotice el envío/.test(t), t);
+  ok("caso real: nombra los dos y quita la frase falsa", dos(t) && !/solo manejamos/.test(t) && /Ninguno de los dos trae cámara/.test(t) && /para qué ciudad/.test(t), t);
   ok("con los precios del catálogo", /\$99\.900/.test(t) && /\$129\.900/.test(t), t);
   for (const q of ["Que intercomunicador hay?", "qué modelos manejan", "Tienen otros modelos?", "cuales referencias tienen", "solo tienen esos?"])
     ok(`"${q}"`, dos(conDosModelos("Tenemos el V10 2X a $99.900 el combo.", q, V)), "");
@@ -69,6 +69,9 @@ const decir = (tel, msg, ...ia) => { guion = ia; return agent.generateReply(tel,
     t = conUbicacion(enredo, q, I);
     ok(`"${q}"`, /Estamos en Bogotá/.test(t) && /Madelena/.test(t) && !/enred/.test(t), t);
   }
+  t = conUbicacion(enredo, "puedo pasar a recogerlo mañana? a que hora abren", I);
+  ok("recoger + enredo: dirección y coordinar", /Madelena/.test(t) && t.includes(COORDINA) && !/enred/.test(t), t);
+  igual("recoger en Inter + enredo: no aplica", conUbicacion(enredo, "lo puedo recoger en interrapidisimo", I), enredo);
   ok("conserva lo que dijo el bot", /ciudad sería/.test(conUbicacion("¿Para qué ciudad sería?", "donde estan ubicados", V)) && !/recogerlo/.test(conUbicacion("¿Para qué ciudad sería?", "donde estan ubicados", V)), "");
   for (const q of ["donde esta mi pedido", "donde queda la oficina de interrapidisimo", "donde estan mis intercomunicadores", "donde estan ubicadas las oficinas", "en donde lo recibo"])
     igual(`no aplica: "${q}"`, conUbicacion("Ya te cuento.", q, I), "Ya te cuento.");
@@ -78,7 +81,10 @@ const decir = (tel, msg, ...ia) => { guion = ia; return agent.generateReply(tel,
   t = conDosModelos("Tenemos el V10 2X y el Q58 Max. ¡Hola! Por ahora estamos enfocados en el V10 2X. ¿Para qué ciudad?", "que modelos hay", V);
   ok("'enfocados en el V10' se quita", !/enfocados/.test(t) && dos(t) && /qué ciudad/.test(t), t);
   t = conDosModelos("Por ahora estamos enfocados exclusivamente en el modelo **V10 2X**, que es el que tenemos disponible 🏍️\n\nEs muy completo.", "Que modelos tienen?", V);
-  ok("con negrillas y 'exclusivamente' también", dos(t) && !/enfocados/.test(t) && /muy completo/.test(t), t);
+  ok("con negrillas y 'exclusivamente' también", dos(t) && !/enfocados/.test(t) , t);
+  t = conDosModelos("Así es, por ahora manejamos el modelo V10 2X. ¿Te gustaría probar con este?", "solo tienen ese modelo?", V, { ciudad: "cali" });
+  ok("no deja 'por ahora manejamos el V10' ni repregunta la ciudad", dos(t) && !/por ahora|ciudad sería/i.test(t) && /Cuál te interesa/.test(t), t);
+  ok("si además pregunta el envío, se conserva", /22\.100/.test(conDosModelos("El envío a Cali es de $22.100.", "que modelos hay y cuanto el envio a Cali", V)), "");
   igual("una característica no es 'solo uno'", conDosModelos("El V10 2X está especializado en comunicación.", "para que sirve", V), "El V10 2X está especializado en comunicación.");
   t = d("Los pedidos se despachan a diario desde Bogotá.", "cuando lo despachan");
   ok("'se despachan a diario' no sale", !/diario/.test(t) && /sábado 26/.test(t), t);
