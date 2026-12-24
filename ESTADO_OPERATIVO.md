@@ -46,6 +46,7 @@
   - Envía Montería 014166982588: el cliente está en casa; nueva visita desde el sábado 26 con "llamar antes" y sin devolver, OTRO_LOGISTICO dfb2f2ed.
   - Bogotá 64532864249: no está el sábado; se espera una fecha desde el lunes 28.
   - Bogotá 64532857586: el cliente ya no lo quiere. La devolución la decide Santiago y el 46965181 abierto la bloquearía.
+- **Chats, 24-dic noche:** Coordinadora Cali 64532862167 (terminal destino desde el 24-dic): entregar el sábado 26 antes del mediodía, llamando antes y sin devolver (OTRO_LOGISTICO 4ed6dd14). Inter Caldono 240068691322: el cliente fue a la oficina y le dijeron que no estaba; se pidió ubicarlo, confirmarlo y ampliar el plazo hasta el 30-dic (OTRO_LOGISTICO f145c9f0).
 - **Sábado 26:** revisar las vencidas y las que llegaron a oficina entre el 17 y el 19-dic. La devolución se pide solo cuando el dueño diga "haz las devoluciones".
 
 ## Novedades 99 Envíos (2026-12-23 mediodía, Claude Code)
