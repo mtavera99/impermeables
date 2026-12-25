@@ -1,6 +1,6 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-24 (novedades)
+**Última actualización:** 2026-12-25 (novedades)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
 ## Reels: 14 nuevos aprobados y en cola (2026-12-24 noche, Claude Code)
@@ -17,6 +17,19 @@
 - **Cada día:** 6:30 clásico sin personajes; en la noche, un capítulo de la serie y uno del estilo nuevo (`reels/lab56/`), que se turnan 18:30 y 20:45. Máximo 1 vende por día.
 - **Primero del estilo nuevo:** `nuevo01_hueco`, mar 22 a las 18:30. Comparar a las 48 h (jue 24 en la noche) segundos vistos, compartidos y seguidores nuevos. Si gana, se rediseñan los personajes.
 - El domingo 3 quedó con 3 clásicos porque se acaban los de personajes. Quedan hechos 7 clásicos para la semana del 4 de enero: 80, 81, 82, 83, 86, 87 y 90.
+
+## Novedades 99 Envíos (2026-12-25, Claude Code)
+- **Barrido:** rastreo en vivo de 520 guías activas, sacadas del radar sincronizado hoy. Hay 98 en Reclame en oficina, 58 con novedad y 44 en CREADO.
+- **Avisos por el panel:** `107/107` enviados, `fallaron: 0` (plan `5jymu56t`).
+  - 85 en oficina Inter y 1 en el punto aliado de Coordinadora en Bogotá (64532857516).
+  - 18 intentos de entrega, 4 de dirección y 1 que pidió entrega en otra fecha (64532862190).
+  - Plazo: si llegaron el 23 o el 24-dic, el lunes 28; si llegaron antes, el sábado 26. Las 7 vencidas (Málaga, Caldono ×2, Tibú, Manizales, Belén de los Andaquíes y Uribia) volvieron a quedar con plazo hasta el sábado 26.
+- **No se avisaron:**
+  - Ya están en devolución o en gestión: las devoluciones del 22-dic, Río de Oro, Barranco Minas, Segovia 240068692225, Remedios y el incautado.
+  - Los lleva Chats: San Onofre, El Copey, Rionegro 240068805364, Caldono 240068691322 (f145c9f0), Usme, Soacha 64532862205 y 64532848267, Montería, Villavicencio 64532851491 y Bello 64532864239.
+  - Tampoco se avisaron las novedades de Coordinadora por "afectación del tiempo", orden público o infraestructura, ni las que están en "terminal diferente".
+- **Le pasé a Chats:** El Copey (recordatorio por WhatsApp Web), Coordinadora 64532844125 (estuvo en "pedido cancelado" y ahora "no conocen al destinatario") y Envía Sampués 014166814668 (el destinatario rehúsa).
+- **Siguen en "terminal diferente":** 64532862157, …173, …179, …217, …218, 64532864230 y …246.
 
 ## Novedades 99 Envíos (2026-12-24, Claude Code)
 - **Barrido:** rastreo en vivo de 553 guías activas, sacadas del radar sincronizado hoy. Hay 98 en Reclame en oficina, 50 con novedad y 35 en CREADO.
