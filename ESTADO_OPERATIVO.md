@@ -30,6 +30,7 @@
   - Tampoco se avisaron las novedades de Coordinadora por "afectación del tiempo", orden público o infraestructura, ni las que están en "terminal diferente".
 - **Le pasé a Chats:** El Copey (recordatorio por WhatsApp Web), Coordinadora 64532844125 (estuvo en "pedido cancelado" y ahora "no conocen al destinatario") y Envía Sampués 014166814668 (el destinatario rehúsa).
 - **Siguen en "terminal diferente":** 64532862157, …173, …179, …217, …218, 64532864230 y …246.
+- **Chats les escribió por WhatsApp Web el 25-dic, entre las 12:41 y las 12:43 p. m.:** El Copey (recordatorio para el sábado 26), Dosquebradas 64532844125 ($122.000; si aún lo quiere y la dirección completa) y Sampués 014166814668 ($155.000; si aún lo quiere y qué día recibe). No pedir nada en 99 por esas dos hasta que respondan; si no lo quieren, la devolución la decide Santiago.
 
 ## Novedades 99 Envíos (2026-12-24, Claude Code)
 - **Barrido:** rastreo en vivo de 553 guías activas, sacadas del radar sincronizado hoy. Hay 98 en Reclame en oficina, 50 con novedad y 35 en CREADO.
