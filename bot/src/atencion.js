@@ -207,6 +207,13 @@ function evaluar(tel, c) {
     motivos.unshift(soporte.motivo);
   }
 
+  // 3c. 🚫 25-dic: pidió cancelar un pedido sin guía. El bot ya le contestó, así que
+  // sin esto el chat no aparecía y nadie anulaba el pedido. Se apaga al atenderlo.
+  if (Number(c.cancelacionPedidaAt) > atendido) {
+    puntos += 100;
+    motivos.unshift("🚫 pidió CANCELAR un pedido que todavía no tiene guía");
+  }
+
   // 4. Desconfianza. Se resuelve hablando con una persona.
   if (RE_DESCONFIANZA.test(textoCliente)) {
     puntos += 60;

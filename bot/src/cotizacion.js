@@ -294,6 +294,11 @@ function corregirTipeoDeCiudad(nombre) {
   // "Abello" = "a Bello": la preposición pegada.
   if (n.startsWith("A") && _ciudadesTarifario.includes(n.slice(1)) && n.length >= 5) return n.slice(1);
   if (n.length < 6) return "";
+  // 25-dic: una letra de más o de menos ("MEDELLIIN", "BUCARAMNGA"): se cotizaba
+  // como pueblo y salió $3.000 más caro. Desde 7 letras y con un solo parecido.
+  const unaLetra = [...new Set(_ciudadesTarifario)].filter(
+    (c) => c.length >= 6 && Math.abs(c.length - n.length) === 1 && Math.max(c.length, n.length) >= 7 && distancia(n, c) === 1
+  );
   // Una sola letra cambiada, misma longitud ("MEDELLIM" → "MEDELLIN").
   const hits = _ciudadesTarifario.filter((c) => {
     if (c.length !== n.length) return false;
@@ -301,7 +306,8 @@ function corregirTipeoDeCiudad(nombre) {
     for (let i = 0; i < c.length && d < 2; i++) if (c[i] !== n[i]) d++;
     return d === 1;
   });
-  return hits.length === 1 ? hits[0] : "";
+  if (hits.length) return hits.length === 1 ? hits[0] : "";
+  return unaLetra.length === 1 ? unaLetra[0] : "";
 }
 
 // ---------------------------------------------------------------------------

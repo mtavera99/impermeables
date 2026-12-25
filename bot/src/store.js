@@ -1120,6 +1120,13 @@ const MOTIVOS_REVISION = [
     detalle: (o) => o.motivo_precio || "",
   },
   {
+    // 🚫 25-dic: el cliente pidió cancelar y todavía no hay guía. Ver cancelacion.js.
+    clave: "cancelacion_pedida",
+    cuando: (o) => o.cancelacion_pedida === true && !o.guia,
+    etiqueta: "🚫 el cliente pidió CANCELAR",
+    detalle: (o) => (o.cancelacion_texto ? `escribió: «${o.cancelacion_texto}»` : ""),
+  },
+  {
     clave: "sin_confirmar",
     cuando: (o) => o.sin_confirmar === true,
     etiqueta: 'el cliente no dijo un "sí" claro',
@@ -1485,9 +1492,70 @@ function pedidoEnRevisionDe(phone) {
     (o) => o && String(o.telefono_chat || "") === String(phone) && !o.anulado && !o.guia
   );
   for (let i = mios.length - 1; i >= 0; i--) {
+    // Un pedido que el cliente canceló no está "a la espera de un detalle".
+    if (mios[i].cancelacion_pedida === true) continue;
     if (requiereRevision(mios[i])) return mios[i];
   }
   return null;
+}
+
+/**
+ * 🚫 El cliente pidió cancelar: sus pedidos SIN GUÍA salen de LISTO y pasan a
+ * REVISAR. No se anulan solos: una persona lee el chat y decide.
+ * @returns {number} cuántos pedidos se marcaron
+ */
+function marcarCancelacionPedida(phone, texto) {
+  try {
+    ensure();
+    const orders = readJSON(ORDERS_FILE, []);
+    let n = 0;
+    orders.forEach((o, i) => {
+      if (!o || String(o.telefono_chat || "") !== String(phone) || o.anulado || o.guia || o.despachado) return;
+      orders[i] = {
+        ...o,
+        cancelacion_pedida: true,
+        cancelacion_texto: String(texto || "").replace(/\s+/g, " ").trim().slice(0, 140),
+        cancelacion_pedida_el: new Date().toISOString(),
+        // Si alguien ya había aprobado una cancelación anterior, esta es nueva.
+        revision_aprobada_claves: (o.revision_aprobada_claves || []).filter((c) => c !== "cancelacion_pedida"),
+      };
+      n++;
+    });
+    if (n) {
+      writeJSON(ORDERS_FILE, orders);
+      const all = readJSON(CONV_FILE, {});
+      if (all[phone]) {
+        all[phone].cancelacionPedidaAt = Date.now();
+        writeJSON(CONV_FILE, all);
+      }
+    }
+    return n;
+  } catch (e) {
+    console.error(`🔴 No se pudo marcar la cancelación: ${e.message}`);
+    return 0;
+  }
+}
+
+/**
+ * ✅ El cliente dijo que sí DESPUÉS de que el pedido quedó "sin un sí claro": se
+ * levanta esa marca (solo esa). Con más de un pedido así no se adivina cuál es.
+ */
+function confirmarPedidoPendiente(phone) {
+  try {
+    ensure();
+    const orders = readJSON(ORDERS_FILE, []);
+    const abiertos = orders
+      .map((o, i) => ({ o, i }))
+      .filter(({ o }) => o && String(o.telefono_chat || "") === String(phone) && o.sin_confirmar && !o.anulado && !o.guia);
+    if (abiertos.length !== 1 || abiertos[0].o.cancelacion_pedida) return null;
+    const { sin_confirmar, motivo_sin_confirmar, ...limpio } = abiertos[0].o;
+    orders[abiertos[0].i] = { ...limpio, confirmado_despues_el: new Date().toISOString() };
+    writeJSON(ORDERS_FILE, orders);
+    return orders[abiertos[0].i];
+  } catch (e) {
+    console.error(`🔴 No se pudo confirmar el pedido pendiente: ${e.message}`);
+    return null;
+  }
 }
 
 /**
@@ -3571,6 +3639,7 @@ module.exports = {
   guardarPerfil, guardarAtribucion, atribucionDe, fijarProductoActivo, fijarCategoria,
   reemplazarPedidos,
   todosLosPedidos,
+  marcarCancelacionPedida, confirmarPedidoPendiente,
   motivosDeRevision, requiereRevision, listoParaDespachar, textoDeRevision,
   direccionIncompleta, queFaltaDeLaDireccion, reclamarRecordatorioDireccion, anotarRecordatorioDireccion,
   MOTIVOS_REVISION,

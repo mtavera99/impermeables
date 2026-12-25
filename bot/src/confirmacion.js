@@ -158,6 +158,17 @@ const RE_SI_ADENTRO = /\b(?:si confirmo|confirmo|confirmado|hagale|hagalo|mandal
 // pedido" y sin ese orden se habría tirado una venta real.
 // ============================================================================
 
+// 25-dic: "Esta todo bien" (Madrid) y "…negro con franjas blancas, así es"
+// (Tarazá) quedaron en REVISAR con el cliente ya decidido. Van sobre el mensaje
+// COMPLETO: "¿está todo bien con mi pedido?" no es una confirmación.
+const RE_SI_ENTERO = new RegExp(
+  "^(?:(?:si|ok|listo|hola|gracias)\\s+)*(?:" +
+    "(?:ya |me parece |quedo )?(?:esta |va |quedo )?todo (?:esta |va |quedo |me parece )?(?:muy |super |perfectamente )?(?:bien|correcto|perfecto|ok|en orden)" +
+    "|confimado|comfirmado|confirmao|comfirmo|confimo|confirmar|pago la recibir" +
+    ")(?:\\s+(?:gracias|muchas gracias|por favor|porfavor|porfa|senor|senora))*$"
+);
+const RE_SI_AL_FINAL = /\b(?:asi es|esta correcto|es correcto|si senor|si senora)$/;
+
 /** "no" | "si" | null si no se puede decidir con este mensaje. */
 function clasificar(t) {
   if (!t) return null;
@@ -167,6 +178,7 @@ function clasificar(t) {
   // 2º si está preguntando por el estado de su pedido, no está confirmando nada.
   if (posventa.esPreguntaDeEstado(t)) return null;
   if (RE_SI.test(t)) return "si";
+  if (RE_SI_ENTERO.test(t) || (RE_SI_AL_FINAL.test(t) && !/\bno\b/.test(t))) return "si";
   return null;
 }
 
@@ -224,4 +236,28 @@ function revisarConfirmacion(order, messages, respuestaDelBot) {
   return { guardar: true, marcar: false, estado: "confirmado", motivo: "" };
 }
 
-module.exports = { revisarConfirmacion, estadoDeConfirmacion, limpiar, RE_SI, RE_NO };
+/**
+ * 25-dic (Liz y Dubis): el pedido ya estaba guardado "sin un sí claro" y el
+ * cliente confirmó DESPUÉS ("Confirmó el pedido…", "Si"), sin que el modelo
+ * volviera a emitir el bloque. La marca se quedaba y la venta no salía.
+ *
+ * ¿Este mensaje es ese sí? Tiene que ser un "confirmo" con todas las letras, o un
+ * sí a un mensaje del bot que preguntaba justamente si confirma o si se despacha.
+ */
+function confirmaDespues(userText, ultimoDelBot) {
+  const t = limpiar(userText);
+  const emoji = RE_SI_EMOJI.test(String(userText || "").trim());
+  if (!emoji && clasificar(t) !== "si") return false;
+  if (/\b(?:confirmo|confirmado)\b/.test(t)) return true;
+  const crudo = String(ultimoDelBot || "");
+  if (RE_CUADRO.test(crudo)) return true;
+  // Solo la pregunta: "¿Te cuento algo más del producto?" → "sí" no confirma nada.
+  const preguntas = (crudo.match(/[^.!¡\n¿]*¿[^?]*\?/g) || []).map(limpiar).join(" | ") || "";
+  const ultima = limpiar((crudo.match(/¿[^?]*\?/g) || []).pop() || "");
+  return (
+    /\b(?:respondes?|respondeme|responde|respondas) si\b/.test(limpiar(crudo)) ||
+    /\b(?:confirmas|confirmamos|lo despacho|los despacho|te lo despachamos|te los despachamos|esta todo bien|todo bien)\b/.test(ultima || preguntas)
+  );
+}
+
+module.exports = { confirmaDespues, revisarConfirmacion, estadoDeConfirmacion, limpiar, RE_SI, RE_NO };

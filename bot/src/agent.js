@@ -3,7 +3,8 @@
 const { buildSystemPrompt, lineaFechaDeHoy } = require("./prompt");
 const { respuestaDeArranque } = require("./primer-mensaje");
 const { revisarDireccionDePedido, sedeEspecificaEn, estadoDeLaSede } = require("./direccion");
-const { revisarConfirmacion } = require("./confirmacion");
+const { revisarConfirmacion, confirmaDespues } = require("./confirmacion");
+const cancelacion = require("./cancelacion");
 const store = require("./store");
 const cotizacion = require("./cotizacion");
 const promesas = require("./promesas");
@@ -2097,6 +2098,21 @@ async function generateReply(phone, userText) {
   // —sin ##ORDER## de por medio— el bot le dijo "ya quedó registrado, gracias por
   // tu compra". El candado existía pero solo mirába los turnos con pedido.
   // ==========================================================================
+  // ✅ 25-dic: el sí que llega DESPUÉS de guardar el pedido "sin confirmar". Sin
+  // esto la venta seguía en REVISAR. Una corrección en el medio la decide una persona.
+  if (!savedOrder && !cancelacion.pideCancelar(userText)) {
+    const ms = (conv && conv.messages) || [];
+    const delBot = ms.filter((m) => m && m.role === "assistant");
+    const ultimoDelBot = delBot.length ? String(delBot[delBot.length - 1].content || "") : "";
+    if (!pidioUnaCorreccion(userText) && confirmaDespues(userText, ultimoDelBot)) {
+      const ya = store.confirmarPedidoPendiente(phone);
+      if (ya) {
+        marcar(phone, "confirmado_despues");
+        console.log(`✅ PEDIDO CONFIRMADO DESPUÉS por ${phone}: se le quitó la marca "sin confirmar".`);
+      }
+    }
+  }
+
   if (!savedOrder && cotizacion.afirmaCierre(reply)) {
     const bloqueado = store.pedidoEnRevisionDe(phone);
     if (bloqueado) {
@@ -2152,6 +2168,25 @@ async function generateReply(phone, userText) {
         console.warn(`📦 ${phone} ya tiene guía ${despachado.guia} contraentrega: se quitó la oferta de pago anticipado.`);
         reply = r.texto;
       }
+    }
+  }
+
+  // 🚫 25-dic: el cliente cancela y el pedido no tiene guía: sale de LISTO y el
+  // chat queda pendiente en el panel. El bot sigue atendiendo. Ver cancelacion.js.
+  if (!savedOrder && cancelacion.pideCancelar(userText)) {
+    const cuantos = store.marcarCancelacionPedida(phone, userText);
+    if (cuantos) {
+      marcar(phone, "cancelacion_pedida");
+      console.warn(`🚫 CANCELACIÓN PEDIDA por ${phone}: ${cuantos} pedido(s) sin guía pasan a REVISAR.`);
+      if (/se me cruz|se me enred|me repites|anotados ✅/i.test(reply)) {
+        reply = "Entendido, ya le pasé al equipo la cancelación de tu pedido para que no se despache 🙌 Si más adelante te animas, aquí estamos.";
+      }
+      revisionHumana = {
+        motivo: "cancelacion_pedida",
+        detalle: "el cliente pidió CANCELAR: su pedido sin guía quedó en REVISAR y no se despacha",
+        sinPausa: true,
+        silencioso: true, // el chat queda pendiente en el panel (atencion.js)
+      };
     }
   }
 
