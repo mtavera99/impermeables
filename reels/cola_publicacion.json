@@ -465,10 +465,13 @@
   {
     "video": "renders/nuevo20_rueda.mp4",
     "caption": "renders/nuevo20_rueda_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "nota": "Nuevo 20 · El Parce y Don Rigo · franja jue 24 20:45 · SIN producto",
     "version": "mundo3d",
-    "aprobado_por": "dueño 2026-12-24 (chat de Reels)"
+    "aprobado_por": "dueño 2026-12-24 (chat de Reels)",
+    "publicado_en": "2026-12-25T01:51:02.915Z",
+    "ig": "https://www.instagram.com/reel/DhWowoLtOfr/",
+    "fb": "https://www.facebook.com/reel/1151006207928169"
   },
   {
     "video": "renders/reel62_buzo_algodon_paramo.mp4",
