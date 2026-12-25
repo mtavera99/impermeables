@@ -13,11 +13,16 @@ const ok = (n, c, d) => { if (!c) malas++; console.log(`${c ? "PASS" : "FAIL"} $
 
 for (const t of ["Cancelar pedido, muchas gracias", "Hola buenas noches los podrías cancelar por favor sucedió un imprevisto",
   "deseo cancelar el pedido", "Cancelar", "Si mejor cancelar", "Si cancelalo", "Canceló pedido", "Para cancelar",
-  "Entonces cancelen eso por favor", "Ya no lo necesito, gracias", "no los envíen", "Oye cancela el pedido la verdad yo quería la guía"])
+  "Entonces cancelen eso por favor", "Ya no lo necesito, gracias", "no los envíen",
+  "Dejemos yo me asesoro por otro lado", "La verdad dejemos así ya porque los necesitaba para mañana", "Ya los compré en otro lado gracias",
+  "Ya no estoy interesado en los Intercomunicadores", "Disculpa ya no los nesecito qué pena", "Entonces no me interesa gracias",
+  "Por el momento no voy a hacer el pedido", "Oye cancela el pedido la verdad yo quería la guía"])
   ok(`cancela: ${t}`, pideCancelar(t));
 for (const t of ["Los puedo mirar antes de cancelar", "A q número le cancelo x nequi", "al recibir recibimos y ahí mismo cancelamos",
   "Si no llega mañana tendré q cancelar el pedido", "De lo contrario cancelaría el pedido", "apenas el pedido me llegue yo lo cancelo aquí",
-  "No lo cancelen", "Cuánto tengo que cancelar", "cuando llegue el pedido lo cancelo", "Si confirmo", "No me lo envíen por Servientrega", "Quiero dos"])
+  "No lo cancelen", "Cuánto tengo que cancelar", "cuando llegue el pedido lo cancelo", "Si confirmo", "No me lo envíen por Servientrega", "Quiero dos", "No gracias",
+  "Lo dejamos en M", "Dejemos la talla L", "Entonces dejemos para mañana sábado en la tarde", "o si no para comprar x otro lado espero tu respuesta",
+  "a mí no me interesa el sonido, me interesa el casco", "Ya les dejé los datos"])
   ok(`NO cancela: ${t}`, !pideCancelar(t));
 
 const cuadro = { role: "assistant", content: "Confirmemos tu pedido ✅\n¿Está todo bien? Respóndeme SÍ CONFIRMO" };

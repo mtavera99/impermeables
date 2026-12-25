@@ -29,12 +29,24 @@ const RE_SOLO =
 const RE_NO_ENVIAR =
   /\b(?:(?:ya )?no (?:me )?(?:lo|los|la|las) (?:envie|envien|envies|mande|manden|mandes|despache|despachen|despaches)|no (?:me )?(?:envie|envien|mande|manden|despache|despachen) (?:el|mi|ese|nada)|ya no (?:lo |los |la |las )?(?:quiero|necesito|voy a (?:querer|necesitar|comprar)))\b/;
 
+// 25-dic (Bello): "Dejemos yo me asesoro por otro lado". Se echa para atrás sin decir
+// "cancelar". "No gracias" solo NO entra: casi siempre contesta otra oferta.
+const RE_SE_ECHA_ATRAS = new RegExp(
+  "^(?:(?:si|no|bueno|ok|mejor|entonces|la verdad|gracias|hola)\\s+)*(?:dejemos|dejemoslo|dejalo|dejelo)(?: asi)?(?:$| (?:ya|yo|gracias|por ahora|mejor|muchas gracias)\\b)" +
+    "|\\bprefiero dejarlo asi\\b" +
+    "|\\b(?:asesoro|compro|compre|consigo|consegui|busco|pido|pedi|averiguo) (?:\\w+ )?(?:por|en) (?:otro lado|otra parte|otra tienda)\\b" +
+    "|\\b(?:compre|consegui) (?:aqui|aca|otros?|otras?)\\b" +
+    "|\\bya no (?:estoy interesad\\w+|me interesan?|l[oa]s? ne[cs]e[cs]ito)\\b|\\bno me interesan?(?: (?:muchas )?gracias)?$" +
+    "|\\bno voy a (?:hacer|querer|comprar|llevar) (?:el pedido|la compra|nada)\\b|\\bme arrepenti\\b|\\bdesisto\\b"
+);
+
 /** ¿El cliente está pidiendo cancelar su pedido? */
 function pideCancelar(texto) {
   const t = limpiar(texto);
   if (!t || t.length > 600) return false;
   if (RE_NO_ENVIAR.test(t) && !/\bhasta\b|\bpor (?:inter|servi|envia|coordi|tcc)/.test(t)) return true;
   if (RE_CONDICION.test(t)) return false;
+  if (RE_SE_ECHA_ATRAS.test(t) && !/\b(?:o )?si no\b/.test(t)) return true;
   if (/\bno (?:lo |los |me lo )?(?:cancel|anul)/.test(t)) return false; // "no lo cancelen"
   if (/\b(?:puedo|se puede|como) (?:lo |los )?cancel/.test(t) && !/pedido/.test(t)) return false;
   if (RE_PAGAR.test(t)) return false;
