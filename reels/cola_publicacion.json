@@ -534,12 +534,12 @@
     "aprobado_por": "dueño 2026-12-24 (chat de Reels)"
   },
   {
-    "video": "renders/reel70_wd40_cadena.mp4",
-    "caption": "renders/reel70_wd40_cadena_caption.txt",
+    "video": "renders/nuevo09_tictic.mp4",
+    "caption": "renders/nuevo09_tictic_caption.txt",
     "estado": "aprobado",
-    "nota": "Reel 70 · sin personaje (WD-40 en la cadena) · franja dom 27 6:30 · SIN producto",
-    "version": "caricatura",
-    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
+    "nota": "Nuevo 09 · El Parce y Don Rigo · franja dom 27 6:30 · SIN producto · prueba de horario",
+    "version": "mundo3d",
+    "aprobado_por": "dueño 2026-12-22 (chat de Reels)"
   },
   {
     "video": "renders/nuevo22_despacito.mp4",
@@ -550,18 +550,10 @@
     "aprobado_por": "dueño 2026-12-24 (chat de Reels)"
   },
   {
-    "video": "renders/nuevo09_tictic.mp4",
-    "caption": "renders/nuevo09_tictic_caption.txt",
+    "video": "renders/reel70_wd40_cadena.mp4",
+    "caption": "renders/reel70_wd40_cadena_caption.txt",
     "estado": "aprobado",
-    "nota": "Nuevo 09 · El Parce y Don Rigo · franja dom 27 20:45 · SIN producto",
-    "version": "mundo3d",
-    "aprobado_por": "dueño 2026-12-22 (chat de Reels)"
-  },
-  {
-    "video": "renders/reel71_policia_acostado.mp4",
-    "caption": "renders/reel71_policia_acostado_caption.txt",
-    "estado": "aprobado",
-    "nota": "Reel 71 · sin personaje (frenar encima del policía acostado) · franja lun 28 6:30 · SIN producto",
+    "nota": "Reel 70 · sin personaje (WD-40 en la cadena) · franja dom 27 20:45 · SIN producto · prueba de horario",
     "version": "caricatura",
     "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
   },
@@ -569,9 +561,17 @@
     "video": "renders/nuevo08_mofle.mp4",
     "caption": "renders/nuevo08_mofle_caption.txt",
     "estado": "aprobado",
-    "nota": "Nuevo 08 · El Parce y Don Rigo · franja lun 28 18:30 · SIN producto",
+    "nota": "Nuevo 08 · El Parce y Don Rigo · franja lun 28 6:30 · SIN producto · prueba de horario",
     "version": "mundo3d",
     "aprobado_por": "dueño 2026-12-22 (chat de Reels)"
+  },
+  {
+    "video": "renders/reel71_policia_acostado.mp4",
+    "caption": "renders/reel71_policia_acostado_caption.txt",
+    "estado": "aprobado",
+    "nota": "Reel 71 · sin personaje (frenar encima del policía acostado) · franja lun 28 18:30 · SIN producto · prueba de horario",
+    "version": "caricatura",
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
   },
   {
     "video": "renders/nuevo26_talla.mp4",
@@ -582,12 +582,12 @@
     "aprobado_por": "dueño 2026-12-24 (chat de Reels)"
   },
   {
-    "video": "renders/reel74_direccional_prendida.mp4",
-    "caption": "renders/reel74_direccional_prendida_caption.txt",
+    "video": "renders/nuevo10_aceite_negro.mp4",
+    "caption": "renders/nuevo10_aceite_negro_caption.txt",
     "estado": "aprobado",
-    "nota": "Reel 74 · sin personaje (direccional prendida) · franja mar 29 6:30 · SIN producto",
-    "version": "caricatura",
-    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
+    "nota": "Nuevo 10 · El Parce y Don Rigo · franja mar 29 6:30 · SIN producto · prueba de horario",
+    "version": "mundo3d",
+    "aprobado_por": "dueño 2026-12-22 (chat de Reels)"
   },
   {
     "video": "renders/nuevo25_parche.mp4",
@@ -598,12 +598,12 @@
     "aprobado_por": "dueño 2026-12-24 (chat de Reels)"
   },
   {
-    "video": "renders/nuevo10_aceite_negro.mp4",
-    "caption": "renders/nuevo10_aceite_negro_caption.txt",
+    "video": "renders/reel74_direccional_prendida.mp4",
+    "caption": "renders/reel74_direccional_prendida_caption.txt",
     "estado": "aprobado",
-    "nota": "Nuevo 10 · El Parce y Don Rigo · franja mar 29 20:45 · SIN producto",
-    "version": "mundo3d",
-    "aprobado_por": "dueño 2026-12-22 (chat de Reels)"
+    "nota": "Reel 74 · sin personaje (direccional prendida) · franja mar 29 20:45 · SIN producto · prueba de horario",
+    "version": "caricatura",
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
   },
   {
     "video": "renders/reel79_celular_en_el_manubrio.mp4",
