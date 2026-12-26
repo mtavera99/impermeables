@@ -498,10 +498,13 @@
   {
     "video": "renders/nuevo03_perro.mp4",
     "caption": "renders/nuevo03_perro_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "nota": "Nuevo 03 · El Parce y Don Rigo · franja vie 25 20:45 · SIN producto",
     "version": "mundo3d",
-    "aprobado_por": "dueño 2026-12-22 (chat de Reels)"
+    "aprobado_por": "dueño 2026-12-22 (chat de Reels)",
+    "publicado_en": "2026-12-26T01:53:30.761Z",
+    "ig": "https://www.instagram.com/reel/DhZN1HHhRG1/",
+    "fb": "https://www.facebook.com/reel/2157088402361295"
   },
   {
     "video": "renders/reel68_pie_en_el_freno.mp4",
