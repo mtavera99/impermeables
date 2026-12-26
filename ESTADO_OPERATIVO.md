@@ -180,6 +180,13 @@
 - **Envía 14-dic, 8 guías ANULADAS en 99 por orden de Santiago** (nunca salieron de bodega). Novedades deja de rastrearlas y de avisarlas: 014166920877, …0492, …0459 (Barranquilla, el reclamo 6dbcd7e4 ya no aplica), …3216 (Taganga), …3185, …2436 (Cartagena), …2057 y …1500. Si los clientes piden el reenvío, los atiende Chats.
 - **Chats, 22-dic:** de las 10 guías por las que reclamaban, 3 estaban entregadas. Medellín 64532859351 recibió la plantilla de novedad: el cliente pidió la entrega para otra fecha y falta que diga el día. Cartagena Envía 014166922436 sigue sin recoger desde el 14-dic: la recolección la decide el dueño.
 
+## Despacho 26-dic (2026-12-26 11:45, Claude Code; OK del dueño en la sesión)
+- **86 guías emitidas** por la API B2B, con el candado de destino y sin errores: Interrapidísimo 85 (`MAN-2026-1226-E66555`) y Coordinadora 1 (`MAN-2026-1226-08F612`, Cali …8788 anticipado, a domicilio). Las 86 empacadas y los 2 manifiestos cerrados por la API. Seguro: PLUS 47, BASIC 35, NONE 4. Recaudo COD $10.380.900; anticipados $447.000 (Cali …1843, Medellín …6319, Bogotá …3680 y Cali …8788, todos PAGADOS en el panel).
+- **Prioridad:** Bogotá …2910 se emitió de primera (240069422304).
+- Inter aceptó todas las oficinas (Une, San Miguel ×2, San Francisco, Puerto Parra, Cucutilla, Salgar, Yolombó, Robledo El Diamante) y los domicilios de San Pablo y de la estación de policía de Bugalagrande. Pachaquiaro …6036 salió a la oficina Inter de Puerto López por $150.000.
+- **Bodega:** PDF de 50 hojas por send-doc, 3/3 ok. La hoja 1 lleva la prioridad y las notas: Medellín …6762 en un paquete (2 V10 + impermeable 3XL blanca), Cali por Coordinadora, calcomanías para San Pedro …3571 si hay y los impermeables con colores distintos.
+- **Falta (necesita el OK del dueño):** mandar la guía a los 86 clientes y conciliar el panel. Siguen frenados: radios (5), REVISAR (4), Bogotá …5954 (enero), Yumbo …0447 (corte del 28) y Bogotá …3208 (corte del 29). Belalcázar 240069220409 (radios, CREADO desde el 22-dic): preguntar a bodega lo decide el dueño.
+
 ## Despacho 23-dic (2026-12-23 tarde, Claude Code; OK del dueño en la sesión)
 - **Excepción de fin de año (orden del dueño):** desde hoy y hasta ~2-ene TODO sale por **Interrapidísimo**, porque los puntos de las otras transportadoras cierran por vacaciones. El dueño viaja del 24-dic al 1–2-ene; queda una persona de bodega despachando. Cortes previstos: 26, 27, 28, 29 y 30-dic (confirmar que Inter recoge). Seguro bien puesto en zonas de riesgo y aviso de posible demora.
 - **50 guías Inter** emitidas por la API B2B con el candado de destino, en `MAN-2026-1223-4CA827` (empacadas y cerrado). Seguro: PLUS 33, BASIC 16, NONE 1. Recaudo COD $6.418.800.
