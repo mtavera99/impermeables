@@ -33,6 +33,12 @@
   - Las cerradas por incidencia, que ya vuelven: 64532842307, …2311 y 64532851714.
   - Los cancelados conocidos: 64532855534, 64532829261 y Cali 64532862167.
 - **Novedades nuevas de hoy en Coordinadora, pasadas a Chats:** 64532862234 ("no cancela el valor a recaudar") y 64532859361 ("pedido cancelado"; se le mandó la plantilla de intento). Bello 64532864239 volvió a dar dirección no encontrada, y el 4d4d1ae2 sigue abierto.
+- **Respuesta de Chats (26-dic mediodía):**
+  - Las 6 vencidas no reciben otro mensaje hoy: tienen el aviso diario desde el 22-dic y nadie ha respondido. Si el lunes siguen en oficina, pasárselas a Chats para preguntarles una sola vez si aún lo quieren.
+  - Medellín (Manrique) 64532862234: aún parece interesado (no tenía efectivo). No pedir la devolución.
+  - Bogotá 64532851625: el 23-dic dijo que por el momento no lo quiere. No avisarle más ni pedir otro intento; la devolución la decide Santiago.
+  - Bello 64532864239: Chats ya dio la referencia de la dirección (en el chat). Usarla cuando cierre el 4d4d1ae2.
+  - 64532859361, Cajicá 64532862180, Soacha 64532862224 y Bogotá 64532853989: esperan respuesta.
 - **Refuerzo por WhatsApp Web:** se le pidió a Chats para las 6 vencidas y las de dirección de Coordinadora.
 
 ## Novedades 99 Envíos (2026-12-25, Claude Code)
