@@ -509,10 +509,13 @@
   {
     "video": "renders/reel68_pie_en_el_freno.mp4",
     "caption": "renders/reel68_pie_en_el_freno_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "nota": "Reel 68 · sin personaje (pie descansando en el freno de atrás) · franja sáb 26 6:30 · SIN producto",
     "version": "caricatura",
-    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)",
+    "publicado_en": "2026-12-26T11:38:03.997Z",
+    "ig": "https://www.instagram.com/reel/DhaQtsmxDYZ/",
+    "fb": "https://www.facebook.com/reel/1196702349558342"
   },
   {
     "video": "renders/nuevo02_moto_parada.mp4",
