@@ -340,6 +340,11 @@
 - **Arreglo:** `reels/publicar_siguiente.js` vuelve a leer la cola actual de `main` justo antes de publicar; si la franja ya salió, o no puede leerla, no publica.
 - Copias borradas con el OK del dueño: FB `1154439857368078` e IG `DhLdnlfAMYt`. Quedan FB `1201383452574276` e IG `DhLdYW6OgEd`.
 
+## TikTok orgánico: 22 programados (2026-12-26 tarde, Claude Code)
+- **Cubierto:** 2 por día (12:00 y 19:00) del dom 27-dic al mié 6-ene en @bikerpro.co. Los 22 están verificados en TikTok Studio. Calendario y método en `reels/parrillas/tiktok_2026-12-27.md`.
+- **Hashtags:** en el del aceite (24-dic) se comprobó que quedaron como texto sin enlace. Estos 22 sí los llevan enlazados. Comparar las vistas con las de los últimos 7 de antes (439 a 1.392).
+- **Falta:** TikTok desde el jue 7-ene.
+
 ## TikTok orgánico (2026-12-18 noche, Claude Code)
 - **12 Reels programados en TikTok Studio** (@bikerpro.co), elegidos por las vistas en FB, de los que nunca habían salido en TikTok (allá iban hasta el Reel 23):
   - 18-dic 20:30: 32 calentar moto (600k vistas en FB).
