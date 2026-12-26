@@ -41,6 +41,7 @@
   - Bello 64532864239: Chats ya dio la referencia de la dirección (en el chat). Usarla cuando cierre el 4d4d1ae2.
   - 64532859361, Cajicá 64532862180, Soacha 64532862224 y Bogotá 64532853989: esperan respuesta.
 - **Devoluciones pedidas (OK de Santiago, 26-dic):** las 6 vencidas en oficina desde el 14–17-dic seguían en oficina y sin reclamo abierto. Quedaron pedidas: Belén de los Andaquíes 240067968481 (45f5fc02), Uribia 240067967838 (fd37f1f0), Tibú 240067969578 (4223af20), Caldono 240068109044 (bcaf0ea0) y 240068109086 (3c1be301), y Málaga 240068109218 (df3e7f9c). 99 estuvo inestable (DATABASE_ERROR) y se reintentó.
+- **Coordinadora Bello 64532862189 (visita fallida el 26-dic):** el cliente sí lo quiere; el mensajero no se anunció en portería ni llamó. Se pidió una nueva visita anunciándose en portería y llamando antes, sin devolver (OTRO_LOGISTICO 95e56268). Bogotá 64532859361 ("pedido cancelado" en la puerta): habló de recibir el miércoles; Chats confirma si el 30 en la tarde. No pedir nada hasta que conteste.
 - **Refuerzo por WhatsApp Web:** se le pidió a Chats para las 6 vencidas y las de dirección de Coordinadora.
 
 ## Novedades 99 Envíos (2026-12-25, Claude Code)
