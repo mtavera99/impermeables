@@ -1,6 +1,6 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-25 (novedades)
+**Última actualización:** 2026-12-26 (novedades)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
 ## Reels: 14 nuevos aprobados y en cola (2026-12-24 noche, Claude Code)
@@ -17,6 +17,23 @@
 - **Cada día:** 6:30 clásico sin personajes; en la noche, un capítulo de la serie y uno del estilo nuevo (`reels/lab56/`), que se turnan 18:30 y 20:45. Máximo 1 vende por día.
 - **Primero del estilo nuevo:** `nuevo01_hueco`, mar 22 a las 18:30. Comparar a las 48 h (jue 24 en la noche) segundos vistos, compartidos y seguidores nuevos. Si gana, se rediseñan los personajes.
 - El domingo 3 quedó con 3 clásicos porque se acaban los de personajes. Quedan hechos 7 clásicos para la semana del 4 de enero: 80, 81, 82, 83, 86, 87 y 90.
+
+## Novedades 99 Envíos (2026-12-26, Claude Code)
+- **Barrido:** rastreo en vivo de 520 guías activas (la sincronización del radar falló; se usó la lista del radar más la de ayer). Hay 106 en Reclame en oficina, 47 con novedad y 44 en CREADO.
+- **Avisos por el panel:** `109/109` enviados, `fallaron: 0` (plan `u4g81ygi`).
+  - 90 en oficina Inter y 1 en el punto aliado de Coordinadora en Bogotá (64532857516).
+  - 11 intentos y 7 de dirección.
+  - Plazo: si llegaron entre el 24 y el 26-dic, el martes 29; si llegaron entre el 21 y el 23, el lunes 28; si llegaron antes, "hoy sábado 26".
+- **Autogestión:** Tauramena 240069098145 y Altamira 240069097346 quedaron reprogramadas para el lunes 28, con "llamar antes" y, si no se puede, dejarlas en la oficina.
+- **Vencidas de oficina (desde el 14–17-dic), avisadas otra vez con "hoy sábado 26":** Belén de los Andaquíes, Uribia, Tibú, Caldono ×2 y Málaga. Manizales 240067969444 salió hoy de la oficina ("Tránsito Urbano", 26-dic 9:03): puede ser la devolución de Inter. La devolución de las demás se pide solo cuando Santiago diga "haz las devoluciones".
+- **No se avisaron:**
+  - Ya están en devolución o en gestión.
+  - Las que llevan Chats o tienen un reclamo nuevo: Paz de Ariporo, Sevilla, Yopal, Líbano, Cartagena Envía 014167025905 y Chía 64532864235.
+  - Las de afectación, terminal diferente u obstrucción por fiestas de Envía.
+  - Las cerradas por incidencia, que ya vuelven: 64532842307, …2311 y 64532851714.
+  - Los cancelados conocidos: 64532855534, 64532829261 y Cali 64532862167.
+- **Novedades nuevas de hoy en Coordinadora, pasadas a Chats:** 64532862234 ("no cancela el valor a recaudar") y 64532859361 ("pedido cancelado"; se le mandó la plantilla de intento). Bello 64532864239 volvió a dar dirección no encontrada, y el 4d4d1ae2 sigue abierto.
+- **Refuerzo por WhatsApp Web:** se le pidió a Chats para las 6 vencidas y las de dirección de Coordinadora.
 
 ## Novedades 99 Envíos (2026-12-25, Claude Code)
 - **Barrido:** rastreo en vivo de 520 guías activas, sacadas del radar sincronizado hoy. Hay 98 en Reclame en oficina, 58 con novedad y 44 en CREADO.
