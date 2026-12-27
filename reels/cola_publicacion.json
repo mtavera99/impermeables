@@ -531,10 +531,13 @@
   {
     "video": "renders/nuevo19_gritos.mp4",
     "caption": "renders/nuevo19_gritos_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "nota": "Nuevo 19 · El Parce y Don Rigo · franja sáb 26 20:45 · VENDE",
     "version": "mundo3d",
-    "aprobado_por": "dueño 2026-12-24 (chat de Reels)"
+    "aprobado_por": "dueño 2026-12-24 (chat de Reels)",
+    "publicado_en": "2026-12-27T01:49:08.854Z",
+    "ig": "https://www.instagram.com/reel/DhbyJIdAOIt/",
+    "fb": "https://www.facebook.com/reel/3442563842611504"
   },
   {
     "video": "renders/nuevo09_tictic.mp4",
