@@ -1,6 +1,6 @@
 # 📊 Estado de la cuenta — BikerPro
 
-> **Última lectura: 2026-12-27 02:59 Bogotá.** Se actualiza **cada hora**. Para un dato urgente usá el botón manual del Action.
+> **Última lectura: 2026-12-27 03:59 Bogotá.** Se actualiza **cada hora**. Para un dato urgente usá el botón manual del Action.
 > Generado por `analisis/estado-cuenta.py`. **Solo lectura** — regla 4-B.
 
 ---
@@ -9,11 +9,11 @@
 
 | | |
 |---|---|
-| **saldo ahora** | **$1,208,946** |
-| gastado hoy (hasta las 2h) | $18,714 |
+| **saldo ahora** | **$1,205,752** |
+| gastado hoy (hasta las 3h) | $21,503 |
 | presupuesto activo | $262,000/día |
-| cierre proyectado del día | $308,958 |
-| saldo proyectado a medianoche | $918,702 |
+| cierre proyectado del día | $310,140 |
+| saldo proyectado a medianoche | $917,115 |
 | objetivo (cubrir un día de 143% + colchón) | $394,660 |
 
 ### 🟢 Saldo suficiente. No hace falta recargar.
@@ -22,31 +22,31 @@
 
 ---
 
-## 📈 Hoy contra los días anteriores — mismo tramo 00:00–2:59
+## 📈 Hoy contra los días anteriores — mismo tramo 00:00–3:59
 
 *(Comparar medio día contra un día completo es el error #10. Acá va el mismo tramo.)*
 
 | día | gasto | conv | $/conv | CPM | conv/mil |
 |---|---|---|---|---|---|
-| 2026-12-23 | $19,397 | 22 | **$882** | $3,228 | 3.66 |
-| 2026-12-24 | $15,676 | 20 | **$784** | $3,008 | 3.84 |
-| 2026-12-25 | $8,104 | 14 | **$579** | $1,136 | 1.96 |
-| 2026-12-26 | $7,543 | 13 | **$580** | $2,661 | 4.59 |
-| 2026-12-27 **HOY** | $18,714 | 29 | **$645** | $2,533 | 3.93 |
+| 2026-12-23 | $21,772 | 26 | **$837** | $3,165 | 3.78 |
+| 2026-12-24 | $16,752 | 21 | **$798** | $2,964 | 3.72 |
+| 2026-12-25 | $9,116 | 16 | **$570** | $1,143 | 2.01 |
+| 2026-12-26 | $9,935 | 17 | **$584** | $2,777 | 4.75 |
+| 2026-12-27 **HOY** | $21,503 | 31 | **$694** | $2,621 | 3.78 |
 
-🟠 Hoy va 11% más caro que ayer a la misma hora ($645 vs $580).
+🟠 Hoy va 19% más caro que ayer a la misma hora ($694 vs $584).
 
 ### La descomposición — dónde está el problema
 
 ```
 $/conv  =  CPM  ÷  conv-por-mil
-$   645  =  $ 2,533  ÷  3.93
+$   694  =  $ 2,621  ÷  3.78
 ```
 
 | | valor | referencia sana | |
 |---|---|---|---|
-| **CPM** (el precio de la subasta) | $2,533 | ~$3.615 | 🟢 normal |
-| **conv/mil** (la calidad de la audiencia) | 3.93 | 5,33 | 🟠 |
+| **CPM** (el precio de la subasta) | $2,621 | ~$3.615 | 🟢 normal |
+| **conv/mil** (la calidad de la audiencia) | 3.78 | 5,33 | 🟠 |
 
 
 ---
@@ -55,23 +55,23 @@ $   645  =  $ 2,533  ÷  3.93
 
 | conjunto | presup | gastado | uso | conv | $/conv | conv/mil |
 |---|---|---|---|---|---|---|
-| CAPI Nativo · V10 2X | $0 | $4,698 | — | 2 | $2,349 | 1.42 |
-| Domiciliarios VIDEO Q58 - | $40,500 | $1,992 | 5% | 5 | $398 | 6.27 |
-| Motorizados - INTER | $35,000 | $1,715 | 5% | 2 | $858 | 2.84 |
-| Domiciliarios - Expancion - INTER | $28,000 | $1,710 | 6% | 4 | $428 | 3.07 |
-| Motorizados - Q58 | $34,500 | $1,487 | 4% | 3 | $496 | 2.98 |
-| Domiciliarios VIDEO - API | $21,000 | $1,466 | 7% | 4 | $366 | 11.56 |
-| Domiciliarios VIDEO INTER - API | $35,000 | $1,095 | 3% | 2 | $548 | 5.88 |
-| Domiciliarios - API | $10,000 | $909 | 9% | 2 | $454 | 12.58 |
-| Domiciliarios INTER - API | $18,000 | $671 | 4% | 1 | $671 | 2.21 |
-| TEST Creativos - API | $7,000 | $653 | 9% | 1 | $653 | 9.17 |
-| Domiciliarios - Expancion - Q58 | $6,500 | $539 | 8% | 0 | — | 0.00 |
-| Domiciliarios Q58 - | $10,500 | $511 | 5% | 0 | — | 0.00 |
-| CAPI Nativo · Q58 MAX | $0 | $384 | — | 0 | — | 0.00 |
-| [EXP] Sur Lluvioso · Impermeable Tradicional | $5,500 | $320 | 6% | 0 | — | 0.00 |
-| Motorizados - API | $5,000 | $242 | 5% | 3 | $81 | 46.15 |
-| [EXP] Costa Caribe · V10 Intercomunicadores | $5,500 | $238 | 4% | 0 | — | 0.00 |
-| CAPI Nativo · Impermeables | $0 | $84 | — | 0 | — | 0.00 |
+| CAPI Nativo · V10 2X | $0 | $5,348 | — | 2 | $2,674 | 1.28 |
+| Domiciliarios VIDEO Q58 - | $40,500 | $2,114 | 5% | 5 | $423 | 5.70 |
+| Motorizados - INTER | $35,000 | $1,887 | 5% | 3 | $629 | 3.95 |
+| Domiciliarios - Expancion - INTER | $28,000 | $1,857 | 7% | 4 | $464 | 2.82 |
+| Domiciliarios VIDEO - API | $21,000 | $1,647 | 8% | 4 | $412 | 10.55 |
+| Motorizados - Q58 | $34,500 | $1,646 | 5% | 3 | $549 | 2.65 |
+| Domiciliarios VIDEO INTER - API | $35,000 | $1,321 | 4% | 2 | $660 | 5.09 |
+| Domiciliarios - API | $10,000 | $1,031 | 10% | 3 | $344 | 16.85 |
+| TEST Creativos - API | $7,000 | $811 | 12% | 1 | $811 | 8.13 |
+| Domiciliarios INTER - API | $18,000 | $762 | 4% | 1 | $762 | 1.95 |
+| [EXP] Sur Lluvioso · Impermeable Tradicional | $5,500 | $652 | 12% | 0 | — | 0.00 |
+| Domiciliarios - Expancion - Q58 | $6,500 | $613 | 9% | 0 | — | 0.00 |
+| CAPI Nativo · Q58 MAX | $0 | $575 | — | 0 | — | 0.00 |
+| Domiciliarios Q58 - | $10,500 | $562 | 5% | 0 | — | 0.00 |
+| Motorizados - API | $5,000 | $284 | 6% | 3 | $95 | 41.67 |
+| [EXP] Costa Caribe · V10 Intercomunicadores | $5,500 | $284 | 5% | 0 | — | 0.00 |
+| CAPI Nativo · Impermeables | $0 | $109 | — | 0 | — | 0.00 |
 
 ### Cada producto contra SU propio equilibrio
 
@@ -79,12 +79,12 @@ $   645  =  $ 2,533  ÷  3.93
 
 | producto | gasto | conv | $/conv | su equilibrio | |
 |---|---|---|---|---|---|
-| **TRADICIONAL** | $18,714 | 29 | **$645** | $2,402 | **27%** 🟢 |
+| **TRADICIONAL** | $21,503 | 31 | **$694** | $2,402 | **29%** 🟢 |
 
 | | |
 |---|---|
-| CPA implícito (cierre 5.4%) | **$11,862**/pedido |
-| utilidad estimada de lo que va del día | **$27,838** |
+| CPA implícito (cierre 5.4%) | **$12,751**/pedido |
+| utilidad estimada de lo que va del día | **$28,260** |
 
 ---
 
@@ -96,21 +96,21 @@ $   645  =  $ 2,533  ÷  3.93
 
 | conjunto | 12-22 | 12-23 | 12-24 | 12-25 | 12-26 | 12-27 | |
 |---|---|---|---|---|---|---|---|
-| CAPI Nativo · V10 2X | $2,727 | $1,789 | $1,620 | $1,444 | $1,800 | $2,349 | 🔴 |
-| Domiciliarios VIDEO Q58 - | $1,173 | $1,173 | $1,322 | $1,178 | $813 | $398 | 🟢 |
-| Motorizados - INTER | $793 | $739 | $474 | $688 | $749 | $858 | 🟡 |
-| Domiciliarios - Expancion - INTER | $863 | $984 | $977 | $520 | $950 | $428 | 🟢 |
-| Motorizados - Q58 | $835 | $774 | $654 | $1,146 | $922 | $496 | 🟢 |
-| Domiciliarios VIDEO - API | $891 | $1,017 | $1,014 | $668 | $668 | $366 | 🟢 |
-| Domiciliarios VIDEO INTER - API | $938 | $1,097 | $768 | $691 | $823 | $548 | 🟢 |
-| Domiciliarios - API | $799 | $1,259 | $1,467 | $913 | $920 | $454 | 🟢 |
-| Domiciliarios INTER - API | $427 | $661 | $615 | $345 | $403 | $671 | 🔴 |
-| TEST Creativos - API | $1,371 | $1,110 | $1,536 | $1,644 | $801 | $653 | 🟢 |
-| Domiciliarios - Expancion - Q58 | $368 | $852 | $324 | $352 | $417 | — | 🔴 |
-| Domiciliarios Q58 - | $1,269 | $1,196 | $810 | $1,765 | $1,068 | — | 🟢 |
-| CAPI Nativo · Q58 MAX | $4,675 | $3,679 | $17,546 | $2,574 | $2,218 | — | 🟢 |
+| CAPI Nativo · V10 2X | $2,727 | $1,789 | $1,620 | $1,444 | $1,803 | $2,674 | 🔴 |
+| Domiciliarios VIDEO Q58 - | $1,173 | $1,173 | $1,322 | $1,178 | $813 | $423 | 🟢 |
+| Motorizados - INTER | $793 | $739 | $474 | $688 | $749 | $629 | 🟢 |
+| Domiciliarios - Expancion - INTER | $863 | $984 | $977 | $520 | $950 | $464 | 🟢 |
+| Domiciliarios VIDEO - API | $891 | $1,017 | $1,014 | $668 | $668 | $412 | 🟢 |
+| Motorizados - Q58 | $835 | $774 | $654 | $1,146 | $922 | $549 | 🟢 |
+| Domiciliarios VIDEO INTER - API | $938 | $1,097 | $768 | $691 | $824 | $660 | 🟢 |
+| Domiciliarios - API | $799 | $1,259 | $1,467 | $913 | $920 | $344 | 🟢 |
+| TEST Creativos - API | $1,371 | $1,110 | $1,536 | $1,644 | $801 | $811 | 🟡 |
+| Domiciliarios INTER - API | $427 | $661 | $615 | $345 | $403 | $762 | 🔴 |
 | [EXP] Sur Lluvioso · Impermeable Tradicional | $1,376 | $829 | — | $871 | $1,402 | — | 🔴 |
-| Motorizados - API | $831 | $1,076 | — | $2,646 | $986 | $81 | 🟢 |
+| Domiciliarios - Expancion - Q58 | $368 | $852 | $324 | $352 | $417 | — | 🔴 |
+| CAPI Nativo · Q58 MAX | $4,675 | $3,679 | $17,546 | $2,574 | $2,218 | — | 🟢 |
+| Domiciliarios Q58 - | $1,269 | $1,196 | $810 | $1,765 | $1,069 | — | 🟢 |
+| Motorizados - API | $831 | $1,076 | — | $2,646 | $986 | $95 | 🟢 |
 | [EXP] Costa Caribe · V10 Intercomunicadores | $815 | $3,160 | $707 | $1,343 | $706 | — | 🟢 |
 | CAPI Nativo · Impermeables | $1,972 | $2,670 | — | $860 | — | — | 🟢 |
 
@@ -118,21 +118,21 @@ $   645  =  $ 2,533  ÷  3.93
 
 | conjunto | 12-22 | 12-23 | 12-24 | 12-25 | 12-26 | 12-27 | |
 |---|---|---|---|---|---|---|---|
-| CAPI Nativo · V10 2X | 1.50 | 2.37 | 2.87 | 2.82 | 2.21 | 1.42 | 🔴 |
-| Domiciliarios VIDEO Q58 - | 2.88 | 2.50 | 2.00 | 2.55 | 3.63 | 6.27 | 🟢 |
-| Motorizados - INTER | 4.88 | 4.49 | 6.72 | 4.55 | 3.97 | 2.84 | 🔴 |
-| Domiciliarios - Expancion - INTER | 2.84 | 2.29 | 1.71 | 3.42 | 2.11 | 3.07 | 🟢 |
-| Motorizados - Q58 | 3.67 | 3.27 | 2.80 | 1.87 | 2.38 | 2.98 | 🟢 |
-| Domiciliarios VIDEO - API | 5.38 | 4.15 | 3.37 | 5.24 | 7.59 | 11.56 | 🟢 |
-| Domiciliarios VIDEO INTER - API | 4.01 | 3.06 | 5.33 | 5.58 | 3.97 | 5.88 | 🟢 |
-| Domiciliarios - API | 7.11 | 3.66 | 2.80 | 4.90 | 6.65 | 12.58 | 🟢 |
-| Domiciliarios INTER - API | 6.15 | 3.11 | 2.82 | 6.79 | 5.16 | 2.21 | 🔴 |
-| TEST Creativos - API | 3.07 | 3.52 | 2.02 | 2.11 | 5.49 | 9.17 | 🟢 |
-| Domiciliarios - Expancion - Q58 | 10.32 | 3.43 | 8.76 | 8.72 | 6.29 | — | 🔴 |
-| Domiciliarios Q58 - | 3.00 | 2.75 | 4.50 | 2.49 | 2.94 | — | 🟢 |
-| CAPI Nativo · Q58 MAX | 1.79 | 2.01 | 0.38 | 2.85 | 5.03 | — | 🟢 |
+| CAPI Nativo · V10 2X | 1.50 | 2.37 | 2.87 | 2.82 | 2.21 | 1.28 | 🔴 |
+| Domiciliarios VIDEO Q58 - | 2.88 | 2.50 | 2.00 | 2.55 | 3.63 | 5.70 | 🟢 |
+| Motorizados - INTER | 4.88 | 4.49 | 6.72 | 4.55 | 3.97 | 3.95 | 🟡 |
+| Domiciliarios - Expancion - INTER | 2.84 | 2.29 | 1.71 | 3.42 | 2.11 | 2.82 | 🟢 |
+| Domiciliarios VIDEO - API | 5.38 | 4.15 | 3.37 | 5.24 | 7.59 | 10.55 | 🟢 |
+| Motorizados - Q58 | 3.67 | 3.27 | 2.80 | 1.87 | 2.38 | 2.65 | 🟢 |
+| Domiciliarios VIDEO INTER - API | 4.01 | 3.06 | 5.33 | 5.58 | 3.97 | 5.09 | 🟢 |
+| Domiciliarios - API | 7.11 | 3.66 | 2.80 | 4.90 | 6.65 | 16.85 | 🟢 |
+| TEST Creativos - API | 3.07 | 3.52 | 2.02 | 2.11 | 5.49 | 8.13 | 🟢 |
+| Domiciliarios INTER - API | 6.15 | 3.11 | 2.82 | 6.79 | 5.16 | 1.95 | 🔴 |
 | [EXP] Sur Lluvioso · Impermeable Tradicional | 2.54 | 4.71 | — | 3.08 | 2.64 | — | 🟡 |
-| Motorizados - API | 7.61 | 4.55 | — | 1.94 | 6.08 | 46.15 | 🟢 |
+| Domiciliarios - Expancion - Q58 | 10.32 | 3.43 | 8.76 | 8.72 | 6.28 | — | 🔴 |
+| CAPI Nativo · Q58 MAX | 1.79 | 2.01 | 0.38 | 2.85 | 5.03 | — | 🟢 |
+| Domiciliarios Q58 - | 3.00 | 2.75 | 4.50 | 2.49 | 2.94 | — | 🟢 |
+| Motorizados - API | 7.61 | 4.55 | — | 1.94 | 6.08 | 41.67 | 🟢 |
 | [EXP] Costa Caribe · V10 Intercomunicadores | 4.24 | 1.03 | 4.88 | 2.62 | 4.85 | — | 🟢 |
 | CAPI Nativo · Impermeables | 5.52 | 3.33 | — | 14.93 | — | — | 🟢 |
 
@@ -149,7 +149,7 @@ $   645  =  $ 2,533  ÷  3.93
 | 2026-12-23 | $463,695 | 404 | $1,148 | $3,412 | 2.97 | $184,828 |
 | 2026-12-24 | $193,046 | 194 | $995 | $3,098 | 3.11 | $118,373 |
 | 2026-12-25 | $208,491 | 254 | $821 | $3,102 | 3.78 | $199,244 |
-| 2026-12-26 | $387,645 | 415 | $934 | $3,194 | 3.42 | $278,535 |
+| 2026-12-26 | $387,834 | 415 | $935 | $3,195 | 3.42 | $278,346 |
 
 ---
 
