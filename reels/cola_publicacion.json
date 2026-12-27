@@ -553,10 +553,13 @@
   {
     "video": "renders/nuevo22_despacito.mp4",
     "caption": "renders/nuevo22_despacito_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "nota": "Nuevo 22 · El Parce y Don Rigo · franja dom 27 18:30 · SIN producto",
     "version": "mundo3d",
-    "aprobado_por": "dueño 2026-12-24 (chat de Reels)"
+    "aprobado_por": "dueño 2026-12-24 (chat de Reels)",
+    "publicado_en": "2026-12-27T23:34:39.057Z",
+    "ig": "https://www.instagram.com/reel/DheHikgAkQN/",
+    "fb": "https://www.facebook.com/reel/2785706551883267"
   },
   {
     "video": "renders/reel70_wd40_cadena.mp4",
