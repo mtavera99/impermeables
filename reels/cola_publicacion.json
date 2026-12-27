@@ -542,10 +542,13 @@
   {
     "video": "renders/nuevo09_tictic.mp4",
     "caption": "renders/nuevo09_tictic_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "nota": "Nuevo 09 · El Parce y Don Rigo · franja dom 27 6:30 · SIN producto · prueba de horario",
     "version": "mundo3d",
-    "aprobado_por": "dueño 2026-12-22 (chat de Reels)"
+    "aprobado_por": "dueño 2026-12-22 (chat de Reels)",
+    "publicado_en": "2026-12-27T11:36:08.686Z",
+    "ig": "https://www.instagram.com/reel/Dhc1TsStUfl/",
+    "fb": "https://www.facebook.com/reel/1223027363626401"
   },
   {
     "video": "renders/nuevo22_despacito.mp4",
