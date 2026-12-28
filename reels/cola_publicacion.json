@@ -586,10 +586,13 @@
   {
     "video": "renders/reel71_policia_acostado.mp4",
     "caption": "renders/reel71_policia_acostado_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "nota": "Reel 71 · sin personaje (frenar encima del policía acostado) · franja lun 28 18:30 · SIN producto · prueba de horario",
     "version": "caricatura",
-    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)",
+    "publicado_en": "2026-12-28T23:36:11.922Z",
+    "ig": "https://www.instagram.com/reel/DhgsgTiSpq0/",
+    "fb": "https://www.facebook.com/reel/2573841069773835"
   },
   {
     "video": "renders/nuevo26_talla.mp4",
