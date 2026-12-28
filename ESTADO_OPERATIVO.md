@@ -1,6 +1,6 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-26 (novedades)
+**Última actualización:** 2026-12-27 (despacho para el lunes 28)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
 ## Reels: 14 nuevos aprobados y en cola (2026-12-24 noche, Claude Code)
