@@ -6,7 +6,7 @@ const fs = require("fs");
 const path = require("path");
 const avisos = require("./avisos");
 
-const VERSION_ICONO = 1; // subirlo si cambia el dibujo: el celular guarda el viejo una semana
+const VERSION_ICONO = 2; // subirlo si cambia el dibujo: el celular guarda el viejo una semana
 const LADOS = [180, 192, 512];
 const guardados = {};
 
