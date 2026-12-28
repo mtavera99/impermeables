@@ -2463,6 +2463,41 @@ app.get("/extraer-datos", async (req, res) => {
 
 // Salud
 app.get("/", (_req, res) => res.send("BikerPro bot activo 🏍️"));
+
+// ============================================================================
+// 📱 EL PANEL COMO APP, CON AVISOS (28-dic). Ver panel-app.js y avisos.js.
+// El manifiesto lleva el token adentro (es la dirección con la que abre el ícono),
+// así que se pide con token. El ícono y el recibidor de avisos no traen datos.
+// ============================================================================
+const panelApp = require("./panel-app");
+const avisosCel = require("./avisos");
+avisosCel.conToken(PANEL_TOKEN);
+app.get("/panel/app.webmanifest", (req, res) => {
+  if (req.query.token !== PANEL_TOKEN) return res.sendStatus(403);
+  res.type("application/manifest+json").set("Cache-Control", "no-store").send(JSON.stringify(panelApp.manifiesto(PANEL_TOKEN)));
+});
+app.get("/panel-sw.js", (_req, res) => {
+  res.type("application/javascript").set("Cache-Control", "no-cache").send(panelApp.SW);
+});
+app.get("/panel-icono-:lado.png", (req, res) => {
+  const png = panelApp.icono(Number(req.params.lado));
+  if (!png) return res.sendStatus(404);
+  res.type("image/png").set("Cache-Control", "public, max-age=604800").send(png);
+});
+app.post("/avisos/suscribir", (req, res) => {
+  if (req.body?.token !== PANEL_TOKEN) return res.sendStatus(403);
+  const ok = avisosCel.suscribir(req.body.sub, req.body.equipo);
+  res.status(ok ? 200 : 400).json({ ok });
+});
+app.post("/avisos/quitar", (req, res) => {
+  if (req.body?.token !== PANEL_TOKEN) return res.sendStatus(403);
+  res.json({ ok: avisosCel.quitar(String(req.body.endpoint || "")) });
+});
+app.post("/avisos/probar", async (req, res) => {
+  if (req.body?.token !== PANEL_TOKEN) return res.sendStatus(403);
+  const r = await avisosCel.probar();
+  res.json({ ok: true, enviados: r.filter((x) => x.ok).length, errores: r.filter((x) => !x.ok).map((x) => x.error) });
+});
 // ============================================================================
 // 🩺 /health — AHORA DICE QUÉ VERSIÓN ESTÁ CORRIENDO
 //

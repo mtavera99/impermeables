@@ -39,6 +39,10 @@ const ABIERTAS_A_PROPOSITO = {
     "QR de pago Bre-B para mandárselo al cliente: WhatsApp lo descarga sin token. Es un QR hecho para compartir; no trae datos de clientes.",
   "GET /widget.json":
     "totales del día para el widget del celular, que no puede guardar tokens. La aprobó el dueño el 23-dic: solo totales de pedidos y cuántos faltan por despachar, más gasto y saldo de Meta; nunca datos de clientes.",
+  "GET /panel-sw.js":
+    "el recibidor de avisos del celular: el navegador lo descarga sin token. Es código fijo, no trae datos ni la clave.",
+  "GET /panel-icono-:lado.png":
+    "el ícono de BikerPro para la pantalla de inicio del celular. Es una imagen.",
   "POST /webhook":
     "la llama Meta y no puede mandar un token nuestro. No expone datos: solo recibe.",
 };

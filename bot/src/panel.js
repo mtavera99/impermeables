@@ -35,6 +35,7 @@ const resumen = require("./resumen");
 const atencion = require("./atencion");
 const embudo = require("./embudo");
 const saldoIA = require("./saldo-ia");
+const panelApp = require("./panel-app");
 
 const esc = (s) =>
   String(s == null ? "" : s)
@@ -1102,7 +1103,8 @@ function render(aviso, opciones = {}) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BikerPro · panel del bot</title>
-<style>
+${panelApp.etiquetasHead(panelToken())}
+<style>${panelApp.estilos}
   /* ==========================================================================
      DISEÑO MÓVIL PRIMERO (rehecho el 22-sep)
      El dueño usa este panel DESDE EL IPHONE y se veía mal. La causa era simple
@@ -1459,6 +1461,7 @@ function render(aviso, opciones = {}) {
   <h1>🏍️ BikerPro · panel del bot</h1>
   <div class="sub2">${esc(numBot || "poné BOT_WHATSAPP en Render para ver acá el número del bot")} · se refresca cada 45 s (nunca mientras escribís)</div>
   ${bloqueSaldoIA}
+  ${panelApp.boton}
 </header>
 <main id="arriba">
   ${alertaSaldoBanner}
@@ -1863,6 +1866,7 @@ function recontarFaltan() {
   var etiqueta = document.getElementById("faltan");
   if (etiqueta) etiqueta.textContent = total;
 }
+${panelApp.guion()}
 </script>
 </body></html>`;
 }

@@ -330,6 +330,11 @@ function writeJSON(file, data) {
     try { fs.unlinkSync(tmp); } catch {}
     throw e;
   }
+  // 🔔 28-dic: por acá pasa TODO pedido, venga del bot o cargado a mano. El aviso
+  // al celular nunca puede tumbar el guardado.
+  if (file === ORDERS_FILE) {
+    try { require("./avisos").pedidosEscritos(data); } catch (e) { console.warn(`⚠️ Avisos: ${e.message}`); }
+  }
 }
 
 /** La última señal de vida de una conversación, para decidir si se archiva. */
@@ -1788,6 +1793,7 @@ function marcarComprobanteEnChat(phone, datos) {
   } catch (e) {
     console.error(`🔴 No se pudo anotar el comprobante en el chat: ${e.message}`);
   }
+  try { require("./avisos").pagoRecibido(phone, datos); } catch (e) { console.warn(`⚠️ Avisos: ${e.message}`); }
 }
 
 /**
