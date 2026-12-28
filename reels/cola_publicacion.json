@@ -575,10 +575,13 @@
   {
     "video": "renders/nuevo08_mofle.mp4",
     "caption": "renders/nuevo08_mofle_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "nota": "Nuevo 08 · El Parce y Don Rigo · franja lun 28 6:30 · SIN producto · prueba de horario",
     "version": "mundo3d",
-    "aprobado_por": "dueño 2026-12-22 (chat de Reels)"
+    "aprobado_por": "dueño 2026-12-22 (chat de Reels)",
+    "publicado_en": "2026-12-28T11:36:14.988Z",
+    "ig": "https://www.instagram.com/reel/DhfaH82JocV/",
+    "fb": "https://www.facebook.com/reel/1703471374491716"
   },
   {
     "video": "renders/reel71_policia_acostado.mp4",
