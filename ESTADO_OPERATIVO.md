@@ -1,6 +1,6 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-28 (2.º barrido del lunes 28)
+**Última actualización:** 2026-12-28 (3.er barrido del lunes 28)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
 ## Reels: 14 nuevos aprobados y en cola (2026-12-24 noche, Claude Code)
@@ -194,6 +194,13 @@
 - **Posible pérdida, Bello 64532859310:** la clienta tiene un WhatsApp de Coordinadora que dice "Hemos recolectado tu envío". Sirve como prueba para el caso d5f9eda2 (la captura está en su chat del panel). TikTok 64532842323: 2 intentos sin entrega; lo lleva el dueño por el soporte de 99.
 - **Envía 14-dic, 8 guías ANULADAS en 99 por orden de Santiago** (nunca salieron de bodega). Novedades deja de rastrearlas y de avisarlas: 014166920877, …0492, …0459 (Barranquilla, el reclamo 6dbcd7e4 ya no aplica), …3216 (Taganga), …3185, …2436 (Cartagena), …2057 y …1500. Si los clientes piden el reenvío, los atiende Chats.
 - **Chats, 22-dic:** de las 10 guías por las que reclamaban, 3 estaban entregadas. Medellín 64532859351 recibió la plantilla de novedad: el cliente pidió la entrega para otra fecha y falta que diga el día. Cartagena Envía 014166922436 sigue sin recoger desde el 14-dic: la recolección la decide el dueño.
+
+## Despacho 28-dic, 3.er barrido (2026-12-28 tarde, Claude Code; OK del dueño en la sesión)
+- **Radios de devoluciones (dueño, 28-dic):** llegaron 11 unidades (cajas) en devoluciones; salen los pedidos de radio en orden de llegada hasta completarlas. Salieron 4 (8 cajas): Arenal …6519 (240069552955), Riohacha …7801 (240069552965), Málaga …3746 (240069552973) y Pesca …6055 (240069552988). **Barranquilla …4666 (3 cajas) NO salió:** Inter rechazó el domicilio por zona de difícil acceso; Chats le ofrece oficina Inter. Sus 3 cajas quedan apartadas.
+- **También salieron:** Yopal …6102 (240069552905, prioridad, quiere antes del 31), Bogotá …3208 (240069552996, el dueño pidió sacarlo hoy; "recibe desde el miércoles 30"), Hobo …1325 (240069553006, oficina) y el anticipado Bogotá Fontibón …9756 (240069553019, NONE, "NO cobrar").
+- 8 guías Inter: PLUS 5, BASIC 2, NONE 1. COD $1.022.000; anticipado $108.000. Bodega: PDF de 5 hojas por send-doc, 3/3 ok. Clientes: 8/8, 0 fallidas.
+- **Pendiente:** 99 cerró la sesión de Chrome; falta empacar las 8 y crear y cerrar su manifiesto, y mandarle el manifiesto a bodega.
+- Quedan en el panel: Bogotá …5954 (16-dic, pidió enero, no responde), Envigado …5125 (después del 7-ene) y Barranquilla …4666.
 
 ## Despacho 28-dic, 2.º barrido (2026-12-28 12:40, Claude Code; OK del dueño en la sesión)
 - **32 guías Interrapidísimo** emitidas por la API B2B con el candado de destino, sin rechazos, en `MAN-2026-1228-52055B` (las 32 empacadas y el manifiesto cerrado). Seguro: PLUS 19, BASIC 11, NONE 2. Recaudo COD $3.899.000; anticipado Agua de Dios …6361 ($120.000) más la reposición.
