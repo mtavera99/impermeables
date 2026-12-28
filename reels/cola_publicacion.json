@@ -564,10 +564,13 @@
   {
     "video": "renders/reel70_wd40_cadena.mp4",
     "caption": "renders/reel70_wd40_cadena_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "nota": "Reel 70 · sin personaje (WD-40 en la cadena) · franja dom 27 20:45 · SIN producto · prueba de horario",
     "version": "caricatura",
-    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)",
+    "publicado_en": "2026-12-28T01:49:15.352Z",
+    "ig": "https://www.instagram.com/reel/DheW8sWhtif/",
+    "fb": "https://www.facebook.com/reel/4965848963644403"
   },
   {
     "video": "renders/nuevo08_mofle.mp4",
