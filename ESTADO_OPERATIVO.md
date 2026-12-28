@@ -19,6 +19,14 @@
 - **Primero del estilo nuevo:** `nuevo01_hueco`, mar 22 a las 18:30. Comparar a las 48 h (jue 24 en la noche) segundos vistos, compartidos y seguidores nuevos. Si gana, se rediseñan los personajes.
 - El domingo 3 quedó con 3 clásicos porque se acaban los de personajes. Quedan hechos 7 clásicos para la semana del 4 de enero: 80, 81, 82, 83, 86, 87 y 90.
 
+## Novedades 99 Envíos (2026-12-28, Claude Code)
+- **Barrido:** rastreo en vivo de 682 guías activas (lista del radar; la sincronización del radar dio 500). Hay 109 en Reclame en oficina y 57 con novedad.
+- **Avisos por el panel:** `115/115` enviados, `fallaron: 0` (plan `megc2a2i`): 86 en oficina (85 Inter y el punto aliado de Coordinadora en Bogotá 64532857516), 19 intentos y 10 de dirección. Plazo: si llegaron entre el 26 y el 28-dic, el miércoles 30; si llegaron entre el 23 y el 24, el martes 29; si llegaron antes, "hoy lunes 28". El Copey 240068472884 sigue sin emparejar en el panel.
+- **Autogestión:** reprogramadas para el martes 29 Guarne 240067969419 y Pueblo Rico 240068231369 (dejar en oficina y llamar), y Bello 240069097395, Floridablanca 240069225819 y Campoalegre 240069300989 (llamar antes; si no, oficina). Pereira 240069099577 y Bogotá 240069296530 no salían en la lista de autogestión: se pidió nuevo intento llamando antes por reclamo (OTRO_LOGISTICO 7f65e937 y ef6e4d02).
+- **⚠️ 50 guías Inter llevan en oficina desde el 17–22-dic** (aviso con "hoy lunes 28"): se le pidió a Chats el refuerzo por WhatsApp Web. La devolución de las que no se recojan la decide Santiago.
+- **No se avisaron:** devoluciones ya pedidas (las del 22 y 26-dic, Barranco Minas, Río de Oro, Buenaventura, Ipiales, Buga), ciudad errada (La Primavera), las que lleva Chats (San Onofre, Segovia 240068692225, Candelaria, Rionegro 240068805364, Caldono 240068691322, Dosquebradas 240069301015, Castilla la Nueva, Bogotá Tunal), el incautado, Envía con gestión (Sampués, Montería, Cartagena 014167025905, obstrucción 014167200519) y Coordinadora cancelada, cerrada por incidencia, por infraestructura o afectación, o en gestión (Manizales RETENER 64532859320, Villavicencio 64532862126, Cajicá 64532862180, Soacha 64532862142, Cali 64532862167).
+- **Pasadas a Chats:** Coordinadora "pedido cancelado" en la puerta 64532862572 y 64532864234, 64532862236 ("sector que no se cubre"), y las de dirección de hoy (Soacha 64532848267 otra vez, Medellín 64532862179 pidió otra dirección).
+
 ## Novedades 99 Envíos (2026-12-26, Claude Code)
 - **Barrido:** rastreo en vivo de 520 guías activas (la sincronización del radar falló; se usó la lista del radar más la de ayer). Hay 106 en Reclame en oficina, 47 con novedad y 44 en CREADO.
 - **Avisos por el panel:** `109/109` enviados, `fallaron: 0` (plan `u4g81ygi`).
