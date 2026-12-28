@@ -1,6 +1,6 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-27 (despacho para el lunes 28)
+**Última actualización:** 2026-12-28 (2.º barrido del lunes 28)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
 ## Reels: 14 nuevos aprobados y en cola (2026-12-24 noche, Claude Code)
@@ -194,6 +194,14 @@
 - **Posible pérdida, Bello 64532859310:** la clienta tiene un WhatsApp de Coordinadora que dice "Hemos recolectado tu envío". Sirve como prueba para el caso d5f9eda2 (la captura está en su chat del panel). TikTok 64532842323: 2 intentos sin entrega; lo lleva el dueño por el soporte de 99.
 - **Envía 14-dic, 8 guías ANULADAS en 99 por orden de Santiago** (nunca salieron de bodega). Novedades deja de rastrearlas y de avisarlas: 014166920877, …0492, …0459 (Barranquilla, el reclamo 6dbcd7e4 ya no aplica), …3216 (Taganga), …3185, …2436 (Cartagena), …2057 y …1500. Si los clientes piden el reenvío, los atiende Chats.
 - **Chats, 22-dic:** de las 10 guías por las que reclamaban, 3 estaban entregadas. Medellín 64532859351 recibió la plantilla de novedad: el cliente pidió la entrega para otra fecha y falta que diga el día. Cartagena Envía 014166922436 sigue sin recoger desde el 14-dic: la recolección la decide el dueño.
+
+## Despacho 28-dic, 2.º barrido (2026-12-28 12:40, Claude Code; OK del dueño en la sesión)
+- **32 guías Interrapidísimo** emitidas por la API B2B con el candado de destino, sin rechazos, en `MAN-2026-1228-52055B` (las 32 empacadas y el manifiesto cerrado). Seguro: PLUS 19, BASIC 11, NONE 2. Recaudo COD $3.899.000; anticipado Agua de Dios …6361 ($120.000) más la reposición.
+- **De primeras:** reposición Bello …6158 (240069544973: 2 V10 sin cobro, NONE; no va en el panel, la guía se la pasa Chats), Neiva …0354 (240069544969) y Bucaramanga …9413 (240069544954, con los dos celulares en observaciones).
+- Salió todo lo que estaba para el próximo corte, incluidos Medellín …1599 (oficina más cercana a Andalucía), Bogotá …6261 (oficina más cercana a Suba Rincón), Cúcuta …3292 (oficina más cercana al batallón), La Estrella …8557 (oficina La Tablaza; nota a bodega: Q58, no V10), Istmina …3636, Arenal …0302, El Paso …6436 y La Unión …9687. Inter asigna el punto exacto.
+- **Bodega:** PDF de 19 hojas por send-doc, 3/3 ok (hoja 1 con prioridades y notas). **Clientes:** 31/31 guías por WhatsApp en 2 partes, 0 fallidas y 0 sin pareja (la reposición la manda Chats).
+- **Anulados por 3+ días sin dato (orden del dueño):** Medellín …5656, Fontibón …8186 (anticipado sin pago) y Bogotá …9129 (Verjón).
+- **Quedan 9 en el panel:** Bogotá …5954 (16-dic; dijo enero y no ha respondido si se despacha ya), radios frenados (5), Bogotá …3208 (corte del 29), Envigado …5125 (pidió despacho después del 7-ene) y Yopal …6102 (2 V10 $118.000, entró a las 12:06, después del barrido).
 
 ## Despacho 27-dic para el lunes 28 (2026-12-27 19:35, Claude Code; OK del dueño en la sesión)
 - **76 guías Interrapidísimo** emitidas por la API B2B con el candado de destino, en `MAN-2026-1228-A52D1F` (las 76 empacadas y el manifiesto cerrado). Seguro: PLUS 46, BASIC 26, NONE 4. Recaudo COD $9.008.000; anticipados $379.000 (Soledad …1808, Medellín …6007 y …9848) más la reposición.
