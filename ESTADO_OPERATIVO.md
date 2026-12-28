@@ -199,7 +199,7 @@
 - **Radios de devoluciones (dueño, 28-dic):** llegaron 11 unidades (cajas) en devoluciones; salen los pedidos de radio en orden de llegada hasta completarlas. Salieron 4 (8 cajas): Arenal …6519 (240069552955), Riohacha …7801 (240069552965), Málaga …3746 (240069552973) y Pesca …6055 (240069552988). **Barranquilla …4666 (3 cajas) NO salió:** Inter rechazó el domicilio por zona de difícil acceso; Chats le ofrece oficina Inter. Sus 3 cajas quedan apartadas.
 - **También salieron:** Yopal …6102 (240069552905, prioridad, quiere antes del 31), Bogotá …3208 (240069552996, el dueño pidió sacarlo hoy; "recibe desde el miércoles 30"), Hobo …1325 (240069553006, oficina) y el anticipado Bogotá Fontibón …9756 (240069553019, NONE, "NO cobrar").
 - 8 guías Inter: PLUS 5, BASIC 2, NONE 1. COD $1.022.000; anticipado $108.000. Bodega: PDF de 5 hojas por send-doc, 3/3 ok. Clientes: 8/8, 0 fallidas.
-- **Pendiente:** 99 cerró la sesión de Chrome; falta empacar las 8 y crear y cerrar su manifiesto, y mandarle el manifiesto a bodega.
+- Las 8 quedaron empacadas y el manifiesto `MAN-2026-1228-E37AC7` cerrado (después de que el dueño volvió a entrar a 99); el manifiesto se le mandó a bodega aparte, 3/3 ok.
 - Quedan en el panel: Bogotá …5954 (16-dic, pidió enero, no responde), Envigado …5125 (después del 7-ene) y Barranquilla …4666.
 
 ## Despacho 28-dic, 2.º barrido (2026-12-28 12:40, Claude Code; OK del dueño en la sesión)
