@@ -201,7 +201,9 @@
 - **También salieron:** Yopal …6102 (240069552905, prioridad, quiere antes del 31), Bogotá …3208 (240069552996, el dueño pidió sacarlo hoy; "recibe desde el miércoles 30"), Hobo …1325 (240069553006, oficina) y el anticipado Bogotá Fontibón …9756 (240069553019, NONE, "NO cobrar").
 - 8 guías Inter: PLUS 5, BASIC 2, NONE 1. COD $1.022.000; anticipado $108.000. Bodega: PDF de 5 hojas por send-doc, 3/3 ok. Clientes: 8/8, 0 fallidas.
 - Las 8 quedaron empacadas y el manifiesto `MAN-2026-1228-E37AC7` cerrado (después de que el dueño volvió a entrar a 99); el manifiesto se le mandó a bodega aparte, 3/3 ok.
-- Quedan en el panel: Bogotá …5954 (16-dic, pidió enero, no responde), Envigado …5125 (después del 7-ene) y Barranquilla …4666.
+- Quedan en el panel: Bogotá …5954 (16-dic, pidió enero, no responde), Envigado …5125 (después del 7-ene) y Barranquilla …4666 (no acepta oficina; Chats le pide otra dirección, si no la da se cancela; NO emitir).
+- **Para el próximo corte (Chats, 28-dic 1:45 p. m.):** Cali …0402 (3 Q58 Max en un paquete, $231.900 contraentrega, torre/apto en Los Andes, PLUS; revisa: SOLO Inter; nota a bodega: contar 3).
+- **Pagados con guía en CREADO, sin escaneo de la transportadora (Chats, 28-dic):** Belén de Bajirá …8990 (Servientrega 2177739958, 4-dic, $155.000) y Bogotá Engativá …8681 (Coordinadora 64532862298, 21-dic, $138.000). Preguntar a bodega si los tiene, anular o reemitir lo decide el dueño.
 
 ## Despacho 28-dic, 2.º barrido (2026-12-28 12:40, Claude Code; OK del dueño en la sesión)
 - **32 guías Interrapidísimo** emitidas por la API B2B con el candado de destino, sin rechazos, en `MAN-2026-1228-52055B` (las 32 empacadas y el manifiesto cerrado). Seguro: PLUS 19, BASIC 11, NONE 2. Recaudo COD $3.899.000; anticipado Agua de Dios …6361 ($120.000) más la reposición.
