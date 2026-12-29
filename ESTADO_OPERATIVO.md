@@ -19,6 +19,14 @@
 - **Primero del estilo nuevo:** `nuevo01_hueco`, mar 22 a las 18:30. Comparar a las 48 h (jue 24 en la noche) segundos vistos, compartidos y seguidores nuevos. Si gana, se rediseñan los personajes.
 - El domingo 3 quedó con 3 clásicos porque se acaban los de personajes. Quedan hechos 7 clásicos para la semana del 4 de enero: 80, 81, 82, 83, 86, 87 y 90.
 
+## Novedades 99 Envíos (2026-12-29, Claude Code)
+- **Barrido:** radar sincronizado, rastreo en vivo de 768 guías y 155 con oficina o novedad.
+- **Avisos por el panel:** `108/108` enviados, `fallaron: 0` (plan `9og4v25h`): 79 de oficina (Inter más el punto aliado de Coordinadora en Bogotá 64532857516), 27 intentos y 2 de dirección. Plazo: si llegaron el 29-dic, el jueves 31; entre el 26 y el 28-dic, el miércoles 30; antes, "hoy martes 29".
+- **Autogestión:** 11 intentos de Inter reprogramados para el 30-dic con "llamar antes; si no, dejar en oficina; no devolver": 240069221023, …221074, 240068470091, …471059, …606033, …692770 (en la tarde), …693029, …693148, 240069097429, …097618 y …099577. Ya estaban en PENDIENTE_GESTION Guarne, Ituango, …466367 y …477210. Envía no acepta reprogramar.
+- **Inter pasó a "Devolución regional" (28–29-dic) algunas vencidas en oficina:** Mutatá 240068231896, Tumaco 240068472048, El Copey 240068472884, Segovia 240068477510 y Palestina 240068691703, más las ya pedidas (Trujillo, Concordia, Risaralda, Puerto Berrío, Segovia 240068692225 y Rionegro 240068805364). No se avisaron.
+- **Pasadas a Chats, sin pedir nada en 99:** Coordinadora "Pedido cancelado" en la puerta 64532859317 (Bello, de las de posible pérdida), 64532862235 y 64532862187. Servientrega La Tebaida 2220972153 ("no cancela COD"). Envía 014167114568 (fijó fecha con Envía).
+- **No se avisaron:** los que lleva Chats (Bello 240069220581, Iza, Taminango, Popayán, Madrid 240069296742, Bogotá 240069296530, Cali 64532862178, Medellín 64532862179, Tame, Pasto, Chía, Arjona, Soledad Envía), los que no lo quieren (64532862169, 240069422742), Coordinadora cerrada por incidencia (64532837041, 64532848267, 64532851727) y las devoluciones ya pedidas.
+
 ## Novedades 99 Envíos (2026-12-28, Claude Code)
 - **Barrido:** rastreo en vivo de 682 guías activas (lista del radar; la sincronización del radar dio 500). Hay 109 en Reclame en oficina y 57 con novedad.
 - **Avisos por el panel:** `115/115` enviados, `fallaron: 0` (plan `megc2a2i`): 86 en oficina (85 Inter y el punto aliado de Coordinadora en Bogotá 64532857516), 19 intentos y 10 de dirección. Plazo: si llegaron entre el 26 y el 28-dic, el miércoles 30; si llegaron entre el 23 y el 24, el martes 29; si llegaron antes, "hoy lunes 28". El Copey 240068472884 sigue sin emparejar en el panel.
