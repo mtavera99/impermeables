@@ -608,10 +608,13 @@
   {
     "video": "renders/nuevo10_aceite_negro.mp4",
     "caption": "renders/nuevo10_aceite_negro_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "nota": "Nuevo 10 · El Parce y Don Rigo · franja mar 29 6:30 · SIN producto · prueba de horario",
     "version": "mundo3d",
-    "aprobado_por": "dueño 2026-12-22 (chat de Reels)"
+    "aprobado_por": "dueño 2026-12-22 (chat de Reels)",
+    "publicado_en": "2026-12-29T11:43:21.313Z",
+    "ig": "https://www.instagram.com/reel/Dhh_uRDhUKc/",
+    "fb": "https://www.facebook.com/reel/2295093604746789"
   },
   {
     "video": "renders/nuevo25_parche.mp4",
