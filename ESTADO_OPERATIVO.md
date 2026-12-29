@@ -1,6 +1,6 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-28 (3.er barrido del lunes 28)
+**Última actualización:** 2026-12-29 (despacho del martes 29)
 **Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
 
 ## Reels: 14 nuevos aprobados y en cola (2026-12-24 noche, Claude Code)
@@ -201,6 +201,13 @@
 - **Posible pérdida, Bello 64532859310:** la clienta tiene un WhatsApp de Coordinadora que dice "Hemos recolectado tu envío". Sirve como prueba para el caso d5f9eda2 (la captura está en su chat del panel). TikTok 64532842323: 2 intentos sin entrega; lo lleva el dueño por el soporte de 99.
 - **Envía 14-dic, 8 guías ANULADAS en 99 por orden de Santiago** (nunca salieron de bodega). Novedades deja de rastrearlas y de avisarlas: 014166920877, …0492, …0459 (Barranquilla, el reclamo 6dbcd7e4 ya no aplica), …3216 (Taganga), …3185, …2436 (Cartagena), …2057 y …1500. Si los clientes piden el reenvío, los atiende Chats.
 - **Chats, 22-dic:** de las 10 guías por las que reclamaban, 3 estaban entregadas. Medellín 64532859351 recibió la plantilla de novedad: el cliente pidió la entrega para otra fecha y falta que diga el día. Cartagena Envía 014166922436 sigue sin recoger desde el 14-dic: la recolección la decide el dueño.
+
+## Despacho 29-dic (2026-12-29 13:20, Claude Code; OK del dueño en la sesión)
+- **44 guías Interrapidísimo** emitidas por la API B2B con el candado de destino, en `MAN-2026-1229-6DD15D` (las 44 empacadas y el manifiesto cerrado). Seguro: PLUS 20, BASIC 21, NONE 3. Recaudo COD $5.705.600; anticipados $345.000 (Sopó …2278, Pereira …0786, Circasia …8628).
+- 99/Inter dio timeouts, 2 rechazos de COD (Cali …5926 y Planadas …5313) y "preenvío pendiente" en Tocancipá …6300. Se comprobó por el celular que ninguna había quedado creada y se reintentaron. Tocancipá salió al tercer intento con una sola guía (240069644497).
+- Entraron todos los LISTO que pasó Chats, más Tocancipá …6300 (ya dio torre y apto), Barranquilla …8345 y Plato …8549, revisados en el chat. Oficinas: Villavicencio …6053 a la principal Inter; Floridablanca …5062 a Inter Paragüitas.
+- **Bodega:** PDF de 26 hojas por send-doc, con la hoja 1 de notas (contar 3/4 unidades, los de 1 sola unidad, Abejorral ya con 2, anticipados NO cobrar y las tallas de los impermeables) y el manifiesto al final. **Clientes:** 44/44 por WhatsApp en 2 partes, 0 fallidas y 0 sin pareja.
+- **No salieron:** Bogotá …3860 (escribió «Anulo el pedido»; ya no figura en el panel), Manzanares …9457 (preguntó por cascos; Chats confirma), Cajicá …5600 (anticipado; entró después del corte y ahora figura PAGADO). Siguen frenados Bogotá …5954 (enero), Barranquilla …4666, Envigado …5125 (después del 7-ene), Bello …7160 y Toledo …3888.
 
 ## Despacho 28-dic, 3.er barrido (2026-12-28 tarde, Claude Code; OK del dueño en la sesión)
 - **Radios de devoluciones (dueño, 28-dic):** llegaron 11 unidades (cajas) en devoluciones; salen los pedidos de radio en orden de llegada hasta completarlas. Salieron 4 (8 cajas): Arenal …6519 (240069552955), Riohacha …7801 (240069552965), Málaga …3746 (240069552973) y Pesca …6055 (240069552988). **Barranquilla …4666 (3 cajas) NO salió:** Inter rechazó el domicilio por zona de difícil acceso; Chats le ofrece oficina Inter. Sus 3 cajas quedan apartadas.
