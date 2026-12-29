@@ -619,10 +619,13 @@
   {
     "video": "renders/nuevo25_parche.mp4",
     "caption": "renders/nuevo25_parche_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "nota": "Nuevo 25 · El Parce y Don Rigo · franja mar 29 18:30 · VENDE",
     "version": "mundo3d",
-    "aprobado_por": "dueño 2026-12-24 (chat de Reels)"
+    "aprobado_por": "dueño 2026-12-24 (chat de Reels)",
+    "publicado_en": "2026-12-29T23:38:16.925Z",
+    "ig": "https://www.instagram.com/reel/DhjRiboJ4I9/",
+    "fb": "https://www.facebook.com/reel/2399793894116208"
   },
   {
     "video": "renders/reel74_direccional_prendida.mp4",
