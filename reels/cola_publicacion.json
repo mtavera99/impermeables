@@ -597,10 +597,13 @@
   {
     "video": "renders/nuevo26_talla.mp4",
     "caption": "renders/nuevo26_talla_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "nota": "Nuevo 26 · El Parce y Don Rigo · franja lun 28 20:45 · SIN producto",
     "version": "mundo3d",
-    "aprobado_por": "dueño 2026-12-24 (chat de Reels)"
+    "aprobado_por": "dueño 2026-12-24 (chat de Reels)",
+    "publicado_en": "2026-12-29T01:52:18.470Z",
+    "ig": "https://www.instagram.com/reel/Dhg8F5yhJB8/",
+    "fb": "https://www.facebook.com/reel/1877111910811027"
   },
   {
     "video": "renders/nuevo10_aceite_negro.mp4",
