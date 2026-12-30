@@ -19,6 +19,13 @@
 - **Primero del estilo nuevo:** `nuevo01_hueco`, mar 22 a las 18:30. Comparar a las 48 h (jue 24 en la noche) segundos vistos, compartidos y seguidores nuevos. Si gana, se rediseñan los personajes.
 - El domingo 3 quedó con 3 clásicos porque se acaban los de personajes. Quedan hechos 7 clásicos para la semana del 4 de enero: 80, 81, 82, 83, 86, 87 y 90.
 
+## Novedades 99 Envíos (2026-12-30, Claude Code)
+- **Barrido:** radar sincronizado y rastreo en vivo de 468 guías activas. Hay 89 en Reclame en oficina y 52 con novedad.
+- **Avisos por el panel:** `99/99` enviados, `fallaron: 0` (plan `hzvfyxjs`): 73 de oficina (Inter más el punto aliado de Coordinadora en Bogotá 64532857516), 24 intentos y 2 de dirección. Plazo: si llegaron el 29 o el 30-dic, el sábado 2-ene; entre el 26 y el 28, el jueves 31; antes, "hoy miércoles 30".
+- **Autogestión:** 10 intentos Inter reprogramados para el 31-dic, con "llamar antes; si no, dejar en oficina; no devolver": 240068232703, 240068606540, 240068805774, 240068909642, 240068808564, 240068910518, 240069296486, 240069296893, 240069422463 y 240069423753. Ya estaban en PENDIENTE_GESTION 240068466367, …471059, …807664, 240069097395, …099577 y …221074.
+- **No se avisaron:** las devoluciones ya pedidas (las 6 de oficina del 26-dic, Río de Oro, Buenaventura, Ipiales 240069099195), ciudad errada (La Primavera, San Roque), las que lleva Chats (Caldono 240068691322, Tame, Bello 240069220581, Iza, Dosquebradas 240069301015, Taminango, Madrid 240069296742) y las de devolución regional.
+- **Pasadas a Chats:** Coordinadora "Pedido cancelado" en la puerta (64532855417, 64532862144, 64532859361, 64532862187 y 64532862572), Bogotá 64532864249 (otra visita fallida), Cajicá 64532862180 (dirección otra vez) y Bello 64532864239 (ciudad diferente). También Envía 014167114568 (destinatario no se encuentra). Devolución regional nueva de Inter: Barbacoas 240068469742, Ipiales 240068474919, Nuevo Colón 240068909407 y San Luis de Gaceno 240068808613.
+
 ## Novedades 99 Envíos (2026-12-29, Claude Code)
 - **Barrido:** radar sincronizado, rastreo en vivo de 768 guías y 155 con oficina o novedad.
 - **Avisos por el panel:** `108/108` enviados, `fallaron: 0` (plan `9og4v25h`): 79 de oficina (Inter más el punto aliado de Coordinadora en Bogotá 64532857516), 27 intentos y 2 de dirección. Plazo: si llegaron el 29-dic, el jueves 31; entre el 26 y el 28-dic, el miércoles 30; antes, "hoy martes 29".
