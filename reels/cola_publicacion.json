@@ -652,10 +652,13 @@
   {
     "video": "renders/nuevo05_llantas_nuevas.mp4",
     "caption": "renders/nuevo05_llantas_nuevas_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "nota": "Nuevo 05 · El Parce y Don Rigo · franja mié 30 18:30 · SIN producto",
     "version": "mundo3d",
-    "aprobado_por": "dueño 2026-12-22 (chat de Reels)"
+    "aprobado_por": "dueño 2026-12-22 (chat de Reels)",
+    "publicado_en": "2026-12-30T23:36:46.235Z",
+    "ig": "https://www.instagram.com/reel/Dhl2K3TR2jV/",
+    "fb": "https://www.facebook.com/reel/1013141914858013"
   },
   {
     "video": "renders/nuevo24_cordon.mp4",
