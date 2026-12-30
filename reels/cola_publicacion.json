@@ -630,10 +630,13 @@
   {
     "video": "renders/reel74_direccional_prendida.mp4",
     "caption": "renders/reel74_direccional_prendida_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "nota": "Reel 74 · sin personaje (direccional prendida) · franja mar 29 20:45 · SIN producto · prueba de horario",
     "version": "caricatura",
-    "aprobado_por": "dueño 2026-12-21 (chat de Reels)"
+    "aprobado_por": "dueño 2026-12-21 (chat de Reels)",
+    "publicado_en": "2026-12-30T01:52:19.759Z",
+    "ig": "https://www.instagram.com/reel/Dhjg4dJy81n/",
+    "fb": "https://www.facebook.com/reel/2532708430593488"
   },
   {
     "video": "renders/reel79_celular_en_el_manubrio.mp4",
