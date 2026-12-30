@@ -232,6 +232,7 @@
 - **Clientes:** falta el OK del dueño para mandarles la guía y conciliar el panel.
 - **No salieron:** Bogotá …5954 (enero), Barranquilla …4666 (canceló), Envigado …5125 (después del 7-ene), Bello …7160 (espera a Chats), Toledo …3888 y Bogotá …9246 (REVISAR), Manzanares …9457 (no confirmó) y, para el primer corte de enero, Rionegro …5504 y Usme …4636.
 - **Primer corte de enero (Chats, 30-dic):** Bogotá Usme Centro …4636 corregido y confirmado (2 Q58 $143.000 contraentrega, domicilio, SOLO Inter; observaciones "Entregar desde el 5 de enero, llamar antes"; vale solo el registro nuevo de Bogotá, el de "Samana" por $155.000 está ANULADO y no se emitió). Rionegro …5504 con "Entregar desde el 5 de enero, llamar antes".
+- **Para el próximo corte (Chats, 30-dic 2:12 p. m., después del corte):** Cali …8643 (2 V10 $122.000, torre y apto en Los Maderos, PLUS, SOLO Inter; confirmó; sin fecha prometida).
 
 ## Despacho 29-dic (2026-12-29 13:20, Claude Code; OK del dueño en la sesión)
 - **44 guías Interrapidísimo** emitidas por la API B2B con el candado de destino, en `MAN-2026-1229-6DD15D` (las 44 empacadas y el manifiesto cerrado). Seguro: PLUS 20, BASIC 21, NONE 3. Recaudo COD $5.705.600; anticipados $345.000 (Sopó …2278, Pereira …0786, Circasia …8628).
