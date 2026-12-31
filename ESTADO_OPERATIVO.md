@@ -27,6 +27,7 @@
 - **⚠️ Inter devolvió 6 guías con reprogramación pedida ("Devolución ratificada", 30 y 31-dic), recaudo $839.000:** Bogotá 240069460568, Pereira 240069099577, Ituango 240068807664, San Gil 240068909642, Ayapel 240068808564 y Ragonvalia 240068805774. No avisarles más. Reenviar solo con pago anticipado.
 - **No se avisaron:** Puerto Colombia 240069296828 (el cliente ya viajó; Chats le pregunta quién reclama), Valencia 014166623626 (regresa en enero), Medellín 240069422516 y Pereira 240069296893 (ya hablados en el chat), la reposición de Bello 240069460492 (en oficina desde el 30-dic; no está en el panel, la avisa Chats), las devoluciones pedidas o regionales, las canceladas, las de ciudad errada y las que lleva Chats.
 - **Pasadas a Chats:** "Pedido cancelado" en la puerta, Coordinadora Medellín 64532859298 y Bogotá 64532864256; Bogotá 64532862128 (no pagó el valor) y 64532864234 (otra visita fallida).
+- **Girón 240069460589 (Chats, 31-dic):** Inter llamó a la clienta y acordó la entrega para el sábado 2-ene; sí lo quiere, misma dirección. 99 rechazó otro reclamo (400): sigue en PENDIENTE_GESTION con "llamar antes, no devolver". Si el 2-ene no se entrega, pedirla otra vez con ese dato.
 - **1-ene:** con Santiago en Bogotá se escanea el QR de la línea alterna y Chats les escribe a los de oficina desde el 17–22-dic.
 
 ## Novedades 99 Envíos (2026-12-30, Claude Code)
