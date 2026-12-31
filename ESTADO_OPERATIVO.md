@@ -19,6 +19,16 @@
 - **Primero del estilo nuevo:** `nuevo01_hueco`, mar 22 a las 18:30. Comparar a las 48 h (jue 24 en la noche) segundos vistos, compartidos y seguidores nuevos. Si gana, se rediseñan los personajes.
 - El domingo 3 quedó con 3 clásicos porque se acaban los de personajes. Quedan hechos 7 clásicos para la semana del 4 de enero: 80, 81, 82, 83, 86, 87 y 90.
 
+## Novedades 99 Envíos (2026-12-31, Claude Code)
+- **Barrido (10:40 a. m.):** radar sincronizado y rastreo en vivo de 326 guías activas. Hay 100 en Reclame en oficina.
+- **Avisos por el panel:** `99/99` enviados, `fallaron: 0` (plan `zavbyqoz`): 80 de oficina Inter, 17 intentos y 2 de dirección. Plazo (el 1-ene no abren): si llegaron desde el 29-dic, el lunes 4-ene; antes, el sábado 2-ene.
+- **Autogestión:** 5 visitas Inter reprogramadas para el sábado 2-ene (llamar antes; si no, dejar en oficina; no devolver): Medellín 240069422376, 240069422516 (la clienta sí estaba) y 240069097395, San Pablo 240069423463 y Madrid 240069296742 (Chats sigue esperando la referencia; ahora 99 no deja agregar nada).
+- **Reclamos `OTRO_LOGISTICO` (201), nueva visita desde el 2-ene, llamando antes y sin devolver:** Medellín 240069221054 (0dbcf67a), Ibagué 240069643885 (5ee08573), Coordinadora Bogotá 64532862197 (93c91b82), Pereira 64532862135 (26a87d55, dejarlo en la oficina de Coordinadora, como pidió el cliente), Arauca 64532848208 (70fd749f) y Envía Corozal 014167200272 (97d62f7e).
+- **⚠️ Inter devolvió 6 guías con reprogramación pedida ("Devolución ratificada", 30 y 31-dic), recaudo $839.000:** Bogotá 240069460568, Pereira 240069099577, Ituango 240068807664, San Gil 240068909642, Ayapel 240068808564 y Ragonvalia 240068805774. No avisarles más. Reenviar solo con pago anticipado.
+- **No se avisaron:** Puerto Colombia 240069296828 (el cliente ya viajó; Chats le pregunta quién reclama), Valencia 014166623626 (regresa en enero), Medellín 240069422516 y Pereira 240069296893 (ya hablados en el chat), la reposición de Bello 240069460492 (en oficina desde el 30-dic; no está en el panel, la avisa Chats), las devoluciones pedidas o regionales, las canceladas, las de ciudad errada y las que lleva Chats.
+- **Pasadas a Chats:** "Pedido cancelado" en la puerta, Coordinadora Medellín 64532859298 y Bogotá 64532864256; Bogotá 64532862128 (no pagó el valor) y 64532864234 (otra visita fallida).
+- **1-ene:** con Santiago en Bogotá se escanea el QR de la línea alterna y Chats les escribe a los de oficina desde el 17–22-dic.
+
 ## Novedades 99 Envíos (2026-12-30, Claude Code)
 - **Barrido:** radar sincronizado y rastreo en vivo de 468 guías activas. Hay 89 en Reclame en oficina y 52 con novedad.
 - **Avisos por el panel:** `99/99` enviados, `fallaron: 0` (plan `hzvfyxjs`): 73 de oficina (Inter más el punto aliado de Coordinadora en Bogotá 64532857516), 24 intentos y 2 de dirección. Plazo: si llegaron el 29 o el 30-dic, el sábado 2-ene; entre el 26 y el 28, el jueves 31; antes, "hoy miércoles 30".
