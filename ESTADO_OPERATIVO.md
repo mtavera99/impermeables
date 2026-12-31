@@ -28,6 +28,7 @@
 - **No se avisaron:** Puerto Colombia 240069296828 (el cliente ya viajó; Chats le pregunta quién reclama), Valencia 014166623626 (regresa en enero), Medellín 240069422516 y Pereira 240069296893 (ya hablados en el chat), la reposición de Bello 240069460492 (en oficina desde el 30-dic; no está en el panel, la avisa Chats), las devoluciones pedidas o regionales, las canceladas, las de ciudad errada y las que lleva Chats.
 - **Pasadas a Chats:** "Pedido cancelado" en la puerta, Coordinadora Medellín 64532859298 y Bogotá 64532864256; Bogotá 64532862128 (no pagó el valor) y 64532864234 (otra visita fallida).
 - **Girón 240069460589 (Chats, 31-dic):** Inter llamó a la clienta y acordó la entrega para el sábado 2-ene; sí lo quiere, misma dirección. 99 rechazó otro reclamo (400): sigue en PENDIENTE_GESTION con "llamar antes, no devolver". Si el 2-ene no se entrega, pedirla otra vez con ese dato.
+- **Respuesta de Chats (31-dic):** plantilla de intento enviada a 64532859298, 64532864256, 64532862128 y 64532864234 (plan sjol3mfv); no repetirla hoy ni pedir devolución por ahora. Bello 240069460492 queda para WhatsApp Web el 1-ene; no devolver. Las 32 guías de `MAN-2026-1228-52055B` siguen en CREADO y sin escaneo de salida en el panel: al parecer no han salido de bodega. No anular ni reclamar; decide Santiago.
 - **1-ene:** con Santiago en Bogotá se escanea el QR de la línea alterna y Chats les escribe a los de oficina desde el 17–22-dic.
 
 ## Novedades 99 Envíos (2026-12-30, Claude Code)
