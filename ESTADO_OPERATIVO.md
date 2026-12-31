@@ -234,8 +234,24 @@
 ## Plan de enero y aviso de demora (2026-12-31, Claude Code)
 - **Próximo corte: lo más seguro el 2 o el 3 de enero, y Santiago avisa.** Hasta entonces solo se acumulan pedidos: no emitir ni preguntar por cada uno.
 - **Aviso de demora del bot** (`bot/src/aviso-navidad.js`, commit `bb4dccd`): se apagaba el 2-ene; ahora sigue hasta el 6-ene y se apaga solo. Desde el 2-ene habla de la demanda acumulada de comienzo de año, no de Navidad. Los radios conservan su aviso hasta el 4-ene.
-- **Comprobado el 31-dic en los chats:** el aviso sale en los pedidos que cierran. No sale en los que siguen en revisión: Ciudad Bolívar, ANTIOQUIA …3586 (falta un "sí" claro) y Popayán …0306 (cotizado como "El par" a $155.000; falta confirmar el valor). No emitirlos así.
-- **Entraron el 31-dic, sin revisar todavía en el chat:** Málaga …3190, Fusagasugá …2511, Medellín …5259, …6066 y …3160, Ventaquemada …1004, Gómez Plata …9635, Armenia, QUINDÍO …5742, Envigado …5953, Salgar …9590, Santa Bárbara, ANTIOQUIA …8282, Cali …1260 y Córdoba, NARIÑO …9044. Revisar cada chat antes del corte.
+- **Comprobado el 31-dic en los chats:** el aviso sale en los pedidos que cierran. No sale en los que siguen en revisión: Ciudad Bolívar, ANTIOQUIA …3586 (falta un "sí" claro) y Popayán …0306 en ese momento (ya se corrigió, ver abajo).
+- **Pasados por Chats el 31-dic 10:50 para el primer corte de enero** (LISTO, contraentrega, SOLO Inter, un registro cada uno; ciudad y total verificados en el panel):
+  - Popayán …0306 (2 Q58 $153.000, domicilio Bellos Horizontes; el de $155.000 está ANULADO).
+  - Sabaneta, ANTIOQUIA …9590 (2 Q58 $152.000, oficina Inter de Sabaneta, PLUS; el de Salgar está ANULADO).
+  - Bogotá …9246 (2 V10 $113.000, apto, PLUS; barrio Villas del Madrigal, Engativá, en observaciones; ya confirmó, deja de estar frenado).
+  - Córdoba, NARIÑO …9044 (2 V10 $125.000, oficina principal Inter, PLUS; DANE del municipio, no del departamento; "Cliente revisa antes de pagar"; si Inter no tiene oficina, avisar a Chats antes de cambiar de municipio).
+  - Cali …1260 (2 Q58 $152.000, domicilio Ciudad del Campo; suele figurar como Palmira: verificar cobertura y, si Inter la rechaza, avisar a Chats).
+  - Santa Bárbara, ANTIOQUIA …8282 (2 V10 $125.000, oficina Inter, PLUS).
+  - Envigado …5953 (2 V10 $122.000, interior, PLUS).
+  - Medellín …3160 (2 V10 $122.000, domicilio Robledo Aures 1).
+  - Armenia, QUINDÍO …5742 (2 V10 $122.000, La Virginia, manzana y casa).
+  - Gómez Plata, ANTIOQUIA …9635 (2 Q58 $155.000, oficina Inter, PLUS).
+  - Ventaquemada, BOYACÁ …1004 (2 V10 $125.000, oficina Inter, PLUS).
+  - Medellín …6066 (2 V10 $122.000, domicilio; observaciones "entregar en la tarde, después de las 4 p. m.").
+  - Fusagasugá …2511 (2 Q58 $150.000, oferta autorizada, oficina Inter, PLUS; "Cliente revisa antes de pagar").
+  - Málaga, SANTANDER …3190 (2 V10 $125.000, oficina Inter, PLUS).
+- **ANULADO** Medellín …5259 (canceló): NO emitir. Ciudad Bolívar, ANTIOQUIA …3586: NO emitir hasta que Chats confirme su "sí", aunque el panel ya no lo marca en rojo.
+- **Manifiesto `MAN-2026-1228-52055B`:** según Chats, el 31-dic a las 10:42 seguían solo en "Creado" 240069544973 (reposición), …544969, …545185 y …545237. No anular ni reemitir; Chats se lo dice a Santiago.
 
 ## Despacho 30-dic (2026-12-30 tarde, Claude Code; OK del dueño en la sesión)
 - **48 guías Interrapidísimo** emitidas por la API B2B con el candado de destino, todas al primer intento, en `MAN-2026-1230-1BACA5` (las 48 empacadas y el manifiesto cerrado). Seguro: PLUS 32, BASIC 15, NONE 1. Recaudo COD $6.028.900; anticipado Bello …5687 ($118.000, "NO cobrar").
