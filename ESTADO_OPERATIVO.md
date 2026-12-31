@@ -275,8 +275,9 @@
   - Málaga, SANTANDER …3190 (2 V10 $125.000, oficina Inter, PLUS).
 - **ANULADO** Medellín …5259 (canceló): NO emitir. Ciudad Bolívar, ANTIOQUIA …3586 ya confirmó (Chats, 10:55): LISTO para el mismo corte, 2 V10 $125.000 contraentrega, oficina Inter, PLUS, SOLO Inter, "Cliente revisa antes de pagar"; DANE de Ciudad Bolívar, Antioquia, no Bogotá.
 - **La Mesa, CUNDINAMARCA …5304** (Chats, 31-dic 12:15; mismo corte): 2 V10 $125.000 contraentrega, oficina Inter de La Mesa, PLUS, SOLO Inter, "Cliente revisa antes de pagar"; confirmado, un solo registro. DANE de La Mesa, Cundinamarca (no Cesar ni Mesa de los Santos).
+- **San Alberto, CESAR …7399** (Chats, 31-dic 12:35; mismo corte): 2 Q58 $155.000 contraentrega, oficina Inter de San Alberto, PLUS, SOLO Inter; confirmado, un solo registro. DANE de San Alberto, Cesar.
 - **RETENER que se escaparon (Chats, 31-dic):** Bogotá 240069422742 y 240069423630 salieron, Inter intentó entregarlas y figuran "Devolución ratificada". Vuelven a bodega: no anularlas ni pedir nada.
-- **Manifiesto `MAN-2026-1228-52055B`:** según Chats, el 31-dic a las 10:42 seguían solo en "Creado" 240069544973 (reposición), …544969, …545185 y …545237. No anular ni reemitir; Chats se lo dice a Santiago.
+- **Manifiesto `MAN-2026-1228-52055B`:** según Chats, el 31-dic a las 10:42 seguían solo en "Creado" 240069544973 (reposición), …544969, …545185 y …545237. No anular ni reemitir; Chats se lo dice a Santiago. A las 12:35, Chats agrega que ninguna de las 32 tiene escaneo de salida en el panel y que la página de Inter dice "Aún no recibimos tu paquete" en 240069545501.
 
 ## Despacho 30-dic (2026-12-30 tarde, Claude Code; OK del dueño en la sesión)
 - **48 guías Interrapidísimo** emitidas por la API B2B con el candado de destino, todas al primer intento, en `MAN-2026-1230-1BACA5` (las 48 empacadas y el manifiesto cerrado). Seguro: PLUS 32, BASIC 15, NONE 1. Recaudo COD $6.028.900; anticipado Bello …5687 ($118.000, "NO cobrar").
