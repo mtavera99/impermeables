@@ -274,6 +274,7 @@
   - Fusagasugá …2511 (2 Q58 $150.000, oferta autorizada, oficina Inter, PLUS; "Cliente revisa antes de pagar").
   - Málaga, SANTANDER …3190 (2 V10 $125.000, oficina Inter, PLUS).
 - **ANULADO** Medellín …5259 (canceló): NO emitir. Ciudad Bolívar, ANTIOQUIA …3586 ya confirmó (Chats, 10:55): LISTO para el mismo corte, 2 V10 $125.000 contraentrega, oficina Inter, PLUS, SOLO Inter, "Cliente revisa antes de pagar"; DANE de Ciudad Bolívar, Antioquia, no Bogotá.
+- **La Mesa, CUNDINAMARCA …5304** (Chats, 31-dic 12:15; mismo corte): 2 V10 $125.000 contraentrega, oficina Inter de La Mesa, PLUS, SOLO Inter, "Cliente revisa antes de pagar"; confirmado, un solo registro. DANE de La Mesa, Cundinamarca (no Cesar ni Mesa de los Santos).
 - **RETENER que se escaparon (Chats, 31-dic):** Bogotá 240069422742 y 240069423630 salieron, Inter intentó entregarlas y figuran "Devolución ratificada". Vuelven a bodega: no anularlas ni pedir nada.
 - **Manifiesto `MAN-2026-1228-52055B`:** según Chats, el 31-dic a las 10:42 seguían solo en "Creado" 240069544973 (reposición), …544969, …545185 y …545237. No anular ni reemitir; Chats se lo dice a Santiago.
 
