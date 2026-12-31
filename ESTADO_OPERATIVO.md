@@ -289,6 +289,7 @@
 - **Soacha …7376** (Chats, 31-dic 16:55; mismo corte): 1 impermeable XL franja NEGRA $73.000 contraentrega, domicilio barrio La Isla (conservar el "este" de la carrera), PLUS por Soacha, Inter; confirmado, un registro.
 - **NO emitir todavía** Mutatá, ANTIOQUIA …6947 (impermeable XL franja ROJA $85.000, REVISAR): falta su sí; avisa Chats.
 - **Medellín …2943** (Chats, 31-dic 17:33; mismo corte): 2 V10 $122.000 contraentrega, a la oficina "Interrapidísimo Manrique Gardel", **Calle 72A # 45-56, Medellín**, PLUS, SOLO Inter; confirmado, un registro. Si Inter no permite fijar esa oficina, avisar a Chats antes de emitir.
+- **Subachoque, CUNDINAMARCA …2188** (Chats, 31-dic 18:13; mismo corte): 2 Q58 $155.000 contraentrega, oficina Inter de Subachoque, PLUS, SOLO Inter; confirmado, un registro. Comprobar al emitir que Inter tenga oficina allá; si no, avisar a Chats antes de cambiar de municipio.
 - **RETENER que se escaparon (Chats, 31-dic):** Bogotá 240069422742 y 240069423630 salieron, Inter intentó entregarlas y figuran "Devolución ratificada". Vuelven a bodega: no anularlas ni pedir nada.
 - **Manifiesto `MAN-2026-1228-52055B`:** según Chats, el 31-dic a las 10:42 seguían solo en "Creado" 240069544973 (reposición), …544969, …545185 y …545237. No anular ni reemitir; Chats se lo dice a Santiago. A las 12:35, Chats agrega que ninguna de las 32 tiene escaneo de salida en el panel y que la página de Inter dice "Aún no recibimos tu paquete" en 240069545501.
 
