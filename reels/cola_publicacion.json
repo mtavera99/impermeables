@@ -663,10 +663,13 @@
   {
     "video": "renders/nuevo24_cordon.mp4",
     "caption": "renders/nuevo24_cordon_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "nota": "Nuevo 24 · El Parce y Don Rigo · franja mié 30 20:45 · SIN producto",
     "version": "mundo3d",
-    "aprobado_por": "dueño 2026-12-24 (chat de Reels)"
+    "aprobado_por": "dueño 2026-12-24 (chat de Reels)",
+    "publicado_en": "2026-12-31T01:52:29.514Z",
+    "ig": "https://www.instagram.com/reel/DhmFq-liaYp/",
+    "fb": "https://www.facebook.com/reel/1159946790370022"
   },
   {
     "video": "renders/reel85_por_que_no_tiene_reversa.mp4",
