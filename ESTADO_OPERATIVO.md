@@ -19,6 +19,16 @@
 - **Primero del estilo nuevo:** `nuevo01_hueco`, mar 22 a las 18:30. Comparar a las 48 h (jue 24 en la noche) segundos vistos, compartidos y seguidores nuevos. Si gana, se rediseñan los personajes.
 - El domingo 3 quedó con 3 clásicos porque se acaban los de personajes. Quedan hechos 7 clásicos para la semana del 4 de enero: 80, 81, 82, 83, 86, 87 y 90.
 
+## Guías quietas (2026-12-31, Claude Code)
+- **Radar:** 2.938 guías sincronizadas y último movimiento cargado de 367 de las 373 activas. Quedaron 86 quietas: 45 en CREADO, 35 en oficina, 3 con novedad y 3 en distribución.
+- **3 `OTRO_LOGISTICO` creados** (ubicar, intentar la entrega llamando antes, o devolver), marcados en el radar: TCC Medellín 617681666 (59f5801e; quieta desde el 17-dic, "no le interesa la mercancía"), Coordinadora Cali 64532842348 (377f4496; en reparto desde el 15-dic; sin chat guardado, igual que la de TCC) y Envía Puerto Colombia 014167071295 (b642a538; en bodega Barranquilla desde el 21-dic).
+- **0 devoluciones pedidas.** 22 guías de oficina ($2.886.000) siguen sin recoger, pero el aviso de hoy les da plazo hasta el sábado 2-ene. Si ese día siguen ahí, la devolución la decide Santiago: 240068473866, …469550, …469482, …469274, …466292, …464840, …233190, …232178, …471760, …468554, …233559, …233295, …231919, …231581, …467355, 240068907786, 240069120796, 240069098037, 240069220833, 240069109527, 240069099082 y 240069098921.
+  - Quinchía 240068469482: el 28-dic el cliente pidió plazo y el bot lo entendió como crédito. Aún parece interesado.
+  - Medellín 240068232178: en el chat dijo "no después" y "eso no" el 14-dic. Parece que no lo quiere.
+- **Otras 13 de oficina, excluidas:** 8 con la devolución ya abierta en 99 (Málaga, Caldono ×2, Tibú, Belén de los Andaquíes, Uribia, Río de Oro y Rionegro), 3 con otro reclamo abierto (San Roque, Tame y Caldono 240068691322), Aguazul (PENDIENTE_GESTION) y La Primavera 240068465938 (ciudad errada).
+- **Novedad, sin pedir nada:** el incautado, Amalfi 240068466367 (PENDIENTE_GESTION) y Envía Tierralta 014166982881. En Tierralta el cliente dio la referencia el 23-dic (está en el chat), el bot le dijo que la pasaría y en 99 no hay ningún reclamo: falta pedir el nuevo intento con esa referencia.
+- **CREADO de 3 o más días: 45** ($6.515.000), sin tocar. Inter 32, Coordinadora 6, Envía 6 y Servientrega 1; 30 son del 21 y 22-dic y 9 de noviembre.
+
 ## Novedades 99 Envíos (2026-12-31, Claude Code)
 - **Barrido (10:40 a. m.):** radar sincronizado y rastreo en vivo de 326 guías activas. Hay 100 en Reclame en oficina.
 - **Avisos por el panel:** `99/99` enviados, `fallaron: 0` (plan `zavbyqoz`): 80 de oficina Inter, 17 intentos y 2 de dirección. Plazo (el 1-ene no abren): si llegaron desde el 29-dic, el lunes 4-ene; antes, el sábado 2-ene.
