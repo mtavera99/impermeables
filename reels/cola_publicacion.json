@@ -685,10 +685,13 @@
   {
     "video": "renders/nuevo15_propositos.mp4",
     "caption": "renders/nuevo15_propositos_caption.txt",
-    "estado": "aprobado",
+    "estado": "publicado",
     "nota": "Nuevo 15 · El Parce y Don Rigo · franja jue 31 18:30 · SIN producto",
     "version": "mundo3d",
-    "aprobado_por": "dueño 2026-12-24 (chat de Reels)"
+    "aprobado_por": "dueño 2026-12-24 (chat de Reels)",
+    "publicado_en": "2026-12-31T23:37:00.182Z",
+    "ig": "https://www.instagram.com/reel/Dhoa_VOBVyh/",
+    "fb": "https://www.facebook.com/reel/1491673929235212"
   },
   {
     "video": "renders/nuevo12_el_saludo.mp4",
