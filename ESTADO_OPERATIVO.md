@@ -234,7 +234,7 @@
 ## Plan de enero y aviso de demora (2026-12-31, Claude Code)
 - **Próximo corte: lo más seguro el 2 o el 3 de enero, y Santiago avisa.** Hasta entonces solo se acumulan pedidos: no emitir ni preguntar por cada uno.
 - **Aviso de demora del bot** (`bot/src/aviso-navidad.js`, commit `bb4dccd`): se apagaba el 2-ene; ahora sigue hasta el 6-ene y se apaga solo. Desde el 2-ene habla de la demanda acumulada de comienzo de año, no de Navidad. Los radios conservan su aviso hasta el 4-ene.
-- **Comprobado el 31-dic en los chats:** el aviso sale en los pedidos que cierran. No sale en los que siguen en revisión: Ciudad Bolívar, ANTIOQUIA …3586 (falta un "sí" claro) y Popayán …0306 en ese momento (ya se corrigió, ver abajo).
+- **Comprobado el 31-dic en los chats:** el aviso sale en los pedidos que cierran. No sale mientras un pedido está en revisión.
 - **Pasados por Chats el 31-dic 10:50 para el primer corte de enero** (LISTO, contraentrega, SOLO Inter, un registro cada uno; ciudad y total verificados en el panel):
   - Popayán …0306 (2 Q58 $153.000, domicilio Bellos Horizontes; el de $155.000 está ANULADO).
   - Sabaneta, ANTIOQUIA …9590 (2 Q58 $152.000, oficina Inter de Sabaneta, PLUS; el de Salgar está ANULADO).
@@ -250,7 +250,8 @@
   - Medellín …6066 (2 V10 $122.000, domicilio; observaciones "entregar en la tarde, después de las 4 p. m.").
   - Fusagasugá …2511 (2 Q58 $150.000, oferta autorizada, oficina Inter, PLUS; "Cliente revisa antes de pagar").
   - Málaga, SANTANDER …3190 (2 V10 $125.000, oficina Inter, PLUS).
-- **ANULADO** Medellín …5259 (canceló): NO emitir. Ciudad Bolívar, ANTIOQUIA …3586: NO emitir hasta que Chats confirme su "sí", aunque el panel ya no lo marca en rojo.
+- **ANULADO** Medellín …5259 (canceló): NO emitir. Ciudad Bolívar, ANTIOQUIA …3586 ya confirmó (Chats, 10:55): LISTO para el mismo corte, 2 V10 $125.000 contraentrega, oficina Inter, PLUS, SOLO Inter, "Cliente revisa antes de pagar"; DANE de Ciudad Bolívar, Antioquia, no Bogotá.
+- **RETENER que se escaparon (Chats, 31-dic):** Bogotá 240069422742 y 240069423630 salieron, Inter intentó entregarlas y figuran "Devolución ratificada". Vuelven a bodega: no anularlas ni pedir nada.
 - **Manifiesto `MAN-2026-1228-52055B`:** según Chats, el 31-dic a las 10:42 seguían solo en "Creado" 240069544973 (reposición), …544969, …545185 y …545237. No anular ni reemitir; Chats se lo dice a Santiago.
 
 ## Despacho 30-dic (2026-12-30 tarde, Claude Code; OK del dueño en la sesión)
