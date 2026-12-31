@@ -1,7 +1,7 @@
 # Estado Operativo — BikerPro
 
-**Última actualización:** 2026-12-30 (despacho del miércoles 30)
-**Último commit de código del bot:** `ef598ca` (no repetir aviso de NUEVO PEDIDO cuando la IA reemite un pedido ya guardado)
+**Última actualización:** 2026-12-31 (plan de enero y aviso de demora)
+**Último commit de código del bot:** `bb4dccd` (el aviso de demora sigue hasta el 6 de enero)
 
 ## Reels: 14 nuevos aprobados y en cola (2026-12-24 noche, Claude Code)
 - **Santiago aprobó los 14** (`nuevo15` a `nuevo28`, estilo nuevo, `reels/lab56/`) y el cambio de la serie. Los 8 capítulos que quedaban pasaron a estado `guardado` (no salen) y los reemplazan 8 nuevos desde hoy a las 20:45.
@@ -230,6 +230,12 @@
 - **Posible pérdida, Bello 64532859310:** la clienta tiene un WhatsApp de Coordinadora que dice "Hemos recolectado tu envío". Sirve como prueba para el caso d5f9eda2 (la captura está en su chat del panel). TikTok 64532842323: 2 intentos sin entrega; lo lleva el dueño por el soporte de 99.
 - **Envía 14-dic, 8 guías ANULADAS en 99 por orden de Santiago** (nunca salieron de bodega). Novedades deja de rastrearlas y de avisarlas: 014166920877, …0492, …0459 (Barranquilla, el reclamo 6dbcd7e4 ya no aplica), …3216 (Taganga), …3185, …2436 (Cartagena), …2057 y …1500. Si los clientes piden el reenvío, los atiende Chats.
 - **Chats, 22-dic:** de las 10 guías por las que reclamaban, 3 estaban entregadas. Medellín 64532859351 recibió la plantilla de novedad: el cliente pidió la entrega para otra fecha y falta que diga el día. Cartagena Envía 014166922436 sigue sin recoger desde el 14-dic: la recolección la decide el dueño.
+
+## Plan de enero y aviso de demora (2026-12-31, Claude Code)
+- **Próximo corte: lo más seguro el 2 o el 3 de enero, y Santiago avisa.** Hasta entonces solo se acumulan pedidos: no emitir ni preguntar por cada uno.
+- **Aviso de demora del bot** (`bot/src/aviso-navidad.js`, commit `bb4dccd`): se apagaba el 2-ene; ahora sigue hasta el 6-ene y se apaga solo. Desde el 2-ene habla de la demanda acumulada de comienzo de año, no de Navidad. Los radios conservan su aviso hasta el 4-ene.
+- **Comprobado el 31-dic en los chats:** el aviso sale en los pedidos que cierran. No sale en los que siguen en revisión: Ciudad Bolívar, ANTIOQUIA …3586 (falta un "sí" claro) y Popayán …0306 (cotizado como "El par" a $155.000; falta confirmar el valor). No emitirlos así.
+- **Entraron el 31-dic, sin revisar todavía en el chat:** Málaga …3190, Fusagasugá …2511, Medellín …5259, …6066 y …3160, Ventaquemada …1004, Gómez Plata …9635, Armenia, QUINDÍO …5742, Envigado …5953, Salgar …9590, Santa Bárbara, ANTIOQUIA …8282, Cali …1260 y Córdoba, NARIÑO …9044. Revisar cada chat antes del corte.
 
 ## Despacho 30-dic (2026-12-30 tarde, Claude Code; OK del dueño en la sesión)
 - **48 guías Interrapidísimo** emitidas por la API B2B con el candado de destino, todas al primer intento, en `MAN-2026-1230-1BACA5` (las 48 empacadas y el manifiesto cerrado). Seguro: PLUS 32, BASIC 15, NONE 1. Recaudo COD $6.028.900; anticipado Bello …5687 ($118.000, "NO cobrar").
