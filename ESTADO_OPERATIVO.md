@@ -279,6 +279,7 @@
 - **La Mesa, CUNDINAMARCA …5304** (Chats, 31-dic 12:15; mismo corte): 2 V10 $125.000 contraentrega, oficina Inter de La Mesa, PLUS, SOLO Inter, "Cliente revisa antes de pagar"; confirmado, un solo registro. DANE de La Mesa, Cundinamarca (no Cesar ni Mesa de los Santos).
 - **San Alberto, CESAR …7399** (Chats, 31-dic 12:35; mismo corte): 2 Q58 $155.000 contraentrega, oficina Inter de San Alberto, PLUS, SOLO Inter; confirmado, un solo registro. DANE de San Alberto, Cesar.
 - **Chats, 31-dic 13:30 (mismo corte; contraentrega, SOLO Inter, un registro, confirmados):** Pitalito, HUILA …4830 (2 Q58 $155.000, domicilio Solarte) y Bogotá …3694 (2 V10 $113.000, domicilio; la dirección no trae barrio ni casa o apto y Chats los está pidiendo: si no contesta antes del corte, sale así con "llamar antes"; si es apto, PLUS).
+- **Bogotá …6073** (Chats, 31-dic 13:53; mismo corte): 1 impermeable L franja BLANCA $73.000 contraentrega, domicilio Verbenal, Inter; confirmado, un solo registro.
 - **RETENER que se escaparon (Chats, 31-dic):** Bogotá 240069422742 y 240069423630 salieron, Inter intentó entregarlas y figuran "Devolución ratificada". Vuelven a bodega: no anularlas ni pedir nada.
 - **Manifiesto `MAN-2026-1228-52055B`:** según Chats, el 31-dic a las 10:42 seguían solo en "Creado" 240069544973 (reposición), …544969, …545185 y …545237. No anular ni reemitir; Chats se lo dice a Santiago. A las 12:35, Chats agrega que ninguna de las 32 tiene escaneo de salida en el panel y que la página de Inter dice "Aún no recibimos tu paquete" en 240069545501.
 
