@@ -52,7 +52,7 @@ const ahora = t("2026-12-23T10:00:00-05:00");
   const c5 = N.conPlazoDeTemporada("Vale $122.000 y llega en 1 a 3 días hábiles a Medellín 🏍️", V, { ahora });
   ok("V10: plazo con aviso de retraso", c5 === "Vale $122.000 y llega en 1 a 3 días hábiles (por estas fechas puede demorar un poco más) a Medellín 🏍️", c5);
   ok("V10: no lo repite si ya lo dijo", N.conPlazoDeTemporada(c5, V, { ahora }) === c5);
-  ok("V10 desde el 2-ene: igual", !/fechas/.test(N.conPlazoDeTemporada("llega en 1 a 3 días hábiles", V, { ahora: t("2027-01-02T00:00:00-05:00") })));
+  ok("V10 desde el 7-ene: igual", !/fechas/.test(N.conPlazoDeTemporada("llega en 1 a 3 días hábiles", V, { ahora: t("2027-01-07T00:00:00-05:00") })));
   const v = "Te llega en 1 a 3 días hábiles";
   ok("intercomunicadores: igual", N.conPlazoDeRadios(v, "intercom_v10_2x", { ahora }) === v);
   ok("radios con guía: igual", N.conPlazoDeRadios(v, R, { ahora, conGuia: true }) === v);

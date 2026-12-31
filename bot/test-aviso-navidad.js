@@ -47,7 +47,8 @@ const trae = (r) => r.includes(AVISO);
   ok("20-dic 11:59 p. m.: todavía no", !enTemporada(t("2026-12-20T23:59:00-05:00")));
   ok("21-dic: sí", enTemporada(t("2026-12-21T00:00:00-05:00")));
   ok("1-ene 11:59 p. m.: sí", enTemporada(t("2027-01-01T23:59:00-05:00")));
-  ok("2-ene: se apaga solo", !enTemporada(t("2027-01-02T00:00:00-05:00")));
+  ok("6-ene 11:59 p. m.: sí", enTemporada(t("2027-01-06T23:59:00-05:00")));
+  ok("7-ene: se apaga solo", !enTemporada(t("2027-01-07T00:00:00-05:00")));
 
   const ahora = t("2026-12-22T10:00:00-05:00");
   const p = { nombre: "Ana" };
@@ -64,7 +65,11 @@ const trae = (r) => r.includes(AVISO);
     "no se repite en el mismo chat",
     !trae(conAvisoNavidad("Dale", p, { ahora, mensajes: [{ role: "assistant", content: AVISO }] }))
   );
-  ok("fuera de fecha: no sale", !trae(conAvisoNavidad("¡Listo!", p, { ahora: t("2027-01-05T10:00:00-05:00") })));
+  ok("fuera de fecha: no sale", !trae(conAvisoNavidad("¡Listo!", p, { ahora: t("2027-01-07T10:00:00-05:00") })));
+  const enero = conAvisoNavidad("¡Listo!", p, { ahora: t("2027-01-03T10:00:00-05:00") });
+  ok("3-ene: sale el de enero, sin hablar de Navidad", /demanda acumulada/.test(enero) && !/navidad/i.test(enero));
+  ok("1-ene: todavía el de Navidad", /fechas de Navidad/.test(conAvisoNavidad("¡Listo!", p, { ahora: t("2027-01-01T10:00:00-05:00") })));
+  ok("3-ene: no lo repite", conAvisoNavidad("¡Listo!", p, { ahora: t("2027-01-03T10:00:00-05:00"), mensajes: [{ role: "assistant", content: enero }] }) === "¡Listo!");
 
   // De punta a punta, por el mismo camino que usa el bot.
   const tel = "573001119901";

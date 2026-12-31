@@ -5,18 +5,27 @@
 // puede demorar un poco más. Lo pone el CÓDIGO, no el modelo: sale siempre, igual,
 // y no gasta tokens del guion.
 //
-// Sale del 21 de diciembre al 1 de enero (hora de Colombia) y se apaga solo.
+// Sale del 21 de diciembre al 6 de enero (hora de Colombia) y se apaga solo: el dueño
+// lo extendió el 31-dic, porque en los primeros días de enero sigue la demanda acumulada.
+// Desde el 2 de enero cambia el texto: ya no habla de Navidad.
 // Los radios tienen su propio aviso y plazo hasta el 4 de enero: ver abajo.
 // ============================================================================
 const DESDE = Date.parse("2026-12-21T00:00:00-05:00");
-const HASTA = Date.parse("2027-01-02T00:00:00-05:00"); // el 1 de enero todavía sale
+const ENERO = Date.parse("2027-01-02T00:00:00-05:00"); // desde aquí, el texto de comienzo de año
+const HASTA = Date.parse("2027-01-07T00:00:00-05:00"); // el 6 de enero todavía sale
 
 const AVISO =
   "🎄 Por estas fechas de Navidad y fin de año las transportadoras están con mucho movimiento, " +
   "así que la entrega puede demorar un poquito más de lo normal. " +
   "Ten un poquito de paciencia, que tu pedido te va a llegar 🙌";
 
-const RE_AVISO = /fechas de navidad/i;
+const AVISO_ENERO =
+  "📦 En estos primeros días de enero las transportadoras tienen mucha demanda acumulada, " +
+  "así que la entrega puede demorar un poquito más de lo normal. " +
+  "Ten un poquito de paciencia, que tu pedido te va a llegar 🙌";
+const avisoDe = (ahora) => (ahora >= ENERO ? AVISO_ENERO : AVISO);
+
+const RE_AVISO = /fechas de navidad|demanda acumulada/i;
 
 // 📻 RADIOS (pedido del dueño, 23-dic-2026): se siguen vendiendo, pero las unidades
 // llegan a comienzos de enero. El bot no puede decir "1 a 3 días hábiles": dice que
@@ -96,7 +105,7 @@ function conAvisoNavidad(reply, pedido, { claves = [], mensajes = [], ahora = Da
     (m) => m && m.role === "assistant" && re.test(String(m.content || ""))
   );
   if (yaSalio || re.test(reply)) return reply;
-  return `${String(reply).trimEnd()}\n\n${radios ? AVISO_RADIOS : AVISO}`;
+  return `${String(reply).trimEnd()}\n\n${radios ? AVISO_RADIOS : avisoDe(ahora)}`;
 }
 
-module.exports = { conAvisoNavidad, conPlazoDeRadios, conPlazoDeTemporada, enTemporada, radiosDemorados, AVISO, AVISO_RADIOS, PLAZO_RADIOS };
+module.exports = { conAvisoNavidad, conPlazoDeRadios, conPlazoDeTemporada, enTemporada, radiosDemorados, AVISO, AVISO_ENERO, AVISO_RADIOS, PLAZO_RADIOS };
