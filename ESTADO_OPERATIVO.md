@@ -293,6 +293,7 @@
 - **Cali …4724** (Chats, 31-dic 19:15; mismo corte): 2 V10 $122.000 contraentrega, domicilio San Benito (la seña va en la dirección), SOLO Inter; confirmado. Emitir SOLO el registro de $122.000; el de $125.000 está ANULADO.
 - **NO emitir:** Bogotá, reenvío anticipado de $108.000 del devuelto 240069220952. El cliente aceptó, pero falta que pague y que Santiago verifique el pago en la sesión de despacho.
 - **Zarzal, VALLE …4117** (Chats, 31-dic 20:14; mismo corte): 2 Q58 $155.000 contraentrega, oficina Inter de Zarzal, PLUS, SOLO Inter sin fallback, "Cliente revisa antes de pagar"; confirmado, un registro. El panel no trae departamento: DANE de Zarzal, Valle del Cauca.
+- **Bogotá …0965** (Chats, 31-dic 20:33; mismo corte): 2 V10 $113.000 contraentrega, domicilio Engativá, segundo piso, SOLO Inter; confirmado. Emitir SOLO el del 31-dic: el de Puerto Nare del 21-oct con el mismo sufijo es de otra persona.
 - **RETENER que se escaparon (Chats, 31-dic):** Bogotá 240069422742 y 240069423630 salieron, Inter intentó entregarlas y figuran "Devolución ratificada". Vuelven a bodega: no anularlas ni pedir nada.
 - **Manifiesto `MAN-2026-1228-52055B`:** según Chats, el 31-dic a las 10:42 seguían solo en "Creado" 240069544973 (reposición), …544969, …545185 y …545237. No anular ni reemitir; Chats se lo dice a Santiago. A las 12:35, Chats agrega que ninguna de las 32 tiene escaneo de salida en el panel y que la página de Inter dice "Aún no recibimos tu paquete" en 240069545501.
 
